@@ -536,7 +536,7 @@
       '<span class="pk-w">bij ' + esc(p.shop || '') + (p.mnd ? ' · vanaf ' + p.mnd + ' mnd' : '') + '</span></a>';
   }
 
-  var PER_KEER = 4, MAX_IN_GANG = 16, STAP = 12; /* 28-11-2026 (Marius: '4 laten zien is te kort, laat er 12 zien'): eerst 4, daarna 12 per klik (was 4, tot 12). */
+  var PER_KEER = 8, MAX_IN_GANG = 16, STAP = 8; /* 29-11-2026 (Marius: 'er worden nog steeds 4 cadeaus getoond, ik wilde er meer, ik zei 12 maar 8 is ook goed'): meteen 8, daarna nog 8 (tot 16). Was: 4, daarna 12. */
   function prijsPar(max) { return max === 50 ? 'r0-50' : 'tot' + max; } /* ?prijs=tot50 betekent in de oude lijst €25-50 (LK_PRIJS_OUD); r0-50 = tot €50 */
   /* Doorgaan naar de volledige collectie: persoon en bedrag gaan mee, zoals de gewone site ze kent (?voor=, ?prijs=tot..) */
   function metKeuze(naar, st) {
@@ -658,7 +658,7 @@
     });
     KRAAM = kr.map(function (k) { return k.lijst; });
     var h = '<h2 class="straat-titel">' + (st.pr.wie || st.max ? 'Rondkijken in de winkels ' + esc(st.pr.wie ? st.pr.tekst : '') + (st.max ? ' ' + esc(tekstBedrag(st.max)) : '') : 'Rondkijken in de straat') + '</h2>' +
-      '<p class="kraam-uitleg">Van elke winkel vier cadeaus. Scroll verder, of loop een winkel binnen voor de rest.</p>';
+      '<p class="kraam-uitleg">Van elke winkel acht cadeaus. Scroll verder, of loop een winkel binnen voor de rest.</p>';
     h += kr.map(function (k, n) {
       var w = k.x.w, ic = NOVA_GEVEL[w.id] ? NB + 'rond/winkel-' + w.id + '-klein.webp' : '';
       return '<section class="gang top-etalage kraam" style="--k:' + w.k + '"><span class="luifel" aria-hidden="true"></span>' +
@@ -975,7 +975,7 @@
     }
     if (!gangen.length || (gangen.length === 1 && gangen[0].top)) return '';
     var nvW = window.LK && window.LK.nova && window.LK.nova.aan() ? window.LK.nova : null, nvC = nvW && nvW.ctx(location.pathname + location.search);
-    if (nvC && (nvC.soort === 'breed' || nvC.soort === 'onderwerp')) gangen = gangen.map(function (x) { return x.top || x.een ? x : Object.assign({}, x, { lijst: nvW.varieer(x.lijst, 4) }); }); /* DARK NOVA (proef) */
+    if (nvC && (nvC.soort === 'breed' || nvC.soort === 'onderwerp')) gangen = gangen.map(function (x) { return x.top || x.een ? x : Object.assign({}, x, { lijst: nvW.varieer(x.lijst, PER_KEER) }); }); /* DARK NOVA (proef); 29-11: eerste 8 verschillend (was 4) */
     huidig = { afd: gangen };
     var h = (o.terug ? '<a class="terug" href="' + o.terug[0] + '">‹ ' + esc(o.terug[1]) + '</a>' : '') + '<div class="lampjes" aria-hidden="true"></div>' +
       winkelKop({ label: o.label, h1: o.h1, tekst: o.tekst, rond: o.rond, kleur: o.kleur, totaal: o.totaal || lijst.length, van: van, extra: o.extra }, w);
