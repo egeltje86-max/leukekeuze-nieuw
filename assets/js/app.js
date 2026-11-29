@@ -649,10 +649,13 @@
       l.forEach(function (p) { (plek[p.id] ? top : rest).push(p); });
       top.sort(function (a, b) { return plek[a.id] - plek[b.id]; });
       if (MIX) { var me = mengEigen(top, rest, sleutel); top = me.top; rest = me.rest; }
-      return kmOrde(kaartjesLaat(sieradenLaat(top.concat(smalOnder(VOLGORDE ? heldenrij(rest, sleutel) : rest, sleutel)), sleutel), sleutel), sleutel);
+      return etkEind(kmOrde(kaartjesLaat(sieradenLaat(top.concat(smalOnder(VOLGORDE ? heldenrij(rest, sleutel) : rest, sleutel)), sleutel), sleutel), sleutel), sleutel);
     }
-    return kmOrde(kaartjesLaat(sieradenLaat(smalOnder(VOLGORDE ? heldenrij(l, sleutel) : apartEerst(l, sleutel), sleutel), sleutel), sleutel), sleutel);
+    return etkEind(kmOrde(kaartjesLaat(sieradenLaat(smalOnder(VOLGORDE ? heldenrij(l, sleutel) : apartEerst(l, sleutel), sleutel), sleutel), sleutel), sleutel), sleutel);
   }
+  /* ETALAGEKEURMEESTER (29-11-2026): ook na het mengen van Voor wie-pagina's en gelegenheden (ordenP, verzameling) de regels als laatste stap,
+     zodat wat Google ziet dezelfde eerste indruk heeft als wat bezoekers in de straat zien. */
+  function etkEind(l, sleutel) { return window.LK && LK.etalage && LK.etalage.aan() && sleutel ? LK.etalage.lijst(l, String(sleutel)) : l; }
   /* 13-11-2026 (grote keuring, WEG-lijst ronde 2): een wenskaart van een paar euro is geen cadeau. Bij Christelijke cadeaus stonden kaartjes van
      2 en 3 euro op plek 3 en 9, omdat de volgorde ze als 'goedkope ja' zag. Marius liet de kaarten van Kaartje2go staan; ze staan vooraan in hun
      eigen vakje (Kaarten & posters) en schuiven op alle andere lijsten naar achteren. Uit: window.LK_KAARTJES_VOORAAN = true. */

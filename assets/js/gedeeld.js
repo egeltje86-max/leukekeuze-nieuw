@@ -483,9 +483,14 @@
       if (/^\/gelegenheid\/geslaagd/.test(c.pad) && /examen/i.test(t)) return 1;
       if (/^\/gelegenheid\/beterschap/.test(c.pad) && c.pad.indexOf('kinderen') === -1 && /ziekenhuis/i.test(t) && /kinderboek|prentenboek|\bboek/i.test(t)) return 1;
       if (/^\/gelegenheid\/jubileum/.test(c.pad) && /wedding planner|weddingplanner|trouwboekje|bruiloft (te )?plannen|gastenboek/i.test(t)) return 1;
+      if (/\b(30|40|50|60|65|70|75|80) jaar\b|\babraham\b|\bsarah\b/i.test(t) && !/vanaf (30|40|50|60|65|70|75|80) jaar/i.test(t) && !/jaar|abraham|sarah|kroonjaar/.test(c.pad)) return 1; /* kroonjaar alleen vooraan waar het om dat jaar gaat */
       if (/^\/c\/spellen-puzzels\/?$/.test(c.pad) && (/\b(lamp|lampje|poster|mok|beker|t-shirt|hoodie|rugzak|tas)\b|lampje\b|lamp\b/i.test(t))) return 1;
       return 0;
     }
+    /* Bijna hetzelfde cadeau: de woorden van de naam (zonder kleuren, maten en kleine woorden) overlappen voor 70% of meer (29-11-2026: twee HEMA-teddyhoodies naast elkaar). */
+    var KLEUR = /^(roze|rood|rode|blauw|blauwe|groen|groene|geel|gele|zwart|zwarte|wit|witte|grijs|grijze|bruin|bruine|beige|paars|paarse|oranje|lila|mint|goud|zilver|creme|crème|naturel|donker|licht|klein|kleine|groot|grote|maat|stuks|set|voor|met|van|een|het|de|en|in|op)$/;
+    function woordenVan(p) { if (p._etw) return p._etw; var w = {}; String(p.titel || '').toLowerCase().replace(/[^a-z0-9à-ÿ ]+/g, ' ').split(/\s+/).forEach(function (x) { if (x.length > 2 && !KLEUR.test(x) && !/^\d+$/.test(x)) w[x] = 1; }); return (p._etw = Object.keys(w)); }
+    function lijktOp(a, b) { if (!a || !b || a.length < 2 || b.length < 2) return false; var z = 0; a.forEach(function (x) { if (b.indexOf(x) !== -1) z++; }); return z / Math.min(a.length, b.length) >= 0.7; }
     function soortVan(p) { if (p._ets !== undefined) return p._ets; var t = (p.titel || ''); if (/book ?nook/i.test(t)) return (p._ets = 'booknook'); for (var i = 0; i < SOORT.length; i++) if (SOORT[i][1].test(t)) return (p._ets = SOORT[i][0]); return (p._ets = ''); }
     function franVan(p) { if (p._etf !== undefined) return p._etf; var t = (p.titel || '') + ' ' + (p.merk || ''); for (var i = 0; i < FRAN.length; i++) if (FRAN[i][1].test(t)) return (p._etf = FRAN[i][0]); return (p._etf = ''); }
     function merkVan(p) { var m = String(p.merk || '').toLowerCase().trim(); return m && m !== 'merkloos' && m !== 'onbekend' ? m : ''; }
@@ -502,7 +507,7 @@
       if (!l || l.length < 4) return l;
       n = Math.min(n, l.length);
       var kop = l.slice(0, n), rest = l.slice(n), vrij = Object.assign({}, c.vrij);
-      var info = kop.map(function (p, i) { return { p: p, i: i, s: soortVan(p), f: franVan(p), m: merkVan(p), laag: !c.vak && (alledaags(p.titel || '') || smal(p, c)) }; });
+      var info = kop.map(function (p, i) { return { p: p, i: i, s: soortVan(p), f: franVan(p), m: merkVan(p), w: woordenVan(p), laag: !c.vak && (alledaags(p.titel || '') || smal(p, c)) }; });
       /* gaat de lijst zelf over één soort of figuur (60% of meer)? dan geen grens daarvoor */
       var tel = {}; info.forEach(function (x) { ['s:' + x.s, 'f:' + x.f, 'm:' + x.m].forEach(function (k) { if (!/:$/.test(k)) tel[k] = (tel[k] || 0) + 1; }); });
       Object.keys(tel).forEach(function (k) { if (tel[k] >= kop.length * 0.6) vrij[k] = 1; });
@@ -513,6 +518,7 @@
         var ks = sleutels(x, vrij), v = uit[i - 1];
         if (v && i < g2) { var vk = sleutels(v, vrij); for (var a = 0; a < ks.length; a++) if (vk.indexOf(ks[a]) !== -1) return false; }
         var g = grens(i); for (var b = 0; b < ks.length; b++) if ((cnt[ks[b]] || 0) >= g) return false;
+        if (i < g2) for (var e = 0; e < uit.length; e++) if (lijktOp(x.w, uit[e].w)) return false; /* bijna hetzelfde cadeau (andere kleur of maat) niet twee keer vooraan */
         return true;
       }
       while (pool.length || laag.length) {
