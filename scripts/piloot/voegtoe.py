@@ -80,7 +80,7 @@ for i, keus in KEUZE.items():
     sq.resize((640, 640), Image.LANCZOS).save(os.path.join(ROOT, 'images/producten/%s.webp' % pid), 'WEBP', quality=82)
     sq.resize((400, 400), Image.LANCZOS).save(os.path.join(ROOT, 'images/producten/%s-klein.webp' % pid), 'WEBP', quality=80)
     a = keus['vak'].split('/')
-    cs = DRANK(a)  # drank hoort bij het label 'dranken' (anders ontbreekt het op 'Whisky, bier & drank' bij Voor hem), 11-11-2026
+    cs = (keus['cat'], keus['sub']) if keus.get('cat') and keus.get('sub') else DRANK(a)  # 29-11-2026: labels uit de keuze (van de meest gelijkende producten in hetzelfde vakje) gaan voor; drank hoort bij het label 'dranken' (anders ontbreekt het op 'Whisky, bier & drank' bij Voor hem), 11-11-2026
     uit.append({"id": pid, "titel": keus['titel'], "prijs": float(x['p']), "shop": NAAM.get(x['w'], x['w']), "url": x['l'], "winkelUrl": x.get('u') or x['l'], "beeld": "images/producten/" + pid, "cat": cs[0], "sub": cs[1], "subVast": True, "ookIn": keus.get('ookIn', []), "voor": keus.get('voor', ['iedereen']), "moment": keus.get('moment', ['verjaardag', 'kerst', 'zomaar']), "waarom": keus['waarom'], "status": "goedgekeurd", "nieuw": True, "gecontroleerd": x.get('g') or vandaag, "sinds": vandaag, "herkomst": keus.get('herkomst', 'piloot')})
     vak[pid] = a; titels.add(re.sub(r'[^a-z0-9]', '', keus['titel'].lower())[:30])
 # 20-11-2026 (Cadeaukeurmeester fase 2): elk nieuw product meteen keuren op soort, ontvanger, gelegenheid, leeftijd en geschiktheid.

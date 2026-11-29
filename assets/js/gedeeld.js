@@ -446,6 +446,27 @@
     return r;
   }
 
+  /* NIEUW UIT DE KEURKAMER (29-11-2026, Marius: 'zet ze hoger in de top zodat het lijkt alsof dit nieuwe producten zijn, dan kunnen we zien wat ze doen';
+     'Nova is klaar, zet alles op de site op de juiste plek en bovenaan'). De cadeaus die Nova, Claude en Marius in de Superkeurkamer kozen (veld nk in de lijst,
+     herkomst markt-*) krijgen in de eerste 24 van een lijst vaste plekken: 2, 5, 8, 10, 13, 16, 21 en 24. Alleen wat al op die pagina staat; er gaat niets weg en de
+     handgekozen toppen blijven verder op hun plek. Loopt tot en met 20 december (dan meten we wat ze deden). Uit om te vergelijken: ?proef=nieuw-uit
+     (weer aan: ?proef=nieuw); helemaal uit: window.LK_NIEUW_ERIN = false. */
+  var NK_AAN = (function () { try { var q = location.search; if (/[?&]proef=nieuw-uit(&|$)/.test(q)) sessionStorage.setItem('lknk', '0'); else if (/[?&]proef=nieuw(&|$)/.test(q)) sessionStorage.removeItem('lknk');
+    return window.LK_NIEUW_ERIN !== false && sessionStorage.getItem('lknk') !== '0'; } catch (e) { return window.LK_NIEUW_ERIN !== false; } })() && Date.now() < Date.parse('2026-12-21T00:00:00+01:00');
+  var NK_PLEK = [1, 4, 7, 9, 12, 15, 20, 23];
+  function nieuwErin(l) {
+    if (!NK_AAN || !l || l.length < 6) return l;
+    var r = l.slice();
+    for (var k = 0; k < NK_PLEK.length; k++) {
+      var s = NK_PLEK[k]; if (s >= r.length) break;
+      if (r[s].nk) continue;
+      var j = s + 1; while (j < r.length && !r[j].nk) j++;
+      if (j >= r.length) break;
+      var p = r[j]; r.splice(j, 1); r.splice(s, 0, p);
+    }
+    return r;
+  }
+
   /* OPERATIE CADEAUZIEL FASE 2 (24-11-2026, opdracht Dark Nova; Marius: 'plaats ze zoals er staat'). De opening (eerste 24) per pagina en per afdeling
      van een straatwinkel, zoals Nova ze koos (assets/js/cadeauziel.js, gemaakt door scripts/cadeauziel/maak.js). Alleen voor bezoekers: de app roept dit
      alleen aan in de winkelweergave en de straat (WIJZER b, kaal adres), dus zoekmachines en de Google-versie van de bouw houden de gewone volgorde.
@@ -469,8 +490,8 @@
       if (!voor.length) return l;
       return voor.concat(l.filter(function (p) { return !g[p.id]; }));
     }
-    function pagina(l, pad) { return lampErin(orde(l, ids(pad))); }
-    function schap(l, winkel, naam) { var D = window.LK_CADEAUZIEL; return lampErin(AAN && D && D.s && D.s[winkel] ? orde(l, D.s[winkel][naam]) : l); }
+    function pagina(l, pad) { return lampErin(nieuwErin(orde(l, ids(pad)))); }
+    function schap(l, winkel, naam) { var D = window.LK_CADEAUZIEL; return lampErin(nieuwErin(AAN && D && D.s && D.s[winkel] ? orde(l, D.s[winkel][naam]) : l)); }
     return { aan: function () { return AAN && !!window.LK_CADEAUZIEL; }, ids: ids, orde: orde, pagina: pagina, schap: schap, sleutel: sleutel };
   })();
 
@@ -478,7 +499,7 @@
     leesKeuringen: leesKeuringen, bewaarKeuringen: bewaarKeuringen, vergeetCache: vergeetCache,
     producten: producten, zichtbaar: zichtbaar, vind: vind, hoortBij: hoortBij, isNieuw: isNieuw,
     favorieten: favorieten, isFavoriet: isFavoriet, wisselFavoriet: wisselFavoriet,
-    esc: esc, euro: euro, icoon: icoon, productBeeld: productBeeld, productKaart: productKaart, zachtAf: zachtAf, nova: NOVA, cz: CZ, lampErin: lampErin, fanLamp: fanLamp
+    esc: esc, euro: euro, icoon: icoon, productBeeld: productBeeld, productKaart: productKaart, zachtAf: zachtAf, nova: NOVA, cz: CZ, lampErin: lampErin, fanLamp: fanLamp, nieuwErin: nieuwErin
   };
 })();
 

@@ -45,6 +45,7 @@
 /c/belevenissen/
 /c/belevenissen/avontuur-snelheid/
 /c/belevenissen/avontuur-snelheid/droomauto-rijden/
+/c/belevenissen/avontuur-snelheid/paragliden-helikoptervlucht/
 /c/belevenissen/dagjes-uit-overnachten/
 /c/belevenissen/dagjes-uit-overnachten/dagjes-uit/
 /c/belevenissen/dagjes-uit-overnachten/nog-meer-uitjes/

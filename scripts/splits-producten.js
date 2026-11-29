@@ -109,6 +109,8 @@ function splits() {
     if (p.varianten && p.varianten.length > 1) l.kleuren = p.varianten.length; // kaartje: 'x kleuren'
     /* 17-11-2026: zelf gekozen in de Superkeurkamer (herkomst staat in details); klein vlaggetje voor de proef AFWISSELING in app.js (MIX). */
     if (p.herkomst === 'superkeurkamer') l.zk = 1;
+    /* 29-11-2026: nieuw uit de Superkeurkamer (keuzes van Nova, Claude en Marius, herkomst markt-*): vaste plekken in de eerste 24 tot en met 20 december (nieuwErin in gedeeld.js). */
+    if (/^markt-/.test(p.herkomst || '') && Date.now() < Date.parse('2026-12-21T00:00:00+01:00')) l.nk = 1;
     /* 17-11-2026 (WINKELTJE, homepage): foto met een witte achtergrond (rand van 8% voor 97% wit, nieuw/winkel/wit.js). Die staat los op de plank; de rest als doosje. */
     if (WIT_IDS.has(p.id)) l.wt = 1;
     /* 17-11-2026 POKÉMON-HOEK: een Pokémon-product in een ander vakje (Knuffels, Mokken, LEGO ...) staat óók in de hoek, bij dit vakje (scripts/boom/pokemon.js). */
