@@ -83,7 +83,7 @@ for fn in sorted(os.listdir(D)):
         mk = collections.Counter(merk(p) for p in al)
         ok = [p for p in K if p.get('st') and not p.get('gek') and not p.get('site') and p.get('f') and (p.get('sl') or ['?'])[0] != 'rood'
               and not WEG_W.search((p.get('w') or '') + ' ' + (p.get('partner') or '')) and not WEG_T.search(p['t'] or '') and (p.get('p') or 0) > 0
-              and hoort(p, pg['pagina'], b)]
+              and hoort(p, b['id'][:5], b)]
         prijzen = [p['p'] for p in ok] or [0]; med = statistics.median(prijzen)
         gekozen = []
         def past(p, streng):
