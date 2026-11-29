@@ -11,7 +11,7 @@ const sj = fs.readFileSync(path.join(__dirname, '..', '..', 'sjabloon.html'), 'u
   for (const w of [390, 1280]) {
     const ctx = await br.newContext({ viewport: { width: w, height: 900 }, colorScheme: licht ? 'light' : 'dark',
       userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' });
-    await ctx.addInitScript((n) => { Object.defineProperty(navigator, 'webdriver', { get: () => false }); try { localStorage.setItem('lkcombi', '1'); localStorage.removeItem('lkthema'); if (n) localStorage.setItem('lknacht', '1'); } catch (e) {} }, nacht);
+    await ctx.addInitScript((n) => { Object.defineProperty(navigator, 'webdriver', { get: () => false }); try { localStorage.setItem('lkcombi', '1'); localStorage.removeItem('lkthema'); localStorage.setItem('lknacht', n ? '1' : '0'); } catch (e) {} }, nacht);
     /* een pagina van een oudere bouw heeft het stukje van COMBI nog niet: dan zetten we het erin */
     await ctx.route('**/*', async (route) => { const r = route.request(); if (r.resourceType() !== 'document') return route.continue(); const resp = await route.fetch(); let body = await resp.text();
       if (body.indexOf('name="lk-donker"') === -1) body = body.replace('</head>', blok + '\n</head>'); route.fulfill({ response: resp, body, headers: Object.assign({}, resp.headers(), { 'content-type': 'text/html; charset=utf-8' }) }); });

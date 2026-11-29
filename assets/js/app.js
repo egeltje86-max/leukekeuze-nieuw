@@ -4464,11 +4464,11 @@
     window.LK_STRAAT_NA_ETALAGE = opHome(function () { return '<div class="cb-blok">' + belevenisBalk() + '</div>'; });
     window.LK_STRAAT_ONDER = opHome(function () { return '<div class="cb-blok">' + winkelTopBlok() + eigenKaart() + zoWerktBlok() + '</div>'; });
   }
-  function themaKeuze() { try { return localStorage.getItem('lkthema') || 'licht'; } catch (e) { return 'licht'; } } /* 26-11-2026: standaard licht */
+  function themaKeuze() { var d = document.documentElement.classList.contains('nacht') ? 'donker' : 'licht'; try { return localStorage.getItem('lkthema') || d; } catch (e) { return d; } } /* 26-11-2026: standaard licht; 29-11-2026: in de boulevard standaard donker */
   var MQ_DONKER = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   function themaZetten() {
     if (!COMBI) return;
-    var k = themaKeuze(), donker = k === 'donker' || (k === 'auto' && !!(MQ_DONKER && MQ_DONKER.matches)), h = document.documentElement;
+    var h = document.documentElement, k = themaKeuze(), donker = h.classList.contains('nacht') || k === 'donker' || (k === 'auto' && !!(MQ_DONKER && MQ_DONKER.matches)); /* 29-11-2026: de boulevard is altijd donker */
     if (donker && !document.getElementById('lk-donker')) {
       var l = document.createElement('link'); l.rel = 'stylesheet'; l.id = 'lk-donker';
       var mt = document.querySelector('meta[name="lk-donker"]'); l.href = '/' + (mt ? mt.content : 'assets/css/donker.css');
@@ -4482,8 +4482,8 @@
     var b = e.target.closest && e.target.closest('[data-thema]'); if (!b) return;
     try { localStorage.setItem('lkthema', b.getAttribute('data-thema')); } catch (x) {}
     /* cadeauboulevard (23-11-2026): 'Licht' geeft de oude lichte site, de andere keuzes de boulevard; wisselt dat, dan de pagina opnieuw laden */
-    try { var nv = localStorage.getItem('lknacht'), nAan = window.LK_NACHT === true || (window.LK_NACHT !== false && nv === '1' && b.getAttribute('data-thema') !== 'licht');
-      if (b.getAttribute('data-thema') === 'licht') localStorage.setItem('lknacht', '0');
+    try { var nAan = window.LK_NACHT === true || (window.LK_NACHT !== false && b.getAttribute('data-thema') !== 'licht'); /* 29-11-2026: boulevard weer standaard; alleen 'Licht' geeft de lichte site */
+      localStorage.setItem('lknacht', b.getAttribute('data-thema') === 'licht' ? '0' : '1');
       if (nAan !== document.documentElement.classList.contains('nacht')) { location.reload(); return; } } catch (x3) {}
     themaZetten(); try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'weergave/' + b.getAttribute('data-thema'), title: 'Weergave', event: true }); } catch (x2) {}
   });

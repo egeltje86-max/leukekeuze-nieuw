@@ -218,6 +218,8 @@ function maakPagina(info, lade, mega, aftel, zoekrij) {
     pg.on('pageerror', e => fouten.push(e.message));
     await pg.route('**/*.{webp,jpg,png,woff2}', r => r.abort());
     await pg.route('https://**', r => r.abort());
+    /* 29-11-2026: de boulevard (nacht) staat voor bezoekers standaard aan; de bouw tekent de pagina's zoals voorheen, zonder nacht. */
+    await pg.addInitScript(() => { try { localStorage.setItem('lknacht', '0'); } catch (e) {} });
     await pg.goto(basis + '/');
     await pg.waitForFunction(() => window.LK && window.LK.ga && document.querySelector('#app').children.length);
     /* Details (winkellinks, varianten, specs) alvast laden, zodat elke productpagina compleet gebouwd wordt
