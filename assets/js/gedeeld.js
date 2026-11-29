@@ -418,7 +418,7 @@
     return { aan: function () { return AAN; }, ctx: ctx, toelaat: toelaat, filter: filter, spreid: spreid, mensEerst: mensEerst, magVoor: magVoor, varieer: varieer, familie: famVan, beschermd: BESCHERMD };
   })();
 
-  /* ETALAGEKEURMEESTER (proef, 29-11-2026; rapport NOVA Operatie Etalage, Marius: 'Maak een Etalagekeurmeester naast onze bestaande Cadeaukeurmeester.
+  /* ETALAGEKEURMEESTER (29-11-2026; rapport NOVA Operatie Etalage, Marius: 'Maak een Etalagekeurmeester naast onze bestaande Cadeaukeurmeester.
      De beste, origineelste en aantrekkelijkste cadeaus moeten vooraan staan. De eerste indruk is cruciaal. Voorkom eentonigheid, te veel lampen, mokken en
      dezelfde merken naast elkaar. Maak eerst een afgeschermde proefversie. Verwijder geen producten automatisch en behoud onze bestaande handmatige keuzes.
      Niets live zonder mijn GO.')
@@ -435,11 +435,12 @@
         - in de eerste 6 prijzen door elkaar (niet alleen dure of alleen goedkope).
      3. Geen automatische voorrang meer voor nieuwe cadeaus uit de keurkamer (nieuwErin) en geen vaste plekken voor fanlampjes (lampErin): Nova: 'Nieuwe
         producten krijgen geen automatische voorrang; behoud handtoppers en bestaande uitsluitingen.'
-     Alleen zichtbaar met ?proef=etalage (blijft in dat tabblad; uit: ?proef=etalage-uit). Zoekmachines, de bouw en andere bezoekers zien niets anders.
+     LIVE voor iedereen sinds 29-11-2026 (GO Marius 22:28: 'go'), ook in de bouw (dus ook wat Google ziet). Zelf de oude volgorde zien: ?proef=etalage-uit
+     (blijft in dat tabblad; weer aan: ?proef=etalage); helemaal uit: window.LK_ETALAGE_AAN = false.
      Meten zonder te kijken: window.LK_ETALAGE_LOG = [] vult per lijst wat er schoof. */
   var ET = (function () {
-    var AAN = (function () { try { var q = location.search; if (/[?&]proef=etalage-uit(&|$)/.test(q)) sessionStorage.removeItem('lketalage'); else if (/[?&]proef=etalage(&|$)/.test(q)) sessionStorage.setItem('lketalage', '1');
-      return window.LK_ETALAGE_AAN === true || (sessionStorage.getItem('lketalage') === '1' && window.LK_ETALAGE_AAN !== false); } catch (e) { return window.LK_ETALAGE_AAN === true; } })();
+    var AAN = (function () { try { var q = location.search; if (/[?&]proef=etalage-uit(&|$)/.test(q)) sessionStorage.setItem('lketalage', '0'); else if (/[?&]proef=etalage(&|$)/.test(q)) sessionStorage.removeItem('lketalage');
+      return window.LK_ETALAGE_AAN !== false && sessionStorage.getItem('lketalage') !== '0'; } catch (e) { return window.LK_ETALAGE_AAN !== false; } })();
     var SOORT = [['lamp', /\b(lamp|lampje|lampen|nachtlampje|nachtlamp|leeslamp|leeslampje|bureaulamp|neonlamp|lavalamp|maanlamp|tafellamp|wandlamp|lichtsnoer|lichtslinger|lichtgordijn|lichtbol|plasmabol|sterrenprojector|projector|ledstrip|led-strip|lantaarn)\b|lampje\b|lamp\b|neon\b/i],
       ['mok', /\b(mok|mokken|beker|bekers|drinkbeker|thermosbeker|kop en schotel|theeglas|theeglazen|travel mug)\b/i],
       ['glas', /\b(glas|glazen|wijnglas|wijnglazen|bierglas|whiskyglas|whiskyglazen|champagneglas|karaf)\b/i],
@@ -541,16 +542,6 @@
     }
     function lijst(l, pad, erbij) { if (!AAN || !l || l.length < 4) return l; var c = ctxVan(pad); return keur(nova(l, c.pad, erbij), c, 24, false); }
     function rij(l, pad, n) { if (!AAN || !l || l.length < 4) return l; return keur(l, ctxVan(pad), n || 16, true); }
-    if (AAN) { /* een klein label, zodat duidelijk is dat dit de proef is */
-      var zetBalk = function () {
-        if (document.getElementById('et-proef') || !document.body) return;
-        var e = document.createElement('div'); e.id = 'et-proef';
-        e.style.cssText = 'position:fixed;left:8px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#F2CB74;color:#141A2A;font:700 13px/1.3 Manrope,system-ui,sans-serif;padding:7px 11px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.3)';
-        e.innerHTML = 'Proef Etalagekeurmeester · <a href="' + location.pathname + '?proef=etalage-uit" style="color:inherit;text-decoration:underline">uitzetten</a>';
-        document.body.appendChild(e);
-      };
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zetBalk); else zetBalk();
-    }
     return { aan: function () { return AAN; }, lijst: lijst, rij: rij, keur: keur, ctx: ctxVan, soort: soortVan, fran: franVan, laag: function (p, pad) { var c = ctxVan(pad); return alledaags(p.titel || '') || !!smal(p, c); } };
   })();
 
