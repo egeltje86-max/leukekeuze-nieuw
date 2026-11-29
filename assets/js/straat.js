@@ -1125,6 +1125,10 @@
   /* WINKELSTIJL voor afdelingen en groepen: voorbeeld, alleen met ?proef=winkelstijl (uit: ?proef=winkelstijl-uit). Nog niet voor iedereen. */
   /* WINKELSTIJL staat aan voor alle bezoekers. Zelf de oude pagina's zien: ?proef=winkelstijl-uit (in dat tabblad; weer aan: ?proef=winkelstijl).
      Helemaal uit: window.LK_WINKELSTIJL = false. */
+  /* BREED (29-11-2026, GO Marius): lagere winkelkop op computer en tablet in de breedte, voor iedereen. Vergelijken: ?proef=breed-uit zet html.breed-uit
+     (blijft in dit tabblad; weer aan: ?proef=breed); helemaal uit: window.LK_BREED = false. CSS: blok BREED onderaan straat.css. */
+  (function () { try { var q = location.search; if (/[?&]proef=breed-uit\b/.test(q)) sessionStorage.setItem('lkbreed', '0'); else if (/[?&]proef=breed\b/.test(q)) sessionStorage.removeItem('lkbreed');
+    if (sessionStorage.getItem('lkbreed') === '0' || window.LK_BREED === false) document.documentElement.classList.add('breed-uit'); } catch (e) {} })();
   function winkelstijl() {
     if (!aan() || window.LK_WINKELSTIJL === false) return false;
     try { if (/[?&]proef=winkelstijl-uit\b/.test(location.search)) sessionStorage.setItem('lkws-uit', '1'); else if (/[?&]proef=winkelstijl\b/.test(location.search)) sessionStorage.removeItem('lkws-uit');

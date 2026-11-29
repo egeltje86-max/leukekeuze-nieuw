@@ -431,3 +431,20 @@ html.combi .sh .cb-cat{margin:16px 0 8px}
 html.combi .sh .cb-cat h2{font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 4px;color:#141A2A}
 html.combi .sh .cb-cat p{margin:0 0 12px;color:#5F667A;font-size:15px}
 @media (min-width:760px){html.combi .sh .cb-cat{text-align:center}html.combi .sh .cb-cat .srij-baan{justify-content:center}}
+/* BREED (testversie 29-11-2026, Marius: 'maak de desktopversie net zo mooi als de mobiele, die loopt achter; ook de tabletversie'). Op een computer of tablet in de breedte
+   (vanaf 900px) stond het eerste cadeau van een winkel (/c/..., gelegenheden, collecties) onder de rand van het scherm: het interieur van Nova was 285px hoog.
+   Nu een lagere strook met hetzelfde interieur, een compactere kop, geen lichtsnoer erboven en de soorten op één rij met het pijltje (zoals op de telefoon), zodat de cadeaus net als op de telefoon meteen in beeld komen.
+   LIVE voor iedereen sinds 29-11-2026 (GO Marius). Zelf de oude kop zien: ?proef=breed-uit (in dat tabblad, html.breed-uit; weer aan: ?proef=breed). */
+@media (min-width:900px){
+  html:not(.breed-uit) .sh .sh-binnen > .lampjes{display:none}
+  html:not(.breed-uit) .sh .binnen-kop.nova .ik picture img{aspect-ratio:1600/150;object-position:50% 58%}
+  html:not(.breed-uit) .sh .binnen-kop.nova .embleem{width:64px;height:64px;bottom:-28px}
+  html:not(.breed-uit) .sh .binnen-kop.nova .pui{padding:34px 16px 12px;gap:4px}
+  html:not(.breed-uit) .sh .binnen-kop .pui h1{font-size:32px;line-height:1.1;margin:0}
+  html:not(.breed-uit) .sh .plattegrond{padding-block:6px 8px;margin-top:6px}
+  html:not(.breed-uit) .sh .sh-binnen .gang,html:not(.breed-uit) .sh .top-etalage{margin-top:14px;padding-top:12px}
+  html:not(.breed-uit) .sh .gang-kop{margin-bottom:10px}
+  html:not(.breed-uit) .sh .sh-binnen > .terug{min-height:34px}
+  html:not(.breed-uit) .sh .wegwijzer{flex-wrap:nowrap;overflow-x:auto}
+  html:not(.breed-uit) .sh .sh-binnen .plattegrond h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
