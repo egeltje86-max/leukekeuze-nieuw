@@ -1,0 +1,2153 @@
+{
+ "_uitleg": "29-11-2026: advies dat al geschreven is maar nog niet live staat, omdat het product dan meteen naar Google gaat (hooguit ongeveer 350 nieuwe pagina's per bouw, keuze Marius). In de volgende bouw een volgend stuk terug in correcties.json zetten.",
+ "advies": {
+  "yoursu-6d48320124": {
+   "voor": "Iemand die van bonbons houdt.",
+   "niet": "Je iets zoekt voor iemand die minder zoet wil eten."
+  },
+  "yoursu-2c24c801cf": {
+   "voor": "Iemand die graag een overhemd met manchetten draagt.",
+   "niet": "Je iets zoekt voor iemand die nooit een overhemd draagt."
+  },
+  "yoursu-3bc33a3db8": {
+   "voor": "Iemand die van Lindor houdt.",
+   "niet": "Je iets zoekt voor iemand die minder zoet wil eten."
+  },
+  "yoursu-6a3bb46ef0": {
+   "voor": "Iemand die je wilt bedanken.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "yoursu-33796bef1b": {
+   "voor": "Iemand die van Milka houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "dw-dd2364ae83": {
+   "voor": "Iemand die van marsepein en warme chocolademelk houdt.",
+   "niet": "Je iets zoekt voor iemand die geen melk drinkt."
+  },
+  "dw-9d606315a2": {
+   "voor": "Iemand die van marsepein houdt.",
+   "niet": "Je iets zoekt voor iemand met een notenallergie."
+  },
+  "sissyb-3d14155f5f": {
+   "voor": "Iemand die van chocolade houdt.",
+   "niet": "Je iets zoekt voor iemand met een notenallergie."
+  },
+  "mmf-ff5893cc89": {
+   "voor": "Iemand die van Sinterklaas en tegeltjes houdt.",
+   "niet": "Je iets zoekt om op te eten."
+  },
+  "dw-8bd56c0425": {
+   "voor": "Gezinnen en opa en oma die graag samen iets maken.",
+   "niet": "Je iets zoekt dat meteen klaar is."
+  },
+  "kw-2ef1ae31e9": {
+   "voor": "Kinderen die graag knutselen en snoepen.",
+   "niet": "Je iets zoekt dat meteen klaar is."
+  },
+  "dw-c4631bd000": {
+   "voor": "Iemand die van peperkoek en kerstsfeer houdt.",
+   "niet": "Je iets zoekt voor iemand die minder zoet wil eten."
+  },
+  "winkel-0ae3635622": {
+   "voor": "Iemand die van drop houdt en glutenvrij eet.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "yoursu-99e0745b54": {
+   "voor": "Iemand die van fruitig snoep houdt.",
+   "niet": "Je iets zoekt voor iemand die minder zoet wil eten."
+  },
+  "yoursu-04b1ec1454": {
+   "voor": "Kinderen en tieners die dol zijn op Haribo.",
+   "niet": "Je iets zoekt voor iemand die minder zoet wil eten."
+  },
+  "yoursu-cc249c1181": {
+   "voor": "Iemand die van snoep houdt.",
+   "niet": "Je iets zoekt voor iemand die minder zoet wil eten."
+  },
+  "yoursu-3ef67364a3": {
+   "voor": "Iemand die van drop houdt.",
+   "niet": "Je iets zoekt voor iemand die geen drop lust."
+  },
+  "yoursu-5c1274a58f": {
+   "voor": "Iemand die van zuur snoep houdt.",
+   "niet": "Je iets zoekt voor iemand die minder zoet wil eten."
+  },
+  "mega-d0a272d555": {
+   "voor": "Iemand die graag cocktails maakt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "mega-3c31d9135d": {
+   "voor": "Iemand die graag feestjes geeft.",
+   "niet": "Je iets zoekt voor iemand die het liefst rustig thuis zit."
+  },
+  "mega-300bd1bd43": {
+   "voor": "Iemand met een thuisbar die van whisky of rum houdt.",
+   "niet": "Je iets zoekt voor iemand die geen sterke drank drinkt."
+  },
+  "mega-468a372419": {
+   "voor": "Iemand die van whisky en mooie dingen in huis houdt.",
+   "niet": "Je iets zoekt voor iemand die geen sterke drank drinkt."
+  },
+  "mega-ec0f51f624": {
+   "voor": "Iemand die van tequila houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "yoursu-86a36ee09c": {
+   "voor": "Iemand die graag gasten ontvangt.",
+   "niet": "Je iets zoekt dat je niet kunt laten graveren."
+  },
+  "yoursu-a6fe07edec": {
+   "voor": "Iemand die van witbier houdt.",
+   "niet": "Je iets zoekt voor iemand die geen bier drinkt."
+  },
+  "yoursu-abc7ef1cf3": {
+   "voor": "Iemand die graag een biertje opentrekt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "mega-70e50a4a99": {
+   "voor": "Iemand die van wijn en een grapje houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "mmf-af3ffa9923": {
+   "voor": "Bedrijven en iemand die iets te vieren heeft.",
+   "niet": "Je iets zoekt voor iemand die geen wijn drinkt."
+  },
+  "nature-e8f2a02e63": {
+   "voor": "Iemand die van honing houdt.",
+   "niet": "Je iets zoekt voor een kindje onder de één jaar."
+  },
+  "foodim-7442e5e4fa": {
+   "voor": "Iemand die van bijzonder eten houdt.",
+   "niet": "Je iets zoekt voor een kindje onder de één jaar."
+  },
+  "dw-6a4b73d206": {
+   "voor": "Iemand die van kaas en hartige snacks houdt.",
+   "niet": "Je iets zoekt voor iemand die geen zuivel eet."
+  },
+  "dw-9a43a1a10b": {
+   "voor": "Iemand die van kaas en hartige snacks houdt.",
+   "niet": "Je iets zoekt voor iemand die geen zuivel eet."
+  },
+  "foodim-f0f85a3478": {
+   "voor": "Iemand die van een hartig hapje houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "foodim-d6eea6abbd": {
+   "voor": "Iemand die van honing en streekproducten houdt.",
+   "niet": "Je iets zoekt voor een kindje onder de één jaar."
+  },
+  "koffie-8e8f083e94": {
+   "voor": "Iemand met een bonenmachine die 's avonds nog koffie wil.",
+   "niet": "Je iets zoekt voor iemand met een capsulemachine."
+  },
+  "koffie-39a08f3d4a": {
+   "voor": "Iemand met een koffiemachine voor cups.",
+   "niet": "Je iets zoekt voor iemand die koffie het liefst puur drinkt."
+  },
+  "koffie-2a482f2cb9": {
+   "voor": "Iemand met een volautomatische koffiemachine.",
+   "niet": "Je iets zoekt voor iemand met een capsulemachine."
+  },
+  "foodim-6fa5373db8": {
+   "voor": "Iemand die van pittige snacks houdt.",
+   "niet": "Je iets zoekt voor iemand met een notenallergie."
+  },
+  "foodim-27daa38e92": {
+   "voor": "Iemand die van noten houdt maar geen pinda's.",
+   "niet": "Je iets zoekt voor iemand met een notenallergie."
+  },
+  "kook-a2957db6b3": {
+   "voor": "Iemand die graag lekker kookt.",
+   "niet": "Je iets zoekt voor iemand die niet van truffel houdt."
+  },
+  "kook-064fda2dc3": {
+   "voor": "Iemand die graag kookt en mooie dingen op tafel zet.",
+   "niet": "Je een cadeau zoekt dat niet op is."
+  },
+  "mega-567507a527": {
+   "voor": "Iemand die van pittig eten houdt.",
+   "niet": "Je iets zoekt voor iemand die niet tegen scherp kan."
+  },
+  "bbqkop-94d77d0893": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je iets zoekt voor iemand die niet van kruidig eten houdt."
+  },
+  "kook-3397c731f8": {
+   "voor": "Iemand die graag Italiaans kookt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "mega-be420c3ee2": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je iets zoekt voor iemand die geen vlees eet."
+  },
+  "olijfo-e855e8d7f8": {
+   "voor": "Iemand die graag kookt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "kook-2f4732b95a": {
+   "voor": "Iemand die van paddenstoelen en koken houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "kook-419f2a1f64": {
+   "voor": "Iemand die van Italiaans eten houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "kook-35bd4b0855": {
+   "voor": "Iemand die van Italiaans eten houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "kook-51c8f07656": {
+   "voor": "Iemand die zelf pizza bakt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "mega-279a12ed7a": {
+   "voor": "Iemand die graag rundvlees barbecuet.",
+   "niet": "Je iets zoekt voor iemand die geen vlees eet."
+  },
+  "yoursu-e3e15259e2": {
+   "voor": "Iemand die graag kookt.",
+   "niet": "Je iets zoekt dat je niet wilt personaliseren."
+  },
+  "kook-b9b338dd35": {
+   "voor": "Iemand die van chocolade houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "mega-ccc70b31eb": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je iets zoekt voor iemand die minder zoet wil eten."
+  },
+  "bbqkop-e5adec0dcb": {
+   "voor": "Iemand die graag barbecuet en kruidig kookt.",
+   "niet": "Je iets zoekt voor iemand die niet van kruidig eten houdt."
+  },
+  "bbqkop-769145ad39": {
+   "voor": "Iemand die van pittig eten houdt.",
+   "niet": "Je iets zoekt voor iemand die niet tegen scherp kan."
+  },
+  "bbqkop-ba29eeab7b": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je iets zoekt voor iemand die nooit kookt."
+  },
+  "bbqkop-f5aee3d850": {
+   "voor": "Iemand die van een sausje bij de barbecue houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "kw-eff304ca70": {
+   "voor": "Iemand die van Amerikaanse barbecue houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "kook-da68e253ce": {
+   "voor": "Iemand die graag kookt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "mega-acec3113e1": {
+   "voor": "Iemand die van stevige, pittige smaken houdt.",
+   "niet": "Je iets zoekt voor iemand die niet van scherp eten houdt."
+  },
+  "olijfo-702c130cfa": {
+   "voor": "Iemand die van truffel en lekker koken houdt.",
+   "niet": "Je iets zoekt voor iemand die niet van truffel houdt."
+  },
+  "olijfo-f41ab9a07d": {
+   "voor": "Iemand die van truffel houdt.",
+   "niet": "Je iets zoekt voor iemand die niet van truffel houdt."
+  },
+  "foodim-b794eb69eb": {
+   "voor": "Iemand die van thee houdt.",
+   "niet": "Je iets zoekt voor iemand die alleen koffie drinkt."
+  },
+  "yoursu-22ff47f653": {
+   "voor": "Iemand die van thee houdt en graag aftelt naar kerst.",
+   "niet": "Je hem pas na 1 december geeft."
+  },
+  "yoursu-670b9b4dbe": {
+   "voor": "Iemand die van thee houdt.",
+   "niet": "Je iets zoekt voor iemand die alleen koffie drinkt."
+  },
+  "dethee-70cc38ff5d": {
+   "voor": "Iemand die van thee en kleine wondertjes houdt.",
+   "niet": "Je iets zoekt voor iemand die alleen koffie drinkt."
+  },
+  "foodim-fb9f497de4": {
+   "voor": "Iemand die van kruidenthee houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "kook-8aa0711a9f": {
+   "voor": "Iemand die van warme chocolademelk houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "toptui-cde52f35ca": {
+   "voor": "Iemand die een Lemax-kerstdorp heeft.",
+   "niet": "Je iets zoekt om te drinken."
+  },
+  "surpro-47f2f27dc1": {
+   "voor": "Iemand die iets te vieren heeft.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "topdri-81e195713d": {
+   "voor": "Iemand die van champagne houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "topdri-e28b5e21de": {
+   "voor": "Iemand die van champagne houdt en iets te vieren heeft.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "topdri-0e41f97d69": {
+   "voor": "Iemand die iets te vieren heeft.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "topdri-c35e6a0b05": {
+   "voor": "Iemand die van droge champagne houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "topdri-c9a308585e": {
+   "voor": "Iemand die van champagne houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "wijnvo-dca1277efe": {
+   "voor": "Iemand die van dessertwijn houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "wijnvo-310de2de95": {
+   "voor": "Iemand die van zoete wijn of port houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "topdri-484bbfd2dc": {
+   "voor": "Iemand die van port houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "wijnvo-a71f37a4d6": {
+   "voor": "Iemand die van dessertwijn houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "yoursu-d07e975658": {
+   "voor": "Iemand die van een goede port houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "wijnvo-41714055ba": {
+   "voor": "Iemand die van bubbels houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "nature-49b7a831b8": {
+   "voor": "Iemand die van bubbels en biologische wijn houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "yoursu-415c5896ea": {
+   "voor": "Iemand die van prosecco houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "wijnvo-440e07dec7": {
+   "voor": "Iemand die van Italiaanse wijn houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "wijnvo-da9e3503f6": {
+   "voor": "Iemand die van wijn en verrassingen houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "mega-3fe7559033": {
+   "voor": "Iemand die van Spaanse rode wijn houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "wijnvo-e0cef6f32a": {
+   "voor": "Iemand die van Spaanse wijn houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "wijnvo-701f88a1b1": {
+   "voor": "Iemand die van rode wijn houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "yoursu-dedc1c9a2a": {
+   "voor": "Iemand die van een glas wijn houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "yoursu-e0750750f4": {
+   "voor": "Iemand die van een glas wijn houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "gestri-6a2beefd34": {
+   "voor": "Iemand die van witte wijn en Hollandse dingen houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "wijnvo-e4e2a74395": {
+   "voor": "Iemand die van frisse witte wijn houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "wijnvo-b7b7ddf377": {
+   "voor": "Iemand die van wijn houdt en graag iets nieuws proeft.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "wijnvo-ea5a3797ff": {
+   "voor": "Iemand die van witte wijn houdt.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "toprc-4a7f32cb99": {
+   "voor": "Beginners in modelbouw en fans van de Titanic.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "toprc-6c70d0cd4a": {
+   "voor": "Fans van Star Wars en modelbouw.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "toprc-d9906cd15b": {
+   "voor": "Modelbouwers die van schepen houden.",
+   "niet": "Je iets zoekt dat meteen klaar is."
+  },
+  "fietsw-e70e882777": {
+   "voor": "Liefhebbers van oude auto's en modelbouw.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "fietsw-2e2b8e5fd3": {
+   "voor": "Liefhebbers van vliegtuigen en modelbouw.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "fietsw-06e384ab99": {
+   "voor": "Liefhebbers van oldtimers en modelbouw.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "bax-3ce612b3f7": {
+   "voor": "Iemand die ukelele wil leren of veel op pad is.",
+   "niet": "Je een houten instrument zoekt met een warme klank."
+  },
+  "bax-686782b0e3": {
+   "voor": "Beginners, ook kinderen.",
+   "niet": "Je een gitaar zoekt."
+  },
+  "bax-daeeeb3b6a": {
+   "voor": "Beginners, ook kinderen.",
+   "niet": "Je een gitaar zoekt."
+  },
+  "bax-4d8f373472": {
+   "voor": "Tieners en volwassenen die ukelele willen leren.",
+   "niet": "Je iets zoekt voor een klein kind."
+  },
+  "bax-fa0ceaddd1": {
+   "voor": "Linkshandige beginners op gitaar.",
+   "niet": "Je iets zoekt voor iemand die rechtshandig speelt."
+  },
+  "bax-94a6fbac40": {
+   "voor": "Beginners op gitaar.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "bax-fe84db4d4b": {
+   "voor": "Beginners op ukelele.",
+   "niet": "Je een gitaar zoekt."
+  },
+  "bax-3c86dbbd9c": {
+   "voor": "Beginners die eens willen proberen.",
+   "niet": "Je iets zoekt om echt pianoles mee te volgen."
+  },
+  "bax-4cfc60e4f0": {
+   "voor": "Iemand die thuis piano wil leren.",
+   "niet": "Je iets zoekt om mee te nemen."
+  },
+  "bax-0b899f79be": {
+   "voor": "Iemand die gitaar, bas of ukelele speelt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "bax-5449c40c3e": {
+   "voor": "Iemand die een instrument leert spelen.",
+   "niet": "Je iets zoekt voor iemand die alleen voor de lol speelt."
+  },
+  "bax-7df477d886": {
+   "voor": "Iemand die akoestische of elektrische gitaar speelt.",
+   "niet": "Je iets zoekt voor iemand met een klassieke gitaar."
+  },
+  "bax-4ef3e42dca": {
+   "voor": "Iemand die elektrische gitaar speelt.",
+   "niet": "Je iets zoekt voor iemand zonder gitaar."
+  },
+  "invul-688b9c5e60": {
+   "voor": "Iemand die graag plant en lijstjes maakt.",
+   "niet": "Je iets zoekt voor iemand die alles digitaal doet."
+  },
+  "invul-1e7547a35d": {
+   "voor": "Scholieren die fan zijn van Harry Potter.",
+   "niet": "Je iets zoekt voor iemand die niet meer naar school gaat."
+  },
+  "invul-5f7b962ea8": {
+   "voor": "Iemand die nog een papieren agenda gebruikt.",
+   "niet": "Je iets zoekt voor iemand die alles digitaal doet."
+  },
+  "invul-1bf9214744": {
+   "voor": "Fans van PSV.",
+   "niet": "Je iets zoekt voor een fan van een andere club."
+  },
+  "invul-ad95c16552": {
+   "voor": "Iemand die graag schrijft en plant.",
+   "niet": "Je iets zoekt voor iemand die niet graag schrijft."
+  },
+  "gestri-6683b2e0cb": {
+   "voor": "Iemand die graag schrijft en plant.",
+   "niet": "Je iets zoekt voor iemand die niet graag schrijft."
+  },
+  "wizard-4ddec55103": {
+   "voor": "Kinderen en tieners die fan zijn van Harry Potter.",
+   "niet": "Je iets zoekt voor een volwassene."
+  },
+  "invul-79dc919c1c": {
+   "voor": "Iemand die veel aantekeningen maakt.",
+   "niet": "Je iets zoekt waarin je dingen voorgoed bewaart."
+  },
+  "invul-2e7d362218": {
+   "voor": "Kinderen die de juf willen bedanken.",
+   "niet": "Je iets zoekt voor een meester."
+  },
+  "toprc-17d856c6ac": {
+   "voor": "Tieners en volwassenen die van RC-auto's houden.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "toprc-81e181df5f": {
+   "voor": "Tieners en volwassenen die van RC-auto's houden.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "toprc-f95768ea37": {
+   "voor": "Volwassenen met ervaring met RC-auto's.",
+   "niet": "Je iets zoekt voor een kind of beginner."
+  },
+  "deverf-2ee36b8573": {
+   "voor": "Iemand die wil beginnen met handlettering.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "parfum-74ddaa49c4": {
+   "voor": "Iemand die graag mooi schrijft.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "invul-4f443d8bb8": {
+   "voor": "Beginners in handlettering.",
+   "niet": "Je iets zoekt voor iemand die al jaren lettert."
+  },
+  "yoursu-7a1a25dbff": {
+   "voor": "Linkshandige schrijvers.",
+   "niet": "Je iets zoekt voor iemand die nooit met de hand schrijft."
+  },
+  "yoursu-33569f04df": {
+   "voor": "Iemand die graag tekent.",
+   "niet": "Je iets zoekt voor een professionele tekenaar."
+  },
+  "kabelm-0ecdae4773": {
+   "voor": "Tieners en volwassenen die graag iets maken.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "yoursu-ff1392f70a": {
+   "voor": "Iemand die graag thee drinkt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "yoursu-6d07abda97": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je iets zoekt voor iemand die nooit kookt."
+  },
+  "bedsho-89f95ca362": {
+   "voor": "Iemand die van Bunzlau en koken houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "dagact-c908fb16a8": {
+   "voor": "Iemand die graag kookt of bakt.",
+   "niet": "Je iets zoekt voor iemand die nooit in de keuken staat."
+  },
+  "gestri-156bd1be99": {
+   "voor": "Iemand die veel onderweg is.",
+   "niet": "Je iets zoekt voor iemand met al een vaste fles."
+  },
+  "babysl-c5024c71bb": {
+   "voor": "Peuters en kleuters.",
+   "niet": "Je iets zoekt voor een baby die nog uit een fles drinkt."
+  },
+  "coppens-5c7936f915": {
+   "voor": "Iemand die net op zichzelf woont.",
+   "niet": "Je iets zoekt voor iemand met een volle keukenla."
+  },
+  "kook-a6be05b1b4": {
+   "voor": "Iemand die graag een eitje kookt.",
+   "niet": "Je iets zoekt voor iemand die geen eieren eet."
+  },
+  "kook-96b3722f8e": {
+   "voor": "Iemand die graag een eitje kookt.",
+   "niet": "Je iets zoekt voor iemand die geen eieren eet."
+  },
+  "kook-eb0ffa3810": {
+   "voor": "Iemand die graag kookt en bakt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "bbqkop-bf458bb562": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je iets zoekt voor iemand die nooit kookt."
+  },
+  "barbec-5466802e74": {
+   "voor": "Iemand die graag barbecuet en pizza bakt.",
+   "niet": "Je iets zoekt voor iemand zonder barbecue."
+  },
+  "yoursu-950ed5c7b6": {
+   "voor": "Iemand die graag kookt of gasten ontvangt.",
+   "niet": "Je iets zoekt dat je niet wilt laten graveren."
+  },
+  "bbqkop-8f7eb6d5a1": {
+   "voor": "Iemand met een Weber-barbecue.",
+   "niet": "Je iets zoekt voor iemand zonder barbecue."
+  },
+  "coppens-27465c2015": {
+   "voor": "Iemand die je wilt bedanken.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "coppens-137dc19905": {
+   "voor": "Een stiefmoeder of bonusmoeder.",
+   "niet": "Je iets zoekt voor je eigen moeder."
+  },
+  "coppens-5879347ada": {
+   "voor": "Iemand van wie je houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "yoursu-1c2ca79f50": {
+   "voor": "Iemand die van kamperen en retro dingen houdt.",
+   "niet": "Je iets zoekt dat in de magnetron moet."
+  },
+  "yoursu-9a7f69a05b": {
+   "voor": "Iemand van wie je houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "yoursu-f0a439bcd7": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "mega-5e39eb6dc0": {
+   "voor": "Fans van Marvel.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "kook-4dce1e320f": {
+   "voor": "Iemand die van kaas en een borrel houdt.",
+   "niet": "Je iets zoekt voor iemand die geen kaas eet."
+  },
+  "homeli-843dd0efee": {
+   "voor": "Iemand die graag een kaasplank maakt.",
+   "niet": "Je iets zoekt voor iemand die geen kaas eet."
+  },
+  "yoursu-d852f14c76": {
+   "voor": "Iemand die graag gasten ontvangt.",
+   "niet": "Je iets zoekt dat je niet wilt laten graveren."
+  },
+  "dealdo-69a58ac1cf": {
+   "voor": "Iemand die vaak in de regen buiten is.",
+   "niet": "Je een kleine paraplu voor in de tas zoekt."
+  },
+  "dealdo-744188dc83": {
+   "voor": "Iemand die vaak in de regen buiten is.",
+   "niet": "Je een kleine paraplu voor in de tas zoekt."
+  },
+  "yoursu-64e732f336": {
+   "voor": "Kleuters en jonge kinderen.",
+   "niet": "Je iets zoekt voor een volwassene."
+  },
+  "coppens-7550c2bd5f": {
+   "voor": "Kinderen die naar school lopen.",
+   "niet": "Je iets zoekt voor een volwassene."
+  },
+  "parfum-cbd3a92ecd": {
+   "voor": "Iemand die veel op pad is.",
+   "niet": "Je een grote stormparaplu zoekt."
+  },
+  "babysl-28e71e1a23": {
+   "voor": "Kinderen van 4 tot 6 jaar die graag buiten spelen.",
+   "niet": "Je iets zoekt voor een ouder kind of volwassene."
+  },
+  "babysl-0f5cddf5db": {
+   "voor": "Kinderen van 4 tot 6 jaar die graag buiten spelen.",
+   "niet": "Je iets zoekt voor een ouder kind of volwassene."
+  },
+  "dagact-ab7cbb7c04": {
+   "voor": "Iemand die van kleur en de winter houdt.",
+   "niet": "Je iets zoekt voor iemand die geen mutsen draagt."
+  },
+  "yoursu-5da4faab78": {
+   "voor": "Iemand die je een klein persoonlijk cadeau wilt geven.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "yoursu-cca952fee2": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "yoursu-b68b9858b5": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "yoursu-851256af0e": {
+   "voor": "Iemand die je een klein persoonlijk cadeau wilt geven.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "knufp-1eb0820825": {
+   "voor": "Kinderen en tieners die van vogels en kleur houden.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "yoursu-9936e20935": {
+   "voor": "Hondenliefhebbers.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "yoursu-8940971b0d": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "watchd-a13e6d81b8": {
+   "voor": "Vrouwen die van een opvallend horloge houden.",
+   "niet": "Je iets zoekt voor iemand die een sporthorloge wil."
+  },
+  "watchd-ab5fb08de6": {
+   "voor": "Vrouwen die van opvallende horloges houden.",
+   "niet": "Je iets zoekt voor iemand die een slim horloge wil."
+  },
+  "watchd-2ad116437b": {
+   "voor": "Vrouwen die van een klein, chic horloge houden.",
+   "niet": "Je iets zoekt voor iemand die een groot horloge wil."
+  },
+  "watchd-34b93c14b6": {
+   "voor": "Mannen die van mechanische horloges houden.",
+   "niet": "Je iets zoekt voor iemand die een slim horloge wil."
+  },
+  "badjas-1713925eee": {
+   "voor": "Vrouwen die het graag warm en knus hebben.",
+   "niet": "Je de maat niet weet en niet kunt ruilen."
+  },
+  "badjas-6458e1a488": {
+   "voor": "Mannen die het graag warm hebben.",
+   "niet": "Je de maat niet weet en niet kunt ruilen."
+  },
+  "yoursu-78cb49855a": {
+   "voor": "Mannen die van een warme badjas houden.",
+   "niet": "Je de maat niet weet."
+  },
+  "yoursu-82895fbdaf": {
+   "voor": "Vrouwen die graag lekker loungen.",
+   "niet": "Je de maat niet weet."
+  },
+  "badjas-311408cf6a": {
+   "voor": "Vrouwen die van een vrolijke badjas houden.",
+   "niet": "Je de maat niet weet en niet kunt ruilen."
+  },
+  "yoursu-bdb759cc39": {
+   "voor": "Vrouwen die van een mooie pyjama houden.",
+   "niet": "Je de maat niet weet."
+  },
+  "badjas-c05bf7ac6e": {
+   "voor": "Kinderen van 5 tot 6 jaar.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "badjas-95a0579aba": {
+   "voor": "Mannen die van een luxe badjas houden.",
+   "niet": "Je de maat niet weet en niet kunt ruilen."
+  },
+  "badjas-b74721c080": {
+   "voor": "Mannen die van een warme badjas houden.",
+   "niet": "Je de maat niet weet en niet kunt ruilen."
+  },
+  "t4r-9077b66fab": {
+   "voor": "Kinderen die van kerst houden.",
+   "niet": "Je de maat niet weet."
+  },
+  "badjas-0eb339ea9c": {
+   "voor": "Kinderen van ongeveer 7 tot 8 jaar.",
+   "niet": "Je iets zoekt voor een volwassene."
+  },
+  "badjas-90963394ef": {
+   "voor": "Kinderen die van vlinders en kleur houden.",
+   "niet": "Je iets zoekt voor een volwassene."
+  },
+  "badjas-92e3d88d15": {
+   "voor": "Mannen die van klassieke stijl houden.",
+   "niet": "Je de maat niet weet en niet kunt ruilen."
+  },
+  "badjas-9c64aad0dc": {
+   "voor": "Vrouwen die van een speelse badjas houden.",
+   "niet": "Je een warme winterbadjas zoekt."
+  },
+  "badjas-89b2dc528c": {
+   "voor": "Vrouwen met maat 36 tot 40 die van een stoere print houden.",
+   "niet": "Je een warme winterbadjas zoekt."
+  },
+  "dagact-ea7b6da0e7": {
+   "voor": "Vrouwen die het graag warm en knus hebben.",
+   "niet": "Je de maat niet weet en niet kunt ruilen."
+  },
+  "dagact-5a683d95e5": {
+   "voor": "Mannen die het graag warm hebben.",
+   "niet": "Je de maat niet weet en niet kunt ruilen."
+  },
+  "dagact-4778c1f359": {
+   "voor": "Kinderen die op zwemles gaan of graag in bad zitten.",
+   "niet": "Je de maat niet weet."
+  },
+  "badjas-b619c39789": {
+   "voor": "Jonge kinderen die van voetbal houden.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "yoursu-2ab131f3c5": {
+   "voor": "Vrouwen die graag lekker loungen.",
+   "niet": "Je de maat niet weet."
+  },
+  "toptui-d6bba42e14": {
+   "voor": "Iemand die van Den Bosch of Bossche bollen houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "babysl-2d50cb0a14": {
+   "voor": "Baby's en dreumesen die gaan lopen.",
+   "niet": "Je de maat niet weet."
+  },
+  "dealdo-b55d00e94d": {
+   "voor": "Iemand met maat 36 tot 40 die van vrolijke sokken houdt.",
+   "niet": "Je iets zoekt voor iemand met een grote schoenmaat."
+  },
+  "timarc-44072a8c65": {
+   "voor": "Fans van Marvel en X-Men.",
+   "niet": "Je de maat niet weet."
+  },
+  "timarc-eeed0060f8": {
+   "voor": "Fans van Star Wars.",
+   "niet": "Je de maat niet weet."
+  },
+  "parfum-81169db1f3": {
+   "voor": "Iemand die van kerst en een grapje houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "coppens-a9303a3047": {
+   "voor": "Iemand die van sushi en een grap houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "dagact-c640f72364": {
+   "voor": "Mannen die thuis graag warme voeten hebben.",
+   "niet": "Je de maat niet weet."
+  },
+  "soella-c3f06ee940": {
+   "voor": "Kinderen met maat 31 tot 34.",
+   "niet": "Je de maat niet weet."
+  },
+  "overhe-f1891b89a1": {
+   "voor": "Iemand die altijd koude voeten heeft.",
+   "niet": "Je een goedkoop cadeautje zoekt."
+  },
+  "babysl-f016635edc": {
+   "voor": "Baby's en dreumesen.",
+   "niet": "Je de maat niet weet."
+  },
+  "foodim-e81d0961ea": {
+   "voor": "Iemand die steun nodig heeft bij het lopen in huis.",
+   "niet": "Je de maat niet weet."
+  },
+  "shoesb-4024d4ab63": {
+   "voor": "Iemand die degelijke, warme pantoffels wil.",
+   "niet": "Je de maat niet weet."
+  },
+  "yoursu-de56d37156": {
+   "voor": "Mannen die van een stoer accent om de pols houden.",
+   "niet": "Je iets zoekt voor iemand die geen sieraden draagt."
+  },
+  "keymom-9fd76ee13f": {
+   "voor": "Zussen en goede vriendinnen.",
+   "niet": "Je iets zoekt voor één persoon zonder zus."
+  },
+  "zinzi-35ad3f42a7": {
+   "voor": "Vrouwen die van fijne sieraden houden.",
+   "niet": "Je iets zoekt voor iemand die geen goud draagt."
+  },
+  "wizard-f17e107ef2": {
+   "voor": "Fans van Harry Potter.",
+   "niet": "Je een armband of ketting erbij verwacht."
+  },
+  "keymom-7c3d8f9644": {
+   "voor": "Iemand die je een persoonlijk sieraad wilt geven.",
+   "niet": "Je iets zoekt voor iemand die geen sieraden draagt."
+  },
+  "keymom-1be659b7ba": {
+   "voor": "Vrouwen die van een klein, persoonlijk sieraad houden.",
+   "niet": "Je het sterrenbeeld niet weet."
+  },
+  "wizard-55bd22f516": {
+   "voor": "Fans van Harry Potter.",
+   "niet": "Je een fijn sieraad voor elke dag zoekt."
+  },
+  "bloom-3e44074d6c": {
+   "voor": "Iemand die je wilt laten weten dat je aan haar denkt.",
+   "niet": "Je een stoer sieraad zoekt."
+  },
+  "zinzi-67c8d52146": {
+   "voor": "Vrouwen die van fijne gouden sieraden houden.",
+   "niet": "Je iets zoekt voor iemand die geen goud draagt."
+  },
+  "zinzi-bbf5ee2eae": {
+   "voor": "Vrouwen en tieners met gaatjes in de oren.",
+   "niet": "Je iets zoekt voor iemand zonder gaatjes in de oren."
+  },
+  "zinzi-10ae563642": {
+   "voor": "Vrouwen met gaatjes in de oren.",
+   "niet": "Je iets zoekt voor iemand zonder gaatjes in de oren."
+  },
+  "sissyb-883a574c0b": {
+   "voor": "Vrouwen en tieners met gaatjes in de oren.",
+   "niet": "Je iets zoekt voor iemand zonder gaatjes in de oren."
+  },
+  "dbl-22cf08b82a": {
+   "voor": "Kinderen met gaatjes in de oren.",
+   "niet": "Je iets zoekt voor een volwassene."
+  },
+  "keymom-22bdec4fe9": {
+   "voor": "Vrouwen en tieners met gaatjes in de oren.",
+   "niet": "Je iets zoekt voor iemand zonder gaatjes in de oren."
+  },
+  "zinzi-b3f448990e": {
+   "voor": "Vrouwen met gaatjes in de oren.",
+   "niet": "Je iets zoekt voor iemand zonder gaatjes in de oren."
+  },
+  "megach-75270981db": {
+   "voor": "Vrouwen en tieners die van een glinsterend detail houden.",
+   "niet": "Je de ringmaat niet weet."
+  },
+  "sissyb-35876e3263": {
+   "voor": "Vrouwen en tieners die van kleur houden.",
+   "niet": "Je de ringmaat niet weet."
+  },
+  "zinzi-562bdf7a7a": {
+   "voor": "Vrouwen die van fijne gouden sieraden houden.",
+   "niet": "Je de ringmaat niet weet."
+  },
+  "zinzi-f7577a55be": {
+   "voor": "Vrouwen die van zilveren sieraden houden.",
+   "niet": "Je de ringmaat niet weet."
+  },
+  "keymom-dd9fe3b759": {
+   "voor": "Iemand die je een persoonlijk sieraad wilt geven.",
+   "niet": "Je de ringmaat niet weet."
+  },
+  "keymom-5fd5755c22": {
+   "voor": "Moeders en oma's die hun kinderen bij zich willen dragen.",
+   "niet": "Je iets zoekt voor iemand die geen sieraden draagt."
+  },
+  "keymom-d9a32512e6": {
+   "voor": "Iemand die een sieraad met betekenis wil.",
+   "niet": "Je de ringmaat niet weet."
+  },
+  "yoursu-5da8f00db2": {
+   "voor": "Iemand die je een persoonlijk sieraad wilt geven.",
+   "niet": "Je iets zoekt voor iemand die geen sieraden draagt."
+  },
+  "yoursu-b6f29db6b5": {
+   "voor": "Vaders die een armband dragen.",
+   "niet": "Je iets zoekt voor iemand die geen sieraden draagt."
+  },
+  "keymom-bbfef64195": {
+   "voor": "Vrouwen die van een klein, persoonlijk sieraad houden.",
+   "niet": "Je de geboortemaand niet weet."
+  },
+  "yoursu-43c4a8e21c": {
+   "voor": "Vrouwen en tieners die van zachte kleuren houden.",
+   "niet": "Je de polsmaat niet weet."
+  },
+  "homeli-e6738d69bf": {
+   "voor": "Iemand met een paar horloges.",
+   "niet": "Je iets zoekt voor iemand zonder horloge."
+  },
+  "dealdo-79ce1e6497": {
+   "voor": "Iemand met een automatisch horloge.",
+   "niet": "Je iets zoekt voor iemand met een horloge op batterij."
+  },
+  "yoursu-05f6821637": {
+   "voor": "Iemand die vaak op reis gaat.",
+   "niet": "Je iets zoekt voor iemand die nooit weggaat."
+  },
+  "dealdo-23683c7aed": {
+   "voor": "Iemand die vaak een weekend weggaat of sport.",
+   "niet": "Je een nette handtas zoekt."
+  },
+  "bedsho-9925d815b6": {
+   "voor": "Vrouwen en tieners die van Pip Studio houden.",
+   "niet": "Je iets zoekt voor iemand die van strak en simpel houdt."
+  },
+  "bedsho-351e1f9400": {
+   "voor": "Vrouwen en tieners die van Pip Studio houden.",
+   "niet": "Je iets zoekt voor iemand die van strak en simpel houdt."
+  },
+  "fashio-ba2d1e21ad": {
+   "voor": "Vrouwen die van een nette tas houden.",
+   "niet": "Je een grote tas voor alles zoekt."
+  },
+  "yoursu-ff0f58d0d8": {
+   "voor": "Iemand die graag reist.",
+   "niet": "Je iets zoekt voor iemand die nooit reist."
+  },
+  "wizard-d19d277c06": {
+   "voor": "Fans van Harry Potter en Luna.",
+   "niet": "Je een nette leren portemonnee zoekt."
+  },
+  "gestri-916b5420af": {
+   "voor": "Iemand die met weinig spullen op pad gaat.",
+   "niet": "Je iets zoekt voor iemand die veel contant geld heeft."
+  },
+  "houten-0fa4d9eecc": {
+   "voor": "Baby's en dreumesen tot ongeveer 3 jaar.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "yoursu-2568ad58d3": {
+   "voor": "Baby's en hun ouders.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "yoursu-1fa0d985f3": {
+   "voor": "Baby's die bijna gaan lopen.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "megach-e53e5fc51f": {
+   "voor": "Dreumesen vanaf 18 maanden.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "knufp-3d5d52a70f": {
+   "voor": "Baby's.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "babysl-c423f31546": {
+   "voor": "Baby's die tandjes krijgen.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "coppens-73c8cbae95": {
+   "voor": "Baby's.",
+   "niet": "Je iets zoekt met geluid of lichtjes."
+  },
+  "megach-0e79a89fc2": {
+   "voor": "Peuters vanaf 18 maanden.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "yoursu-e70c234193": {
+   "voor": "Baby's vanaf 12 maanden.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "yoursu-326ea6ec83": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je echt speelgoed zoekt."
+  },
+  "toprc-027a54634f": {
+   "voor": "Kinderen vanaf 6 jaar die van auto's houden.",
+   "niet": "Je iets zoekt voor een peuter."
+  },
+  "coppens-b221bf51a6": {
+   "voor": "Kinderen vanaf ongeveer 8 jaar die graag bouwen.",
+   "niet": "Je iets zoekt voor een peuter."
+  },
+  "gestri-8a9fa22454": {
+   "voor": "Kinderen die graag bouwen.",
+   "niet": "Je iets zoekt voor een kindje dat nog alles in de mond stopt."
+  },
+  "gestri-f3949339c8": {
+   "voor": "Kleuters en jonge kinderen die van dieren houden.",
+   "niet": "Je iets zoekt voor een kindje dat nog alles in de mond stopt."
+  },
+  "coppens-6155327f19": {
+   "voor": "Kleuters die letters gaan leren.",
+   "niet": "Je iets zoekt voor een peuter."
+  },
+  "coppens-cbd5ff5621": {
+   "voor": "Kleuters en jonge kinderen.",
+   "niet": "Je iets zoekt voor een kindje dat nog alles in de mond stopt."
+  },
+  "coppens-2d9d9ce3b2": {
+   "voor": "Kinderen die van Magna-Tiles en glitter houden.",
+   "niet": "Je iets zoekt voor een kindje dat nog alles in de mond stopt."
+  },
+  "coppens-9089f34ff1": {
+   "voor": "Kinderen vanaf 3 jaar.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "coppens-47558f1b59": {
+   "voor": "Kinderen die graag buiten spelen.",
+   "niet": "Je iets zoekt voor een peuter."
+  },
+  "coppens-60ef68f6e8": {
+   "voor": "Kinderen die graag buiten op avontuur gaan.",
+   "niet": "Je iets zoekt voor een peuter."
+  },
+  "coppens-89027e2c91": {
+   "voor": "Kinderen en gezinnen die van spelletjes houden.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "toptui-def2de6751": {
+   "voor": "Kinderen met een tuin.",
+   "niet": "Je iets zoekt voor een klein huis zonder tuin."
+  },
+  "badjas-9f3e939dd8": {
+   "voor": "Kinderen die fan zijn van Hello Kitty.",
+   "niet": "Je de maat niet weet."
+  },
+  "invul-70cc1a56d7": {
+   "voor": "Kinderen die graag stickeren.",
+   "niet": "Je iets zoekt voor een peuter."
+  },
+  "dgsw-cacad1cada": {
+   "voor": "Kinderen die graag modellen tekenen.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "fietsw-1fabca17f0": {
+   "voor": "Kinderen die nieuwsgierig zijn naar natuur en sterren.",
+   "niet": "Je iets zoekt voor een peuter."
+  },
+  "mega-8b60f55670": {
+   "voor": "Iemand die van gadgets en reizen houdt.",
+   "niet": "Je iets zoekt voor een jong kind om mee te spelen."
+  },
+  "bax-38c26a9c11": {
+   "voor": "Tieners en volwassenen die willen leren drummen.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "mega-2290defa9b": {
+   "voor": "Kinderen en tieners die willen drummen.",
+   "niet": "Je een echt drumstel zoekt."
+  },
+  "bax-d1f26ec401": {
+   "voor": "Zangers en muzikanten die optreden.",
+   "niet": "Je speelgoed of een karaokeset zoekt."
+  },
+  "dgsw-442a764f29": {
+   "voor": "Kleuters die fan zijn van PAW Patrol.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "coppens-38c507eb33": {
+   "voor": "Fans van Jujutsu Kaisen.",
+   "niet": "Je een moeilijke puzzel zoekt."
+  },
+  "popper-3acad00a8e": {
+   "voor": "Kinderen die graag met poppen spelen.",
+   "niet": "Je iets zoekt voor een baby."
+  },
+  "coppens-1a572a3029": {
+   "voor": "Peuters die graag zorgen en knuffelen.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "knufp-d6a98f5a03": {
+   "voor": "Kinderen die van draken houden.",
+   "niet": "Je iets zoekt voor een volwassene."
+  },
+  "babysl-57fec26b22": {
+   "voor": "Baby's.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "mega-9e71f935e3": {
+   "voor": "Kinderen en tieners die van grote knuffels houden.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "knufp-0627458d36": {
+   "voor": "Kinderen die van katten houden.",
+   "niet": "Je een grote knuffel zoekt."
+  },
+  "gestri-83219937ea": {
+   "voor": "Baby's.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "knufp-fcbb903f1d": {
+   "voor": "Baby's en jonge kinderen.",
+   "niet": "Je een grote knuffel zoekt."
+  },
+  "yoursu-84eb5e2a91": {
+   "voor": "Baby's.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "sissyb-8742e8d53c": {
+   "voor": "Kinderen, tieners en volwassenen die van Jellycat houden.",
+   "niet": "Je een goedkoop cadeautje zoekt."
+  },
+  "yoursu-1dafc02a06": {
+   "voor": "Baby's en jonge kinderen.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "mega-d3553cc140": {
+   "voor": "Baby's en peuters.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "knufp-e36b1459ff": {
+   "voor": "Kinderen die graag verhalen vertellen.",
+   "niet": "Je iets zoekt voor een volwassene."
+  },
+  "tuince-209bdcb52a": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je een gewone knuffel zoekt."
+  },
+  "tuince-3b18e74532": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je een gewone knuffel zoekt."
+  },
+  "tuince-ff77b6e99e": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je een gewone knuffel zoekt."
+  },
+  "tuince-5e58d19359": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je een gewone knuffel zoekt."
+  },
+  "houten-0b52653b2b": {
+   "voor": "Kleuters die graag klussen.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "coppens-81c07bde69": {
+   "voor": "Peuters en kleuters die graag klussen.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "interi-c92ddcc089": {
+   "voor": "Kinderen die graag winkeltje spelen.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "houten-a2163f142e": {
+   "voor": "Kinderen met een speelkeuken.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "coppens-4d0a837a29": {
+   "voor": "Kinderen en verzamelaars van Playmobil.",
+   "niet": "Je een grote speelset zoekt."
+  },
+  "coppens-7060a9f1b4": {
+   "voor": "Kinderen van 4 tot 10 jaar.",
+   "niet": "Je iets zoekt voor een peuter."
+  },
+  "fietsw-63869c342c": {
+   "voor": "Jonge kinderen die fan zijn van Spidey.",
+   "niet": "Je iets zoekt voor een tiener."
+  },
+  "yoursu-10321107f9": {
+   "voor": "Peuters en kleuters.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "yoursu-be19a7b379": {
+   "voor": "Baby's, peuters en kleuters.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "toprc-c6b0321a6b": {
+   "voor": "Tieners en volwassenen die willen leren vliegen.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "toprc-63ed3e57ef": {
+   "voor": "Kinderen en tieners die graag buiten bij het water spelen.",
+   "niet": "Je iets zoekt voor binnen."
+  },
+  "toprc-a689ab86c3": {
+   "voor": "Kinderen vanaf 8 jaar die van stunts houden.",
+   "niet": "Je iets zoekt voor een peuter."
+  },
+  "toprc-a247c63fbe": {
+   "voor": "Tieners en volwassenen die willen leren vliegen.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "bgs-eebf875359": {
+   "voor": "Gezinnen met Pokémon-fans.",
+   "niet": "Je een kort spel zoekt."
+  },
+  "yoursu-0dd6a842c6": {
+   "voor": "Iemand die graag schaakt.",
+   "niet": "Je iets zoekt voor iemand die geen spellen speelt."
+  },
+  "wizard-50b1ecc180": {
+   "voor": "Fans van Harry Potter die schaken.",
+   "niet": "Je een klein cadeautje zoekt."
+  },
+  "coppens-7b84194446": {
+   "voor": "Groepjes die van puzzels en samenwerken houden.",
+   "niet": "Je een spel zoekt dat je vaker speelt: je speelt het één keer."
+  },
+  "mega-1e24a1316a": {
+   "voor": "Iemand die van puzzelen en geduld houdt.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "coppens-76005dd29a": {
+   "voor": "Beginners met de Rubik's Cube.",
+   "niet": "Je een grote uitdaging zoekt."
+  },
+  "coppens-baae66425a": {
+   "voor": "Iemand die de 3x3 al kan oplossen.",
+   "niet": "Je iets zoekt voor een beginner."
+  },
+  "coppens-9afff292ad": {
+   "voor": "Iedereen die van puzzels houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "yoursu-4c6489bc88": {
+   "voor": "Families die graag kaarten.",
+   "niet": "Je een nieuw spel zoekt."
+  },
+  "wizard-e0acc74bcb": {
+   "voor": "Fans van Harry Potter.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "coppens-24c4e22c88": {
+   "voor": "Fans van Catan.",
+   "niet": "Je het grote bordspel zoekt."
+  },
+  "games-aa72204b55": {
+   "voor": "Stellen en twee spelers.",
+   "niet": "Je een spel voor een grote groep zoekt."
+  },
+  "coppens-83e3556c32": {
+   "voor": "Fans van Harry Potter.",
+   "niet": "Je een groot bordspel zoekt."
+  },
+  "mmf-2e43c6cacf": {
+   "voor": "Families die graag kaarten.",
+   "niet": "Je een nieuw spel zoekt."
+  },
+  "coppens-06015895c1": {
+   "voor": "Groepen die van bluffen houden.",
+   "niet": "Je een spel voor twee zoekt."
+  },
+  "tuince-aad4590d91": {
+   "voor": "Groepen die van film en muziek houden.",
+   "niet": "Je een spel zonder telefoon zoekt."
+  },
+  "coppens-fb0ecc6884": {
+   "voor": "Kleuters en peuters vanaf ongeveer 3 jaar.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "wizard-daae51bc76": {
+   "voor": "Gezinnen met fans van Harry Potter.",
+   "niet": "Je een spel voor twee zoekt."
+  },
+  "games-bd6355e8da": {
+   "voor": "Kinderen en gezinnen die van snelle spellen houden.",
+   "niet": "Je een rustig spel zoekt."
+  },
+  "yoursu-fc2f743a6d": {
+   "voor": "Kleuters en hun opa en oma.",
+   "niet": "Je een moeilijk spel zoekt."
+  },
+  "coppens-8aea53e842": {
+   "voor": "Kinderen vanaf 4 jaar.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "coppens-d81d789587": {
+   "voor": "Kinderen die van Mario houden.",
+   "niet": "Je iets zoekt voor een tiener."
+  },
+  "coppens-19b030f35d": {
+   "voor": "Verzamelaars van Pokémon-kaarten.",
+   "niet": "Je een klein cadeautje zoekt."
+  },
+  "coppens-c74e1cd5d8": {
+   "voor": "Verzamelaars van Pokémon-kaarten.",
+   "niet": "Je iets zoekt voor iemand die niets met Pokémon heeft."
+  },
+  "wizard-8316ef2c12": {
+   "voor": "Fans van Harry Potter die graag puzzelen.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "wizard-d2b5caa50a": {
+   "voor": "Fans van Harry Potter.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "megach-6ab8a8fad5": {
+   "voor": "Dreumesen vanaf 12 maanden.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "yoursu-edd27a0a2f": {
+   "voor": "Jonge kinderen en opa en oma.",
+   "niet": "Je een uitdagende puzzel zoekt."
+  },
+  "wizard-2e3b908839": {
+   "voor": "Fans van Harry Potter en Ravenclaw.",
+   "niet": "Je een makkelijke kinderpuzzel zoekt."
+  },
+  "yoursu-c6c63b09bf": {
+   "voor": "Iemand van wie je houdt.",
+   "niet": "Je een uitdagende puzzel zoekt."
+  },
+  "toptui-1b0233d3c3": {
+   "voor": "Puzzelaars die van humor houden.",
+   "niet": "Je een kinderpuzzel zoekt."
+  },
+  "coppens-d3ae5e9e5a": {
+   "voor": "Puzzelaars die van een uitdaging houden.",
+   "niet": "Je een kinderpuzzel zoekt."
+  },
+  "invul-04f99f3739": {
+   "voor": "Puzzelaars die van Marius van Dokkum houden.",
+   "niet": "Je een moeilijke puzzel zoekt."
+  },
+  "yoursu-5fbdead586": {
+   "voor": "Moeders.",
+   "niet": "Je een uitdagende puzzel zoekt."
+  },
+  "yoursu-352138d6a9": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je een puzzel van een bekend merk zoekt."
+  },
+  "yoursu-b0b8d20dce": {
+   "voor": "Vaders.",
+   "niet": "Je een uitdagende puzzel zoekt."
+  },
+  "tuince-3e86ee8470": {
+   "voor": "Puzzelaars die van de Efteling houden.",
+   "niet": "Je een kinderpuzzel zoekt."
+  },
+  "coppens-33304cc0cb": {
+   "voor": "Gezinnen die graag buiten spelen.",
+   "niet": "Je iets zoekt voor binnen."
+  },
+  "mega-8aae62ae9a": {
+   "voor": "Iemand die van een grap houdt.",
+   "niet": "Je een serieus cadeau zoekt."
+  },
+  "mega-80eb749138": {
+   "voor": "Iemand die vaak padel speelt.",
+   "niet": "Je iets zoekt voor iemand die nooit padelt."
+  },
+  "mega-1a9074eb41": {
+   "voor": "Voetbalfans die graag een potje spelen.",
+   "niet": "Je een grote voetbaltafel zoekt."
+  },
+  "coppens-2c958dcc6c": {
+   "voor": "Kinderen en tieners die graag voetballen.",
+   "niet": "Je een officiële wedstrijdbal zoekt."
+  },
+  "mmf-ef03958adc": {
+   "voor": "Voetballers en supporters.",
+   "niet": "Je iets zoekt voor iemand die niets met voetbal heeft."
+  },
+  "coppens-7fa4bbc56e": {
+   "voor": "Beginnende darters.",
+   "niet": "Je iets zoekt voor een profspeler."
+  },
+  "vevor-d2a3518a00": {
+   "voor": "Iemand die thuis wil darten.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "vevor-ee8d757d95": {
+   "voor": "Iemand die thuis wil darten.",
+   "niet": "Je een officieel wedstrijdbord zoekt."
+  },
+  "vevor-b56df6b5c1": {
+   "voor": "Gezinnen en beginners die willen darten.",
+   "niet": "Je een sisal wedstrijdbord zoekt."
+  },
+  "vevor-b461026e5a": {
+   "voor": "Gezinnen en beginners die willen darten.",
+   "niet": "Je een sisal wedstrijdbord zoekt."
+  },
+  "toprc-1ae5f6712b": {
+   "voor": "Kinderen die graag buiten rijden.",
+   "niet": "Je iets zoekt om mee naar school te rijden."
+  },
+  "toprc-d836d078a2": {
+   "voor": "Iemand die een elektrische step wil.",
+   "niet": "Je iets zoekt om zonder kenteken op de openbare weg te rijden."
+  },
+  "toprc-1d2c70be89": {
+   "voor": "Iemand die een krachtige elektrische step wil.",
+   "niet": "Je iets zoekt om zonder kenteken op de openbare weg te rijden."
+  },
+  "mega-b51f052462": {
+   "voor": "Iemand die van sport en een grap houdt.",
+   "niet": "Je iets zoekt voor iemand die geen bier drinkt."
+  },
+  "soella-4c6a64efe1": {
+   "voor": "Beginners in boksen en kickboksen.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "vevor-07705d7d18": {
+   "voor": "Iemand die wil beginnen met vliegvissen.",
+   "niet": "Je iets zoekt voor een ervaren vliegvisser."
+  },
+  "vevor-17e81ec961": {
+   "voor": "Sportvissers die op roofvis vissen.",
+   "niet": "Je iets zoekt voor een beginner zonder ervaring."
+  },
+  "soella-f375589a53": {
+   "voor": "Iemand met een houtkachel of vuurplaats.",
+   "niet": "Je iets zoekt voor een kind."
+  },
+  "toptui-62a9fad90a": {
+   "voor": "Iemand die zelf hout klooft.",
+   "niet": "Je iets zoekt voor een kind."
+  },
+  "toptui-8fdf12ae05": {
+   "voor": "Iemand met een houtkachel of vuurkorf.",
+   "niet": "Je iets zoekt voor een kind."
+  },
+  "warent-93161c37a0": {
+   "voor": "Iemand die veel hout klooft.",
+   "niet": "Je iets zoekt voor een kind."
+  },
+  "toptui-f47629fcd1": {
+   "voor": "Iemand die veel hout klooft.",
+   "niet": "Je iets zoekt voor een kind."
+  },
+  "soella-eae04fd53d": {
+   "voor": "Mannen die alles zelf willen kunnen.",
+   "niet": "Je iets zoekt voor iemand onder de 18."
+  },
+  "yoursu-9ae84c20e2": {
+   "voor": "Iemand die graag klust of buiten is.",
+   "niet": "Je iets zoekt voor iemand onder de 18."
+  },
+  "soella-ec4a7218bd": {
+   "voor": "Wandelaars en liefhebbers van klassieke messen.",
+   "niet": "Je iets zoekt voor iemand onder de 18."
+  },
+  "dealdo-36fc43a6e6": {
+   "voor": "Iemand die graag voorbereid is.",
+   "niet": "Je een radio voor dagelijks gebruik zoekt."
+  },
+  "soella-aeec38cec1": {
+   "voor": "Wandelaars en bergwandelaars.",
+   "niet": "Je iets zoekt voor iemand die niet wandelt."
+  },
+  "dagact-ddcbf55edd": {
+   "voor": "Wandelaars.",
+   "niet": "Je de maat niet weet."
+  },
+  "bax-6c2d7e85d5": {
+   "voor": "Iemand die graag een goede zaklamp bij de hand heeft.",
+   "niet": "Je een oplaadbare lamp zoekt."
+  },
+  "coppens-0e868a47d9": {
+   "voor": "Kinderen die graag puzzelen.",
+   "niet": "Je een moeilijke puzzel zoekt."
+  },
+  "dagact-a7ec187de1": {
+   "voor": "Kinderen en tieners die van Fortnite houden.",
+   "niet": "Je een groot strandlaken zoekt."
+  },
+  "bedsho-6e4aec395f": {
+   "voor": "Strandliefhebbers.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "yoursu-8b7bab6a6b": {
+   "voor": "Iemand die vaak naar het strand of zwembad gaat.",
+   "niet": "Je iets zoekt voor de winter."
+  },
+  "barbec-aacf42d18f": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je iets zoekt voor iemand zonder barbecue."
+  },
+  "mega-2a48364bb6": {
+   "voor": "Iemand die graag zelf brood bakt.",
+   "niet": "Je iets zoekt voor iemand die nooit bakt."
+  },
+  "yoursu-c514b83017": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je iets zoekt voor iemand zonder barbecue."
+  },
+  "barbec-9406516c63": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je iets zoekt voor iemand zonder barbecue."
+  },
+  "dealdo-5386b0e77c": {
+   "voor": "Iemand die graag buiten op vuur kookt.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "mega-e754c23fc0": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "mega-ffd289635b": {
+   "voor": "Iemand die graag buiten op vuur kookt.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of vuurplaats."
+  },
+  "barbec-3fd426ab79": {
+   "voor": "Barbecueliefhebbers met een tuin.",
+   "niet": "Je een klein cadeau zoekt."
+  },
+  "bbqkop-7b46f3e75f": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je iets zoekt voor iemand zonder barbecue."
+  },
+  "mega-56606218d0": {
+   "voor": "Iemand die graag buiten en langzaam kookt.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "vevor-1439217c6a": {
+   "voor": "Iemand die graag zelf pizza bakt.",
+   "niet": "Je iets zoekt voor iemand zonder buitenruimte."
+  },
+  "bbqkop-41f4bc8aa1": {
+   "voor": "Barbecueliefhebbers die van houtskool houden.",
+   "niet": "Je een klein cadeau zoekt."
+  },
+  "bbqkop-0a0031a8c3": {
+   "voor": "Barbecueliefhebbers die van houtskool houden.",
+   "niet": "Je een klein cadeau zoekt."
+  },
+  "bbqkop-2759c52777": {
+   "voor": "Barbecueliefhebbers die het snel en makkelijk willen.",
+   "niet": "Je een klein cadeau zoekt."
+  },
+  "bbqkop-746643bab0": {
+   "voor": "Barbecueliefhebbers die vaak kamperen.",
+   "niet": "Je een klein cadeau zoekt."
+  },
+  "nature-e696ee2a4b": {
+   "voor": "Iemand die graag kookt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "nature-cac489b188": {
+   "voor": "Iemand die graag kookt en iets nieuws probeert.",
+   "niet": "Je iets zoekt voor iemand die niet van paddenstoelen houdt."
+  },
+  "coppens-be57193877": {
+   "voor": "Iemand die van zijn tuin houdt.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
+  },
+  "toptui-f00d925d7c": {
+   "voor": "Tuinliefhebbers die iets voor bijen willen doen.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
+  },
+  "toptui-5feeb4d825": {
+   "voor": "Iemand die graag vogels in de tuin ziet.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "gestri-f32f543ccb": {
+   "voor": "Tuinliefhebbers.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
+  },
+  "toptui-28e62af82a": {
+   "voor": "Tuinliefhebbers die iets voor de natuur willen doen.",
+   "niet": "Je iets zoekt voor iemand zonder tuin."
+  },
+  "toptui-e04e6899cd": {
+   "voor": "Tuinliefhebbers.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
+  },
+  "toptui-387150a4e4": {
+   "voor": "Vogelliefhebbers met een tuin.",
+   "niet": "Je iets zoekt voor iemand zonder tuin."
+  },
+  "toptui-d84d09e987": {
+   "voor": "Vogelliefhebbers met een tuin.",
+   "niet": "Je iets zoekt voor iemand zonder tuin."
+  },
+  "warent-f14e1b1e10": {
+   "voor": "Hondenliefhebbers met een kleine hond.",
+   "niet": "Je iets zoekt voor iemand zonder hond."
+  },
+  "fotof-f25ad6d921": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je de foto nog niet hebt."
+  },
+  "mmf-e2552380ef": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je de foto nog niet hebt."
+  },
+  "mmf-33a5d90360": {
+   "voor": "Iemand die van natuurlijke materialen houdt.",
+   "niet": "Je de foto nog niet hebt."
+  },
+  "yoursu-4faca74916": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je de foto nog niet hebt."
+  },
+  "profot-ab6e8323a0": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je de foto nog niet hebt."
+  },
+  "yoursu-dd19430ecd": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je de foto nog niet hebt."
+  },
+  "tegelt-b52cc07bf7": {
+   "voor": "Iemand met een geliefd huisdier.",
+   "niet": "Je geen foto van het dier hebt."
+  },
+  "mmf-bb9e931c0d": {
+   "voor": "Iemand die van een grap en een avontuur houdt.",
+   "niet": "Je een serieus cadeau zoekt."
+  },
+  "mmf-4c13d4b7d4": {
+   "voor": "Iemand met een geliefd huisdier.",
+   "niet": "Je geen foto van het dier hebt."
+  },
+  "mmf-35ad8b2315": {
+   "voor": "Iemand die van een grap houdt.",
+   "niet": "Je een serieus cadeau zoekt."
+  },
+  "yoursu-2c26e5e3ab": {
+   "voor": "Opa, oma en familie die graag foto's zien.",
+   "niet": "Je het na januari geeft."
+  },
+  "invul-8a08bbd8c2": {
+   "voor": "Families die alle verjaardagen bij willen houden.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "yoursu-5755a16d13": {
+   "voor": "Families die alle verjaardagen bij willen houden.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "yoursu-714fffa594": {
+   "voor": "Opa en oma en familie die ver weg wonen.",
+   "niet": "Je iets zoekt voor iemand zonder wifi."
+  },
+  "wizard-7ca1beae11": {
+   "voor": "Fans van Harry Potter.",
+   "niet": "Je een eenvoudige lijst zoekt."
+  },
+  "beauti-42859adb5a": {
+   "voor": "Iemand die je een foto wilt geven.",
+   "niet": "Je een lijst voor een staande foto zoekt."
+  },
+  "beauti-0fcd5d664e": {
+   "voor": "Iemand die van klassieke lijstjes houdt.",
+   "niet": "Je een strak modern lijstje zoekt."
+  },
+  "gestri-f079661e7c": {
+   "voor": "Iemand die van geurkaarsen houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "beauty-b1a5c7ad09": {
+   "voor": "Iemand die van luxe geurkaarsen houdt.",
+   "niet": "Je iets zoekt voor iemand die niet van zware geuren houdt."
+  },
+  "warent-4081a5d8d2": {
+   "voor": "Iemand die van frisse geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "warent-4ff251c8b0": {
+   "voor": "Iemand die van kerst en winterse geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "warent-ffb4e2b56c": {
+   "voor": "Iemand die van warme, kruidige geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "beauty-d17ace92e8": {
+   "voor": "Iemand die van frisse, luxe geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "myzenf-859dc25957": {
+   "voor": "Iemand die van geurtjes en ontspanning houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "parfum-6969c04b29": {
+   "voor": "Iemand die van frisse, bloemige geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "tuince-83bb670977": {
+   "voor": "Iemand die van frisse geuren in huis houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "tuince-bacd426d29": {
+   "voor": "Iemand die van warme geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "parfum-c50797ade4": {
+   "voor": "Iemand die van geurtjes en ontspanning houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "housev-f467048b63": {
+   "voor": "Iemand die je een compliment wilt geven.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "foodim-f110fde06b": {
+   "voor": "Iemand met een geurbrander.",
+   "niet": "Je iets zoekt voor iemand zonder geurbrander."
+  },
+  "warent-e1fcf30948": {
+   "voor": "Iemand die van warme geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "housev-8fd72aaa34": {
+   "voor": "Iemand die je wilt bedanken.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "gestri-3f28e06342": {
+   "voor": "Iemand die van rustige sfeer in huis houdt.",
+   "niet": "Je iets zoekt voor iemand die geen kaarsen brandt."
+  },
+  "interi-313e65f69e": {
+   "voor": "Iemand die van bijzondere woonaccessoires houdt.",
+   "niet": "Je iets zoekt voor iemand die van strak modern houdt."
+  },
+  "parfum-c2ce7d1466": {
+   "voor": "Iemand die van kerstsfeer in huis houdt.",
+   "niet": "Je iets zoekt voor na de feestdagen."
+  },
+  "myzenf-1058a6d070": {
+   "voor": "Iemand die van natuurlijke woonspullen houdt.",
+   "niet": "Je een felle bureaulamp zoekt."
+  },
+  "parfum-344800f55a": {
+   "voor": "Iemand die van wierook en kerstsfeer houdt.",
+   "niet": "Je iets zoekt voor iemand die niet van rook in huis houdt."
+  },
+  "mediye-0aa0b1a9c6": {
+   "voor": "Iemand die wierook brandt en van natuursteen houdt.",
+   "niet": "Je iets zoekt voor iemand die niet van rook in huis houdt."
+  },
+  "themin-b3cc99fb4a": {
+   "voor": "Iemand die van wierook en kerstsfeer houdt.",
+   "niet": "Je iets zoekt voor iemand die niet van rook in huis houdt."
+  },
+  "toptui-755b48eb62": {
+   "voor": "Iemand met weinig ruimte die toch een kerstboom wil.",
+   "niet": "Je een grote kerstboom zoekt."
+  },
+  "dealdo-075c616221": {
+   "voor": "Iemand die van kerstdecoratie houdt.",
+   "niet": "Je iets zoekt voor na de feestdagen."
+  },
+  "housev-7a3cc28edb": {
+   "voor": "Iemand die van vrolijke, roze kerst houdt.",
+   "niet": "Je een klassieke groene kerstboom zoekt."
+  },
+  "wizard-d3c061c6e6": {
+   "voor": "Fans van Harry Potter.",
+   "niet": "Je iets zoekt voor na de feestdagen."
+  },
+  "yoursu-c27aef0c5b": {
+   "voor": "Gezinnen die kerst groots vieren.",
+   "niet": "Je iets zoekt voor na de feestdagen."
+  },
+  "toptui-55373fd016": {
+   "voor": "Fans van Disney die van kerst houden.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "dealdo-e141de4615": {
+   "voor": "Iemand die van kerstverlichting houdt.",
+   "niet": "Je iets zoekt voor iemand zonder buitenruimte."
+  },
+  "tuince-7987cd7a5f": {
+   "voor": "Iemand die van gezellige verlichting houdt.",
+   "niet": "Je gekleurde lampjes zoekt."
+  },
+  "tuince-28311d1379": {
+   "voor": "Iemand die van sfeerverlichting en vogels houdt.",
+   "niet": "Je een klein cadeautje zoekt."
+  },
+  "tuince-2855e5dccc": {
+   "voor": "Fans van Disney en Donald Duck.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "tuince-62d1d0fc74": {
+   "voor": "Fans van Disney en Mickey Mouse.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "tuince-168e1f159e": {
+   "voor": "Fans van Stitch.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "mega-e87da2ddf1": {
+   "voor": "Iemand die van warm, zacht licht houdt.",
+   "niet": "Je een felle lamp zoekt."
+  },
+  "themin-cc6bf0837e": {
+   "voor": "Iemand die van warm, zacht licht houdt.",
+   "niet": "Je een felle lamp zoekt."
+  },
+  "yoursu-18ac58d2a8": {
+   "voor": "Tieners en iemand van wie je houdt.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "mega-2bedb80742": {
+   "voor": "Tieners en gezinnen die graag berichtjes achterlaten.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "parfum-9d1d4e3aea": {
+   "voor": "Fans van Mickey Mouse.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "ledstr-bc45e94bf5": {
+   "voor": "Tieners die hun kamer willen versieren.",
+   "niet": "Je een kant-en-klare lamp zoekt."
+  },
+  "yoursu-47d80b41f5": {
+   "voor": "Gezinnen die graag samen knutselen.",
+   "niet": "Je iets zoekt dat meteen klaar is."
+  },
+  "homeli-1531235ce1": {
+   "voor": "Iemand die van teksten en interieur houdt.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "parfum-437417be6d": {
+   "voor": "Iemand die van sfeerlicht en design houdt.",
+   "niet": "Je een goedkoop cadeautje zoekt."
+  },
+  "tuince-2a6f89b4ac": {
+   "voor": "Fans van Spider-Man.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "mega-560768a215": {
+   "voor": "Baby's en jonge kinderen die moeilijk in slaap vallen.",
+   "niet": "Je iets zoekt voor een tiener."
+  },
+  "vevor-4a57021665": {
+   "voor": "Iemand die van rustgevend sfeerlicht houdt.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "interi-d86b366d32": {
+   "voor": "Iemand die van bloemen houdt maar geen groene vingers heeft.",
+   "niet": "Je verse bloemen zoekt."
+  },
+  "wizard-ff26851f67": {
+   "voor": "Fans van Harry Potter.",
+   "niet": "Je speelgoed zoekt."
+  },
+  "coppens-065f209791": {
+   "voor": "Fans van Stitch.",
+   "niet": "Je een moeilijke puzzel zoekt."
+  },
+  "toptui-f391deff78": {
+   "voor": "Mensen die van Den Bosch houden.",
+   "niet": "Je iets zoekt voor een kind."
+  },
+  "homeli-24e318c258": {
+   "voor": "Iemand die van rustig, modern interieur houdt.",
+   "niet": "Je een klok met wekker zoekt."
+  },
+  "invul-e1cd7fe3e1": {
+   "voor": "Baby's en peuters.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "coppens-5523f81928": {
+   "voor": "Iemand die contant geld bewaart.",
+   "niet": "Je een spaarpot voor een kind zoekt."
+  },
+  "mega-9db361cff5": {
+   "voor": "Iemand die ergens voor spaart.",
+   "niet": "Je een spaarpot zoekt die je kunt openen zonder te breken."
+  },
+  "homeli-d3ac54d6e1": {
+   "voor": "Iemand die van interieur en bloemen houdt.",
+   "niet": "Je een grote vloervaas zoekt."
+  },
+  "yoursu-1cecee6dc5": {
+   "voor": "Iemand die van bloemen houdt.",
+   "niet": "Je iets zoekt dat je niet wilt laten graveren."
+  },
+  "tegelt-22127e6c58": {
+   "voor": "Oma's.",
+   "niet": "Je geen foto hebt."
+  },
+  "homeli-8341b1cfae": {
+   "voor": "Iemand die van naturelle tinten en structuur houdt.",
+   "niet": "Je een poster met foto zoekt."
+  },
+  "mmf-154d63de5e": {
+   "voor": "Stellen met een bijzondere datum.",
+   "niet": "Je de datum en plek niet weet."
+  },
+  "mmf-bd900d7a3e": {
+   "voor": "Voetballers en supporters.",
+   "niet": "Je iets zoekt voor iemand die niets met voetbal heeft."
+  },
+  "mega-d70d84380d": {
+   "voor": "Iemand met altijd koude handen.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "pazzox-9f9c177bf1": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je iets zoekt voor de zomer."
+  },
+  "pazzox-c91f53967e": {
+   "voor": "Iemand die veel zit of het snel koud heeft.",
+   "niet": "Je een klein cadeautje zoekt."
+  },
+  "mega-d444434334": {
+   "voor": "Iemand met altijd koude voeten.",
+   "niet": "Je pantoffels in een vaste maat zoekt."
+  },
+  "dealdo-6e8b016151": {
+   "voor": "Iemand die vaak buiten is in de winter.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "dealdo-34b11b1e52": {
+   "voor": "Iemand met altijd koude voeten.",
+   "niet": "Je iets zoekt voor de zomer."
+  },
+  "pazzox-9d62a9dc7d": {
+   "voor": "Iemand die van een warm kussentje houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "coppens-113ea91339": {
+   "voor": "Iemand met altijd koude voeten.",
+   "niet": "Je iets zoekt voor de zomer."
+  },
+  "parfum-2decd4f14f": {
+   "voor": "Kinderen en volwassenen die van eenhoorns houden.",
+   "niet": "Je een gewone pantoffel zoekt."
+  },
+  "parfum-73eb145ef4": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "parfum-7d3d7ca5ac": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "dealdo-2d8b203f0f": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je iets zoekt voor de zomer."
+  },
+  "bedder-c511fb602b": {
+   "voor": "Liefhebbers van Van Gogh en mooie woonspullen.",
+   "niet": "Je een goedkoop cadeautje zoekt."
+  },
+  "bedder-ef8ca059bc": {
+   "voor": "Iemand die van mooie woonspullen houdt.",
+   "niet": "Je iets zoekt voor iemand met een strak, kaal interieur."
+  },
+  "pillow-fdad9e1cbe": {
+   "voor": "Iemand met een geliefd huisdier.",
+   "niet": "Je geen foto van het dier hebt."
+  },
+  "pillow-1e8a6879ab": {
+   "voor": "Iemand met een geliefd huisdier.",
+   "niet": "Je geen foto van het dier hebt."
+  },
+  "badjas-bf8e6f11ea": {
+   "voor": "Kinderen die het graag warm hebben.",
+   "niet": "Je iets zoekt voor een volwassene."
+  },
+  "badjas-dfc632ec82": {
+   "voor": "Kattenliefhebbers die het graag warm hebben.",
+   "niet": "Je een gewone plaid zoekt."
+  },
+  "bedder-d5dc01fd7d": {
+   "voor": "Iemand die van knusse avonden op de bank houdt.",
+   "niet": "Je een goedkoop cadeautje zoekt."
+  },
+  "yoursu-c0db0f3d4b": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je geen foto hebt."
+  },
+  "badjas-f577e8ad74": {
+   "voor": "Hondenliefhebbers die het graag warm hebben.",
+   "niet": "Je een gewone plaid zoekt."
+  },
+  "myzenf-d929279e2a": {
+   "voor": "Iemand die het graag warm heeft op de bank.",
+   "niet": "Je een gewone plaid zoekt."
+  },
+  "mega-1ca84279be": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je een plaid zonder mouwen zoekt."
+  },
+  "bol-9300000244686329": {
+   "voor": "Iemand die van mooie, natuurlijke verzorging houdt.",
+   "niet": "Je iets zoekt voor iemand met een vast eigen merk."
+  },
+  "cl-pictionary": {
+   "voor": "Gezinnen en vriendengroepen.",
+   "niet": "Je een spel voor twee zoekt."
+  },
+  "bol-9300000232180888": {
+   "voor": "Kinderen die graag puzzelen.",
+   "niet": "Je een puzzel voor volwassenen zoekt."
+  },
+  "bol-9300000221675764": {
+   "voor": "Kinderen vanaf 8 jaar die graag iets maken.",
+   "niet": "Je iets zoekt voor een peuter."
+  },
+  "bol-9300000193879105": {
+   "voor": "Kinderen en tieners die van badderen houden.",
+   "niet": "Je iets zoekt voor iemand zonder bad."
+  },
+  "bol-9300000183491166": {
+   "voor": "Kinderen die graag in bad zitten.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "bol-9300000024870105": {
+   "voor": "Vrouwen die van luxe huidverzorging houden.",
+   "niet": "Je iets zoekt voor iemand met een vaste routine van een ander merk."
+  },
+  "bol-9300000244477214": {
+   "voor": "Mannen en oudere tieners met een gevoelige huid.",
+   "niet": "Je iets luxueus zoekt."
+  },
+  "bol-9200000084012445": {
+   "voor": "Vrouwen die van Classique van Jean Paul Gaultier houden.",
+   "niet": "Je de geur niet kent."
+  },
+  "bol-9300000242950889": {
+   "voor": "Iemand die van een rustig verwenmoment houdt.",
+   "niet": "Je iets zoekt voor iemand die niet van geuren houdt."
+  },
+  "bol-9300000165159433": {
+   "voor": "Kinderen die graag haren doen.",
+   "niet": "Je iets zoekt voor een tiener."
+  },
+  "bol-9300000159922175": {
+   "voor": "Iemand met halflang tot lang haar.",
+   "niet": "Je iets zoekt voor iemand met kort haar."
+  },
+  "bol-9300000025044638": {
+   "voor": "Kinderen met lang haar.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "bol-9200000069959866": {
+   "voor": "Iemand met fijn haar.",
+   "niet": "Je iets zoekt voor iemand met krullen die een rijke olie wil."
+  },
+  "bol-9200000069928755": {
+   "voor": "Iemand die altijd lippenbalsem bij zich heeft.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "bol-9300000225757787": {
+   "voor": "Vrouwen die van make-up houden.",
+   "niet": "Je de kleur niet weet en niet kunt ruilen."
+  },
+  "bol-9200000081389444": {
+   "voor": "Iemand die precies werk doet met make-up of wenkbrauwen.",
+   "niet": "Je een grote spiegel zoekt."
+  },
+  "bol-9300000173872149": {
+   "voor": "Kinderen die graag knutselen en mooi willen zijn.",
+   "niet": "Je echte nagellak zoekt."
+  },
+  "bol-9300000229193624": {
+   "voor": "Kinderen vanaf 6 jaar.",
+   "niet": "Je iets zoekt voor een volwassene."
+  },
+  "bol-9300000177674689": {
+   "voor": "Kinderen en tieners die van nagels lakken houden.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "bol-9300000257615155": {
+   "voor": "Kinderen vanaf 8 jaar die van TOPModel houden.",
+   "niet": "Je nagellak zoekt."
+  },
+  "bol-9200000130774334": {
+   "voor": "Iemand die graag haar nagels lakt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "bol-9300000117186348": {
+   "voor": "Iemand die van verzorgde nagels houdt.",
+   "niet": "Je nagellak zoekt."
+  },
+  "bol-9200000075400841": {
+   "voor": "Tieners en vrouwen die van zoete geuren houden.",
+   "niet": "Je iets zoekt voor iemand die van frisse geuren houdt."
+  },
+  "bol-9300000000655367": {
+   "voor": "Vrouwen die Burberry Her kennen.",
+   "niet": "Je de geur niet kent."
+  },
+  "bol-9200000005228392": {
+   "voor": "Tieners en jonge vrouwen.",
+   "niet": "Je iets luxueus zoekt."
+  },
+  "bol-9200000074764787": {
+   "voor": "Vrouwen die van Chanel Chance houden.",
+   "niet": "Je een gewoon parfum zoekt."
+  },
+  "bol-9300000161391207": {
+   "voor": "Vrouwen die van bloemige geuren houden.",
+   "niet": "Je iets zoekt voor iemand die van zware geuren houdt."
+  },
+  "bol-9300000095649341": {
+   "voor": "Iemand die van lichte, frisse geuren houdt.",
+   "niet": "Je een sterk parfum zoekt."
+  },
+  "bol-9200000064961246": {
+   "voor": "Vrouwen die The Scent kennen.",
+   "niet": "Je de geur niet kent."
+  },
+  "bol-9300000087875174": {
+   "voor": "Vrouwen die van muskus en rozen houden.",
+   "niet": "Je iets zoekt voor iemand die van frisse geuren houdt."
+  },
+  "bol-9200000116277314": {
+   "voor": "Mannen die van een frisse geur houden.",
+   "niet": "Je de geur niet kent."
+  },
+  "bol-9200000026529050": {
+   "voor": "Mannen die van frisse, houtachtige geuren houden.",
+   "niet": "Je de geur niet kent."
+  },
+  "bol-9300000152572021": {
+   "voor": "Mannen die Montblanc Explorer kennen.",
+   "niet": "Je de geur niet kent."
+  }
+ }
+}
