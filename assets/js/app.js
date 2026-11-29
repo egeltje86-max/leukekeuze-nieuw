@@ -3635,7 +3635,7 @@
     blanket: 'plaid|deken', deken: 'deken|plaid', plaid: 'plaid|deken', slipper: 'slof|pantoffel', sloffen: 'slof|pantoffel', slof: 'slof|pantoffel', pantoffel: 'pantoffel|slof', sweater: 'trui', jumper: 'trui',
     wine: 'wijn', beer: 'bier', chocolate: 'chocola|chocolade', coffee: 'koffie', cookbook: 'kookboek', apron: 'schort', phone: 'telefoon', charger: 'oplader', kitchen: 'keuken', garden: 'tuin', dog: 'hond', cat: 'kat|poes',
     ebike: 'ebike|elektrische fiets', fatbike: 'fatbike|elektrische fiets', estep: 'estep|elektrische step', escooter: 'escooter|elektrische step', kpop: 'kpop|k pop', zaklantaarn: 'zaklamp|zaklantaarn|lantaarn', pingpong: 'tafeltennis|ping pong|pingpong', barbecue: 'barbecue|bbq', barbeque: 'bbq|barbecue', bbq: 'bbq|barbecue',
-    makeup: 'make up|makeup|lipgloss|mascara|oogschaduw|blush|lippenstift', pepernoten: 'pepernoten|kruidnoten|strooigoed', pepernoot: 'pepernoten|kruidnoten|strooigoed', kruidnoten: 'kruidnoten|pepernoten|strooigoed', ballonvaart: 'ballonvaart|ballonvlucht|luchtballon', owala: 'quencher|drinkbeker|drinkfles|thermosfles|waterfles', /* 18-11-2026: Owala hebben de partners niet; wel deze bekers en flessen */ cadeaubon: 'cadeaubon|cadeaukaart|giftcard|tegoedbon', cadeaukaart: 'cadeaukaart|cadeaubon|giftcard',
+    makeup: 'make up|makeup|lipgloss|mascara|oogschaduw|blush|lippenstift', pepernoten: 'pepernoten|kruidnoten|strooigoed', pepernoot: 'pepernoten|kruidnoten|strooigoed', kruidnoten: 'kruidnoten|pepernoten|strooigoed', ballonvaart: 'ballonvaart|ballonvlucht|luchtballon', owala: 'quencher|drinkbeker|drinkfles|thermosfles|waterfles', quencher: 'drinkbeker|drinkfles|thermosfles|waterfles|thermosbeker', /* 29-11-2026: de Stanley Quencher staat niet meer op de site; wel deze bekers en flessen */ /* 18-11-2026: Owala hebben de partners niet; wel deze bekers en flessen */ cadeaubon: 'cadeaubon|cadeaukaart|giftcard|tegoedbon', cadeaukaart: 'cadeaukaart|cadeaubon|giftcard',
     scheikunde: 'scheikunde|chemie|experiment', scheikundedoos: 'scheikunde|chemie|experiment', chemie: 'chemie|scheikunde', goochelen: 'goochel', goochel: 'goochel', goocheldoos: 'goochel', goochelset: 'goochel', goocheltruc: 'goochel', fidget: 'fidget|stressbal|pop it|popit', knus: 'plaid|kruik|warmtekussen|sloffen|pantoffel|huissokken|snuggle|hoodie-deken|deken', knusse: 'plaid|kruik|warmtekussen|sloffen|pantoffel|huissokken|snuggle|hoodie-deken|deken', fidgets: 'fidget|stressbal|pop it|popit',
     beker: 'beker|mok', mok: 'mok|beker', kado: 'cadeau', gift: 'cadeau', sieradenmaken: 'sieraden-maken', kralen: 'kralen|sieraden-maken', lego: 'lego', jbl: 'jbl', airpod: 'airpods|oordopjes' };
   function zoekWoorden(tekst) {
@@ -5569,7 +5569,7 @@
   }
   function kpKaart(t, p) {
     var titel = 'Kleurplaat ' + t.naam.toLowerCase().replace("dino's", 'dino') + ': ' + p[1].charAt(0).toLowerCase() + p[1].slice(1);
-    return '<article class="kp-kaart" id="' + p[0] + '">' +
+    return '<article class="kp-kaart" id="' + p[0] + '" data-niveau="' + p[2] + '">' +
       '<button type="button" class="kp-foto" data-kp-open="' + p[0] + '" aria-label="Online kleuren: ' + esc(p[1]) + '"><img src="/images/kleurplaten/' + p[0] + '-klein.webp" alt="' + esc(titel) + '" width="420" height="' + (t.slug === 'dino' ? 544 : 594) + '" loading="lazy" decoding="async"></button>' +
       '<div class="kp-info"><h3>' + esc(p[1]) + '</h3><p class="kp-niveau kp-' + p[2] + '">' + esc(KP_NIVEAU[p[2]]) + '</p>' +
       '<div class="kp-knoppen"><button type="button" class="knop knop-goud" data-kp-open="' + p[0] + '">Online kleuren</button>' +
@@ -5580,9 +5580,25 @@
       .slice(0, max).map(LK.productKaart).join('');
   }
   function kpBoeken() { var e = INST.eigen; return e && e.ids ? kpProducten(e.ids, 6) : ''; }
+  /* 29-11-2026 (Marius: 'verbeter het vindproces voor Google, Bing en AI-hulpjes'): de vragen op de hulpjes (lootjes, rijmmachine, woordzoeker)
+     ook als FAQ-gegevens in de pagina, net als bij kleurplaten, dobbelspel en kerstwensen. Leest de klapvakjes <details><summary>…</summary><p>…</p></details>. */
+  function metFaqLd(h) {
+    var f = [], re = /<details><summary>([^<]+)<\/summary><p>([\s\S]*?)<\/p><\/details>/g, m;
+    while ((m = re.exec(h))) f.push([m[1].replace(/&amp;/g, '&'), m[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')]);
+    return f.length >= 2 ? h + kpLd(f) : h;
+  }
   function kpVraag(f) { return '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }
   function kpLd(faq) {
     return '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(function (f) { return { '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } }; }) }).replace(/</g, '\\u003c') + '</script>';
+  }
+  /* 29-11-2026 (Marius: 'kijk naar de kleurplaten of je het kan verbeteren'): kies een leeftijd, dan zie je alleen de platen die daarbij passen.
+     Alleen in de pagina, geen nieuw adres. Telling: kleurplaten/leeftijd/<niveau>. Uit: window.LK_KP_FILTER = false. */
+  function kpFilter(platen) {
+    if (window.LK_KP_FILTER === false) return '';
+    var tel = { makkelijk: 0, gemiddeld: 0, moeilijk: 0 }; platen.forEach(function (p) { tel[p[2]]++; });
+    var k = [['', 'Alle leeftijden', platen.length], ['makkelijk', '4 tot 6 jaar', tel.makkelijk], ['gemiddeld', '6 tot 10 jaar', tel.gemiddeld], ['moeilijk', '10+ en volwassenen', tel.moeilijk]];
+    return '<div class="kp-filter" role="group" aria-label="Voor welke leeftijd?"><span class="kp-filter-kop">Voor wie?</span>' + k.filter(function (x) { return x[2]; }).map(function (x) {
+      return '<button type="button" class="chip" data-kp-niveau="' + x[0] + '" aria-pressed="' + (x[0] ? 'false' : 'true') + '">' + x[1] + ' <small>' + x[2] + '</small></button>'; }).join('') + '</div>';
   }
   var KP_OOK = '<section class="sectie kp-ook"><h2>Nog meer voor pakjesavond en kerst</h2><p class="wzk-verder"><a href="/woordzoeker/">Woordzoeker printen</a> · <a href="/dobbelspel/">Dobbelspel met cadeautjes</a> · <a href="/sint-rijmmachine/">Sinterklaasgedicht maken</a> · <a href="/lootjes-trekken/">Lootjes trekken</a> · <a href="/kerstwensen/">Kerstwensen</a></p></section>';
   function kleurplatenPagina(slug) {
@@ -5597,7 +5613,7 @@
       var anderen = kpVolgorde().filter(function (x) { return x.slug !== t.slug; }).map(function (x) { return '<a href="/kleurplaten/' + x.slug + '/">' + esc(x.titel) + '</a>'; }).join(' · ');
       return paginakop({ titel: t.titel, tekst: t.tekst, kruimel: [{ tekst: 'Kleurplaten', naar: '/kleurplaten/' }, { tekst: t.naam }] }) +
         '<div class="binnen kp" data-kp-thema="' + t.slug + '">' +
-          '<section class="sectie"><div class="kp-raster">' + t.platen.map(function (p) { return kpKaart(t, p); }).join('') + '</div>' +
+          '<section class="sectie">' + kpFilter(t.platen) + '<div class="kp-raster">' + t.platen.map(function (p) { return kpKaart(t, p); }).join('') + '</div>' +
             '<p class="kp-uitleg">' + ic('printer') + '<span>Printen geeft een A4 met alleen de kleurplaat. Online kleuren werkt op je telefoon, tablet en computer: kies een kleur en tik op een vlak.</span></p></section>' +
           (t.boeken ? '<section class="sectie kp-boeken"><h2>Meer dino’s kleuren</h2><p>In elk kleurboek van Marius staan 40 dino-kleurplaten, voor kinderen van 4 tot 8 jaar.</p><div class="prodgrid">' + kpBoeken() + '</div></section>' : '') +
           (top ? '<section class="sectie kp-cadeaus"><h2>' + esc(t.topKop) + '</h2><p>' + esc(t.topTekst) + '</p><div class="prodgrid">' + top + '</div><p class="wzk-verder"><a href="' + t.topMeer[0] + '">' + esc(t.topMeer[1]) + '</a></p></section>' : '') +
@@ -5618,6 +5634,7 @@
     return paginakop({ titel: 'Kleurplaten', tekst: 'Gratis kleurplaten van Sinterklaas, kerst, winter en dino’s. Print ze op A4 of kleur ze meteen in op je telefoon of tablet. Van makkelijk voor kleuters tot mandala’s voor volwassenen.' }) +
       '<div class="binnen kp">' +
         '<nav class="kp-themas" aria-label="Kies een onderwerp">' + kpVolgorde().map(function (t) { return '<a class="chip" href="/kleurplaten/' + t.slug + '/">' + esc(t.naam) + ' <small>' + t.platen.length + '</small></a>'; }).join('') + '</nav>' +
+        kpFilter([].concat.apply([], KP_THEMA.map(function (t) { return t.platen; }))) +
         kpVolgorde().map(function (t) {
           return '<section class="sectie kp-thema"><div class="sectie-kop"><div><h2><a href="/kleurplaten/' + t.slug + '/">' + esc(t.titel) + '</a></h2><p>' + esc(t.kort) + '</p></div><a class="meer" href="/kleurplaten/' + t.slug + '/">Alle ' + t.platen.length + ' ' + ic('pijl') + '</a></div>' +
             '<div class="kp-raster">' + t.platen.map(function (p) { return kpKaart(t, p); }).join('') + '</div></section>';
@@ -6059,6 +6076,15 @@
     var t = e.target; if (!t.closest) return;
     var op = t.closest('[data-kp-open]'); if (op) { kpOpen(op.getAttribute('data-kp-open')); return; }
     var pr = t.closest('[data-kp-print]'); if (pr) { kpPrint(pr.getAttribute('data-kp-print')); return; }
+    var nv = t.closest('[data-kp-niveau]');
+    if (nv) {
+      var n = nv.getAttribute('data-kp-niveau'), wrap = nv.closest('.kp') || document;
+      [].forEach.call(wrap.querySelectorAll('[data-kp-niveau]'), function (b) { b.setAttribute('aria-pressed', b === nv ? 'true' : 'false'); });
+      [].forEach.call(wrap.querySelectorAll('.kp-kaart'), function (k) { k.hidden = !!n && k.getAttribute('data-niveau') !== n; });
+      [].forEach.call(wrap.querySelectorAll('.kp-thema'), function (sec) { sec.hidden = !sec.querySelector('.kp-kaart:not([hidden])'); });
+      kpTel('kleurplaten/leeftijd/' + (n || 'alle'));
+      return;
+    }
     if (!t.closest('#kp-scherm')) return;
     if (t.closest('[data-kp-sluit]')) { kpSluit(false); return; }
     var kb = t.closest('[data-kp-kleur]');
@@ -6085,6 +6111,16 @@
   window.addEventListener('popstate', function () { var s = document.getElementById('kp-scherm'); if (s && !s.hidden) kpSluit(true); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') kpSluit(false); });
 
+  /* 29-11-2026 (Marius: 'kijk naar het lootjes trekken of je het kan verbeteren'): op de startpagina meteen 8 cadeautips die meebewegen met het
+     gekozen feest en bedrag (zelfde keuze als onder een lootje: lootTips). Na pakjesavond staat Kerst standaard aan. Uit: window.LK_LOOT_START_TIPS = false. */
+  function lootStdMoment() { var md = new Date().toISOString().slice(5, 10); return md > '12-05' && md <= '12-31' ? 'k' : 's'; }
+  function lootStartTips(b, mo) {
+    if (window.LK_LOOT_START_TIPS === false) return '';
+    var m = LOOT_MOMENT[mo] || LOOT_MOMENT.s, tips = lootTips(b, mo, 'start-' + mo + b).slice(0, 8);
+    if (tips.length < 4) return '';
+    return '<div class="sectie-kop"><div><h2>Cadeautips tot ' + lootEuro(b) + (mo === 'a' ? '' : ' voor ' + esc(m[0])) + '</h2><p>Alvast ideeën voor wie straks een lootje trekt. Kies hierboven een ander feest of bedrag, dan veranderen ze mee.</p></div></div>' +
+      grid(tips) + '<p class="lt-terug"><a class="knop knop-rand" href="' + m[2] + '?prijs=r0-' + b + '">Meer cadeaus tot ' + lootEuro(b) + '</a></p>';
+  }
   function lootjes(q) {
     if (q.l) return lootUitslag(lootLees(q.l));
     if (q.g) return lootGroep(q);
@@ -6092,7 +6128,7 @@
     window.LK_SEO = 'Lootjes trekken voor Sinterklaas of kerst: gratis, zonder account en zonder e-mail. Vul de namen in, stuur iedereen zijn eigen linkje via WhatsApp en zie meteen cadeautips binnen het budget.';
     var budget = LOOT_BUDGET.map(function (b) { return '<label><input type="radio" name="budget" value="' + b[0] + '"' + (b[0] === 15 ? ' checked' : '') + '><span>' + b[1] + '</span></label>'; }).join('');
     /* 16-11-2026 (Marius: 'maak het lootjes trekken mooier, niet teveel veranderen'): feest en bedrag als gelijke vakjes op één rij, drie geruststellende labels in de kop. */
-    var moment = [['s', '🎁', 'Sinterklaas'], ['k', '🎄', 'Kerst'], ['a', '🎉', 'Iets anders']].map(function (m) { return '<label><input type="radio" name="moment" value="' + m[0] + '"' + (m[0] === 's' ? ' checked' : '') + '><span><i aria-hidden="true">' + m[1] + '</i>' + m[2] + '</span></label>'; }).join('');
+    var moment = [['s', '🎁', 'Sinterklaas'], ['k', '🎄', 'Kerst'], ['a', '🎉', 'Iets anders']].map(function (m) { return '<label><input type="radio" name="moment" value="' + m[0] + '"' + (m[0] === lootStdMoment() ? ' checked' : '') + '><span><i aria-hidden="true">' + m[1] + '</i>' + m[2] + '</span></label>'; }).join('');
     var naamVeld = function (i) { return '<div class="lt-naam"><span class="lt-nr">' + (i + 1) + '</span><input type="text" name="naam" maxlength="25" autocomplete="off" placeholder="Naam" aria-label="Naam ' + (i + 1) + '"></div>'; };
     return paginakop({ titel: 'Lootjes trekken', tekst: 'Gratis en eerlijk: niemand ziet wie wie heeft, ook de organisator niet.', kruimel: [{ tekst: 'Lootjes trekken' }], donker: true, klasse: 'lt-kop',
         naHtml: '<ul class="lt-vertrouw"><li>✓ Gratis</li><li>✓ Zonder account</li><li>✓ Via WhatsApp</li></ul>' }) +
@@ -6109,6 +6145,7 @@
         '<button class="knop knop-goud lt-trek" type="submit">🎲 Trek de lootjes</button>' +
         '<p class="lt-privacy">🔒 Eerlijk: de lootjes worden op onze server getrokken. Niemand kan zien wie wie heeft, ook jij niet. We bewaren alleen de voornamen, en na 60 dagen gooien we alles weg.</p>' +
       '</form><div data-loot-uit aria-live="polite"></div>' +
+      '<section class="sectie lt-starttips" data-loot-starttips>' + lootStartTips(15, lootStdMoment()) + '</section>' +
       '<section class="sectie lt-uitleg"><h2>Zo werkt lootjes trekken online</h2><ol class="lt-hoe">' +
         '<li><b>Namen invullen.</b> Iedereen die meedoet, ook jezelf.</li>' +
         '<li><b>Lootjes trekken.</b> Niemand trekt zichzelf. Wil je dat partners elkaar niet trekken, geef dat dan aan.</li>' +
@@ -6393,6 +6430,13 @@
     }
   });
   document.addEventListener('input', function (e) { var f = e.target && e.target.closest ? e.target.closest('form[data-loot]') : null; if (f && e.target.name === 'naam') lootParenVul(f); });
+  document.addEventListener('change', function (e) {
+    var f = e.target && e.target.closest ? e.target.closest('form[data-loot]') : null;
+    if (!f || (e.target.name !== 'budget' && e.target.name !== 'moment')) return;
+    var vak = document.querySelector('[data-loot-starttips]'); if (!vak) return;
+    var b = f.querySelector('input[name=budget]:checked'), mo = f.querySelector('input[name=moment]:checked');
+    vak.innerHTML = lootStartTips(b ? +b.value : 15, mo ? mo.value : 's');
+  });
   function rijmBeeld(b) { b = String(b || ''); return /^(https?:)?\//.test(b) ? b : '/' + b; }
   function rijmToast(t) {
     var o = $('.rz-toast'); if (o) o.remove();
@@ -6613,6 +6657,9 @@
       var ruimer = [], anders = [];
       if (precies.length < 12) {
         ruimer = alle.filter(function (p) { return precies.indexOf(p) === -1 && hob(p) && (p.voor || []).indexOf('iedereen') !== -1 && pastMom(p); });
+        /* 29-11-2026 (controle VONK): bij een kind vulde 'voor iedereen' aan met een Rituals-set, een pizzaschep en een parapluhouder (3 tot 5 jaar, € 50 tot 100).
+           Bij een kind vult VONK alleen aan met speelgoed, spellen en kinderboeken waarvan de leeftijd past. */
+        if (q.voor === 'kind') ruimer = ruimer.filter(function (p) { return (p.afd === 'speelgoed' || p.afd === 'spellen-puzzels' || /kinder/.test((p.groep || '') + ' ' + (p.vak || ''))) && lftZeker(p); });
         anders = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastVoor(p); });
       }
       var VOORKEUR = ['geuren-verzorging', 'sieraden', 'dranken', 'elektronica', 'mode-beauty', 'cadeaus', 'wonen', 'eten-drinken', 'keuken', 'speelgoed', 'boeken-media', 'sport-outdoor', 'hobby'];
@@ -9278,10 +9325,10 @@
     else if (d[0] === 'p') html = product(d[1]);
     else if (d[0] === 'zoek') html = zoeken(a.q);
     else if (d[0] === 'vonk') html = vonk(a.q);
-    else if (d[0] === 'sint-rijmmachine') html = rijmmachine();
-    else if (d[0] === 'lootjes-trekken' && window.LK_LOOTJES !== false) html = lootjes(a.q);
+    else if (d[0] === 'sint-rijmmachine') html = metFaqLd(rijmmachine());
+    else if (d[0] === 'lootjes-trekken' && window.LK_LOOTJES !== false) html = a.q.l || a.q.g ? lootjes(a.q) : metFaqLd(lootjes(a.q));
     else if (d[0] === 'tiktok' && window.LK_TIKTOK !== false) html = tiktokPagina();
-    else if (d[0] === 'woordzoeker' && window.LK_WOORDZOEKER !== false) html = woordzoekerPagina();
+    else if (d[0] === 'woordzoeker' && window.LK_WOORDZOEKER !== false) html = metFaqLd(woordzoekerPagina());
     else if (d[0] === 'dobbelspel' && window.LK_DOBBELSPEL !== false) html = dobbelPagina();
     else if (d[0] === 'kleurplaten' && window.LK_KLEURPLATEN !== false) html = kleurplatenPagina(d[1]);
     else if (d[0] === 'kerstwensen' && window.LK_KERSTWENSEN !== false) html = kerstwensenPagina();

@@ -238,6 +238,7 @@
 "/voor/hem": [
 "dk-9393c6d57b",
 "dvzn-334815",
+"cl-gta6",
 "cl-hema-teddy",
 "cg-chocolade-game-controller",
 "cl-mario-lamp",
@@ -258,8 +259,7 @@
 "cl-flextail-helio",
 "dvzn-82245ef037",
 "dk-04e115fae5",
-"emp-ed0e02ccce",
-"lego-10307"
+"emp-ed0e02ccce"
 ],
 "/voor/haar": [
 "dvzn-4652542799",
@@ -568,6 +568,7 @@
 ],
 "/c/elektronica": [
 "dvzn-515371",
+"cl-gta6",
 "cg-useless-box",
 "cl-dualsense",
 "dvzn-814850",
@@ -589,8 +590,7 @@
 "smartp-f114dea3c5",
 "dgsw-d38a8b1311",
 "cadeau-e18451a7c4",
-"nedg-fec3346ed1",
-"cl-gw9"
+"nedg-fec3346ed1"
 ],
 "/c/hobby": [
 "cl-japan-kit",
@@ -983,6 +983,7 @@
 "smartp-11ee960dc1"
 ],
 "/collectie/toppers-van-nu": [
+"cl-gta6",
 "dvzn-633422",
 "amz-b0gpf4v494",
 "dvzn-530181",
@@ -1005,8 +1006,7 @@
 "bol-9300000163354878",
 "bol-9300000276376648",
 "bol-9300000303263562",
-"lego-72151",
-"bol-9300000228511226"
+"lego-72151"
 ],
 "/gelegenheid/afscheid-pensioen": [
 "cl-impressions",
@@ -1845,6 +1845,7 @@
 "/c/cadeaus/kerst?voor=hem": [
 "dk-9393c6d57b",
 "dvzn-614881",
+"cl-gta6",
 "999g-999exi30",
 "legoshop-0ce36d7fff",
 "cl-lindt-teddy",
@@ -1865,8 +1866,7 @@
 "cl-hema-kerstbonen",
 "t2-nedgame-cd9217ee6b",
 "dvzn-256416",
-"eufr-e65531de66",
-"bol-9300000271848241"
+"eufr-e65531de66"
 ],
 "/c/cadeaus/kerst?voor=kinderen": [
 "dvzn-6795",
@@ -2551,6 +2551,7 @@
 "joybuy-600d2858b0"
 ],
 "/c/elektronica/gaming": [
+"cl-gta6",
 "cl-mkw",
 "cl-legends-za",
 "cl-dualsense",
@@ -2573,8 +2574,7 @@
 "bol-9300000160468255",
 "dvzn-a4ed4f69b9",
 "cb-sonic-racing",
-"nedg-82d15b2394",
-"cb-mc-dungeons2"
+"nedg-82d15b2394"
 ],
 "/c/elektronica/smartwatches": [
 "kopp-220f34d9c7",
@@ -6643,6 +6643,7 @@
 "dvzn-562225"
 ],
 "/voor/hem/gadgets-gaming": [
+"cl-gta6",
 "superz-f90577e109",
 "nedg-de53ce6042",
 "cl-dualsense",
@@ -6665,8 +6666,7 @@
 "coolbl-d464ca04f1",
 "supz-b83356d67b",
 "cl-gt7",
-"ex-db9bc7e043",
-"joybuy-fb0efd4d7a"
+"ex-db9bc7e043"
 ],
 "/voor/hem/horloges-sieraden": [
 "myka-11003446256",
@@ -9111,9 +9111,9 @@
 "ned-cod-bo7"
 ],
 "/c/elektronica/gaming/games": [
+"cl-gta6",
 "cb-mc-dungeons2",
 "bol-9300000341079798",
-"cl-gta6",
 "nedg-53d907e649",
 "cl-split-fiction",
 "nedg-90ff019ac4",
@@ -14273,6 +14273,7 @@
 },
 "gamewinkel": {
 "Gaming": [
+"cl-gta6",
 "cl-mkw",
 "cl-legends-za",
 "cl-dualsense",
@@ -14283,8 +14284,7 @@
 "smartp-f114dea3c5",
 "bol-9300000092100189",
 "coolbl-0acc1a60b3",
-"bol-9300000183040640",
-"nedgam-b65cf432ab"
+"bol-9300000183040640"
 ],
 "Pokémon": [
 "superz-5e7035d625",

@@ -1331,6 +1331,7 @@ html.donker .dbs-stappen{color:#eee7da}
 html.donker.nacht .lichtknop{color:#f2cb74}
 html.donker .gi-advies{color:#c3c8d4}
 html.donker .gi-advies b{color:#eee7da}
+html.donker .kp-filter .chip[aria-pressed="true"]{background:#223259;border-color:#2e406b;color:#ffffff}
 html.donker .kp-kaart{background:#1c263c;border:1px solid rgba(217,168,72,0.3);box-shadow:0 2px 10px rgba(0,0,0,0.14)}
 html.donker .kp-foto{background:#1c263c;border-bottom:1px solid rgba(217,168,72,0.3)}
 html.donker .kp-foto:focus-visible{outline:3px solid #b8862e}

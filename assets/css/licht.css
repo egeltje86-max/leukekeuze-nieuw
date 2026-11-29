@@ -3268,6 +3268,12 @@ html.nacht .lichtknop{color:#F2CB74}
 /* ================== KLEURPLATEN (27-11-2026): /kleurplaten/ en /kleurplaten/<thema>/, printen en online kleuren ================== */
 .kp-themas { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
 .kp-themas .chip small { opacity: .7; font-weight: 600; }
+.kp-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 12px; }
+.kp-filter-kop { font-weight: 700; font-size: 14px; margin-right: 2px; }
+.kp-filter .chip { min-height: 40px; }
+.kp-filter .chip small { opacity: .7; font-weight: 600; }
+.kp-filter .chip[aria-pressed="true"] { background: #1F2B48; border-color: #1F2B48; color: #fff; }
+.lt-starttips { margin-top: 8px; }
 .kp-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
 @media (max-width: 599px) { .kp-raster { grid-template-columns: 1fr 1fr; gap: 10px; } }
 .kp-kaart { background: #FFFFFF; border: 1px solid #E5D7BE; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; box-shadow: 0 2px 10px rgba(20, 26, 42, .05); }
