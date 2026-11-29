@@ -1,3393 +1,2013 @@
 {
  "_uitleg": "29-11-2026: advies dat al geschreven is maar nog niet live staat, omdat het product dan meteen naar Google gaat (hooguit ongeveer 350 nieuwe pagina's per bouw, keuze Marius). In de volgende bouw een volgend stuk terug in correcties.json zetten.",
  "advies": {
-  "bol-9300000259359920": {
-   "voor": "Tieners en volwassenen die van Pokémon en puzzelen houden.",
-   "niet": "Je een puzzel voor jonge kinderen zoekt."
+  "bol-9300000238445375": {
+   "voor": "Kinderen en wie iemand wil laten weten dat hij of zij het zonnetje is.",
+   "niet": "Je een groot muziekinstrument zoekt."
   },
-  "bol-9300000150620532": {
-   "voor": "Wie van sfeervol licht binnen en buiten houdt.",
-   "niet": "Je een felle werklamp zoekt."
-  },
-  "bol-9300000271458496": {
-   "voor": "Kinderen en tieners die een stevige fles willen.",
-   "niet": "Je een fles zoekt voor heel jonge kinderen."
-  },
-  "bol-9300000131746837": {
-   "voor": "Darters die hun pijlen meenemen.",
-   "niet": "Je pijlen zoekt, dit is het koffertje."
-  },
-  "bol-9300000045069963": {
-   "voor": "Batman-fans.",
-   "niet": "Je een mat zonder print zoekt."
-  },
-  "yourde-5d6bd27843": {
-   "voor": "Pokémon-fans van alle leeftijden.",
-   "niet": "Je een poster met lijst zoekt; de lijst zit er niet bij."
-  },
-  "bol-9300000240438753": {
-   "voor": "Wie graag foto's inplakt en versiert.",
-   "niet": "Je een album met insteekhoesjes zoekt."
-  },
-  "bushpa-0c328872f0": {
-   "voor": "Wie een houtkachel heeft of graag buiten stookt.",
-   "niet": "Je iets zoekt voor een kind."
-  },
-  "bol-9300000231443048": {
-   "voor": "Wie van woondecoratie en bloemen houdt.",
-   "niet": "Je echte bloemen zoekt."
-  },
-  "beauti-0fcd5d664e": {
-   "voor": "Iemand die van klassieke lijstjes houdt.",
-   "niet": "Je een strak modern lijstje zoekt."
-  },
-  "mmf-2e43c6cacf": {
-   "voor": "Families die graag kaarten.",
-   "niet": "Je een nieuw spel zoekt."
-  },
-  "bol-9300000198688165": {
-   "voor": "Puzzelaars die van schilderijen en Parijs houden.",
-   "niet": "Je een kartonnen puzzel zoekt."
-  },
-  "bol-9300000284967304": {
-   "voor": "Toy Story-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000247505226": {
-   "voor": "Fans van KPop Demon Hunters die graag verzamelen.",
-   "niet": "Je precies wilt weten welk figuurtje je krijgt."
-  },
-  "bol-9300000225917047": {
-   "voor": "Pokémon-fans die graag bouwen.",
-   "niet": "Je een kant-en-klaar figuur zoekt."
-  },
-  "toptui-f391deff78": {
-   "voor": "Mensen die van Den Bosch houden.",
-   "niet": "Je iets zoekt voor een kind."
-  },
-  "invul-04f99f3739": {
-   "voor": "Puzzelaars die van Marius van Dokkum houden.",
-   "niet": "Je een moeilijke puzzel zoekt."
-  },
-  "bol-9300000048572521": {
-   "voor": "Wie van geschiedenis en bouwen houdt.",
-   "niet": "Je een gewone legpuzzel zoekt."
-  },
-  "bol-1004004007690147": {
-   "voor": "Kinderen die willen beginnen met honkbal.",
-   "niet": "Je iets zoekt voor een linkshandig kind, de handschoen is voor rechtshandigen."
-  },
-  "bol-9300000223632473": {
-   "voor": "Wie graag foto's inplakt en versiert.",
-   "niet": "Je een album met insteekhoesjes zoekt."
-  },
-  "bol-9300000244288121": {
-   "voor": "Pokémon-fans vanaf 12 jaar die graag bouwen.",
-   "niet": "Je een kant-en-klaar figuur zoekt."
-  },
-  "bol-9300000222775545": {
-   "voor": "Kinderen die binnen graag met een bal spelen.",
-   "niet": "Je een bal voor op het veld zoekt."
-  },
-  "bol-9300000232596165": {
-   "voor": "Tieners en volwassenen die van moeilijke puzzels houden.",
-   "niet": "Je een makkelijk spel zoekt."
-  },
-  "bol-9300000154377642": {
-   "voor": "Gezinnen en groepen die veel buiten zijn.",
-   "niet": "Je een leuk speels cadeau zoekt."
-  },
-  "bol-9300000182232740": {
-   "voor": "Fans van Squid Game.",
-   "niet": "Je iets zoekt voor jonge kinderen."
-  },
-  "bol-9200000129993347": {
-   "voor": "Jonge kinderen die PAW Patrol kijken.",
-   "niet": "Je een spel voor oudere kinderen zoekt."
-  },
-  "gestri-f079661e7c": {
-   "voor": "Iemand die van geurkaarsen houdt.",
-   "niet": "Je een groot cadeau zoekt."
-  },
-  "dkam-bb03265464": {
-   "voor": "Wie van grappige kerstversiering houdt.",
-   "niet": "Je kerstballen van glas zoekt."
-  },
-  "warent-f14e1b1e10": {
-   "voor": "Hondenliefhebbers met een kleine hond.",
-   "niet": "Je iets zoekt voor iemand zonder hond."
-  },
-  "bol-9200000012537424": {
-   "voor": "Wandelaars, vogelaars en wie graag naar sport kijkt.",
-   "niet": "Je een grote verrekijker voor sterren kijken zoekt."
-  },
-  "dealdo-34b11b1e52": {
-   "voor": "Iemand met altijd koude voeten.",
-   "niet": "Je iets zoekt voor de zomer."
-  },
-  "bol-9200000043033238": {
-   "voor": "Wandelaars en wie extra steun wil op lange tochten.",
-   "niet": "Je een cadeau voor een kind zoekt."
-  },
-  "soella-ec4a7218bd": {
-   "voor": "Wandelaars en liefhebbers van klassieke messen.",
-   "niet": "Je iets zoekt voor iemand onder de 18."
-  },
-  "parfum-c50797ade4": {
-   "voor": "Iemand die van geurtjes en ontspanning houdt.",
-   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
-  },
-  "bol-9300000025728866": {
-   "voor": "Wie van weetjes en quizzen houdt.",
-   "niet": "Je een partyspel met actie zoekt."
-  },
-  "bol-9200000117070563": {
-   "voor": "Kinderen en tieners die van sfeerlicht houden.",
-   "niet": "Je een grote maanlamp zoekt."
-  },
-  "bol-9300000179003366": {
-   "voor": "Wie van slimme, gekleurde verlichting houdt.",
-   "niet": "Je een eenvoudig snoertje zonder app zoekt."
-  },
-  "dagact-a7ec187de1": {
-   "voor": "Kinderen en tieners die van Fortnite houden.",
-   "niet": "Je een groot strandlaken zoekt."
-  },
-  "parfum-344800f55a": {
-   "voor": "Iemand die van wierook en kerstsfeer houdt.",
-   "niet": "Je iets zoekt voor iemand die niet van rook in huis houdt."
-  },
-  "bol-9300000062532476": {
-   "voor": "Kinderen vanaf 3 jaar die Peppa Pig kijken.",
-   "niet": "Je een puzzel voor oudere kinderen zoekt."
-  },
-  "bol-9300000223888369": {
-   "voor": "Ouders van baby's en peuters.",
-   "niet": "Je een lamp voor oudere kinderen zoekt."
-  },
-  "tuince-3e86ee8470": {
-   "voor": "Puzzelaars die van de Efteling houden.",
-   "niet": "Je een kinderpuzzel zoekt."
-  },
-  "bol-9300000169524761": {
-   "voor": "Liefhebbers van Jan van Haasteren en wie van bakken houdt.",
-   "niet": "Je een puzzel met grote stukjes zoekt."
-  },
-  "bol-9300000151641966": {
-   "voor": "Tafeltennissers die een beter bat willen.",
-   "niet": "Je een simpele set voor kleine kinderen zoekt."
-  },
-  "bol-9200000096846370": {
-   "voor": "Wie graag buiten in het park of aan het strand is.",
-   "niet": "Je een zachte frisbee voor kleine kinderen zoekt."
-  },
-  "bol-9300000064904807": {
-   "voor": "Kinderen die Pokémon kijken en met figuren spelen.",
-   "niet": "Je een verzamelbeeld zoekt."
-  },
-  "bol-9200000117205552": {
-   "voor": "Kinderen en tieners die skaten.",
-   "niet": "Je een longboard voor lange ritten zoekt."
-  },
-  "badjas-f577e8ad74": {
-   "voor": "Hondenliefhebbers die het graag warm hebben.",
-   "niet": "Je een gewone plaid zoekt."
-  },
-  "bol-9300000027406101": {
-   "voor": "Families met verschillende generaties aan tafel.",
-   "niet": "Je een spel voor jonge kinderen zoekt."
-  },
-  "bol-9300000224606213": {
-   "voor": "Peuters en kleuters die van dieren houden.",
-   "niet": "Je een puzzel voor oudere kinderen zoekt."
-  },
-  "dkam-e768b48696": {
-   "voor": "Wie het snel koud heeft of veel achter een bureau zit.",
-   "niet": "Je een elektrisch warmtekussen zoekt."
-  },
-  "bol-9300000229498508": {
-   "voor": "Wie van vrolijke decoratie houdt.",
-   "niet": "Je een lange slinger voor een grote boom zoekt."
-  },
-  "yoursu-1cecee6dc5": {
-   "voor": "Iemand die van bloemen houdt.",
-   "niet": "Je iets zoekt dat je niet wilt laten graveren."
-  },
-  "yoursu-47d80b41f5": {
-   "voor": "Gezinnen die graag samen knutselen.",
-   "niet": "Je iets zoekt dat meteen klaar is."
-  },
-  "mmf-ef03958adc": {
-   "voor": "Voetballers en supporters.",
-   "niet": "Je iets zoekt voor iemand die niets met voetbal heeft."
-  },
-  "hema-d1776150b6": {
-   "voor": "Wie van knusse kerstsfeer in huis houdt.",
-   "niet": "Je een kussen voor het hele jaar zoekt."
-  },
-  "tuince-62d1d0fc74": {
-   "voor": "Fans van Disney en Mickey Mouse.",
-   "niet": "Je een felle leeslamp zoekt."
+  "bol-9300000170388046": {
+   "voor": "Fans van Assassination Classroom.",
+   "niet": "Je de serie niet kent."
   },
   "bbqkop-746643bab0": {
    "voor": "Barbecueliefhebbers die vaak kamperen.",
    "niet": "Je een klein cadeau zoekt."
   },
-  "bol-9300000240290376": {
-   "voor": "Wie thuis lichte oefeningen wil doen.",
-   "niet": "Je zware gewichten zoekt."
+  "mmf-bb9e931c0d": {
+   "voor": "Iemand die van een grap en een avontuur houdt.",
+   "niet": "Je een serieus cadeau zoekt."
   },
-  "bol-9300000230864555": {
-   "voor": "Fans van The Lord of the Rings.",
-   "niet": "Je een lamp zoekt."
+  "bloom-9d59df33cd": {
+   "voor": "Wie een kleine kerstgroet wil sturen.",
+   "niet": "Je een groot kerstcadeau zoekt."
   },
-  "bol-9200000100331456": {
-   "voor": "Liefhebbers van Scandinavisch design.",
-   "niet": "Je speelgoed voor kleine kinderen zoekt."
+  "bol-9200000025736551": {
+   "voor": "Barbecueliefhebbers die graag langzaam garen.",
+   "niet": "Je een cadeau voor iemand zonder barbecue zoekt."
   },
-  "bol-9300000198794289": {
-   "voor": "Pokémon-fans die het graag warm hebben.",
-   "niet": "Je een plaid zonder print zoekt."
-  },
-  "bloom-e29c72a7ba": {
-   "voor": "Wie een blijvend bloemengroetje wil sturen.",
-   "niet": "Je verse bloemen zoekt."
-  },
-  "coppens-2c958dcc6c": {
-   "voor": "Kinderen en tieners die graag voetballen.",
-   "niet": "Je een officiële wedstrijdbal zoekt."
-  },
-  "cadeau-1a0546e944": {
-   "voor": "Kinderen en kattenliefhebbers.",
+  "bol-9300000175286489": {
+   "voor": "Fans van The Nightmare Before Christmas.",
    "niet": "Je een felle leeslamp zoekt."
   },
-  "bol-9300000229735834": {
-   "voor": "Kinderen die van dino's en snelle spelletjes houden.",
-   "niet": "Je een rustig spel zoekt."
+  "dkam-ddbd278701": {
+   "voor": "Tuin- en vogelliefhebbers, ook opa en oma.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
   },
-  "barbec-aacf42d18f": {
+  "dvzn-f340506b1e": {
+   "voor": "Tieners en anime-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bax-6c2d7e85d5": {
+   "voor": "Iemand die graag een goede zaklamp bij de hand heeft.",
+   "niet": "Je een oplaadbare lamp zoekt."
+  },
+  "dkam-a75d9d633b": {
+   "voor": "Wie van natuurlijke kerstversiering houdt.",
+   "niet": "Je een echte groene krans zoekt."
+  },
+  "bol-9200000131864505": {
+   "voor": "Sportfans, concertgangers en natuurliefhebbers.",
+   "niet": "Je een klein en goedkoop kijkertje zoekt."
+  },
+  "dagact-a7ec187de1": {
+   "voor": "Kinderen en tieners die van Fortnite houden.",
+   "niet": "Je een groot strandlaken zoekt."
+  },
+  "bol-9300000080536566": {
+   "voor": "Liefhebbers van Scandinavisch design en sprookjes.",
+   "niet": "Je goedkoop speelgoed zoekt."
+  },
+  "wizard-ff26851f67": {
+   "voor": "Fans van Harry Potter.",
+   "niet": "Je speelgoed zoekt."
+  },
+  "bol-9300000179497719": {
+   "voor": "Fans van Dragon Ball Z.",
+   "niet": "Je een gewone poster zoekt."
+  },
+  "myzenf-859dc25957": {
+   "voor": "Iemand die van geurtjes en ontspanning houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "bol-9300000179003366": {
+   "voor": "Wie van slimme, gekleurde verlichting houdt.",
+   "niet": "Je een eenvoudig snoertje zonder app zoekt."
+  },
+  "bol-9300000247823101": {
+   "voor": "Kinderen die van Star Wars en The Mandalorian houden.",
+   "niet": "Je een verzamelmodel voor volwassenen zoekt."
+  },
+  "bol-9300000229312833": {
+   "voor": "Wie van sfeervol licht binnen en buiten houdt.",
+   "niet": "Je een felle werklamp zoekt."
+  },
+  "dgsw-5e75d201de": {
+   "voor": "Kinderen die graag koken en winkeltje spelen.",
+   "niet": "Je een echt pizzagerei zoekt."
+  },
+  "badjas-dfc632ec82": {
+   "voor": "Kattenliefhebbers die het graag warm hebben.",
+   "niet": "Je een gewone plaid zoekt."
+  },
+  "bol-9300000198110542": {
+   "voor": "Fans van One Piece.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000020780474": {
+   "voor": "Wie van sfeerverlichting en lavalampen houdt.",
+   "niet": "Je een lamp om bij te lezen zoekt."
+  },
+  "bol-9300000124197991": {
+   "voor": "Kinderen die van natuur en knutselen houden.",
+   "niet": "Je een kant-en-klaar insectenhotel zoekt."
+  },
+  "bol-9200000133057695": {
+   "voor": "Kinderen die van dino's houden.",
+   "niet": "Je een grote spaarpot zoekt."
+  },
+  "cg-4f93ba3eb7": {
+   "voor": "Wie gaat verhuizen of samenwonen.",
+   "niet": "Je een gewone deurmat zonder tekst zoekt."
+  },
+  "mega-2a48364bb6": {
+   "voor": "Iemand die graag zelf brood bakt.",
+   "niet": "Je iets zoekt voor iemand die nooit bakt."
+  },
+  "mmf-e2552380ef": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je de foto nog niet hebt."
+  },
+  "bol-9300000243070008": {
+   "voor": "Wie van een sfeervolle slaapkamer of thuisbioscoop houdt.",
+   "niet": "Je een eenvoudig nachtlampje zoekt."
+  },
+  "bol-9300000181318674": {
+   "voor": "Wie van slimme, gekleurde verlichting houdt.",
+   "niet": "Je eenvoudige warmwitte lampjes zoekt."
+  },
+  "country-91495664b6": {
+   "voor": "Wie van landelijk wonen en bloemen houdt.",
+   "niet": "Je een kussen met een eigen foto zoekt."
+  },
+  "bol-9300000250566629": {
+   "voor": "Wie van sfeervol licht binnen en buiten houdt.",
+   "niet": "Je een felle werklamp zoekt."
+  },
+  "bol-9300000087707671": {
+   "voor": "Volwassenen die willen houtsnijden.",
+   "niet": "Je een zakmes voor het dagelijks gebruik zoekt."
+  },
+  "mega-ffd289635b": {
+   "voor": "Iemand die graag buiten op vuur kookt.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of vuurplaats."
+  },
+  "country-08ce098bd2": {
+   "voor": "Kattenliefhebbers en wie een nieuwe voordeur heeft.",
+   "niet": "Je een deurmat met een eigen naam zoekt."
+  },
+  "besled-4deaa7b92a": {
+   "voor": "Wie sfeerlicht wil zonder gedoe met snoeren.",
+   "niet": "Je een lamp met een fel leeslicht zoekt."
+  },
+  "dkam-45fa795a81": {
+   "voor": "Wie van gezelligheid en naturel wonen houdt.",
+   "niet": "Je een lantaarn voor buiten in de regen zoekt."
+  },
+  "superz-4dc154b107": {
+   "voor": "Gamers die van PlayStation houden.",
+   "niet": "Je een gewone bureaulamp zoekt."
+  },
+  "bol-9300000222961521": {
+   "voor": "Tieners die hun kamer willen opfleuren.",
+   "niet": "Je een slimme strip met app zoekt."
+  },
+  "grotek-1823f82d61": {
+   "voor": "Wie de tuin of voordeur kerstklaar wil maken.",
+   "niet": "Je een klein kerstfiguurtje voor binnen zoekt."
+  },
+  "bol-9300000185444911": {
+   "voor": "Jonge kinderen die van dino's houden.",
+   "niet": "Je speelgoed met batterijen zoekt."
+  },
+  "dvzn-bdd5dae271": {
+   "voor": "Gamers en PlayStation-fans.",
+   "niet": "Je een felle bureaulamp zoekt."
+  },
+  "bol-9300000235891361": {
+   "voor": "Harry Potter-fans die graag foto's bewaren.",
+   "niet": "Je een album voor grote foto's zoekt."
+  },
+  "parfum-c2ce7d1466": {
+   "voor": "Iemand die van kerstsfeer in huis houdt.",
+   "niet": "Je iets zoekt voor na de feestdagen."
+  },
+  "mmf-35ad8b2315": {
+   "voor": "Iemand die van een grap houdt.",
+   "niet": "Je een serieus cadeau zoekt."
+  },
+  "mega-1ca84279be": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je een plaid zonder mouwen zoekt."
+  },
+  "housev-8fd72aaa34": {
+   "voor": "Iemand die je wilt bedanken.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "bol-9200000002753791": {
+   "voor": "Volwassenen die van eenvoudige, mooie zakmessen houden.",
+   "niet": "Je een multitool met veel functies zoekt."
+  },
+  "bol-9300000169841525": {
+   "voor": "Kinderen en tieners die van Stitch houden.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9200000098898936": {
+   "voor": "Wie van planten houdt maar geen groene vingers heeft.",
+   "niet": "Je een echte plant met geur zoekt."
+  },
+  "bol-9300000128081252": {
+   "voor": "Marvel-fans, vooral Thor-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "superz-9f67e472a7": {
+   "voor": "Spider-Man-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bedder-ef8ca059bc": {
+   "voor": "Iemand die van mooie woonspullen houdt.",
+   "niet": "Je iets zoekt voor iemand met een strak, kaal interieur."
+  },
+  "bol-9200000074891053": {
+   "voor": "Wie spaart voor een reis.",
+   "niet": "Je een kinderspaarpot met dieren zoekt."
+  },
+  "parfum-6969c04b29": {
+   "voor": "Iemand die van frisse, bloemige geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "bol-9200000130958197": {
+   "voor": "Mario-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bedder-c511fb602b": {
+   "voor": "Liefhebbers van Van Gogh en mooie woonspullen.",
+   "niet": "Je een goedkoop cadeautje zoekt."
+  },
+  "cadeau-35d075301c": {
+   "voor": "Wie van natuur en een vrolijke klok houdt.",
+   "niet": "Je een stille, strakke klok zoekt."
+  },
+  "bol-9300000240755741": {
+   "voor": "Fans van Stranger Things die van verrassingen houden.",
+   "niet": "Je precies wilt weten wat erin zit."
+  },
+  "grotek-eeae989ee1": {
+   "voor": "Wie van wierook en sfeer houdt.",
+   "niet": "Je een geurkaars zoekt."
+  },
+  "gestri-f079661e7c": {
+   "voor": "Iemand die van geurkaarsen houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "mega-d444434334": {
+   "voor": "Iemand met altijd koude voeten.",
+   "niet": "Je pantoffels in een vaste maat zoekt."
+  },
+  "dealdo-6e8b016151": {
+   "voor": "Iemand die vaak buiten is in de winter.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "bol-9300000168084553": {
+   "voor": "Kinderen die leren klokkijken.",
+   "niet": "Je een wekker voor volwassenen zoekt."
+  },
+  "fiftie-7eeb12b6e1": {
+   "voor": "Wie van retro en vrolijke woonaccessoires houdt.",
+   "niet": "Je een stille klok zonder beweging zoekt."
+  },
+  "profot-ab6e8323a0": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je de foto nog niet hebt."
+  },
+  "bol-9300000174596552": {
+   "voor": "Fans van Back to the Future.",
+   "niet": "Je een mat zonder print zoekt."
+  },
+  "nature-cac489b188": {
+   "voor": "Iemand die graag kookt en iets nieuws probeert.",
+   "niet": "Je iets zoekt voor iemand die niet van paddenstoelen houdt."
+  },
+  "barbec-9406516c63": {
    "voor": "Iemand die graag barbecuet.",
    "niet": "Je iets zoekt voor iemand zonder barbecue."
   },
-  "bol-9300000310000121": {
-   "voor": "Wandelaars en wintersporters.",
-   "niet": "Je een kleine rugzak voor de stad zoekt."
+  "cadeau-9ec74474c3": {
+   "voor": "Wie iemand een hart onder de riem wil steken, met een knipoog.",
+   "niet": "Je een kaars zonder geur zoekt."
+  },
+  "bol-9300000169844426": {
+   "voor": "Minecraft-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000221675727": {
+   "voor": "Kinderen die graag knutselen en schilderen.",
+   "niet": "Je een kant-en-klare lichtslinger zoekt."
+  },
+  "applam-48f7702078": {
+   "voor": "Wie zijn kamer een eigen sfeer wil geven.",
+   "niet": "Je een kant-en-klare lamp zoekt."
+  },
+  "yoursu-dd19430ecd": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je de foto nog niet hebt."
+  },
+  "bol-9300000132695708": {
+   "voor": "Mario Kart-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "toptui-387150a4e4": {
+   "voor": "Vogelliefhebbers met een tuin.",
+   "niet": "Je iets zoekt voor iemand zonder tuin."
+  },
+  "coppens-113ea91339": {
+   "voor": "Iemand met altijd koude voeten.",
+   "niet": "Je iets zoekt voor de zomer."
+  },
+  "cadeau-87bef4b32e": {
+   "voor": "Wie van bloemen en vrolijke woonaccessoires houdt.",
+   "niet": "Je een strakke, klassieke vaas zoekt."
+  },
+  "bol-9300000164084887": {
+   "voor": "Wie van sfeerverlichting en lavalampen houdt.",
+   "niet": "Je een lamp om bij te lezen zoekt."
+  },
+  "beauti-0fcd5d664e": {
+   "voor": "Iemand die van klassieke lijstjes houdt.",
+   "niet": "Je een strak modern lijstje zoekt."
+  },
+  "country-7f29cf5073": {
+   "voor": "Wie van knus thuis zitten houdt.",
+   "niet": "Je een plaid met print of tekst zoekt."
+  },
+  "bbqkop-41f4bc8aa1": {
+   "voor": "Barbecueliefhebbers die van houtskool houden.",
+   "niet": "Je een klein cadeau zoekt."
+  },
+  "bol-9300000264837099": {
+   "voor": "Ouders van baby's en peuters.",
+   "niet": "Je speelgoed voor oudere kinderen zoekt."
+  },
+  "bol-9200000090940234": {
+   "voor": "PlayStation-gamers.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "toptui-28e62af82a": {
+   "voor": "Tuinliefhebbers die iets voor de natuur willen doen.",
+   "niet": "Je iets zoekt voor iemand zonder tuin."
+  },
+  "dkam-eb1aa478b9": {
+   "voor": "Wie van natuurlijke geuren in huis houdt.",
+   "niet": "Je een geurkaars zoekt."
+  },
+  "dvzn-38efee59c8": {
+   "voor": "Wie van sfeerlicht en ontspannen houdt.",
+   "niet": "Je een felle lamp om bij te lezen zoekt."
+  },
+  "bol-9300000262462454": {
+   "voor": "Fans van KPop Demon Hunters.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "cadeau-ade697f00f": {
+   "voor": "Ouders, grootouders en eigenwijze collega's met gevoel voor humor.",
+   "niet": "Je een tegeltje met een eigen tekst zoekt."
+  },
+  "bol-9300000189345092": {
+   "voor": "Gamers en fans van retrogames.",
+   "niet": "Je een lamp om bij te lezen zoekt."
+  },
+  "housev-7a3cc28edb": {
+   "voor": "Iemand die van vrolijke, roze kerst houdt.",
+   "niet": "Je een klassieke groene kerstboom zoekt."
+  },
+  "dvzn-0ac244583f": {
+   "voor": "Kinderen en volwassenen die ergens voor sparen.",
+   "niet": "Je een doorzichtige spaarpot zoekt."
+  },
+  "soella-aeec38cec1": {
+   "voor": "Wandelaars en bergwandelaars.",
+   "niet": "Je iets zoekt voor iemand die niet wandelt."
+  },
+  "superz-789d0a78cb": {
+   "voor": "Star Wars-fans.",
+   "niet": "Je speelgoed voor jonge kinderen zoekt."
+  },
+  "bol-9200000028590749": {
+   "voor": "Tuinliefhebbers die van vogels kijken houden.",
+   "niet": "Je een klein voederhuisje voor aan de muur zoekt."
+  },
+  "bol-9300000010052083": {
+   "voor": "Batman-fans van jong tot oud.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "dvzn-daf5dd4585": {
+   "voor": "Moeders, en kinderen die mama willen bedanken.",
+   "niet": "Je een tegeltje met een eigen tekst zoekt."
+  },
+  "toptui-975a652a67": {
+   "voor": "Disney-fans met een tuin of balkon.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
+  },
+  "dvzn-b4ffdedc00": {
+   "voor": "Teckelfans en wie veel onderweg is.",
+   "niet": "Je een ergonomisch kussen voor in bed zoekt."
+  },
+  "pazzox-9f9c177bf1": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je iets zoekt voor de zomer."
+  },
+  "pillow-fdad9e1cbe": {
+   "voor": "Iemand met een geliefd huisdier.",
+   "niet": "Je geen foto van het dier hebt."
+  },
+  "bol-9300000276770756": {
+   "voor": "Gezinnen met jonge kinderen die een nieuwe kersttraditie willen.",
+   "niet": "Je dit pas vlak voor kerst geeft, het is voor de weken ervoor."
+  },
+  "mega-560768a215": {
+   "voor": "Baby's en jonge kinderen die moeilijk in slaap vallen.",
+   "niet": "Je iets zoekt voor een tiener."
+  },
+  "bol-9300000123701674": {
+   "voor": "Jonge kinderen en hun ouders.",
+   "niet": "Je speelgoed met batterijen zoekt."
+  },
+  "coppens-be57193877": {
+   "voor": "Iemand die van zijn tuin houdt.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
+  },
+  "bol-9300000150620532": {
+   "voor": "Wie van sfeervol licht binnen en buiten houdt.",
+   "niet": "Je een felle werklamp zoekt."
+  },
+  "bol-9300000002683131": {
+   "voor": "PlayStation-gamers.",
+   "niet": "Je een echte controller zoekt."
   },
   "cadeau-3911041f88": {
    "voor": "Tieners en volwassenen die van sfeerlicht houden.",
    "niet": "Je een lampje voor de kinderkamer zoekt."
   },
-  "bol-9300000183266621": {
-   "voor": "Thuiswerkers en studenten met een vol bureau.",
+  "warent-4ff251c8b0": {
+   "voor": "Iemand die van kerst en winterse geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "grotek-6ad18db47a": {
+   "voor": "Baby's en dreumesen.",
+   "niet": "Je speelgoed voor een kleuter zoekt."
+  },
+  "bol-9300000144626922": {
+   "voor": "Ouders van baby's en peuters.",
+   "niet": "Je een gewone knuffel zonder licht zoekt."
+  },
+  "mega-e754c23fc0": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "fiftie-9e01094d6b": {
+   "voor": "Autoliefhebbers en wie van Amerikaanse nostalgie houdt.",
+   "niet": "Je een groot wandbord zoekt."
+  },
+  "bol-9300000169854440": {
+   "voor": "Star Wars-fans met een gamekamer of mancave.",
+   "niet": "Je weinig ruimte aan de muur hebt."
+  },
+  "bol-9300000154377642": {
+   "voor": "Gezinnen en groepen die veel buiten zijn.",
    "niet": "Je een leuk speels cadeau zoekt."
   },
   "bol-9300000233684570": {
    "voor": "Minions-fans.",
    "niet": "Je een felle leeslamp zoekt."
   },
-  "bol-9300000235328980": {
-   "voor": "Batman-fans van jong tot oud.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000230087825": {
-   "voor": "Toy Story-fans van jong tot oud.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "nedg-a5140f8952": {
-   "voor": "Pokémon-kaartverzamelaars.",
-   "niet": "Je één los pakje zoekt."
-  },
-  "superz-8c02746826": {
-   "voor": "Superman- en DC-fans.",
-   "niet": "Je een lamp voor op het bureau zoekt."
-  },
-  "bol-9300000172956229": {
-   "voor": "Wie van knusse avonden op de bank houdt.",
-   "niet": "Je een dikke fleece-deken zoekt."
-  },
-  "bol-9300000256044330": {
-   "voor": "Kinderen die al wat grotere puzzels leggen.",
-   "niet": "Je een puzzel voor volwassenen zoekt."
-  },
-  "soella-f375589a53": {
-   "voor": "Iemand met een houtkachel of vuurplaats.",
-   "niet": "Je iets zoekt voor een kind."
-  },
-  "bol-9300000179507763": {
-   "voor": "Iedereen die graag kaart.",
-   "niet": "Je een spel met eigen spelregels zoekt."
-  },
-  "nature-cac489b188": {
-   "voor": "Iemand die graag kookt en iets nieuws probeert.",
-   "niet": "Je iets zoekt voor iemand die niet van paddenstoelen houdt."
-  },
-  "toprc-d836d078a2": {
-   "voor": "Iemand die een elektrische step wil.",
-   "niet": "Je iets zoekt om zonder kenteken op de openbare weg te rijden."
-  },
-  "yoursu-c6c63b09bf": {
-   "voor": "Iemand van wie je houdt.",
-   "niet": "Je een uitdagende puzzel zoekt."
-  },
-  "favosh-ae142b96de": {
-   "voor": "Kinderen en tieners die graag buiten spelen.",
-   "niet": "Je een wedstrijdfrisbee zoekt."
-  },
-  "bol-9300000274562429": {
-   "voor": "Wie van sfeervolle woonaccessoires houdt.",
-   "niet": "Je kaarsen erbij verwacht, die zitten er niet bij."
-  },
-  "nedg-92c759b6f3": {
-   "voor": "One Piece-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000232180879": {
-   "voor": "Wasgij-liefhebbers en wie een puzzel met een twist wil.",
-   "niet": "Je een gewone puzzel zonder raadsel zoekt."
-  },
-  "bol-9300000123533947": {
-   "voor": "Minecraft-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000170388046": {
-   "voor": "Fans van Assassination Classroom.",
-   "niet": "Je de serie niet kent."
-  },
-  "bbqkop-2759c52777": {
-   "voor": "Barbecueliefhebbers die het snel en makkelijk willen.",
-   "niet": "Je een klein cadeau zoekt."
-  },
-  "cadeau-06ce7dd128": {
-   "voor": "Gitaristen en muziekliefhebbers.",
-   "niet": "Je echt gereedschap voor klussen zoekt."
-  },
-  "dkam-2ded2d5dc4": {
-   "voor": "Vogelliefhebbers.",
-   "niet": "Je een groot vogelhuis zoekt."
-  },
-  "yoursu-c514b83017": {
-   "voor": "Iemand die graag barbecuet.",
-   "niet": "Je iets zoekt voor iemand zonder barbecue."
-  },
-  "beauti-42859adb5a": {
-   "voor": "Iemand die je een foto wilt geven.",
-   "niet": "Je een lijst voor een staande foto zoekt."
-  },
-  "lampon-70f9e5e936": {
-   "voor": "Kinderkamers en jonge kinderen.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000169841524": {
-   "voor": "Fans van Lilo & Stitch.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000169847635": {
-   "voor": "Marvel- en X-Men-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000240755741": {
-   "voor": "Fans van Stranger Things die van verrassingen houden.",
-   "niet": "Je precies wilt weten wat erin zit."
-  },
-  "dkam-a75d9d633b": {
-   "voor": "Wie van natuurlijke kerstversiering houdt.",
-   "niet": "Je een echte groene krans zoekt."
-  },
-  "bol-9300000020780474": {
-   "voor": "Wie van sfeerverlichting en lavalampen houdt.",
-   "niet": "Je een lamp om bij te lezen zoekt."
-  },
-  "bol-9300000070397804": {
-   "voor": "Tieners en volwassenen die van puzzelen en raadsels houden.",
-   "niet": "Je een gewone puzzel zonder raadsel zoekt."
-  },
-  "bol-9300000270711077": {
-   "voor": "Kinderen en tieners die fan zijn van KPop Demon Hunters.",
-   "niet": "Je een puzzel met grote stukjes zoekt."
-  },
-  "dkam-ba4600f59b": {
-   "voor": "Dierenliefhebbers en wie van vrolijke kerstversiering houdt.",
-   "niet": "Je kerstballen van glas zoekt."
-  },
-  "bol-9300000170302243": {
-   "voor": "Kinderen en gezinnen met een tuin.",
-   "niet": "Je echte golfclubs zoekt."
-  },
-  "bol-9200000022103214": {
-   "voor": "Thuisdarters met een Winmau-bord.",
-   "niet": "Je een dartbord zoekt, dit is de ring eromheen."
-  },
-  "warent-4ff251c8b0": {
-   "voor": "Iemand die van kerst en winterse geuren houdt.",
-   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
-  },
-  "yoursu-b0b8d20dce": {
-   "voor": "Vaders.",
-   "niet": "Je een uitdagende puzzel zoekt."
-  },
-  "bol-9200000126213552": {
-   "voor": "Pokémon-fans die graag met kleine steentjes bouwen.",
-   "niet": "Je een kant-en-klaar figuur zoekt."
-  },
-  "coppens-0e868a47d9": {
-   "voor": "Kinderen die graag puzzelen.",
-   "niet": "Je een moeilijke puzzel zoekt."
-  },
-  "bol-9300000238425266": {
-   "voor": "Kinderen die graag bewegen en sporten.",
-   "niet": "Je fitnessspullen voor volwassenen zoekt."
-  },
-  "bol-9300000033739370": {
-   "voor": "Puzzelaars die van rekenen en logica houden.",
-   "niet": "Je een spel voor een groep zoekt."
-  },
-  "bol-9300000260135532": {
-   "voor": "Fans van Winnie de Poeh die graag puzzelen.",
-   "niet": "Je een gewone rechthoekige puzzel zoekt."
-  },
-  "bol-9300000049328789": {
-   "voor": "Pokémon-fans die van grote knuffels houden.",
-   "niet": "Je een kleine knuffel zoekt."
-  },
-  "yoursu-c0db0f3d4b": {
-   "voor": "Iemand die je met een foto wilt verrassen.",
-   "niet": "Je geen foto hebt."
-  },
-  "housev-8fd72aaa34": {
-   "voor": "Iemand die je wilt bedanken.",
-   "niet": "Je een groot cadeau zoekt."
-  },
-  "bax-6c2d7e85d5": {
-   "voor": "Iemand die graag een goede zaklamp bij de hand heeft.",
-   "niet": "Je een oplaadbare lamp zoekt."
-  },
-  "dgsw-f1a193a65c": {
-   "voor": "Kinderen en gezinnen die van woordspellen houden.",
-   "niet": "Je een spel zonder lezen zoekt."
-  },
-  "kerstl-f968900ea2": {
-   "voor": "Wie een kleine plek kerstsfeer wil geven.",
-   "niet": "Je een grote kunstkerstboom zoekt."
-  },
-  "bushpa-aa3db2842e": {
-   "voor": "Wandelaars en kampeerders.",
-   "niet": "Je een grote EHBO-koffer voor thuis zoekt."
-  },
-  "wizard-8316ef2c12": {
-   "voor": "Fans van Harry Potter die graag puzzelen.",
-   "niet": "Je iets zoekt voor een jong kind."
-  },
-  "bol-9200000107761215": {
-   "voor": "Pokémon-fans van jong tot oud.",
-   "niet": "Je een grote knuffel zoekt."
-  },
-  "bbqkop-0a0031a8c3": {
-   "voor": "Barbecueliefhebbers die van houtskool houden.",
-   "niet": "Je een klein cadeau zoekt."
-  },
-  "dvzn-f820e44102": {
-   "voor": "Potterheads van alle leeftijden.",
-   "niet": "Je een lamp om bij te lezen zoekt."
-  },
-  "mega-8aae62ae9a": {
-   "voor": "Iemand die van een grap houdt.",
-   "niet": "Je een serieus cadeau zoekt."
-  },
   "bol-9200000087234456": {
    "voor": "Kampeerders en caravanliefhebbers.",
    "niet": "Je een grote mat zoekt."
   },
-  "nedg-1f45af2eda": {
-   "voor": "Pokémon-verzamelaars met bijzondere kaarten.",
-   "niet": "Je een album voor de hele verzameling zoekt."
-  },
-  "bol-9300000243871170": {
-   "voor": "Kunstliefhebbers die van Monet houden.",
-   "niet": "Je een kalender met data en jaartal zoekt."
-  },
-  "gestri-3f28e06342": {
-   "voor": "Iemand die van rustige sfeer in huis houdt.",
-   "niet": "Je iets zoekt voor iemand die geen kaarsen brandt."
-  },
-  "dgsw-925c6c96bb": {
-   "voor": "Stranger Things-fans die van verzamelen houden.",
-   "niet": "Je zelf wilt kiezen welk item je krijgt."
-  },
-  "toptui-755b48eb62": {
-   "voor": "Iemand met weinig ruimte die toch een kerstboom wil.",
-   "niet": "Je een grote kerstboom zoekt."
-  },
-  "bol-1004004012280344": {
-   "voor": "Gezinnen met jonge kinderen.",
-   "niet": "Je een denkspel zoekt."
-  },
-  "coppens-d3ae5e9e5a": {
-   "voor": "Puzzelaars die van een uitdaging houden.",
-   "niet": "Je een kinderpuzzel zoekt."
-  },
-  "tuince-83bb670977": {
-   "voor": "Iemand die van frisse geuren in huis houdt.",
-   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
-  },
-  "coppens-9afff292ad": {
-   "voor": "Iedereen die van puzzels houdt.",
+  "mega-d70d84380d": {
+   "voor": "Iemand met altijd koude handen.",
    "niet": "Je een groot cadeau zoekt."
   },
-  "bol-9300000244778375": {
-   "voor": "Verzamelaars van Pokémon-kaarten.",
-   "niet": "Je losse kaarten verwacht, die zitten er niet in."
-  },
-  "bol-9300000017041552": {
-   "voor": "Wie van grote, elegante planten in huis houdt.",
-   "niet": "Je een echte plant zoekt."
-  },
-  "fiftie-9600fc7ccc": {
-   "voor": "Liefhebbers van retro en katten.",
-   "niet": "Je een stille klok zoekt."
-  },
-  "bol-9300000238421373": {
-   "voor": "Kinderen en volwassenen die van Dumbo houden.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000169854440": {
-   "voor": "Star Wars-fans met een gamekamer of mancave.",
-   "niet": "Je weinig ruimte aan de muur hebt."
-  },
-  "bol-9300000181970113": {
-   "voor": "Wie Phase 10 al kent en iets nieuws wil.",
-   "niet": "Je een spel voor jonge kinderen zoekt."
-  },
-  "mmf-35ad8b2315": {
-   "voor": "Iemand die van een grap houdt.",
-   "niet": "Je een serieus cadeau zoekt."
-  },
-  "cg-7595c6f3a2": {
-   "voor": "Ondernemers, clubs en verenigingen.",
-   "niet": "Je een deurmat met een familienaam zoekt."
-  },
-  "bol-9300000009319310": {
-   "voor": "Mario-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "toptui-e04e6899cd": {
-   "voor": "Tuinliefhebbers.",
-   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
-  },
-  "bol-9200000014001300": {
-   "voor": "Thuisdarters die hun vloer willen beschermen.",
-   "niet": "Je een dartbord zoekt."
-  },
-  "bol-9300000190393655": {
-   "voor": "Kinderen die van de Minions houden.",
-   "niet": "Je een puzzel voor volwassenen zoekt."
-  },
-  "expert-4cbb7c23da": {
-   "voor": "Buitenkokers en pizzaliefhebbers met een tuin.",
-   "niet": "Je een oven voor binnen zoekt."
-  },
-  "nedg-6744a0d1c9": {
-   "voor": "Pokémon-fans.",
-   "niet": "Je de maat van het bed niet weet; kijk bij de winkel welke maat het is."
-  },
-  "yoursu-9ae84c20e2": {
-   "voor": "Iemand die graag klust of buiten is.",
-   "niet": "Je iets zoekt voor iemand onder de 18."
-  },
-  "fiftie-7eeb12b6e1": {
-   "voor": "Wie van retro en vrolijke woonaccessoires houdt.",
-   "niet": "Je een stille klok zonder beweging zoekt."
-  },
-  "bol-9300000180262705": {
-   "voor": "Beginnende darters.",
-   "niet": "Je pijlen van tungsten zoekt."
-  },
-  "bol-9300000241157850": {
-   "voor": "Fans van Stranger Things.",
-   "niet": "Je een spel met eigen spelregels zoekt."
-  },
-  "bol-9300000242393704": {
-   "voor": "Jonge kinderen en ouders die samen over gevoelens willen praten.",
-   "niet": "Je een snel actiespel zoekt."
-  },
-  "bol-9300000195397015": {
-   "voor": "Tieners die van glitter en sfeerlicht houden.",
-   "niet": "Je een lamp om bij te lezen zoekt."
-  },
-  "bloom-9d59df33cd": {
-   "voor": "Wie een kleine kerstgroet wil sturen.",
-   "niet": "Je een groot kerstcadeau zoekt."
-  },
-  "toprc-1ae5f6712b": {
-   "voor": "Kinderen die graag buiten rijden.",
-   "niet": "Je iets zoekt om mee naar school te rijden."
-  },
-  "bol-9300000167892599": {
-   "voor": "Minecraft-fans.",
-   "niet": "Je een klein nachtlampje zoekt."
-  },
-  "mediye-0aa0b1a9c6": {
-   "voor": "Iemand die wierook brandt en van natuursteen houdt.",
-   "niet": "Je iets zoekt voor iemand die niet van rook in huis houdt."
-  },
-  "fiftie-e6fba2dba4": {
-   "voor": "Liefhebbers van jaren 50 en Coca-Cola.",
-   "niet": "Je een gewoon rechthoekig bord zoekt."
-  },
-  "bol-9300000246034655": {
-   "voor": "Kinderen en tieners die van airhockey houden.",
-   "niet": "Je een grote airhockeytafel zoekt."
-  },
-  "coppens-7fa4bbc56e": {
-   "voor": "Beginnende darters.",
-   "niet": "Je iets zoekt voor een profspeler."
-  },
-  "hema-6cd19dfb46": {
-   "voor": "Wie graag een eigen boodschap in huis zet.",
-   "niet": "Je een lamp zoekt."
-  },
-  "nedg-839b54e206": {
-   "voor": "Pokémon-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "dvzn-bdd5dae271": {
-   "voor": "Gamers en PlayStation-fans.",
-   "niet": "Je een felle bureaulamp zoekt."
-  },
-  "bol-9200000095619651": {
-   "voor": "Kinderen die beginnen met skaten en van Spider-Man houden.",
-   "niet": "Je een groot board voor volwassenen zoekt."
-  },
-  "bol-9300000238048825": {
-   "voor": "Hello Kitty-fans die graag kaarten.",
-   "niet": "Je een spel met eigen spelregels zoekt."
-  },
-  "bol-9300000033560083": {
-   "voor": "Quizliefhebbers en spelavonden met vrienden of collega's.",
-   "niet": "Je een spel voor jonge kinderen zoekt."
-  },
-  "bol-9300000022999212": {
-   "voor": "Pokémon-fans met een Nintendo Switch.",
-   "niet": "Je geen Nintendo Switch hebt."
-  },
-  "bol-9300000148123686": {
-   "voor": "Aanstaande of kersverse ouders van een tweeling.",
-   "niet": "Je een album voor één baby zoekt."
-  },
-  "dkam-0cb6fc7891": {
-   "voor": "Plantenliefhebbers.",
-   "niet": "Je een grote pot voor buiten zoekt."
-  },
-  "bol-9300000182743627": {
-   "voor": "Kinderen die veel drinken op school of bij het sporten.",
-   "niet": "Je een fles zoekt die drankjes warm houdt."
-  },
-  "bol-9300000173872148": {
-   "voor": "Kinderen die van Minions en snelle actiespellen houden.",
-   "niet": "Je een rustig spel zoekt."
-  },
-  "bol-9200000026812996": {
-   "voor": "Kinderen en volwassenen die muziek maken of noten leren lezen.",
-   "niet": "Je een muziekquiz met hits zoekt."
-  },
-  "bol-9300000198110537": {
-   "voor": "Fans van One Piece.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "nedg-0e30763e90": {
-   "voor": "Pokémon-verzamelaars die ook Japanse kaarten sparen.",
-   "niet": "Je kaarten wilt om in het Nederlands mee te spelen."
-  },
-  "grotek-1823f82d61": {
-   "voor": "Wie de tuin of voordeur kerstklaar wil maken.",
-   "niet": "Je een klein kerstfiguurtje voor binnen zoekt."
-  },
-  "bol-9200000131864505": {
-   "voor": "Sportfans, concertgangers en natuurliefhebbers.",
-   "niet": "Je een klein en goedkoop kijkertje zoekt."
-  },
-  "bol-9300000276770756": {
-   "voor": "Gezinnen met jonge kinderen die een nieuwe kersttraditie willen.",
-   "niet": "Je dit pas vlak voor kerst geeft, het is voor de weken ervoor."
-  },
-  "nature-e696ee2a4b": {
-   "voor": "Iemand die graag kookt.",
-   "niet": "Je een groot cadeau zoekt."
-  },
-  "hema-0f6c1c413b": {
-   "voor": "Wie houdt van knus op de bank.",
-   "niet": "Je een plaid met Takkie erop afgebeeld zoekt."
-  },
-  "bol-9300000164084887": {
-   "voor": "Wie van sfeerverlichting en lavalampen houdt.",
-   "niet": "Je een lamp om bij te lezen zoekt."
-  },
-  "bol-9300000170302246": {
-   "voor": "Kinderen die graag buiten spelen.",
-   "niet": "Je een rustig spel voor binnen zoekt."
-  },
-  "yoursu-352138d6a9": {
-   "voor": "Iemand die je met een foto wilt verrassen.",
-   "niet": "Je een puzzel van een bekend merk zoekt."
-  },
-  "bol-9300000231326265": {
-   "voor": "Muziekliefhebbers en wie graag quizt.",
-   "niet": "Je een spel voor jonge kinderen zoekt."
-  },
-  "bedder-d5dc01fd7d": {
-   "voor": "Iemand die van knusse avonden op de bank houdt.",
-   "niet": "Je een goedkoop cadeautje zoekt."
-  },
-  "bol-9300000246210993": {
-   "voor": "Padelspelers die een nieuw racket willen.",
-   "niet": "Je rackets voor kinderen zoekt."
-  },
-  "dgsw-d577afffb4": {
-   "voor": "Kinderen en tieners die willen leren skaten.",
-   "niet": "Je een groot longboard zoekt."
-  },
-  "bol-9300000169857498": {
-   "voor": "Star Wars-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000153058155": {
-   "voor": "Puzzelaars van elke leeftijd.",
-   "niet": "Je een heel moeilijke puzzel zoekt."
-  },
-  "bol-9300000112934675": {
-   "voor": "Gezinnen en vrienden die graag buiten spelen.",
-   "niet": "Je een spel voor binnen zoekt."
-  },
-  "bol-9200000026150137": {
-   "voor": "Wie thuis wil trainen.",
-   "niet": "Je een lichte set voor beginners zoekt."
-  },
-  "favosh-ec5a4a0a4e": {
-   "voor": "Wie dagelijks in de stad fietst.",
-   "niet": "Je een vouwfiets zoekt."
-  },
-  "dvzn-0f406b94c8": {
-   "voor": "Ouder wordende jarigen met humor.",
-   "niet": "Je een luxe vulpen zoekt."
-  },
-  "bol-9200000116803280": {
-   "voor": "Jonge kinderen die van snelle zoekspelletjes houden.",
-   "niet": "Je een spel voor volwassenen zoekt."
-  },
-  "bol-9200000078793556": {
-   "voor": "Volwassenen die veel buiten zijn, wandelen of kamperen.",
-   "niet": "Je een heel klein zakmesje zoekt."
-  },
-  "bol-9300000179497719": {
-   "voor": "Fans van Dragon Ball Z.",
-   "niet": "Je een gewone poster zoekt."
-  },
-  "badjas-dfc632ec82": {
-   "voor": "Kattenliefhebbers die het graag warm hebben.",
-   "niet": "Je een gewone plaid zoekt."
-  },
-  "bol-9300000258679154": {
-   "voor": "Pokémon-fans, vooral wie van de Eevee-familie houdt.",
-   "niet": "Je een grote knuffel zoekt."
-  },
-  "hema-253af40706": {
-   "voor": "Wie zijn kamer gezellig wil maken met foto's.",
-   "niet": "Je een snoer voor buiten zoekt."
-  },
-  "dvzn-b0df2e0b62": {
-   "voor": "Kersverse ouders.",
-   "niet": "Je een fotoboek dat je online laat drukken zoekt."
-  },
-  "cadeau-b46e89dfcc": {
-   "voor": "Hondenliefhebbers en koukleumen.",
-   "niet": "Je een elektrisch warmtekussen zoekt."
-  },
-  "dvzn-97f442a84a": {
-   "voor": "Kinderen en tieners die Fortnite spelen.",
-   "niet": "Je een bordspel zoekt."
-  },
-  "bol-9300000239874376": {
-   "voor": "Stitch-fans en gezinnen met kinderen.",
-   "niet": "Je een spel voor volwassenen zoekt."
-  },
-  "bol-9300000169492963": {
-   "voor": "Disney-fans die graag quizzen.",
-   "niet": "Je een spel voor jonge kinderen zoekt."
-  },
-  "bol-9300000174596552": {
-   "voor": "Fans van Back to the Future.",
-   "niet": "Je een mat zonder print zoekt."
-  },
-  "nedg-0dfae38d68": {
-   "voor": "Jonge Pokémon-fans.",
-   "niet": "Je een knuffel zoekt."
-  },
-  "mmf-e2552380ef": {
-   "voor": "Iemand die je met een foto wilt verrassen.",
-   "niet": "Je de foto nog niet hebt."
-  },
-  "bol-9300000168702420": {
-   "voor": "Gitaristen en bassisten.",
-   "niet": "Je een zakmes voor buiten zoekt."
-  },
-  "cadeau-7aa132e719": {
-   "voor": "Wandelaars, kampeerders en buitenmensen.",
-   "niet": "Je een sieraad zoekt."
-  },
-  "favosh-ec13cfc627": {
-   "voor": "Pizzaliefhebbers met een tuin.",
-   "niet": "Je een oven voor binnen zoekt."
-  },
-  "toptui-f00d925d7c": {
-   "voor": "Tuinliefhebbers die iets voor bijen willen doen.",
-   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
-  },
-  "dvzn-45b3ee12d2": {
-   "voor": "Kinderen en tieners die Minecraft spelen.",
-   "niet": "Je een bordspel zoekt."
-  },
-  "bol-9300000167941628": {
-   "voor": "Star Wars-fans.",
-   "niet": "Je een lamp om bij te lezen zoekt."
-  },
-  "pillow-fdad9e1cbe": {
-   "voor": "Iemand met een geliefd huisdier.",
-   "niet": "Je geen foto van het dier hebt."
-  },
-  "pazzox-9d62a9dc7d": {
-   "voor": "Iemand die van een warm kussentje houdt.",
-   "niet": "Je een groot cadeau zoekt."
-  },
-  "dgsw-52128220d6": {
-   "voor": "Puzzelaars met één tafel voor alles.",
-   "niet": "Je een speciale puzzel met een bepaalde afbeelding zoekt."
-  },
-  "beauty-d17ace92e8": {
-   "voor": "Iemand die van frisse, luxe geuren houdt.",
-   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
-  },
-  "myzenf-859dc25957": {
-   "voor": "Iemand die van geurtjes en ontspanning houdt.",
-   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
-  },
-  "tuince-2b616581eb": {
-   "voor": "Stitch-fans die het snel koud hebben.",
-   "niet": "Je een elektrische warmtedeken zoekt."
-  },
-  "favosh-0971ad101c": {
-   "voor": "Kampeerders en wie een fiets mee op vakantie wil nemen.",
-   "niet": "Je een sportieve racefiets zoekt."
-  },
-  "dvzn-b4ffdedc00": {
-   "voor": "Teckelfans en wie veel onderweg is.",
-   "niet": "Je een ergonomisch kussen voor in bed zoekt."
-  },
-  "bol-1004004012234917": {
-   "voor": "Gezinnen en vrienden die graag buiten spelen.",
-   "niet": "Je een spel voor binnen zoekt."
-  },
-  "bol-9300000160597422": {
-   "voor": "Pokémon-fans vanaf 12 jaar die van puzzelen houden.",
-   "niet": "Je een puzzel voor jonge kinderen zoekt."
-  },
-  "bol-9200000098898936": {
-   "voor": "Wie van planten houdt maar geen groene vingers heeft.",
-   "niet": "Je een echte plant met geur zoekt."
-  },
-  "bol-9300000156458690": {
-   "voor": "Minecraft-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000223888368": {
-   "voor": "Ouders van baby's en peuters.",
-   "niet": "Je een lamp voor oudere kinderen zoekt."
-  },
-  "grotek-eeae989ee1": {
-   "voor": "Wie van wierook en sfeer houdt.",
-   "niet": "Je een geurkaars zoekt."
-  },
-  "hema-5c2afc5eaa": {
-   "voor": "Wie van bloemengeuren houdt, of als bedankje.",
-   "niet": "Je iets zoekt voor iemand die niet tegen geurkaarsen kan."
-  },
-  "vevor-07705d7d18": {
-   "voor": "Iemand die wil beginnen met vliegvissen.",
-   "niet": "Je iets zoekt voor een ervaren vliegvisser."
-  },
-  "bol-9300000180307552": {
-   "voor": "Wie van dobbelspellen en Clever houdt.",
-   "niet": "Je een spel met veel praten en lachen zoekt."
-  },
-  "bol-9300000193581197": {
-   "voor": "Jonge kinderen die beginnen met sparen.",
-   "niet": "Je een grote spaarpot zoekt."
-  },
-  "bol-9300000087707671": {
-   "voor": "Volwassenen die willen houtsnijden.",
-   "niet": "Je een zakmes voor het dagelijks gebruik zoekt."
-  },
-  "grotek-bceda75a27": {
-   "voor": "Kinderen die graag buiten spelen.",
-   "niet": "Je een sportfrisbee voor ver werpen zoekt."
-  },
-  "bol-9300000176412365": {
-   "voor": "Gevorderde padelspelers.",
-   "niet": "Je een racket voor beginners zoekt."
-  },
-  "bol-9300000271699954": {
-   "voor": "Wie van slimme verlichting en een klassieke look houdt.",
-   "niet": "Je geen lamp met E27-fitting hebt."
-  },
-  "bol-9300000173003176": {
-   "voor": "Kinderen en tieners die graag buiten spelen.",
-   "niet": "Je echte padel- of tennisrackets zoekt."
-  },
-  "bol-9300000222766419": {
-   "voor": "Spelers en verzamelaars van Pokémon-kaarten.",
-   "niet": "Je kaarten zoekt, dit zijn de hoesjes."
-  },
-  "mmf-33a5d90360": {
-   "voor": "Iemand die van natuurlijke materialen houdt.",
-   "niet": "Je de foto nog niet hebt."
-  },
-  "toprc-1d2c70be89": {
-   "voor": "Iemand die een krachtige elektrische step wil.",
-   "niet": "Je iets zoekt om zonder kenteken op de openbare weg te rijden."
-  },
-  "mega-560768a215": {
-   "voor": "Baby's en jonge kinderen die moeilijk in slaap vallen.",
-   "niet": "Je iets zoekt voor een tiener."
-  },
-  "favosh-18a8f76708": {
-   "voor": "Kinderen en tieners die graag voetballen.",
-   "niet": "Je een officiële wedstrijdbal zoekt."
-  },
-  "coppens-be57193877": {
-   "voor": "Iemand die van zijn tuin houdt.",
-   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
-  },
-  "hema-17d6753fbc": {
-   "voor": "Kinderen en tieners die graag knutselen.",
-   "niet": "Je een kant-en-klaar pennenbakje zoekt."
-  },
-  "bol-9300000070451355": {
-   "voor": "Beginnende darters.",
-   "niet": "Je een professioneel wedstrijdbord zoekt."
-  },
-  "ijz-58accb4f7b": {
-   "voor": "Kitters en vakmensen in de afbouw.",
-   "niet": "Je iets zoekt voor iemand met een ander vak."
-  },
-  "bol-9200000133057695": {
-   "voor": "Kinderen die van dino's houden.",
-   "niet": "Je een grote spaarpot zoekt."
-  },
-  "themin-b3cc99fb4a": {
-   "voor": "Iemand die van wierook en kerstsfeer houdt.",
-   "niet": "Je iets zoekt voor iemand die niet van rook in huis houdt."
-  },
-  "wizard-ff26851f67": {
-   "voor": "Fans van Harry Potter.",
-   "niet": "Je speelgoed zoekt."
-  },
-  "bol-9300000256526134": {
-   "voor": "Jonge kinderen die Bluey kijken.",
-   "niet": "Je het gewone UNO zoekt."
-  },
-  "superz-e7e3ced2d9": {
-   "voor": "Harry Potter-fans.",
+  "bol-9300000015056854": {
+   "voor": "Xbox-gamers.",
    "niet": "Je een felle leeslamp zoekt."
   },
   "legoshop-b607d41cc4": {
    "voor": "Wie van bloemen en LEGO houdt.",
    "niet": "Je een grote vloervaas zoekt."
   },
-  "cg-b3c3f84cc5": {
-   "voor": "Kaartspelers en pokeravonden.",
-   "niet": "Je een kaartspel met eigen spelregels zoekt."
-  },
-  "mega-b51f052462": {
-   "voor": "Iemand die van sport en een grap houdt.",
-   "niet": "Je iets zoekt voor iemand die geen bier drinkt."
-  },
-  "bol-9300000173437826": {
-   "voor": "Wasgij-liefhebbers en sportfans die puzzelen.",
-   "niet": "Je een gewone puzzel zonder raadsel zoekt."
-  },
-  "bol-9300000173966623": {
-   "voor": "Wie van zomerhits en spelavonden houdt.",
-   "niet": "Je een spel zonder telefoon zoekt, je hebt er een nodig."
-  },
-  "bol-9300000162999387": {
-   "voor": "Wie van frisse, fruitige geuren en mooie verpakkingen houdt.",
-   "niet": "Je een zoete geur zoekt."
-  },
-  "dkam-bd56210e22": {
-   "voor": "Wie van kaarsen en mooi servies houdt.",
-   "niet": "Je een grote kandelaar voor meerdere kaarsen zoekt."
-  },
-  "dealdo-075c616221": {
-   "voor": "Iemand die van kerstdecoratie houdt.",
-   "niet": "Je iets zoekt voor na de feestdagen."
-  },
-  "bol-9300000252564761": {
-   "voor": "Kinderen die fan zijn van KPop Demon Hunters.",
-   "niet": "Je een puzzel voor volwassenen zoekt."
-  },
-  "myzenf-1058a6d070": {
-   "voor": "Iemand die van natuurlijke woonspullen houdt.",
-   "niet": "Je een felle bureaulamp zoekt."
-  },
-  "cadeau-87bef4b32e": {
-   "voor": "Wie van bloemen en vrolijke woonaccessoires houdt.",
-   "niet": "Je een strakke, klassieke vaas zoekt."
-  },
-  "bol-9300000158463614": {
-   "voor": "Gezinnen en Disney-fans die met kerst graag puzzelen.",
-   "niet": "Je een grote puzzel van 1000 stukjes zoekt."
-  },
-  "bol-9300000268067796": {
-   "voor": "Wie van warme, kruidige geuren houdt.",
-   "niet": "Je een frisse, lichte geur zoekt."
-  },
-  "tuince-2855e5dccc": {
-   "voor": "Fans van Disney en Donald Duck.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "tuince-9ba4431169": {
-   "voor": "Wie van frisse, zonnige huisgeuren houdt.",
-   "niet": "Je een zware, houtachtige geur zoekt."
-  },
-  "bol-9200000010746678": {
-   "voor": "Tuinliefhebbers die van vogels kijken houden.",
-   "niet": "Je geen tuin hebt."
-  },
-  "bol-9300000127739846": {
-   "voor": "Marvel-fans van jong tot oud.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "toptui-d84d09e987": {
-   "voor": "Vogelliefhebbers met een tuin.",
-   "niet": "Je iets zoekt voor iemand zonder tuin."
-  },
-  "bol-9300000169844426": {
-   "voor": "Minecraft-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000234831468": {
-   "voor": "Kinderen die van How to Train Your Dragon houden.",
-   "niet": "Je een puzzel voor volwassenen zoekt."
-  },
-  "yoursu-2c26e5e3ab": {
-   "voor": "Opa, oma en familie die graag foto's zien.",
-   "niet": "Je het na januari geeft."
-  },
-  "soella-eae04fd53d": {
-   "voor": "Mannen die alles zelf willen kunnen.",
-   "niet": "Je iets zoekt voor iemand onder de 18."
-  },
-  "bol-9300000187809484": {
-   "voor": "Wie van romantische woondecoratie houdt.",
-   "niet": "Je echte bloemen zoekt."
-  },
-  "vevor-4a57021665": {
-   "voor": "Iemand die van rustgevend sfeerlicht houdt.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000013065018": {
-   "voor": "Puzzelaars die hun puzzel tussendoor willen opbergen.",
-   "niet": "Je een puzzel zoekt, dit is de mat."
-  },
-  "coppens-113ea91339": {
-   "voor": "Iemand met altijd koude voeten.",
-   "niet": "Je iets zoekt voor de zomer."
-  },
-  "bol-9300000106761557": {
-   "voor": "Jonge kinderen die beginnen met voetballen.",
-   "niet": "Je een bal voor oudere kinderen zoekt."
-  },
-  "bol-9200000050811138": {
-   "voor": "Pokémon-fans van jong tot oud.",
-   "niet": "Je een beker voor heel jonge kinderen zoekt, deze is van keramiek."
-  },
-  "bol-9300000185444911": {
-   "voor": "Jonge kinderen die van dino's houden.",
-   "niet": "Je speelgoed met batterijen zoekt."
-  },
-  "bol-9200000121764483": {
-   "voor": "Thuisdarters die alles in één keer willen.",
-   "niet": "Je losse pijlen van een topmerk zoekt."
-  },
-  "bol-9300000110901640": {
-   "voor": "Gezinnen en vrienden die graag buiten spelen.",
-   "niet": "Je een spel voor binnen zoekt."
-  },
-  "bol-9300000405322477": {
-   "voor": "Wintersporters die een nieuwe skibril willen.",
-   "niet": "Je een skibril voor kinderen zoekt."
-  },
-  "dvzn-3ab6da9dc8": {
-   "voor": "Hondenbaasjes met gevoel voor humor.",
-   "niet": "Je een cadeau voor de hond zelf zoekt."
-  },
-  "bol-9300000169857495": {
-   "voor": "Mario-fans met een gamehoek.",
-   "niet": "Je een klein nachtlampje zoekt."
-  },
-  "cadeau-0fa14b2f24": {
-   "voor": "Vogelliefhebbers en kaartspelers.",
-   "niet": "Je een spel met eigen regels zoekt."
-  },
-  "bol-9300000240279358": {
-   "voor": "Kinderen vanaf 6 jaar die PAW Patrol kijken.",
-   "niet": "Je een kant-en-klaar lampje zoekt."
-  },
-  "bol-9300000032199288": {
-   "voor": "Liefhebbers van Parijs en 3D-puzzels.",
-   "niet": "Je een puzzel zoekt die je in een kwartier af hebt."
-  },
-  "bol-9300000020405123": {
-   "voor": "Jonge kinderen die beginnen met spelletjes.",
-   "niet": "Je een spel voor oudere kinderen zoekt."
-  },
-  "toptui-0ce8fcf3cb": {
-   "voor": "Disney-fans met een tuin of balkon.",
-   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
-  },
-  "bol-9300000135522037": {
-   "voor": "Jonge kinderen die naar het strand of zwembad gaan.",
-   "niet": "Je een groot badlaken voor volwassenen zoekt."
-  },
-  "bol-9300000182754134": {
-   "voor": "Kinderen en tieners die van Stitch en buiten spelen houden.",
-   "niet": "Je een officiële wedstrijdbal zoekt."
-  },
-  "bol-9300000278354912": {
-   "voor": "Minecraft-fans.",
-   "niet": "Je een gewone lamp zoekt."
-  },
-  "bol-9300000198596635": {
-   "voor": "Kinderen en tieners met een plek om op eigen terrein te rijden.",
-   "niet": "Je een step zoekt voor op straat."
-  },
-  "toptui-28e62af82a": {
-   "voor": "Tuinliefhebbers die iets voor de natuur willen doen.",
-   "niet": "Je iets zoekt voor iemand zonder tuin."
-  },
-  "games-a85f97479d": {
-   "voor": "Disney-fans en puzzelaars.",
-   "niet": "Je een puzzel voor jonge kinderen zoekt."
-  },
-  "bol-9300000198110475": {
-   "voor": "Fans van de Care Bears, jong en oud.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000264837099": {
-   "voor": "Ouders van baby's en peuters.",
-   "niet": "Je speelgoed voor oudere kinderen zoekt."
-  },
-  "fiftie-5b58dfbb1b": {
-   "voor": "Barbie-verzamelaars.",
-   "niet": "Je een pop om mee te spelen zoekt."
-  },
-  "favosh-d198d21d42": {
-   "voor": "Wie graag buiten kookt.",
-   "niet": "Je een elektrische oven voor binnen zoekt."
-  },
-  "bol-9300000361345073": {
-   "voor": "Wie van frisse, houtige geuren en mooie kaarsen houdt.",
-   "niet": "Je een zoete geur zoekt."
-  },
-  "bol-9300000246179221": {
-   "voor": "Kinderen die graag buiten spelen.",
-   "niet": "Je een frisbee voor wedstrijden zoekt."
-  },
-  "bol-9300000169857494": {
-   "voor": "Marvel- en X-Men-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bloom-55e11e243c": {
-   "voor": "Wie iemand een hart onder de riem wil steken.",
-   "niet": "Je een plant voor de tuin zoekt."
-  },
-  "homeli-1531235ce1": {
-   "voor": "Iemand die van teksten en interieur houdt.",
-   "niet": "Je iets kleins zoekt."
-  },
-  "bol-9300000152752686": {
-   "voor": "Wie graag buiten in het park of aan het strand is.",
-   "niet": "Je een zachte frisbee voor kleine kinderen zoekt."
-  },
-  "vevor-b461026e5a": {
-   "voor": "Gezinnen en beginners die willen darten.",
-   "niet": "Je een sisal wedstrijdbord zoekt."
-  },
-  "bol-9300000226641572": {
-   "voor": "Kinderen vanaf 3 jaar die Woezel & Pip kennen.",
-   "niet": "Je een spel voor oudere kinderen zoekt."
-  },
-  "bol-9200000130958197": {
-   "voor": "Mario-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "grotek-2c9af47d01": {
-   "voor": "Volwassen puzzelaars en wie van bijen en tuinen houdt.",
-   "niet": "Je een puzzel met grote stukken voor kinderen zoekt."
-  },
-  "vevor-b56df6b5c1": {
-   "voor": "Gezinnen en beginners die willen darten.",
-   "niet": "Je een sisal wedstrijdbord zoekt."
-  },
-  "nedg-9a4aafc57a": {
-   "voor": "Pokémon-kaartverzamelaars.",
-   "niet": "Je één los boosterpakje zoekt."
-  },
-  "bol-9300000244775235": {
-   "voor": "Spelers van de Pokémon Trading Card Game.",
-   "niet": "Je kaarten zoekt, dit is het doosje."
-  },
-  "mega-80eb749138": {
-   "voor": "Iemand die vaak padel speelt.",
-   "niet": "Je iets zoekt voor iemand die nooit padelt."
-  },
-  "bol-9300000374947474": {
-   "voor": "Pokémon-fans met maat M.",
-   "niet": "Je een andere maat nodig hebt."
-  },
-  "cadeau-ade697f00f": {
-   "voor": "Ouders, grootouders en eigenwijze collega's met gevoel voor humor.",
-   "niet": "Je een tegeltje met een eigen tekst zoekt."
-  },
-  "bol-9300000228790466": {
-   "voor": "Kinderen die beter willen leren voetballen.",
-   "niet": "Je een gewone voetbal zoekt."
-  },
-  "bol-9300000123701674": {
-   "voor": "Jonge kinderen en hun ouders.",
-   "niet": "Je speelgoed met batterijen zoekt."
-  },
-  "bol-9200000107099127": {
-   "voor": "Peuters die graag in bad spelen.",
-   "niet": "Je speelgoed voor oudere kinderen zoekt."
-  },
-  "bol-9300000408895121": {
-   "voor": "Kinderen die op wintersport gaan.",
-   "niet": "Je een skibril voor volwassenen zoekt."
-  },
-  "tuince-ac257f7912": {
-   "voor": "Disney-fans die het snel koud hebben.",
-   "niet": "Je een elektrische warmtedeken zoekt."
-  },
-  "bol-9300000250609310": {
-   "voor": "Fietsers en wandelaars die een lichte rugzak willen.",
-   "niet": "Je een grote rugzak voor meerdaagse tochten zoekt."
-  },
-  "toptui-1b0233d3c3": {
-   "voor": "Puzzelaars die van humor houden.",
-   "niet": "Je een kinderpuzzel zoekt."
-  },
-  "dvzn-b7fa1d75f7": {
-   "voor": "Kinderen en tieners die van Tinker Bell houden.",
-   "niet": "Je een lamp met snoer en stekker erbij zoekt."
-  },
-  "bol-9200000090940234": {
-   "voor": "PlayStation-gamers.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "cadeau-c25a5d1e38": {
-   "voor": "Gezinnen en kattenliefhebbers.",
-   "niet": "Je een strategisch bordspel zoekt."
-  },
-  "bol-9300000045216835": {
-   "voor": "Wie graag zelf iets wil kweken.",
-   "niet": "Je zaden verwacht, die zitten er niet bij."
-  },
-  "bol-9300000006117608": {
-   "voor": "Mario-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000238899407": {
-   "voor": "Baby's en peuters, en hun ouders.",
-   "niet": "Je een fotoalbum voor volwassenen zoekt."
-  },
-  "bol-9300000268541713": {
-   "voor": "Kinderen die van capibara's en puzzelen houden.",
-   "niet": "Je een puzzel voor volwassenen zoekt."
-  },
-  "dvzn-d78ea43752": {
-   "voor": "Wie van kaarsen en verrassingen houdt.",
-   "niet": "Je een kaars zonder druppels zoekt."
-  },
-  "bol-9300000001940177": {
-   "voor": "Kinderen die beginnen met sparen.",
-   "niet": "Je een spaarpot voor volwassenen zoekt."
-  },
-  "yoursu-5755a16d13": {
-   "voor": "Families die alle verjaardagen bij willen houden.",
-   "niet": "Je iets kleins zoekt."
-  },
-  "bol-9300000375927987": {
-   "voor": "Wasgij-liefhebbers die van een raadsel houden.",
-   "niet": "Je een gewone puzzel zonder raadsel zoekt."
-  },
-  "bedder-ef8ca059bc": {
-   "voor": "Iemand die van mooie woonspullen houdt.",
-   "niet": "Je iets zoekt voor iemand met een strak, kaal interieur."
-  },
-  "bol-9300000174638906": {
-   "voor": "Puzzelaars die van houten puzzels en dieren houden.",
-   "niet": "Je een gewone kartonnen puzzel zoekt."
-  },
-  "bol-9300000163036220": {
-   "voor": "Wie graag op het strand of bij het water speelt.",
-   "niet": "Je een gewone frisbee voor het park zoekt."
-  },
-  "dkam-5ba1550b43": {
-   "voor": "Theeliefhebbers en wie graag iets laat groeien.",
-   "niet": "Je kant-en-klare thee zoekt."
-  },
-  "bol-9300000323285172": {
-   "voor": "Puzzelaars die van kerst en winterse plaatjes houden.",
-   "niet": "Je een makkelijke puzzel zoekt."
-  },
-  "nedg-0712f67f28": {
-   "voor": "Pokémon-fans.",
-   "niet": "Je een knuffel zoekt."
-  },
-  "fotof-5fe6698446": {
-   "voor": "Opa's en oma's, en wie foto's van de familie aan de muur wil.",
-   "niet": "Je snel een cadeau nodig hebt; de kalender wordt voor je gemaakt."
-  },
-  "bol-9300000129453079": {
-   "voor": "Kinderen die Pokémon leuk vinden.",
-   "niet": "Je een fles van metaal zoekt."
-  },
-  "mega-d444434334": {
-   "voor": "Iemand met altijd koude voeten.",
-   "niet": "Je pantoffels in een vaste maat zoekt."
-  },
-  "ww-67143dd62f": {
-   "voor": "Een gezellige kinderkamer.",
-   "niet": "Je een kussen voor de bank in de woonkamer zoekt."
-  },
-  "bol-9300000181318674": {
-   "voor": "Wie van slimme, gekleurde verlichting houdt.",
-   "niet": "Je eenvoudige warmwitte lampjes zoekt."
-  },
-  "games-8a72ed1a0f": {
-   "voor": "Marvel-fans en puzzelaars.",
-   "niet": "Je een puzzel voor jonge kinderen zoekt."
-  },
-  "bol-9300000281128667": {
-   "voor": "Stitch-fans met een tuin of balkon.",
-   "niet": "Je een lamp voor binnen zoekt."
-  },
-  "barbec-9406516c63": {
-   "voor": "Iemand die graag barbecuet.",
-   "niet": "Je iets zoekt voor iemand zonder barbecue."
-  },
-  "bol-9200000082867696": {
-   "voor": "Puzzelaars die van rustige landschappen houden.",
-   "niet": "Je een puzzel van 1000 stukjes zoekt."
-  },
-  "parfum-2decd4f14f": {
-   "voor": "Kinderen en volwassenen die van eenhoorns houden.",
-   "niet": "Je een gewone pantoffel zoekt."
-  },
-  "dvzn-59574c5d4b": {
-   "voor": "Hondenbaasjes.",
-   "niet": "Je een penning met gravure zoekt."
-  },
-  "toptui-8fdf12ae05": {
-   "voor": "Iemand met een houtkachel of vuurkorf.",
-   "niet": "Je iets zoekt voor een kind."
-  },
-  "bol-9200000103366549": {
-   "voor": "Kinderen en tieners die willen leren skaten.",
-   "niet": "Je een longboard voor lange ritten zoekt."
-  },
-  "bol-1004004012188045": {
-   "voor": "Kinderen die beginnen met sparen.",
-   "niet": "Je een spaarpot voor volwassenen zoekt."
-  },
-  "bol-9300000163387164": {
-   "voor": "Kersverse ouders en grootouders.",
-   "niet": "Je een gewone fotolijst zonder licht zoekt."
-  },
-  "bol-9300000225246206": {
-   "voor": "Tennissers die een licht racket willen.",
-   "niet": "Je een racket voor kinderen zoekt."
-  },
-  "bol-9300000110078834": {
-   "voor": "Garfield-fans die verjaardagen willen onthouden.",
-   "niet": "Je een kalender met data en jaartal zoekt."
-  },
-  "grotek-cd3e9db89a": {
-   "voor": "Wie wil leren haken of al graag haakt.",
-   "niet": "Je een echte plant zoekt."
-  },
-  "superz-d070bd182c": {
-   "voor": "Fans van Winnie de Poeh.",
-   "niet": "Je een lamp met stekker zoekt."
-  },
-  "bol-9300000063234951": {
-   "voor": "Kinderen en tieners die van sfeerlicht houden.",
-   "niet": "Je een lamp om bij te lezen zoekt."
-  },
-  "bol-9200000031397903": {
-   "voor": "Volwassenen en studenten met gevoel voor humor.",
-   "niet": "Je een kinderspaarpot zoekt."
-  },
-  "bol-9300000034330251": {
-   "voor": "Gezinnen en vrienden die Skyjo al kennen of graag kaarten.",
-   "niet": "Je het gewone Skyjo zoekt."
-  },
-  "bol-9300000384469928": {
-   "voor": "Kinderen die van Playmobil en kerst houden.",
-   "niet": "Je een glazen kerstbal zoekt."
-  },
-  "bol-9200000074609341": {
-   "voor": "Iedereen die af en toe graag pingpongt.",
-   "niet": "Je een net verwacht, dat zit er niet bij."
-  },
-  "games-7066ec6eee": {
-   "voor": "Puzzelaars die van romantische landschappen houden.",
-   "niet": "Je een puzzel met grote stukken zoekt."
-  },
-  "dvzn-b100994180": {
-   "voor": "Tieners en volwassenen die van rustig sfeerlicht houden.",
-   "niet": "Je een lampje voor jonge kinderen zoekt."
-  },
-  "dvzn-690b832388": {
-   "voor": "Basketballers en sportieve collega's.",
-   "niet": "Je een mok voor de vaatwasser zoekt."
-  },
-  "toptui-0663ae94bd": {
-   "voor": "Disney-fans met een tuin of balkon.",
-   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
-  },
-  "bol-9300000163164539": {
-   "voor": "Asterix-fans van jong tot oud.",
-   "niet": "Je een gewone spaarpot zoekt."
-  },
-  "mega-e754c23fc0": {
-   "voor": "Iemand die graag barbecuet.",
-   "niet": "Je een groot cadeau zoekt."
-  },
-  "hema-36c4a2d94f": {
-   "voor": "Wie het snel koud heeft en van knusse dingen houdt.",
-   "niet": "Je een elektrische warmtedeken zoekt."
-  },
-  "coppens-065f209791": {
-   "voor": "Fans van Stitch.",
-   "niet": "Je een moeilijke puzzel zoekt."
-  },
-  "bol-9300000292742575": {
-   "voor": "Toy Story-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "parfum-7d3d7ca5ac": {
-   "voor": "Iemand die het snel koud heeft.",
-   "niet": "Je een groot cadeau zoekt."
-  },
-  "bol-9300000019067170": {
-   "voor": "Wie traint in boksen of kickboksen.",
-   "niet": "Je handschoenen voor jonge kinderen zoekt."
-  },
-  "hema-6f6bb237ed": {
-   "voor": "Wie een kerstdorp verzamelt of van Takkie houdt.",
-   "niet": "Je een grote kerstdecoratie zoekt."
-  },
-  "bol-9300000144626922": {
-   "voor": "Ouders van baby's en peuters.",
-   "niet": "Je een gewone knuffel zonder licht zoekt."
-  },
-  "mega-d70d84380d": {
-   "voor": "Iemand met altijd koude handen.",
-   "niet": "Je een groot cadeau zoekt."
-  },
-  "bol-9200000029544497": {
-   "voor": "Kinderen vanaf 3 jaar die van eenhoorns houden.",
-   "niet": "Je een spel voor oudere kinderen zoekt."
-  },
-  "dkam-eb1aa478b9": {
-   "voor": "Wie van natuurlijke geuren in huis houdt.",
-   "niet": "Je een geurkaars zoekt."
-  },
-  "interi-d86b366d32": {
-   "voor": "Iemand die van bloemen houdt maar geen groene vingers heeft.",
-   "niet": "Je verse bloemen zoekt."
-  },
-  "bol-9300000158681398": {
-   "voor": "Star Wars-fans die graag puzzelen.",
-   "niet": "Je een grote puzzel van 1000 stukjes zoekt."
-  },
-  "wizard-daae51bc76": {
-   "voor": "Gezinnen met fans van Harry Potter.",
-   "niet": "Je een spel voor twee zoekt."
-  },
-  "bol-9300000015393494": {
-   "voor": "Handballers die maat 3 spelen.",
-   "niet": "Je een bal voor kleine kinderen zoekt."
-  },
-  "bol-9300000239004760": {
-   "voor": "Wie thuis wil trainen.",
-   "niet": "Je zware gewichten zoekt."
-  },
-  "bol-9300000256044318": {
-   "voor": "Opa's, oma's en andere Jan van Haasteren-fans.",
-   "niet": "Je een puzzel met kleine stukjes zoekt."
-  },
-  "superz-d837111ce4": {
-   "voor": "Fans van The Hobbit en The Lord of the Rings.",
-   "niet": "Je iets zoekt voor iemand die niet van wierook houdt."
-  },
-  "fiftie-11cd0c66ba": {
-   "voor": "Volkswagenfans die graag barbecuen.",
-   "niet": "Je een complete barbecue zoekt."
-  },
-  "housev-7a3cc28edb": {
-   "voor": "Iemand die van vrolijke, roze kerst houdt.",
-   "niet": "Je een klassieke groene kerstboom zoekt."
-  },
-  "favosh-9f9e54c4f0": {
-   "voor": "Wie dagelijks fietst en een middenmotor wil.",
-   "niet": "Je een vouwfiets zoekt."
-  },
-  "bol-9200000092856496": {
-   "voor": "Kinderen die de tafels oefenen.",
-   "niet": "Je een spel voor de hele familie zoekt."
-  },
-  "favosh-0bcf5631b8": {
-   "voor": "Wie graag barbecuet of grote stukken vlees bereidt.",
-   "niet": "Je een vegetarisch cadeau zoekt."
-  },
-  "bol-9300000112651423": {
-   "voor": "Wie spaart voor iets kleins of groots.",
-   "niet": "Je een spaarpot met slot zoekt."
-  },
-  "superz-ab2e6e3328": {
-   "voor": "Harry Potter-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-1004004013638652": {
-   "voor": "Gezinnen en vrienden die graag buiten spelen.",
-   "niet": "Je een spel voor binnen zoekt."
-  },
-  "warent-e1fcf30948": {
-   "voor": "Iemand die van warme geuren houdt.",
-   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
-  },
-  "yoursu-8b7bab6a6b": {
-   "voor": "Iemand die vaak naar het strand of zwembad gaat.",
-   "niet": "Je iets zoekt voor de winter."
-  },
-  "homeli-24e318c258": {
-   "voor": "Iemand die van rustig, modern interieur houdt.",
-   "niet": "Je een klok met wekker zoekt."
-  },
-  "bol-9300000229347348": {
-   "voor": "Kinderen die van raadsels, codes en rekenen houden.",
-   "niet": "Je een spel voor peuters zoekt."
-  },
-  "bol-9300000257531700": {
-   "voor": "Kinderen en tieners die van bouwen en puzzelen houden.",
-   "niet": "Je een spel voor een groep zoekt."
-  },
-  "cadeau-a7f73ecabc": {
-   "voor": "Wie van wierook en vrolijke woonaccessoires houdt.",
-   "niet": "Je een geurkaars zoekt."
-  },
-  "bol-9200000098790210": {
-   "voor": "Gitaristen die zelf hun gitaar afstellen.",
-   "niet": "Je een zakmes voor buiten zoekt."
-  },
-  "bol-9200000111975974": {
-   "voor": "Harry Potter-fans die graag puzzelen.",
-   "niet": "Je een gewone legpuzzel zoekt."
-  },
-  "bol-9300000036620028": {
-   "voor": "Gezinnen en opa's en oma's die met de kleinkinderen spelen.",
-   "niet": "Je een kaartspel zoekt."
-  },
-  "applam-48f7702078": {
-   "voor": "Wie zijn kamer een eigen sfeer wil geven.",
-   "niet": "Je een kant-en-klare lamp zoekt."
-  },
-  "superz-1e8eb6e324": {
-   "voor": "Stranger Things-fans en Funko-verzamelaars.",
-   "niet": "Je speelgoed voor jonge kinderen zoekt."
-  },
-  "bol-9300000175286489": {
-   "voor": "Fans van The Nightmare Before Christmas.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "cadeau-4825dbaf52": {
-   "voor": "Dierenliefhebbers en dierenartsen.",
-   "niet": "Je een cadeau voor het huisdier zelf zoekt."
-  },
-  "bol-9300000002683131": {
-   "voor": "PlayStation-gamers.",
-   "niet": "Je een echte controller zoekt."
-  },
-  "cadeau-c80f8d28bf": {
-   "voor": "Wie van zoetigheid en grappige woonaccessoires houdt.",
-   "niet": "Je een grote vaas voor een boeket zoekt."
-  },
-  "games-e1abc036b9": {
-   "voor": "Frozen-fans die graag puzzelen.",
-   "niet": "Je een puzzel voor jonge kinderen zoekt."
-  },
-  "cadeau-410203062c": {
-   "voor": "Wie van sfeer in de tuin of op het balkon houdt.",
-   "niet": "Je een echte kaars of fakkel zoekt."
-  },
-  "bol-9300000167329923": {
-   "voor": "Minecraft-fans.",
-   "niet": "Je een plaid zoekt."
-  },
-  "nedg-9bf405cfa3": {
-   "voor": "Xbox-gamers.",
-   "niet": "Je een gewone bureaulamp zoekt."
-  },
-  "favosh-0680db3e0e": {
-   "voor": "Wie een stijlvolle e-bike voor in de stad zoekt.",
-   "niet": "Je een fiets voor lange tochten in de heuvels zoekt."
-  },
-  "bol-9300000280221855": {
-   "voor": "Kinderen die van Disney-prinsessen houden.",
-   "niet": "Je een gewone lamp zoekt."
-  },
-  "superz-9f67e472a7": {
-   "voor": "Spider-Man-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000159925272": {
-   "voor": "Tieners en volwassenen die hun kamer of bureau willen verlichten.",
-   "niet": "Je een lamp zonder app zoekt."
-  },
-  "wizard-2e3b908839": {
-   "voor": "Fans van Harry Potter en Ravenclaw.",
-   "niet": "Je een makkelijke kinderpuzzel zoekt."
-  },
-  "profot-ab6e8323a0": {
-   "voor": "Iemand die je met een foto wilt verrassen.",
-   "niet": "Je de foto nog niet hebt."
-  },
-  "dvzn-0ac244583f": {
-   "voor": "Kinderen en volwassenen die ergens voor sparen.",
-   "niet": "Je een doorzichtige spaarpot zoekt."
-  },
-  "dvzn-c286ef0b15": {
-   "voor": "Hondenliefhebbers en kinderen die graag op pad gaan.",
-   "niet": "Je een professionele zaklamp zoekt."
-  },
-  "nedg-a490020339": {
-   "voor": "Pokémon-verzamelaars die ook Japanse kaarten sparen.",
-   "niet": "Je kaarten wilt om in het Nederlands mee te spelen."
-  },
-  "bol-9300000080536566": {
-   "voor": "Liefhebbers van Scandinavisch design en sprookjes.",
-   "niet": "Je goedkoop speelgoed zoekt."
-  },
-  "dealdo-36fc43a6e6": {
-   "voor": "Iemand die graag voorbereid is.",
-   "niet": "Je een radio voor dagelijks gebruik zoekt."
-  },
-  "pillow-1e8a6879ab": {
-   "voor": "Iemand met een geliefd huisdier.",
-   "niet": "Je geen foto van het dier hebt."
-  },
-  "bol-9300000230932958": {
-   "voor": "Wie graag buiten is en weinig wil meeslepen.",
-   "niet": "Je een frisbee voor wedstrijden zoekt."
-  },
-  "favosh-914d78e4b5": {
-   "voor": "Wie graag zelf pizza bakt.",
-   "niet": "Je een houtgestookte oven voor de tuin zoekt."
-  },
-  "grotek-dcef82772d": {
-   "voor": "Grootouders en kleinkinderen die samen spelen.",
-   "niet": "Je een snel spel zonder praten zoekt."
-  },
-  "bol-9300000342058742": {
-   "voor": "Wie van knusse avonden op de bank houdt.",
-   "niet": "Je een vrolijke, gekleurde plaid zoekt."
-  },
-  "fiftie-a885005169": {
-   "voor": "Betty Boop-fans en verzamelaars.",
-   "niet": "Je speelgoed voor kinderen zoekt."
-  },
-  "yourde-e383273e60": {
-   "voor": "Pokémon-fans.",
-   "niet": "Je een poster met lijst zoekt; de lijst zit er niet bij."
-  },
-  "bol-9300000148467652": {
-   "voor": "Wasgij-liefhebbers en wie een puzzel met een twist wil.",
-   "niet": "Je een gewone puzzel zonder raadsel zoekt."
-  },
-  "bol-9200000103025050": {
-   "voor": "Kinderen die van Minecraft en verkleden houden.",
-   "niet": "Je een lamp zoekt."
-  },
-  "bol-9300000231682648": {
-   "voor": "Gezinnen die graag naar het strand gaan.",
-   "niet": "Je een tent om in te slapen zoekt."
-  },
-  "bol-9300000259069570": {
-   "voor": "Kinderen en tieners die van Pokémon en puzzelen houden.",
-   "niet": "Je een gewone legpuzzel zoekt."
-  },
-  "tegelt-22127e6c58": {
-   "voor": "Oma's.",
-   "niet": "Je geen foto hebt."
-  },
-  "bol-9300000170296639": {
-   "voor": "Jonge kinderen die graag tekenen.",
-   "niet": "Je een tekenbord voor oudere kinderen zoekt."
-  },
-  "bol-9300000158249675": {
-   "voor": "Kinderen vanaf 7 jaar die wandelen of naar school gaan.",
-   "niet": "Je een rugzak voor volwassenen zoekt."
-  },
-  "bol-9300000144148245": {
-   "voor": "Wie graag met geurolie of wax werkt.",
-   "niet": "Je geurolie of wax erbij verwacht, kijk bij de winkel wat erin zit."
-  },
-  "bol-9300000168529655": {
-   "voor": "Kinderen vanaf 4 jaar en hun ouders.",
-   "niet": "Je het spel voor volwassenen zoekt."
-  },
-  "bol-9300000155191362": {
-   "voor": "Star Wars-fans die graag een modelletje bouwen.",
-   "niet": "Je een LEGO-set zoekt."
-  },
-  "bol-9300000225350521": {
-   "voor": "Liefhebbers van Pip Studio en romantische woonaccessoires.",
-   "niet": "Je een strakke, moderne kandelaar zoekt."
-  },
-  "bol-9300000053141472": {
-   "voor": "Kinderen en tieners die graag buiten spelen.",
-   "niet": "Je echte padel- of tennisrackets zoekt."
-  },
-  "wizard-7ca1beae11": {
-   "voor": "Fans van Harry Potter.",
-   "niet": "Je een eenvoudige lijst zoekt."
-  },
-  "bol-9300000124197991": {
-   "voor": "Kinderen die van natuur en knutselen houden.",
-   "niet": "Je een kant-en-klaar insectenhotel zoekt."
-  },
-  "themin-cc6bf0837e": {
-   "voor": "Iemand die van warm, zacht licht houdt.",
-   "niet": "Je een felle lamp zoekt."
-  },
-  "bol-9300000008038849": {
-   "voor": "Kinderen die van auto's houden.",
-   "niet": "Je een spaarpot voor volwassenen zoekt."
-  },
-  "bol-9300000239908696": {
-   "voor": "Pokémon-fans die met kerst graag opvallen.",
-   "niet": "Je een trui zonder kerstthema zoekt."
-  },
-  "grotek-6ad18db47a": {
-   "voor": "Baby's en dreumesen.",
-   "niet": "Je speelgoed voor een kleuter zoekt."
-  },
-  "bol-9300000126380918": {
-   "voor": "Gezinnen met een tuin waar ruimte is.",
-   "niet": "Je een klein doeltje voor binnen zoekt."
-  },
-  "bol-9300000278698420": {
-   "voor": "Gezinnen die al met The Elf on the Shelf werken.",
-   "niet": "Je het elfje zelf zoekt, dat zit er niet bij."
-  },
-  "bol-9200000026149888": {
-   "voor": "Wie thuis met gewichten wil trainen.",
-   "niet": "Je lichte gewichten zoekt."
-  },
-  "bol-9300000266551964": {
-   "voor": "Wie de voordeur of woonkamer sfeervol wil versieren.",
-   "niet": "Je een echte krans van verse takken zoekt."
-  },
-  "dgsw-fe3422c39e": {
-   "voor": "Gezinnen die graag buiten spelen.",
-   "niet": "Je een set voor serieuze badminton zoekt."
-  },
-  "bol-9300000198110542": {
-   "voor": "Fans van One Piece.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "mmf-154d63de5e": {
-   "voor": "Stellen met een bijzondere datum.",
-   "niet": "Je de datum en plek niet weet."
-  },
-  "bol-9300000019345432": {
-   "voor": "Kinderen vanaf 6 jaar die van Pokémon houden.",
-   "niet": "Je een gewone legpuzzel zoekt."
-  },
-  "bol-9200000080594693": {
-   "voor": "Kinderen en beginners die recreatief tennissen.",
-   "niet": "Je een racket voor wedstrijden zoekt."
-  },
-  "bol-9300000133140726": {
-   "voor": "Volwassenen die een klein, handig zakmesje willen.",
-   "niet": "Je een groot mes voor buiten zoekt."
-  },
-  "bol-9300000170008238": {
-   "voor": "Harry Potter-fans met een bureau.",
-   "niet": "Je een nachtlampje zoekt."
-  },
-  "ww-a85e72adf0": {
-   "voor": "Jonge kinderen die van knuffelen houden.",
-   "niet": "Je een kussen met een wasbare hoes zoekt."
-  },
-  "bol-9300000033612948": {
-   "voor": "Harry Potter-fans die graag puzzelen.",
-   "niet": "Je een gewone legpuzzel zoekt."
-  },
-  "bol-9300000178611653": {
-   "voor": "Fans van Wednesday en de Addams Family.",
-   "niet": "Je een gewone pennenbak zoekt."
-  },
-  "bol-9300000243072281": {
-   "voor": "Wie wil beginnen met karpervissen.",
-   "niet": "Je een hengel voor kinderen zoekt."
-  },
-  "myzenf-d929279e2a": {
-   "voor": "Iemand die het graag warm heeft op de bank.",
-   "niet": "Je een gewone plaid zoekt."
-  },
-  "superz-4dc154b107": {
-   "voor": "Gamers die van PlayStation houden.",
-   "niet": "Je een gewone bureaulamp zoekt."
-  },
-  "wizard-d2b5caa50a": {
-   "voor": "Fans van Harry Potter.",
-   "niet": "Je een groot cadeau zoekt."
-  },
-  "bol-9300000251787212": {
-   "voor": "Beginnende padelspelers.",
-   "niet": "Je een racket voor gevorderden zoekt."
-  },
-  "bol-9300000223792035": {
-   "voor": "Liefhebbers van Nederlandstalige muziek en spelavonden.",
-   "niet": "Je internationale hits zoekt, neem dan een andere Hitster."
-  },
-  "fiftie-969dd83232": {
-   "voor": "Fans van E.T. en filmklassiekers.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "dealdo-2d8b203f0f": {
-   "voor": "Iemand die het snel koud heeft.",
-   "niet": "Je iets zoekt voor de zomer."
-  },
-  "bol-9300000247823159": {
-   "voor": "Gezinnen met Star Wars-fans.",
-   "niet": "Je het gewone Monopoly zoekt."
-  },
-  "bol-9200000015651135": {
-   "voor": "Kinderen die graag zwemmen en snorkelen.",
-   "niet": "Je een set voor volwassenen zoekt."
-  },
-  "bol-9200000050123380": {
-   "voor": "Kampeerders en buitenkoks.",
-   "niet": "Je een pan voor gewoon koken in de keuken zoekt."
-  },
-  "mega-ffd289635b": {
-   "voor": "Iemand die graag buiten op vuur kookt.",
-   "niet": "Je iets zoekt voor iemand zonder tuin of vuurplaats."
-  },
-  "bol-9200000097100240": {
-   "voor": "Kinderen die graag buiten spelen.",
-   "niet": "Je echte padel- of tennisrackets zoekt."
-  },
-  "dagact-ddcbf55edd": {
-   "voor": "Wandelaars.",
-   "niet": "Je de maat niet weet."
-  },
-  "bushpa-62a91bfaa3": {
-   "voor": "Buitenmensen en bushcrafters.",
-   "niet": "Je iets zoekt voor iemand onder de 18."
-  },
-  "cadeau-2dcf07cccc": {
-   "voor": "Wie van knusse woonaccessoires houdt.",
-   "niet": "Je een geurkaars zoekt."
-  },
-  "bol-9200000060447888": {
-   "voor": "Voetballers die alleen willen trainen.",
-   "niet": "Je een bal verwacht, die zit er niet bij."
-  },
-  "bol-9300000233155931": {
-   "voor": "Pokémon-fans, vooral wie van de Eevee-familie houdt.",
-   "niet": "Je een grote knuffel zoekt."
-  },
-  "bol-9300000176354337": {
-   "voor": "Thuisdarters die hun muur heel willen houden.",
-   "niet": "Je een dartbord zoekt, dit is de ring eromheen."
-  },
-  "bol-9200000128455449": {
-   "voor": "Star Wars-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "coppens-19b030f35d": {
-   "voor": "Verzamelaars van Pokémon-kaarten.",
-   "niet": "Je een klein cadeautje zoekt."
-  },
-  "bol-9300000231443052": {
-   "voor": "Wie van natuurlijke, kleurrijke woondecoratie houdt.",
-   "niet": "Je een strak, modern interieur hebt."
-  },
-  "country-7f29cf5073": {
-   "voor": "Wie van knus thuis zitten houdt.",
-   "niet": "Je een plaid met print of tekst zoekt."
-  },
-  "bol-9300000232180894": {
-   "voor": "Ervaren puzzelaars met veel tafelruimte, en golfers.",
-   "niet": "Je een puzzel zoekt die je in een avond af hebt."
-  },
-  "dkam-39e8d3f61d": {
-   "voor": "Tuin- en vogelliefhebbers, ook opa en oma.",
-   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
-  },
-  "bol-9200000050012317": {
-   "voor": "Kinderen die op voetbal zitten of veel trappen.",
-   "niet": "Je een wedstrijdbal maat 5 zoekt."
-  },
-  "bol-9300000226733413": {
-   "voor": "Fans van Stranger Things die graag puzzelen.",
-   "niet": "Je een gewone puzzel zonder licht zoekt."
-  },
-  "bol-9300000281077113": {
-   "voor": "Kinderen die van Stitch en het strand houden.",
-   "niet": "Je echte rackets zoekt."
-  },
-  "bol-9300000235891361": {
-   "voor": "Harry Potter-fans die graag foto's bewaren.",
-   "niet": "Je een album voor grote foto's zoekt."
-  },
-  "bol-9300000160778102": {
-   "voor": "Kinderen die van eenhoorns houden.",
-   "niet": "Je een spaarpot van porselein zoekt."
-  },
-  "vevor-1439217c6a": {
-   "voor": "Iemand die graag zelf pizza bakt.",
-   "niet": "Je iets zoekt voor iemand zonder buitenruimte."
-  },
-  "cadeau-a7279e7958": {
-   "voor": "Kinderen die leren sparen, en spaarders van alle leeftijden.",
-   "niet": "Je een spaarpot met slot zoekt."
-  },
-  "cadeau-a590edfdb6": {
-   "voor": "Natuurliefhebbers en wie van sfeerlicht houdt.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9200000002753791": {
-   "voor": "Volwassenen die van eenvoudige, mooie zakmessen houden.",
-   "niet": "Je een multitool met veel functies zoekt."
-  },
-  "bol-9300000262922792": {
-   "voor": "Mario-fans met een gamehoek.",
-   "niet": "Je een lamp voor op tafel zoekt."
-  },
-  "bol-9300000197792785": {
-   "voor": "Fans van Lilo & Stitch.",
-   "niet": "Je een gewone Stitch-knuffel zoekt."
-  },
-  "bol-9300000160071709": {
-   "voor": "Kinderen die van Donald Duck houden en graag sparen.",
-   "niet": "Je een simpele spaarpot zonder batterijen zoekt."
-  },
-  "ww-4a70d38773": {
-   "voor": "Wie het snel koud heeft.",
-   "niet": "Je een elektrische warmtedeken zoekt."
-  },
-  "superz-789d0a78cb": {
-   "voor": "Star Wars-fans.",
-   "niet": "Je speelgoed voor jonge kinderen zoekt."
-  },
-  "bol-9300000138912030": {
-   "voor": "Fans van One Piece.",
-   "niet": "Je een lamp voor op tafel zoekt."
-  },
-  "vevor-17e81ec961": {
-   "voor": "Sportvissers die op roofvis vissen.",
-   "niet": "Je iets zoekt voor een beginner zonder ervaring."
-  },
-  "games-7f620ed174": {
-   "voor": "Wie van snelle strategiespellen voor twee houdt.",
-   "niet": "Je een spel voor een grote groep zoekt."
-  },
-  "favosh-732ea02ec8": {
-   "voor": "Wie de tuin of voordeur feestelijk wil versieren.",
-   "niet": "Je een klein kerstfiguurtje voor binnen zoekt."
-  },
-  "tuince-7987cd7a5f": {
-   "voor": "Iemand die van gezellige verlichting houdt.",
-   "niet": "Je gekleurde lampjes zoekt."
-  },
-  "cg-4f93ba3eb7": {
-   "voor": "Wie gaat verhuizen of samenwonen.",
-   "niet": "Je een gewone deurmat zonder tekst zoekt."
-  },
-  "bol-9300000074048519": {
-   "voor": "Wie thuis wil sporten of fit wil blijven.",
-   "niet": "Je zware gewichten zoekt."
-  },
-  "bbqkop-7b46f3e75f": {
-   "voor": "Iemand die graag barbecuet.",
-   "niet": "Je iets zoekt voor iemand zonder barbecue."
-  },
-  "dvzn-dee21d41e0": {
-   "voor": "Hondenliefhebbers, en zeker teckelfans.",
-   "niet": "Je een groot fotolijstje voor de muur zoekt."
-  },
-  "mega-1a9074eb41": {
-   "voor": "Voetbalfans die graag een potje spelen.",
-   "niet": "Je een grote voetbaltafel zoekt."
-  },
-  "bol-9300000229312833": {
-   "voor": "Wie van sfeervol licht binnen en buiten houdt.",
-   "niet": "Je een felle werklamp zoekt."
-  },
-  "vevor-ee8d757d95": {
-   "voor": "Iemand die thuis wil darten.",
-   "niet": "Je een officieel wedstrijdbord zoekt."
-  },
-  "bol-9300000159921845": {
-   "voor": "Harry Potter-fans van jong tot oud.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000152168595": {
-   "voor": "Kinderen vanaf 3 jaar die Gabby's Poppenhuis kijken.",
-   "niet": "Je een puzzel voor oudere kinderen zoekt."
-  },
-  "bushpa-8aa77a2afd": {
-   "voor": "Buitenmensen en kampeerders.",
-   "niet": "Je iets zoekt voor een kind."
-  },
-  "pazzox-c91f53967e": {
-   "voor": "Iemand die veel zit of het snel koud heeft.",
-   "niet": "Je een klein cadeautje zoekt."
-  },
-  "soella-4c6a64efe1": {
-   "voor": "Beginners in boksen en kickboksen.",
-   "niet": "Je iets zoekt voor een jong kind."
-  },
-  "beauty-b1a5c7ad09": {
-   "voor": "Iemand die van luxe geurkaarsen houdt.",
-   "niet": "Je iets zoekt voor iemand die niet van zware geuren houdt."
-  },
-  "dvzn-6ee077c28e": {
-   "voor": "Muziekliefhebbers en wie van retro houdt.",
-   "niet": "Je een stille wekker zoekt."
-  },
-  "toptui-387150a4e4": {
-   "voor": "Vogelliefhebbers met een tuin.",
-   "niet": "Je iets zoekt voor iemand zonder tuin."
-  },
-  "bol-9300000246179099": {
-   "voor": "Voetballers die een volwaardige bal willen.",
-   "niet": "Je een kleine bal voor jonge kinderen zoekt."
-  },
-  "bol-9300000156181150": {
-   "voor": "Marvel-fans die van Groot houden.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000402221039": {
-   "voor": "LEGO-fans, ook volwassenen die met LEGO Space opgroeiden.",
-   "niet": "Je een LEGO-set om te bouwen zoekt."
-  },
-  "fotof-f25ad6d921": {
-   "voor": "Iemand die je met een foto wilt verrassen.",
-   "niet": "Je de foto nog niet hebt."
-  },
-  "dkam-f0d82cf009": {
-   "voor": "Gezinnen die van kerstsokken houden.",
-   "niet": "Je een gevulde kerstsok zoekt."
-  },
-  "nedg-2f649e7ea5": {
-   "voor": "Pokémon-verzamelaars die ook Japanse kaarten sparen.",
-   "niet": "Je kaarten wilt om in het Nederlands mee te spelen."
-  },
-  "ww-456667f7cd": {
-   "voor": "Wie thuis werkt of studeert.",
-   "niet": "Je een grote kast zoekt."
-  },
-  "games-aa72204b55": {
-   "voor": "Stellen en twee spelers.",
-   "niet": "Je een spel voor een grote groep zoekt."
-  },
-  "bol-9200000072900908": {
-   "voor": "Super Mario-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "wizard-d3c061c6e6": {
-   "voor": "Fans van Harry Potter.",
-   "niet": "Je iets zoekt voor na de feestdagen."
-  },
-  "bol-9200000120284455": {
-   "voor": "Wie van bloemen houdt maar geen groene vingers heeft.",
-   "niet": "Je een echte plant zoekt."
-  },
-  "applam-f0e8862905": {
-   "voor": "Wie van sfeerlicht en slim wonen houdt.",
-   "niet": "Je iets zonder app of bridge zoekt."
-  },
-  "bol-9300000094144510": {
-   "voor": "Kinderen die van spionnen, bouwen en techniek houden.",
-   "niet": "Je een kant-en-klare kluis zoekt."
-  },
-  "cadeau-35d075301c": {
-   "voor": "Wie van natuur en een vrolijke klok houdt.",
-   "niet": "Je een stille, strakke klok zoekt."
-  },
-  "mega-e87da2ddf1": {
-   "voor": "Iemand die van warm, zacht licht houdt.",
-   "niet": "Je een felle lamp zoekt."
-  },
-  "toptui-891347db63": {
-   "voor": "Wie van bloemen in huis houdt zonder groene vingers.",
-   "niet": "Je een echte plant zoekt."
-  },
-  "cadeau-8cbd7e3115": {
-   "voor": "Plantenliefhebbers en wie van bijen houdt.",
-   "niet": "Je een grote pot voor buiten zoekt."
-  },
-  "bol-9300000342052694": {
-   "voor": "Wie van geurkaarsen en een knapperend vuurtje houdt.",
-   "niet": "Je een grote kaars voor de hele winter zoekt."
-  },
-  "cadeau-eb49fae40b": {
-   "voor": "Wie iemand wil laten weten dat hij of zij geliefd is.",
-   "niet": "Je een grote vaas voor een groot boeket zoekt."
-  },
-  "bol-9300000196874552": {
-   "voor": "Wie een grote kerstboom heeft.",
-   "niet": "Je een klein snoertje voor een vensterbank zoekt."
-  },
-  "bol-9300000229159366": {
-   "voor": "Kinderen en tieners die Astro Bot spelen.",
-   "niet": "Je een stille spaarpot zoekt."
-  },
-  "toptui-55373fd016": {
-   "voor": "Fans van Disney die van kerst houden.",
-   "niet": "Je een groot cadeau zoekt."
-  },
-  "nedg-a183b6ec3a": {
-   "voor": "Minecraft-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9200000105773304": {
-   "voor": "Kinderen en tieners die van Eevee houden.",
-   "niet": "Je een grote rugzak voor veel boeken zoekt."
+  "bol-9300000142415183": {
+   "voor": "Gezinnen met jonge kinderen die een nieuwe kersttraditie willen.",
+   "niet": "Je dit pas vlak voor kerst geeft, het is voor de weken ervoor."
   },
   "tuince-2a6f89b4ac": {
    "voor": "Fans van Spider-Man.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "warent-4081a5d8d2": {
-   "voor": "Iemand die van frisse geuren houdt.",
-   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
-  },
-  "dkam-2d22ab7826": {
-   "voor": "Wie van een frisse geur in huis houdt.",
-   "niet": "Je iets zoekt voor iemand die niet van geurtjes houdt."
-  },
-  "bol-9200000109357002": {
-   "voor": "Kinderen en tieners die graag volleyballen.",
-   "niet": "Je een officiële wedstrijdbal zoekt."
-  },
-  "tuince-168e1f159e": {
-   "voor": "Fans van Stitch.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9200000006521215": {
-   "voor": "Kinderen die de tafels leren.",
-   "niet": "Je een spel zoekt zonder rekenen."
-  },
-  "bol-9300000178180472": {
-   "voor": "Kinderen die leren lezen en spellen.",
-   "niet": "Je een spel zonder letters of woorden zoekt."
-  },
-  "nedg-8845aed385": {
-   "voor": "Pokémon-kaartverzamelaars.",
-   "niet": "Je boosterpakjes zoekt."
-  },
-  "bol-9300000198110578": {
-   "voor": "Mario-fans van jong tot oud.",
-   "niet": "Je een stille lamp zoekt."
-  },
-  "dvzn-751d2d8017": {
-   "voor": "Kinderen die graag buiten spelen.",
-   "niet": "Je een sportfrisbee voor ver werpen zoekt."
-  },
-  "bol-9300000103281237": {
-   "voor": "Minecraft-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000222245342": {
-   "voor": "Jonge kinderen die Rubble & Crew kijken.",
-   "niet": "Je een spel voor oudere kinderen zoekt."
-  },
-  "games-5a9a539d0c": {
-   "voor": "Gezinnen en vrienden die van dobbelspellen houden.",
-   "niet": "Je een spel voor jonge kinderen zoekt."
-  },
-  "yoursu-dd19430ecd": {
-   "voor": "Iemand die je met een foto wilt verrassen.",
-   "niet": "Je de foto nog niet hebt."
-  },
-  "bol-9300000131746822": {
-   "voor": "Darters die hun pijlen meenemen.",
-   "niet": "Je pijlen zoekt, dit is het koffertje."
-  },
-  "tuince-aad4590d91": {
-   "voor": "Groepen die van film en muziek houden.",
-   "niet": "Je een spel zonder telefoon zoekt."
-  },
-  "ijz-9de6dffc65": {
-   "voor": "Golfliefhebbers die van een goed glas houden.",
-   "niet": "Je een cadeau met de fles erbij zoekt."
-  },
-  "barbec-3fd426ab79": {
-   "voor": "Barbecueliefhebbers met een tuin.",
-   "niet": "Je een klein cadeau zoekt."
-  },
-  "cadeau-820644943e": {
-   "voor": "Koukleumen en wie van knusse cadeaus houdt.",
-   "niet": "Je een elektrische warmtedeken zoekt."
-  },
-  "legoshop-d5680d2237": {
-   "voor": "Puzzelaars en LEGO-fans.",
-   "niet": "Je een bouwset zoekt."
-  },
-  "bol-9300000131112068": {
-   "voor": "Wie van sfeerverlichting en retro lampen houdt.",
-   "niet": "Je een lamp om bij te lezen zoekt."
-  },
-  "bol-9200000082146627": {
-   "voor": "Darters die hun pijlen meenemen.",
-   "niet": "Je pijlen zoekt, dit is het etui."
-  },
-  "cadeau-e4c76a3958": {
-   "voor": "Kinderen en tieners die van Super Mario houden.",
-   "niet": "Je een stille wekker zonder geluid zoekt."
-  },
-  "bol-9200000063613451": {
-   "voor": "Kinderen en gezinnen die graag buiten spelen.",
-   "niet": "Je echte badmintonrackets voor de sportclub zoekt."
-  },
-  "bol-9300000150461017": {
-   "voor": "Gezinnen en vrienden die van creatieve spellen houden.",
-   "niet": "Je een spel voor 2 spelers zoekt."
-  },
-  "bol-9300000317038118": {
-   "voor": "Kinderen die binnen hun voetbalskills willen oefenen.",
-   "niet": "Je een gewone voetbal zoekt."
-  },
-  "cadeau-02b70f7b4f": {
-   "voor": "Lilo & Stitch-fans en familiemensen.",
-   "niet": "Je een tegeltje met een eigen tekst zoekt."
-  },
-  "bol-9300000247823101": {
-   "voor": "Kinderen die van Star Wars en The Mandalorian houden.",
-   "niet": "Je een verzamelmodel voor volwassenen zoekt."
-  },
-  "dgsw-41119d6b19": {
-   "voor": "Groepen en gezinnen die van bluffen houden.",
-   "niet": "Je een spel voor twee personen zoekt."
-  },
-  "nedg-6d970cac1c": {
-   "voor": "Pokémon-fans.",
    "niet": "Je een felle leeslamp zoekt."
   },
   "bol-9300000176749915": {
    "voor": "Wie van sfeerlicht houdt zonder echte kaars.",
    "niet": "Je een felle werklamp zoekt."
   },
-  "fiftie-9e01094d6b": {
-   "voor": "Autoliefhebbers en wie van Amerikaanse nostalgie houdt.",
-   "niet": "Je een groot wandbord zoekt."
-  },
-  "soella-aeec38cec1": {
-   "voor": "Wandelaars en bergwandelaars.",
-   "niet": "Je iets zoekt voor iemand die niet wandelt."
-  },
-  "bol-9200000112370689": {
-   "voor": "Wie graag voorbereid is op stroomuitval.",
-   "niet": "Je een zaklamp voor buiten op pad zoekt."
-  },
-  "dvzn-b4e06d7c6d": {
-   "voor": "Wie van sfeer en lavalampen houdt.",
-   "niet": "Je een lamp zonder kaarsje zoekt."
-  },
-  "housev-f467048b63": {
-   "voor": "Iemand die je een compliment wilt geven.",
-   "niet": "Je een groot cadeau zoekt."
-  },
-  "bol-9300000275262065": {
-   "voor": "Verzamelaars van Pokémon-kaarten.",
-   "niet": "Je Nederlandstalige kaarten zoekt."
-  },
-  "bol-9300000306404425": {
-   "voor": "Stitch-fans met een tuin of balkon.",
-   "niet": "Je een lamp voor binnen zoekt."
-  },
-  "coppens-d81d789587": {
-   "voor": "Kinderen die van Mario houden.",
-   "niet": "Je iets zoekt voor een tiener."
-  },
-  "bol-9300000374933436": {
-   "voor": "Wie veel films kijkt of gamet en van sfeer houdt.",
-   "niet": "Je een gewone lamp zoekt."
-  },
-  "bol-9300000128081252": {
-   "voor": "Marvel-fans, vooral Thor-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "coppens-5523f81928": {
-   "voor": "Iemand die contant geld bewaart.",
-   "niet": "Je een spaarpot voor een kind zoekt."
-  },
-  "ww-94d48b1767": {
-   "voor": "Wie van sfeervolle kerstversiering houdt.",
-   "niet": "Je een lichtsnoer voor buiten zoekt."
-  },
-  "bol-9300000234076773": {
-   "voor": "Kinderen en volwassenen die Grogu schattig vinden.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "homeli-d3ac54d6e1": {
-   "voor": "Iemand die van interieur en bloemen houdt.",
-   "niet": "Je een grote vloervaas zoekt."
-  },
-  "country-91495664b6": {
-   "voor": "Wie van landelijk wonen en bloemen houdt.",
-   "niet": "Je een kussen met een eigen foto zoekt."
-  },
-  "kerstl-6ecce535a7": {
-   "voor": "Wie notenkrakers verzamelt of van klassieke kerstversiering houdt.",
-   "niet": "Je een grote staande notenkraker zoekt."
-  },
-  "bol-9300000410368353": {
-   "voor": "Kinderen met een hoofdomtrek van 50 tot 54 cm die op wintersport gaan.",
-   "niet": "Je een andere maat nodig hebt."
-  },
-  "bol-9200000089028661": {
-   "voor": "Jonge kinderen die van spelletjes houden.",
-   "niet": "Je echte hengelspullen zoekt."
-  },
-  "cadeau-bf0c8f425d": {
-   "voor": "Wie van opvallende woonaccessoires houdt.",
-   "niet": "Je een klassieke glazen vaas zoekt."
-  },
-  "dgsw-648926ef53": {
-   "voor": "Gezinnen die van snelle dobbelspellen houden.",
-   "niet": "Je een groot bordspel voor lange avonden zoekt."
-  },
-  "grotek-e13678fdef": {
-   "voor": "Volwassenen die van bloemen en miniaturen houden.",
-   "niet": "Je een bouwpakket voor jonge kinderen zoekt."
-  },
-  "bol-9300000130419019": {
-   "voor": "Puzzelaars die eens een houten puzzel willen proberen.",
-   "niet": "Je een puzzel voor jonge kinderen zoekt."
-  },
-  "bol-9300000180378671": {
-   "voor": "Darters die hun pijlen willen verbeteren.",
-   "niet": "Je complete pijlen zoekt."
-  },
-  "bol-9300000232180886": {
-   "voor": "Kinderen die beginnen met grotere puzzels.",
-   "niet": "Je een puzzel voor volwassenen zoekt."
-  },
-  "bol-1004004013217835": {
-   "voor": "Puzzelaars die hun puzzel tussendoor willen opbergen.",
-   "niet": "Je een puzzel zoekt, dit is de rol."
-  },
-  "bol-9300000273620277": {
-   "voor": "Puzzelaars die van steden en reizen houden.",
-   "niet": "Je een makkelijke puzzel zoekt."
-  },
-  "fiftie-cd5f535322": {
-   "voor": "Star Wars-fans die kerst vieren.",
-   "niet": "Je een gewone kerstbal zoekt."
-  },
-  "bol-9300000243070008": {
-   "voor": "Wie van een sfeervolle slaapkamer of thuisbioscoop houdt.",
-   "niet": "Je een eenvoudig nachtlampje zoekt."
-  },
-  "mmf-4c13d4b7d4": {
-   "voor": "Iemand met een geliefd huisdier.",
-   "niet": "Je geen foto van het dier hebt."
-  },
-  "bol-9300000168084553": {
-   "voor": "Kinderen die leren klokkijken.",
-   "niet": "Je een wekker voor volwassenen zoekt."
-  },
-  "games-3482283359": {
-   "voor": "Wie graag dobbelt, thuis of onderweg.",
-   "niet": "Je een groot bordspel zoekt."
-  },
-  "bol-9300000232596163": {
-   "voor": "Kinderen en tieners die graag puzzelen.",
-   "niet": "Je een spel voor een groep zoekt."
-  },
-  "bol-9300000196801525": {
-   "voor": "Kinderen die van spanning en behendigheid houden.",
-   "niet": "Je een stil spel zoekt."
-  },
-  "bol-9300000237632760": {
-   "voor": "Kinderen die graag buiten bewegen.",
-   "niet": "Je een spel voor binnen zoekt."
-  },
-  "bol-9300000163351733": {
-   "voor": "Darters die van opvallende pijlen houden.",
-   "niet": "Je goedkope pijlen voor gasten zoekt."
-  },
-  "bol-9300000128985063": {
-   "voor": "Kinderen die graag knutselen.",
-   "niet": "Je een kant-en-klare spaarpot zoekt."
-  },
-  "country-1e0e421be1": {
-   "voor": "Wie vogels in de tuin wil zien nestelen.",
-   "niet": "Je een voederhuisje zoekt."
-  },
-  "mega-56606218d0": {
-   "voor": "Iemand die graag buiten en langzaam kookt.",
-   "niet": "Je iets kleins zoekt."
-  },
-  "gestri-f32f543ccb": {
-   "voor": "Tuinliefhebbers.",
-   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
-  },
-  "bol-9300000234248225": {
-   "voor": "Jonge kinderen die Pokémon leuk vinden.",
-   "niet": "Je een grote fles zoekt."
-  },
-  "bol-1004004007104226": {
-   "voor": "Gezinnen en vrienden die van snelle dobbelspellen houden.",
-   "niet": "Je een groot bordspel zoekt."
-  },
-  "bol-9300000340510245": {
-   "voor": "Fortnite-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "hema-1b4a6fa112": {
-   "voor": "Een kraamcadeau of cadeautje voor de babykamer.",
-   "niet": "Je speelgoed voor een ouder kind zoekt."
-  },
-  "mega-9db361cff5": {
-   "voor": "Iemand die ergens voor spaart.",
-   "niet": "Je een spaarpot zoekt die je kunt openen zonder te breken."
-  },
-  "bol-9200000123070370": {
-   "voor": "Jonge kinderen die PAW Patrol kijken.",
-   "niet": "Je een spel voor oudere kinderen zoekt."
-  },
-  "bol-9300000139439854": {
-   "voor": "Kinderen die graag buiten of binnen spelen.",
-   "niet": "Je echte golfclubs zoekt."
-  },
-  "yoursu-5fbdead586": {
-   "voor": "Moeders.",
-   "niet": "Je een uitdagende puzzel zoekt."
-  },
-  "mega-2a48364bb6": {
-   "voor": "Iemand die graag zelf brood bakt.",
-   "niet": "Je iets zoekt voor iemand die nooit bakt."
-  },
-  "bol-9200000122577713": {
-   "voor": "Gezinnen die naar het strand of de camping gaan.",
-   "niet": "Je een tent om in te slapen zoekt."
-  },
-  "dgsw-3625cbca38": {
-   "voor": "Kleuters die naar school gaan.",
-   "niet": "Je een spel voor oudere kinderen zoekt."
-  },
-  "bol-9300000197250265": {
-   "voor": "Pokémon-fans die graag knus thuis zitten, in maat XS tot M.",
-   "niet": "Je een grotere maat nodig hebt."
-  },
-  "dkam-ddbd278701": {
-   "voor": "Tuin- en vogelliefhebbers, ook opa en oma.",
-   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
-  },
-  "bol-9300000222245324": {
-   "voor": "Wie Mölkky leuk vindt en een kleine versie wil.",
-   "niet": "Je de grote versie voor buiten zoekt."
-  },
-  "dealdo-5386b0e77c": {
-   "voor": "Iemand die graag buiten op vuur kookt.",
-   "niet": "Je iets kleins zoekt."
-  },
-  "bol-9300000060294100": {
-   "voor": "Minecraft-fans met een gamehoek.",
-   "niet": "Je een klein nachtlampje zoekt."
-  },
-  "bedsho-6e4aec395f": {
-   "voor": "Strandliefhebbers.",
-   "niet": "Je iets kleins zoekt."
-  },
-  "yoursu-18ac58d2a8": {
-   "voor": "Tieners en iemand van wie je houdt.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000260135481": {
-   "voor": "Tieners en volwassenen die van Pokémon en puzzelen houden.",
-   "niet": "Je een puzzel voor jonge kinderen zoekt."
-  },
-  "bol-9300000017406587": {
-   "voor": "Wie van dieren en kleine bouwprojectjes houdt.",
-   "niet": "Je een grote, moeilijke puzzel zoekt."
-  },
-  "bol-9300000157248884": {
-   "voor": "Gezinnen en kinderen die graag pingpongen.",
-   "niet": "Je een echte tafeltennistafel zoekt."
-  },
-  "bol-9300000240964617": {
-   "voor": "Wie de voordeur of woonkamer sfeervol wil versieren.",
-   "niet": "Je een echte krans van verse takken zoekt."
-  },
-  "coppens-83e3556c32": {
-   "voor": "Fans van Harry Potter.",
-   "niet": "Je een groot bordspel zoekt."
-  },
-  "nedg-d813d23447": {
-   "voor": "Fortnite-fans.",
-   "niet": "Je een lamp voor op het bureau zoekt."
-  },
-  "bol-9200000019257753": {
-   "voor": "Kinderen die van voetbal en spelletjes houden.",
-   "niet": "Je een grote voetbaltafel voor volwassenen zoekt."
-  },
-  "grotek-456dbcc5e7": {
-   "voor": "Kinderen en tieners die graag bouwen en knutselen.",
-   "niet": "Je een kant-en-klare pennenbak zoekt."
-  },
-  "bol-9300000238445375": {
-   "voor": "Kinderen en wie iemand wil laten weten dat hij of zij het zonnetje is.",
-   "niet": "Je een groot muziekinstrument zoekt."
-  },
-  "coppens-c74e1cd5d8": {
-   "voor": "Verzamelaars van Pokémon-kaarten.",
-   "niet": "Je iets zoekt voor iemand die niets met Pokémon heeft."
-  },
-  "bol-9300000261867033": {
-   "voor": "Gezinnen met een Elf on the Shelf.",
-   "niet": "Je de elf zelf nog niet hebt."
-  },
-  "bol-9200000119352175": {
-   "voor": "Wie wil beginnen met darten of pijlen voor gasten wil.",
-   "niet": "Je pijlen van echt tungsten zoekt."
-  },
-  "bol-9300000222961521": {
-   "voor": "Tieners die hun kamer willen opfleuren.",
-   "niet": "Je een slimme strip met app zoekt."
-  },
-  "bol-9300000178611659": {
-   "voor": "Harry Potter-fans die hun kamer willen versieren.",
-   "niet": "Je een lamp voor op tafel zoekt."
-  },
-  "tuince-bacd426d29": {
-   "voor": "Iemand die van warme geuren houdt.",
-   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
-  },
-  "dealdo-6e8b016151": {
-   "voor": "Iemand die vaak buiten is in de winter.",
-   "niet": "Je iets zoekt voor een jong kind."
-  },
-  "bol-9200000040255346": {
-   "voor": "Darters die een zwaardere, slanke pijl willen.",
-   "niet": "Je goedkope pijlen voor gasten zoekt."
-  },
-  "bol-9300000239207187": {
-   "voor": "Kinderen die graag buiten ontdekken.",
-   "niet": "Je een verrekijker voor volwassenen zoekt."
-  },
-  "bol-9300000189345092": {
-   "voor": "Gamers en fans van retrogames.",
-   "niet": "Je een lamp om bij te lezen zoekt."
-  },
-  "coppens-8aea53e842": {
-   "voor": "Kinderen vanaf 4 jaar.",
-   "niet": "Je iets zoekt voor een ouder kind."
-  },
-  "bol-9300000247498427": {
-   "voor": "Groepen en families die van muziek houden.",
-   "niet": "Je een spel buiten Nederland speelt, het gaat over de Nederlandse hitparade."
-  },
-  "yoursu-714fffa594": {
-   "voor": "Opa en oma en familie die ver weg wonen.",
-   "niet": "Je iets zoekt voor iemand zonder wifi."
-  },
-  "fiftie-803ba549c8": {
-   "voor": "Liefhebbers van industrieel en vintage design.",
-   "niet": "Je een lampje voor de kinderkamer zoekt."
-  },
-  "parfum-6969c04b29": {
-   "voor": "Iemand die van frisse, bloemige geuren houdt.",
-   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
-  },
-  "fiftie-c38f0716bf": {
-   "voor": "Liefhebbers van oude Franse auto's en surfsfeer.",
-   "niet": "Je een poster van papier zoekt."
-  },
-  "bol-9300000229498836": {
-   "voor": "Kinderen die graag buiten spelen.",
-   "niet": "Je echte golfclubs zoekt."
-  },
-  "toptui-7c4ed059ae": {
-   "voor": "Winnie de Poeh-fans met een tuin of balkon.",
-   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
-  },
-  "bol-9300000243689155": {
-   "voor": "Darters die hun pijlen meenemen.",
-   "niet": "Je pijlen zoekt, dit is het koffertje."
-  },
-  "bol-9200000046998628": {
-   "voor": "Kinderen die graag buiten voetballen.",
-   "niet": "Je een wedstrijdbal zoekt."
-  },
-  "bol-9300000180035635": {
-   "voor": "Groepen die van muziek en feestjes houden.",
-   "niet": "Je een rustig spel zoekt."
-  },
-  "bol-9300000061786316": {
-   "voor": "Darters die een goed bord voor thuis willen.",
-   "niet": "Je een beginnersset met pijlen zoekt."
-  },
-  "country-2e452777e6": {
-   "voor": "Hondenliefhebbers en wie van wollen plaids houdt.",
-   "niet": "Je een dun zomerdekentje zoekt."
-  },
-  "expert-37b8fd80ac": {
-   "voor": "Echte pizzaliefhebbers die binnen willen bakken.",
-   "niet": "Je een kleine of goedkope pizzamaker zoekt."
-  },
-  "bol-9300000223443296": {
-   "voor": "Fans van The Lord of the Rings.",
-   "niet": "Je een lamp zoekt."
-  },
-  "games-bd6355e8da": {
-   "voor": "Kinderen en gezinnen die van snelle spellen houden.",
-   "niet": "Je een rustig spel zoekt."
-  },
-  "bol-9300000012295523": {
-   "voor": "Volwassenen en tieners die thuis willen boksen.",
-   "niet": "Je weinig ruimte hebt, de zak moet ergens hangen."
-  },
-  "bol-9300000340509943": {
-   "voor": "Fortnite-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "megach-6ab8a8fad5": {
-   "voor": "Dreumesen vanaf 12 maanden.",
-   "niet": "Je iets zoekt voor een ouder kind."
-  },
-  "nedg-59cc212fe2": {
-   "voor": "Stranger Things-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "dkam-9c3c3cb8f1": {
-   "voor": "Wie van grappige kaarsen houdt.",
-   "niet": "Je een geurkaars zoekt."
-  },
-  "bol-9300000189146690": {
-   "voor": "Pokémon-fans van jong tot oud.",
-   "niet": "Je een kleine knuffel zoekt."
-  },
-  "bol-9300000177870688": {
-   "voor": "Kinderen die van Pokémon en kleuren houden.",
-   "niet": "Je een kleurboek voor volwassenen zoekt."
-  },
-  "warent-93161c37a0": {
-   "voor": "Iemand die veel hout klooft.",
-   "niet": "Je iets zoekt voor een kind."
-  },
-  "yoursu-fc2f743a6d": {
-   "voor": "Kleuters en hun opa en oma.",
-   "niet": "Je een moeilijk spel zoekt."
-  },
-  "bol-9300000010052083": {
-   "voor": "Batman-fans van jong tot oud.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000259359917": {
-   "voor": "Jonge kinderen die van monstertrucks houden.",
-   "niet": "Je een puzzel voor oudere kinderen zoekt."
-  },
-  "parfum-73eb145ef4": {
-   "voor": "Iemand die het snel koud heeft.",
-   "niet": "Je een groot cadeau zoekt."
-  },
-  "bol-9300000163356281": {
-   "voor": "Darters die hun pijlen meenemen.",
-   "niet": "Je pijlen zoekt, dit is het koffertje."
-  },
-  "bol-9300000045069977": {
-   "voor": "Star Wars-fans.",
-   "niet": "Je een mat zonder print zoekt."
-  },
-  "games-e277ea5ae8": {
-   "voor": "Disney-fans en puzzelaars.",
-   "niet": "Je een puzzel voor jonge kinderen zoekt."
-  },
-  "bol-9200000016508074": {
-   "voor": "Sportvissers met veel spullen.",
-   "niet": "Je een hengel zoekt."
-  },
-  "mmf-bb9e931c0d": {
-   "voor": "Iemand die van een grap en een avontuur houdt.",
-   "niet": "Je een serieus cadeau zoekt."
-  },
-  "yoursu-c27aef0c5b": {
-   "voor": "Gezinnen die kerst groots vieren.",
-   "niet": "Je iets zoekt voor na de feestdagen."
-  },
-  "bol-9300000117504352": {
-   "voor": "Fans van Jurassic Park.",
-   "niet": "Je een mat zonder print zoekt."
-  },
-  "bol-9200000071952752": {
-   "voor": "Pokémon-fans met een Nintendo 3DS of 2DS.",
-   "niet": "Je een spel voor de Nintendo Switch zoekt."
-  },
-  "bol-9300000221675727": {
-   "voor": "Kinderen die graag knutselen en schilderen.",
-   "niet": "Je een kant-en-klare lichtslinger zoekt."
-  },
-  "toptui-975a652a67": {
-   "voor": "Disney-fans met een tuin of balkon.",
-   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
-  },
-  "bol-9300000410368328": {
-   "voor": "Wintersporters die een nieuwe bril willen.",
-   "niet": "Je een skibril met verwisselbare lenzen zoekt."
-  },
-  "bol-9300000007719790": {
-   "voor": "Peuters die Bumba kennen.",
-   "niet": "Je een puzzel voor oudere kinderen zoekt."
-  },
-  "coppens-24c4e22c88": {
-   "voor": "Fans van Catan.",
-   "niet": "Je het grote bordspel zoekt."
-  },
-  "bol-9300000246529864": {
-   "voor": "Fans van The Simpsons.",
-   "niet": "Je een lamp om bij te lezen zoekt."
-  },
-  "bol-9300000169821648": {
-   "voor": "Harry Potter-fans.",
-   "niet": "Je een gewone spaarpot zoekt."
-  },
-  "bol-9300000225350520": {
-   "voor": "Liefhebbers van Pip Studio en vrolijke woonaccessoires.",
-   "niet": "Je één grote vaas zoekt."
-  },
-  "bbqkop-41f4bc8aa1": {
-   "voor": "Barbecueliefhebbers die van houtskool houden.",
-   "niet": "Je een klein cadeau zoekt."
-  },
-  "legoshop-9570d78100": {
-   "voor": "LEGO-fans en wie van kleur houdt.",
-   "niet": "Je een lantaarn voor buiten zoekt."
-  },
-  "mega-2bedb80742": {
-   "voor": "Tieners en gezinnen die graag berichtjes achterlaten.",
-   "niet": "Je iets zoekt voor een jong kind."
-  },
-  "bol-9300000173400322": {
-   "voor": "Kinderen die een nachtlampje willen.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000230191072": {
-   "voor": "Wie de tuin of het balkon sfeervol wil maken.",
-   "niet": "Je een lamp voor binnen zoekt."
-  },
-  "grotek-ffe3be410e": {
-   "voor": "Kinderen die graag voetballen, binnen.",
-   "niet": "Je een grote tafelvoetbaltafel voor volwassenen zoekt."
-  },
-  "dkam-66968ae884": {
-   "voor": "Vogelliefhebbers.",
-   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
-  },
-  "interi-313e65f69e": {
-   "voor": "Iemand die van bijzondere woonaccessoires houdt.",
-   "niet": "Je iets zoekt voor iemand die van strak modern houdt."
-  },
-  "pazzox-9f9c177bf1": {
-   "voor": "Iemand die het snel koud heeft.",
-   "niet": "Je iets zoekt voor de zomer."
-  },
-  "bol-9300000173902642": {
-   "voor": "Verzamelaars van Pokémon-kaarten.",
-   "niet": "Je losse kaarten verwacht, die zitten er niet in."
-  },
-  "bol-9200000123451952": {
-   "voor": "Pokémon-fans, vooral wie Charizard tof vindt.",
-   "niet": "Je een beker voor heel jonge kinderen zoekt, deze is van keramiek."
-  },
-  "dgsw-5de45bd96c": {
-   "voor": "Kinderen die willen leren skaten.",
-   "niet": "Je zelf de kleur wilt kiezen."
-  },
-  "parfum-437417be6d": {
-   "voor": "Iemand die van sfeerlicht en design houdt.",
-   "niet": "Je een goedkoop cadeautje zoekt."
-  },
-  "bol-9300000328981932": {
-   "voor": "Harry Potter-fans.",
-   "niet": "Je gewone kerstballen zoekt."
-  },
-  "homeli-8341b1cfae": {
-   "voor": "Iemand die van naturelle tinten en structuur houdt.",
-   "niet": "Je een poster met foto zoekt."
-  },
-  "bol-9300000239239073": {
-   "voor": "Wie van sfeervol licht binnen en buiten houdt.",
+  "tuince-7987cd7a5f": {
+   "voor": "Iemand die van gezellige verlichting houdt.",
+   "niet": "Je gekleurde lampjes zoekt."
+  },
+  "coppens-0e868a47d9": {
+   "voor": "Kinderen die graag puzzelen.",
+   "niet": "Je een moeilijke puzzel zoekt."
+  },
+  "bol-9300000228235616": {
+   "voor": "Wie van modern design en sfeerlicht houdt.",
    "niet": "Je een felle werklamp zoekt."
   },
-  "bol-9300000228515173": {
-   "voor": "Puzzelaars die van iets nieuws houden.",
-   "niet": "Je de klassieke kubus zoekt."
-  },
-  "tuince-28311d1379": {
-   "voor": "Iemand die van sfeerverlichting en vogels houdt.",
-   "niet": "Je een klein cadeautje zoekt."
-  },
-  "bol-9300000164083703": {
-   "voor": "Kinderen en tieners die van bijzondere gadgets houden.",
-   "niet": "Je een lamp om bij te lezen zoekt."
-  },
-  "dvzn-3edb56f02a": {
-   "voor": "Golfers en collega's die van een spelletje houden.",
-   "niet": "Je echte golfspullen zoekt."
-  },
-  "tegelt-b52cc07bf7": {
-   "voor": "Iemand met een geliefd huisdier.",
-   "niet": "Je geen foto van het dier hebt."
-  },
-  "besled-4deaa7b92a": {
-   "voor": "Wie sfeerlicht wil zonder gedoe met snoeren.",
-   "niet": "Je een lamp met een fel leeslicht zoekt."
-  },
-  "bol-9200000132052910": {
-   "voor": "Kinderen en tieners die Pokémon verzamelen.",
-   "niet": "Je een grote knuffel zoekt."
-  },
-  "dealdo-e141de4615": {
-   "voor": "Iemand die van kerstverlichting houdt.",
-   "niet": "Je iets zoekt voor iemand zonder buitenruimte."
-  },
-  "bol-9300000340495520": {
-   "voor": "Puzzelaars die naar kerst willen aftellen.",
-   "niet": "Je dit na het begin van december geeft."
-  },
-  "bol-9300000248152347": {
-   "voor": "Kinderen vanaf 4 jaar die van voetbal houden.",
-   "niet": "Je een echte voetbal zoekt."
-  },
-  "toptui-62a9fad90a": {
-   "voor": "Iemand die zelf hout klooft.",
-   "niet": "Je iets zoekt voor een kind."
-  },
-  "bol-9300000250566629": {
-   "voor": "Wie van sfeervol licht binnen en buiten houdt.",
-   "niet": "Je een felle werklamp zoekt."
-  },
-  "bol-9200000006521160": {
-   "voor": "Kinderen die leren klokkijken.",
-   "niet": "Je een spel zoekt voor kinderen die al goed klokkijken."
-  },
-  "bol-9300000240279316": {
-   "voor": "Kinderen die Pokémon kennen en graag memory spelen.",
-   "niet": "Je een ingewikkeld bordspel zoekt."
-  },
-  "bol-9300000170222741": {
-   "voor": "Golfers die veel ballen verspelen.",
-   "niet": "Je ballen voor gevorderde spelers met veel spin zoekt."
-  },
-  "bol-9300000223647332": {
-   "voor": "Gezinnen en vrienden die graag buiten spelen.",
-   "niet": "Je een spel voor binnen zoekt."
-  },
-  "cg-c3709ed4fc": {
-   "voor": "Stellen en wie een jubileum viert.",
-   "niet": "Je snel een cadeau nodig hebt; de puzzel wordt voor je gemaakt."
-  },
-  "bol-9300000187243661": {
-   "voor": "Wie van zoete geuren in huis houdt.",
-   "niet": "Je een frisse, citrusachtige geur zoekt."
-  },
-  "bol-9300000015056854": {
-   "voor": "Xbox-gamers.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bushpa-55115ead5b": {
-   "voor": "Wie graag buiten kookt.",
-   "niet": "Je een pan voor het fornuis thuis zoekt."
-  },
-  "bol-9300000260135463": {
-   "voor": "Kinderen die beginnen met grotere puzzels.",
-   "niet": "Je een puzzel voor volwassenen zoekt."
-  },
-  "bol-9300000102229452": {
-   "voor": "Wie een sterke zaklamp wil voor buiten of klussen.",
-   "niet": "Je een simpel klein zaklampje zoekt."
-  },
-  "bol-9300000171200524": {
-   "voor": "World of Warcraft-spelers die bij de Horde horen.",
-   "niet": "Je een cadeau voor iemand van de Alliance zoekt."
-  },
-  "bol-9300000180035648": {
-   "voor": "Wasgij-liefhebbers en wie van Amsterdam houdt.",
-   "niet": "Je een gewone puzzel zonder raadsel zoekt."
-  },
-  "badjas-bf8e6f11ea": {
-   "voor": "Kinderen die het graag warm hebben.",
-   "niet": "Je iets zoekt voor een volwassene."
-  },
-  "cadeau-3ddcf9f9f3": {
-   "voor": "Tulpenliefhebbers en wie zijn bureau wil opvrolijken.",
-   "niet": "Je een groot bureau-organizer zoekt."
-  },
-  "bol-9200000028590749": {
-   "voor": "Tuinliefhebbers die van vogels kijken houden.",
-   "niet": "Je een klein voederhuisje voor aan de muur zoekt."
-  },
-  "bol-9300000129175413": {
-   "voor": "Fans van Agatha Christie en misdaadverhalen.",
-   "niet": "Je een spel met eigen spelregels zoekt."
-  },
-  "bol-9300000065096181": {
-   "voor": "Kinderen vanaf 6 jaar die van Minecraft houden.",
-   "niet": "Je een puzzel voor volwassenen zoekt."
-  },
-  "yoursu-4faca74916": {
-   "voor": "Iemand die je met een foto wilt verrassen.",
-   "niet": "Je de foto nog niet hebt."
-  },
-  "bol-9300000271359021": {
-   "voor": "Ajax-supporters van jong tot oud.",
-   "niet": "Je een boek over een andere club zoekt."
-  },
-  "favosh-a8c9862bbe": {
-   "voor": "Kampeerders en forenzen.",
-   "niet": "Je een sportieve e-bike voor lange afstanden zoekt."
-  },
-  "bol-9300000234960796": {
-   "voor": "Kinderen en tieners die willen sparen.",
-   "niet": "Je een echte kluis voor waardevolle spullen zoekt."
-  },
-  "dvzn-38efee59c8": {
-   "voor": "Wie van sfeerlicht en ontspannen houdt.",
-   "niet": "Je een felle lamp om bij te lezen zoekt."
-  },
-  "bol-9300000247363924": {
-   "voor": "Liefhebbers van sterrenkunde en ruimte.",
-   "niet": "Je een kalender voor een ander jaar zoekt."
-  },
-  "bol-1004004004575903": {
-   "voor": "Puzzelaars die hun puzzel willen opbergen of meenemen.",
-   "niet": "Je een puzzel zoekt, dit is de map."
+  "dkam-5ba1550b43": {
+   "voor": "Theeliefhebbers en wie graag iets laat groeien.",
+   "niet": "Je kant-en-klare thee zoekt."
   },
   "bol-9300000245609217": {
    "voor": "Kinderen die willen schaatsen.",
    "niet": "Je schaatsen voor volwassenen zoekt."
   },
-  "dvzn-daf5dd4585": {
-   "voor": "Moeders, en kinderen die mama willen bedanken.",
-   "niet": "Je een tegeltje met een eigen tekst zoekt."
+  "mega-9db361cff5": {
+   "voor": "Iemand die ergens voor spaart.",
+   "niet": "Je een spaarpot zoekt die je kunt openen zonder te breken."
   },
-  "bol-9300000256962458": {
-   "voor": "Pokémon-fans die van grote knuffels houden.",
-   "niet": "Je een kleine knuffel zoekt."
+  "tuince-bacd426d29": {
+   "voor": "Iemand die van warme geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
   },
-  "dvzn-f340506b1e": {
-   "voor": "Tieners en anime-fans.",
+  "mega-2bedb80742": {
+   "voor": "Tieners en gezinnen die graag berichtjes achterlaten.",
+   "niet": "Je iets zoekt voor een jong kind."
+  },
+  "bol-9300000156181150": {
+   "voor": "Marvel-fans die van Groot houden.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000160071709": {
+   "voor": "Kinderen die van Donald Duck houden en graag sparen.",
+   "niet": "Je een simpele spaarpot zonder batterijen zoekt."
+  },
+  "bol-9300000156458690": {
+   "voor": "Minecraft-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000231682648": {
+   "voor": "Gezinnen die graag naar het strand gaan.",
+   "niet": "Je een tent om in te slapen zoekt."
+  },
+  "bol-9300000001940177": {
+   "voor": "Kinderen die beginnen met sparen.",
+   "niet": "Je een spaarpot voor volwassenen zoekt."
+  },
+  "bol-9300000193581197": {
+   "voor": "Jonge kinderen die beginnen met sparen.",
+   "niet": "Je een grote spaarpot zoekt."
+  },
+  "ww-a85e72adf0": {
+   "voor": "Jonge kinderen die van knuffelen houden.",
+   "niet": "Je een kussen met een wasbare hoes zoekt."
+  },
+  "bol-9200000117070563": {
+   "voor": "Kinderen en tieners die van sfeerlicht houden.",
+   "niet": "Je een grote maanlamp zoekt."
+  },
+  "bol-9300000198110475": {
+   "voor": "Fans van de Care Bears, jong en oud.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "favosh-732ea02ec8": {
+   "voor": "Wie de tuin of voordeur feestelijk wil versieren.",
+   "niet": "Je een klein kerstfiguurtje voor binnen zoekt."
+  },
+  "toptui-0663ae94bd": {
+   "voor": "Disney-fans met een tuin of balkon.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
+  },
+  "hema-6f6bb237ed": {
+   "voor": "Wie een kerstdorp verzamelt of van Takkie houdt.",
+   "niet": "Je een grote kerstdecoratie zoekt."
+  },
+  "bol-9300000223888369": {
+   "voor": "Ouders van baby's en peuters.",
+   "niet": "Je een lamp voor oudere kinderen zoekt."
+  },
+  "bol-9300000238899410": {
+   "voor": "Baby's en peuters, en hun ouders.",
+   "niet": "Je een fotoalbum voor volwassenen zoekt."
+  },
+  "wizard-7ca1beae11": {
+   "voor": "Fans van Harry Potter.",
+   "niet": "Je een eenvoudige lijst zoekt."
+  },
+  "beauty-b1a5c7ad09": {
+   "voor": "Iemand die van luxe geurkaarsen houdt.",
+   "niet": "Je iets zoekt voor iemand die niet van zware geuren houdt."
+  },
+  "bol-9300000328981932": {
+   "voor": "Harry Potter-fans.",
+   "niet": "Je gewone kerstballen zoekt."
+  },
+  "dvzn-f820e44102": {
+   "voor": "Potterheads van alle leeftijden.",
+   "niet": "Je een lamp om bij te lezen zoekt."
+  },
+  "yoursu-8b7bab6a6b": {
+   "voor": "Iemand die vaak naar het strand of zwembad gaat.",
+   "niet": "Je iets zoekt voor de winter."
+  },
+  "superz-e7e3ced2d9": {
+   "voor": "Harry Potter-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "dvzn-c286ef0b15": {
+   "voor": "Hondenliefhebbers en kinderen die graag op pad gaan.",
+   "niet": "Je een professionele zaklamp zoekt."
+  },
+  "toptui-7c4ed059ae": {
+   "voor": "Winnie de Poeh-fans met een tuin of balkon.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
+  },
+  "bol-9200000063050676": {
+   "voor": "Volwassenen die van mooie, eenvoudige messen houden.",
+   "niet": "Je een mes van roestvrij staal zoekt, dit is carbon."
+  },
+  "country-1e0e421be1": {
+   "voor": "Wie vogels in de tuin wil zien nestelen.",
+   "niet": "Je een voederhuisje zoekt."
+  },
+  "warent-ffb4e2b56c": {
+   "voor": "Iemand die van warme, kruidige geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "parfum-437417be6d": {
+   "voor": "Iemand die van sfeerlicht en design houdt.",
+   "niet": "Je een goedkoop cadeautje zoekt."
+  },
+  "parfum-c50797ade4": {
+   "voor": "Iemand die van geurtjes en ontspanning houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "toptui-e04e6899cd": {
+   "voor": "Tuinliefhebbers.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
+  },
+  "bol-9300000280221855": {
+   "voor": "Kinderen die van Disney-prinsessen houden.",
+   "niet": "Je een gewone lamp zoekt."
+  },
+  "dkam-39e8d3f61d": {
+   "voor": "Tuin- en vogelliefhebbers, ook opa en oma.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
+  },
+  "bol-9300000158249675": {
+   "voor": "Kinderen vanaf 7 jaar die wandelen of naar school gaan.",
+   "niet": "Je een rugzak voor volwassenen zoekt."
+  },
+  "kerstl-6ecce535a7": {
+   "voor": "Wie notenkrakers verzamelt of van klassieke kerstversiering houdt.",
+   "niet": "Je een grote staande notenkraker zoekt."
+  },
+  "yoursu-c514b83017": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je iets zoekt voor iemand zonder barbecue."
+  },
+  "invul-8a08bbd8c2": {
+   "voor": "Families die alle verjaardagen bij willen houden.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "coppens-065f209791": {
+   "voor": "Fans van Stitch.",
+   "niet": "Je een moeilijke puzzel zoekt."
+  },
+  "bol-9300000402221043": {
+   "voor": "LEGO-fans van jong tot oud.",
+   "niet": "Je een LEGO-set om te bouwen zoekt."
+  },
+  "superz-a434fd61f9": {
+   "voor": "Minions-fans, jong en oud.",
+   "niet": "Je een stille wekker zoekt."
+  },
+  "bol-9300000384469929": {
+   "voor": "Kinderen die van Playmobil en kerst houden.",
+   "niet": "Je een glazen kerstbal zoekt."
+  },
+  "bol-9300000169847635": {
+   "voor": "Marvel- en X-Men-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "soella-eae04fd53d": {
+   "voor": "Mannen die alles zelf willen kunnen.",
+   "niet": "Je iets zoekt voor iemand onder de 18."
+  },
+  "favosh-0bcf5631b8": {
+   "voor": "Wie graag barbecuet of grote stukken vlees bereidt.",
+   "niet": "Je een vegetarisch cadeau zoekt."
+  },
+  "bloom-55e11e243c": {
+   "voor": "Wie iemand een hart onder de riem wil steken.",
+   "niet": "Je een plant voor de tuin zoekt."
+  },
+  "dkam-2d22ab7826": {
+   "voor": "Wie van een frisse geur in huis houdt.",
+   "niet": "Je iets zoekt voor iemand die niet van geurtjes houdt."
+  },
+  "pazzox-9d62a9dc7d": {
+   "voor": "Iemand die van een warm kussentje houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "bol-9200000015651135": {
+   "voor": "Kinderen die graag zwemmen en snorkelen.",
+   "niet": "Je een set voor volwassenen zoekt."
+  },
+  "bol-9300000410368353": {
+   "voor": "Kinderen met een hoofdomtrek van 50 tot 54 cm die op wintersport gaan.",
+   "niet": "Je een andere maat nodig hebt."
+  },
+  "yoursu-c27aef0c5b": {
+   "voor": "Gezinnen die kerst groots vieren.",
+   "niet": "Je iets zoekt voor na de feestdagen."
+  },
+  "bol-9300000225350521": {
+   "voor": "Liefhebbers van Pip Studio en romantische woonaccessoires.",
+   "niet": "Je een strakke, moderne kandelaar zoekt."
+  },
+  "bol-9200000128455449": {
+   "voor": "Star Wars-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "cadeau-06ce7dd128": {
+   "voor": "Gitaristen en muziekliefhebbers.",
+   "niet": "Je echt gereedschap voor klussen zoekt."
+  },
+  "warent-e1fcf30948": {
+   "voor": "Iemand die van warme geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "bol-9200000098790210": {
+   "voor": "Gitaristen die zelf hun gitaar afstellen.",
+   "niet": "Je een zakmes voor buiten zoekt."
+  },
+  "bol-1004004012188045": {
+   "voor": "Kinderen die beginnen met sparen.",
+   "niet": "Je een spaarpot voor volwassenen zoekt."
+  },
+  "bol-9300000009319310": {
+   "voor": "Mario-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "fiftie-969dd83232": {
+   "voor": "Fans van E.T. en filmklassiekers.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "tuince-2855e5dccc": {
+   "voor": "Fans van Disney en Donald Duck.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000268067796": {
+   "voor": "Wie van warme, kruidige geuren houdt.",
+   "niet": "Je een frisse, lichte geur zoekt."
+  },
+  "soella-ec4a7218bd": {
+   "voor": "Wandelaars en liefhebbers van klassieke messen.",
+   "niet": "Je iets zoekt voor iemand onder de 18."
+  },
+  "bbqkop-7b46f3e75f": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je iets zoekt voor iemand zonder barbecue."
+  },
+  "bol-9200000119947712": {
+   "voor": "Fans van de film Gremlins.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "tegelt-22127e6c58": {
+   "voor": "Oma's.",
+   "niet": "Je geen foto hebt."
+  },
+  "bol-9300000278698420": {
+   "voor": "Gezinnen die al met The Elf on the Shelf werken.",
+   "niet": "Je het elfje zelf zoekt, dat zit er niet bij."
+  },
+  "mega-e87da2ddf1": {
+   "voor": "Iemand die van warm, zacht licht houdt.",
+   "niet": "Je een felle lamp zoekt."
+  },
+  "bol-9200000043033238": {
+   "voor": "Wandelaars en wie extra steun wil op lange tochten.",
+   "niet": "Je een cadeau voor een kind zoekt."
+  },
+  "hema-5c2afc5eaa": {
+   "voor": "Wie van bloemengeuren houdt, of als bedankje.",
+   "niet": "Je iets zoekt voor iemand die niet tegen geurkaarsen kan."
+  },
+  "ww-94d48b1767": {
+   "voor": "Wie van sfeervolle kerstversiering houdt.",
+   "niet": "Je een lichtsnoer voor buiten zoekt."
+  },
+  "bol-9300000247363924": {
+   "voor": "Liefhebbers van sterrenkunde en ruimte.",
+   "niet": "Je een kalender voor een ander jaar zoekt."
+  },
+  "hema-9d404fe8fc": {
+   "voor": "Wie het snel koud heeft.",
+   "niet": "Je een elektrische warmtedeken zoekt."
+  },
+  "bol-9300000178611659": {
+   "voor": "Harry Potter-fans die hun kamer willen versieren.",
+   "niet": "Je een lamp voor op tafel zoekt."
+  },
+  "bol-9300000060294100": {
+   "voor": "Minecraft-fans met een gamehoek.",
+   "niet": "Je een klein nachtlampje zoekt."
+  },
+  "hema-17d6753fbc": {
+   "voor": "Kinderen en tieners die graag knutselen.",
+   "niet": "Je een kant-en-klaar pennenbakje zoekt."
+  },
+  "bol-9300000240438753": {
+   "voor": "Wie graag foto's inplakt en versiert.",
+   "niet": "Je een album met insteekhoesjes zoekt."
+  },
+  "dvzn-dee21d41e0": {
+   "voor": "Hondenliefhebbers, en zeker teckelfans.",
+   "niet": "Je een groot fotolijstje voor de muur zoekt."
+  },
+  "bol-9300000159921845": {
+   "voor": "Harry Potter-fans van jong tot oud.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000002888469": {
+   "voor": "Mario-fans die graag sparen.",
+   "niet": "Je een spaarpot met slot zoekt."
+  },
+  "bol-9300000310000121": {
+   "voor": "Wandelaars en wintersporters.",
+   "niet": "Je een kleine rugzak voor de stad zoekt."
+  },
+  "cadeau-c80f8d28bf": {
+   "voor": "Wie van zoetigheid en grappige woonaccessoires houdt.",
+   "niet": "Je een grote vaas voor een boeket zoekt."
+  },
+  "bol-9300000045069963": {
+   "voor": "Batman-fans.",
+   "niet": "Je een mat zonder print zoekt."
+  },
+  "bol-9300000224634595": {
+   "voor": "Kinderen en tieners die Naruto kijken.",
+   "niet": "Je een speaker met veel volume zoekt."
+  },
+  "homeli-8341b1cfae": {
+   "voor": "Iemand die van naturelle tinten en structuur houdt.",
+   "niet": "Je een poster met foto zoekt."
+  },
+  "bedsho-6e4aec395f": {
+   "voor": "Strandliefhebbers.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "yoursu-5755a16d13": {
+   "voor": "Families die alle verjaardagen bij willen houden.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "bol-9300000187243661": {
+   "voor": "Wie van zoete geuren in huis houdt.",
+   "niet": "Je een frisse, citrusachtige geur zoekt."
+  },
+  "yoursu-c0db0f3d4b": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je geen foto hebt."
+  },
+  "nedg-92c759b6f3": {
+   "voor": "One Piece-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000274562429": {
+   "voor": "Wie van sfeervolle woonaccessoires houdt.",
+   "niet": "Je kaarsen erbij verwacht, die zitten er niet bij."
+  },
+  "dealdo-34b11b1e52": {
+   "voor": "Iemand met altijd koude voeten.",
+   "niet": "Je iets zoekt voor de zomer."
+  },
+  "ledstr-bc45e94bf5": {
+   "voor": "Tieners die hun kamer willen versieren.",
+   "niet": "Je een kant-en-klare lamp zoekt."
+  },
+  "bol-9300000230219599": {
+   "voor": "Gezinnen die al met The Elf on the Shelf werken.",
+   "niet": "Je het elfje zelf zoekt, dat zit er niet bij."
+  },
+  "bedder-d5dc01fd7d": {
+   "voor": "Iemand die van knusse avonden op de bank houdt.",
+   "niet": "Je een goedkoop cadeautje zoekt."
+  },
+  "grotek-cd3e9db89a": {
+   "voor": "Wie wil leren haken of al graag haakt.",
+   "niet": "Je een echte plant zoekt."
+  },
+  "favosh-d198d21d42": {
+   "voor": "Wie graag buiten kookt.",
+   "niet": "Je een elektrische oven voor binnen zoekt."
+  },
+  "nature-e696ee2a4b": {
+   "voor": "Iemand die graag kookt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "hema-253af40706": {
+   "voor": "Wie zijn kamer gezellig wil maken met foto's.",
+   "niet": "Je een snoer voor buiten zoekt."
+  },
+  "lampon-70f9e5e936": {
+   "voor": "Kinderkamers en jonge kinderen.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9200000100331456": {
+   "voor": "Liefhebbers van Scandinavisch design.",
+   "niet": "Je speelgoed voor kleine kinderen zoekt."
+  },
+  "grotek-456dbcc5e7": {
+   "voor": "Kinderen en tieners die graag bouwen en knutselen.",
+   "niet": "Je een kant-en-klare pennenbak zoekt."
+  },
+  "dkam-f0d82cf009": {
+   "voor": "Gezinnen die van kerstsokken houden.",
+   "niet": "Je een gevulde kerstsok zoekt."
+  },
+  "fiftie-cd5f535322": {
+   "voor": "Star Wars-fans die kerst vieren.",
+   "niet": "Je een gewone kerstbal zoekt."
+  },
+  "bol-9300000172956229": {
+   "voor": "Wie van knusse avonden op de bank houdt.",
+   "niet": "Je een dikke fleece-deken zoekt."
+  },
+  "vevor-1439217c6a": {
+   "voor": "Iemand die graag zelf pizza bakt.",
+   "niet": "Je iets zoekt voor iemand zonder buitenruimte."
+  },
+  "bol-9300000123533947": {
+   "voor": "Minecraft-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000306404425": {
+   "voor": "Stitch-fans met een tuin of balkon.",
+   "niet": "Je een lamp voor binnen zoekt."
+  },
+  "bol-9300000017041552": {
+   "voor": "Wie van grote, elegante planten in huis houdt.",
+   "niet": "Je een echte plant zoekt."
+  },
+  "badjas-f577e8ad74": {
+   "voor": "Hondenliefhebbers die het graag warm hebben.",
+   "niet": "Je een gewone plaid zoekt."
+  },
+  "bol-9300000167892599": {
+   "voor": "Minecraft-fans.",
+   "niet": "Je een klein nachtlampje zoekt."
+  },
+  "fiftie-9600fc7ccc": {
+   "voor": "Liefhebbers van retro en katten.",
+   "niet": "Je een stille klok zoekt."
+  },
+  "bol-9300000090212850": {
+   "voor": "Wie op een balkon wil barbecueën.",
+   "niet": "Je een barbecue op houtskool zoekt."
+  },
+  "bol-9300000226842397": {
+   "voor": "Kinderen vanaf 3 jaar die van eenhoorns houden.",
+   "niet": "Je een spaarpot voor volwassenen zoekt."
+  },
+  "superz-8c02746826": {
+   "voor": "Superman- en DC-fans.",
+   "niet": "Je een lamp voor op het bureau zoekt."
+  },
+  "themin-b3cc99fb4a": {
+   "voor": "Iemand die van wierook en kerstsfeer houdt.",
+   "niet": "Je iets zoekt voor iemand die niet van rook in huis houdt."
+  },
+  "bol-9300000163164539": {
+   "voor": "Asterix-fans van jong tot oud.",
+   "niet": "Je een gewone spaarpot zoekt."
+  },
+  "dealdo-075c616221": {
+   "voor": "Iemand die van kerstdecoratie houdt.",
+   "niet": "Je iets zoekt voor na de feestdagen."
+  },
+  "housev-f467048b63": {
+   "voor": "Iemand die je een compliment wilt geven.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "fiftie-e6fba2dba4": {
+   "voor": "Liefhebbers van jaren 50 en Coca-Cola.",
+   "niet": "Je een gewoon rechthoekig bord zoekt."
+  },
+  "bol-9300000402221039": {
+   "voor": "LEGO-fans, ook volwassenen die met LEGO Space opgroeiden.",
+   "niet": "Je een LEGO-set om te bouwen zoekt."
+  },
+  "dealdo-e141de4615": {
+   "voor": "Iemand die van kerstverlichting houdt.",
+   "niet": "Je iets zoekt voor iemand zonder buitenruimte."
+  },
+  "mmf-4c13d4b7d4": {
+   "voor": "Iemand met een geliefd huisdier.",
+   "niet": "Je geen foto van het dier hebt."
+  },
+  "parfum-344800f55a": {
+   "voor": "Iemand die van wierook en kerstsfeer houdt.",
+   "niet": "Je iets zoekt voor iemand die niet van rook in huis houdt."
+  },
+  "country-2e452777e6": {
+   "voor": "Hondenliefhebbers en wie van wollen plaids houdt.",
+   "niet": "Je een dun zomerdekentje zoekt."
+  },
+  "bol-9200000010746678": {
+   "voor": "Tuinliefhebbers die van vogels kijken houden.",
+   "niet": "Je geen tuin hebt."
+  },
+  "bol-9300000334560925": {
+   "voor": "Fans van Lilo & Stitch.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000183266621": {
+   "voor": "Thuiswerkers en studenten met een vol bureau.",
+   "niet": "Je een leuk speels cadeau zoekt."
+  },
+  "bol-9300000160778102": {
+   "voor": "Kinderen die van eenhoorns houden.",
+   "niet": "Je een spaarpot van porselein zoekt."
+  },
+  "toptui-d84d09e987": {
+   "voor": "Vogelliefhebbers met een tuin.",
+   "niet": "Je iets zoekt voor iemand zonder tuin."
+  },
+  "applam-f0e8862905": {
+   "voor": "Wie van sfeerlicht en slim wonen houdt.",
+   "niet": "Je iets zonder app of bridge zoekt."
+  },
+  "yoursu-1cecee6dc5": {
+   "voor": "Iemand die van bloemen houdt.",
+   "niet": "Je iets zoekt dat je niet wilt laten graveren."
+  },
+  "bol-9300000239207187": {
+   "voor": "Kinderen die graag buiten ontdekken.",
+   "niet": "Je een verrekijker voor volwassenen zoekt."
+  },
+  "themin-cc6bf0837e": {
+   "voor": "Iemand die van warm, zacht licht houdt.",
+   "niet": "Je een felle lamp zoekt."
+  },
+  "bol-9300000173400322": {
+   "voor": "Kinderen die een nachtlampje willen.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "homeli-1531235ce1": {
+   "voor": "Iemand die van teksten en interieur houdt.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "bol-9300000246529864": {
+   "voor": "Fans van The Simpsons.",
+   "niet": "Je een lamp om bij te lezen zoekt."
+  },
+  "bol-9300000103281237": {
+   "voor": "Minecraft-fans.",
    "niet": "Je een felle leeslamp zoekt."
   },
   "bol-9300000285747715": {
    "voor": "Kinderen en tieners die van de Hulk houden.",
    "niet": "Je een felle leeslamp zoekt."
   },
-  "warent-ffb4e2b56c": {
-   "voor": "Iemand die van warme, kruidige geuren houdt.",
-   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  "bol-9300000198110578": {
+   "voor": "Mario-fans van jong tot oud.",
+   "niet": "Je een stille lamp zoekt."
   },
-  "fiftie-f31d39d6ed": {
-   "voor": "Elvis-fans die kerst vieren.",
-   "niet": "Je een gewone kerstbal zoekt."
+  "pillow-1e8a6879ab": {
+   "voor": "Iemand met een geliefd huisdier.",
+   "niet": "Je geen foto van het dier hebt."
   },
-  "bol-9300000260135339": {
-   "voor": "Wie graag puzzelt en van moderne woonaccessoires houdt.",
-   "niet": "Je een vaas voor verse bloemen met water zoekt."
-  },
-  "bol-9300000033612626": {
-   "voor": "Kinderen vanaf 7 jaar die van Mario houden.",
-   "niet": "Je een gewone legpuzzel zoekt."
-  },
-  "hema-9d404fe8fc": {
-   "voor": "Wie het snel koud heeft.",
-   "niet": "Je een elektrische warmtedeken zoekt."
-  },
-  "bol-9300000163955870": {
-   "voor": "Ervaren puzzelaars die van Harry Potter houden.",
-   "niet": "Je een puzzel zoekt die je snel af hebt."
-  },
-  "bol-9300000243481713": {
-   "voor": "Fans van The Nightmare Before Christmas en LEGO-bloemen.",
-   "niet": "Je een LEGO-set voor jonge kinderen zoekt."
-  },
-  "bol-9300000247523333": {
-   "voor": "Fans van Snoopy en de Peanuts.",
-   "niet": "Je een mok voor de vaatwasser zoekt."
-  },
-  "toptui-f47629fcd1": {
-   "voor": "Iemand die veel hout klooft.",
-   "niet": "Je iets zoekt voor een kind."
-  },
-  "bol-9300000104898236": {
-   "voor": "Liefhebbers van Scandinavisch design, ook als kraamcadeau.",
-   "niet": "Je goedkoop speelgoed zoekt."
-  },
-  "bol-9300000124927944": {
-   "voor": "Wie de gewone kubus al kan oplossen.",
-   "niet": "Je een kubus voor een beginner zoekt."
-  },
-  "legoshop-0baa996245": {
-   "voor": "LEGO-fans en wie van kerstsfeer houdt.",
-   "niet": "Je een mok met naam zoekt."
-  },
-  "mmf-bd900d7a3e": {
-   "voor": "Voetballers en supporters.",
-   "niet": "Je iets zoekt voor iemand die niets met voetbal heeft."
-  },
-  "dgsw-5e75d201de": {
-   "voor": "Kinderen die graag koken en winkeltje spelen.",
-   "niet": "Je een echt pizzagerei zoekt."
-  },
-  "grotek-6f9d2d13a3": {
-   "voor": "Wie van een rustige tuin en natuurgeluiden houdt.",
-   "niet": "Je een stil decoratiestuk zoekt."
-  },
-  "bol-1004004011996269": {
-   "voor": "Peuters die nijntje kennen.",
-   "niet": "Je een spel voor oudere kinderen zoekt."
-  },
-  "nedg-2fa9ecf770": {
-   "voor": "Pokémon-kaartspelers.",
-   "niet": "Je een album voor de hele verzameling zoekt."
-  },
-  "dvzn-b1f525045b": {
-   "voor": "Kinderen die graag op ontdekking gaan, ook als het donker is.",
-   "niet": "Je een felle zaklamp voor volwassenen zoekt."
-  },
-  "bol-9300000232103084": {
-   "voor": "Kinderen die van Sonic houden.",
-   "niet": "Je een grote rugzak voor de middelbare school zoekt."
-  },
-  "bol-9300000170222715": {
-   "voor": "Golfers die veel ballen verspelen.",
-   "niet": "Je ballen voor gevorderde spelers met veel spin zoekt."
-  },
-  "games-b5e03c6e25": {
-   "voor": "Disney-fans die van een romantische puzzel houden.",
-   "niet": "Je een puzzel met duizenden stukjes zoekt."
-  },
-  "bol-9300000173438628": {
-   "voor": "Opa's, oma's en andere puzzelaars die op hun rug willen letten.",
-   "niet": "Je een puzzel zoekt, dit is het bord."
-  },
-  "bol-9200000121995430": {
-   "voor": "Wie traint in boksen of kickboksen.",
-   "niet": "Je handschoenen voor jonge kinderen zoekt."
-  },
-  "bol-9200000074891053": {
-   "voor": "Wie spaart voor een reis.",
-   "niet": "Je een kinderspaarpot met dieren zoekt."
-  },
-  "bedder-c511fb602b": {
-   "voor": "Liefhebbers van Van Gogh en mooie woonspullen.",
-   "niet": "Je een goedkoop cadeautje zoekt."
-  },
-  "coppens-06015895c1": {
-   "voor": "Groepen die van bluffen houden.",
-   "niet": "Je een spel voor twee zoekt."
-  },
-  "bol-9300000226842397": {
-   "voor": "Kinderen vanaf 3 jaar die van eenhoorns houden.",
-   "niet": "Je een spaarpot voor volwassenen zoekt."
-  },
-  "bol-9200000105696007": {
-   "voor": "Kinderen vanaf 3 jaar die van basketbal houden.",
-   "niet": "Je een echte basketbalpaal zoekt."
-  },
-  "bol-9300000334560925": {
+  "bol-9300000197792785": {
    "voor": "Fans van Lilo & Stitch.",
+   "niet": "Je een gewone Stitch-knuffel zoekt."
+  },
+  "hema-0f6c1c413b": {
+   "voor": "Wie houdt van knus op de bank.",
+   "niet": "Je een plaid met Takkie erop afgebeeld zoekt."
+  },
+  "coppens-5523f81928": {
+   "voor": "Iemand die contant geld bewaart.",
+   "niet": "Je een spaarpot voor een kind zoekt."
+  },
+  "dealdo-2d8b203f0f": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je iets zoekt voor de zomer."
+  },
+  "cadeau-410203062c": {
+   "voor": "Wie van sfeer in de tuin of op het balkon houdt.",
+   "niet": "Je een echte kaars of fakkel zoekt."
+  },
+  "bol-9300000340510245": {
+   "voor": "Fortnite-fans.",
    "niet": "Je een felle leeslamp zoekt."
   },
-  "games-61048e40a3": {
-   "voor": "Kinderen die van woordspellen houden.",
-   "niet": "Je een spel voor volwassenen zoekt."
+  "myzenf-d929279e2a": {
+   "voor": "Iemand die het graag warm heeft op de bank.",
+   "niet": "Je een gewone plaid zoekt."
   },
-  "cg-10c20ba839": {
-   "voor": "Wie dol is op zijn hond of kat.",
-   "niet": "Je snel een cadeau nodig hebt; maken en bezorgen duurt even."
+  "toptui-f00d925d7c": {
+   "voor": "Tuinliefhebbers die iets voor bijen willen doen.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
   },
-  "bol-9300000402221043": {
-   "voor": "LEGO-fans van jong tot oud.",
-   "niet": "Je een LEGO-set om te bouwen zoekt."
-  },
-  "bol-9300000384469929": {
-   "voor": "Kinderen die van Playmobil en kerst houden.",
-   "niet": "Je een glazen kerstbal zoekt."
-  },
-  "bol-9200000131805244": {
-   "voor": "Gezinnen en kinderen die graag buiten sporten.",
-   "niet": "Je een spel voor binnen zoekt."
-  },
-  "country-08ce098bd2": {
-   "voor": "Kattenliefhebbers en wie een nieuwe voordeur heeft.",
-   "niet": "Je een deurmat met een eigen naam zoekt."
-  },
-  "bol-9200000050012323": {
-   "voor": "Kinderen die op voetbal zitten of veel trappen.",
-   "niet": "Je een wedstrijdbal maat 5 zoekt."
-  },
-  "bol-9300000169442953": {
-   "voor": "Wie thuis yoga doet of sport.",
-   "niet": "Je een dunne reismat zoekt."
-  },
-  "cadeau-94aa2e97fd": {
-   "voor": "Wie iemand op een lieve manier wil laten weten dat hij of zij geliefd is.",
-   "niet": "Je een grote kaars voor in de woonkamer zoekt."
-  },
-  "bol-9300000384407230": {
-   "voor": "Kinderen die Mermaid Magic kijken.",
-   "niet": "Je een puzzel voor volwassenen zoekt."
-  },
-  "country-de65c3195b": {
-   "voor": "Wie vogels in de tuin wil zien nestelen.",
-   "niet": "Je een voederhuisje zoekt."
-  },
-  "mega-1ca84279be": {
-   "voor": "Iemand die het snel koud heeft.",
-   "niet": "Je een plaid zonder mouwen zoekt."
-  },
-  "bol-9300000238899410": {
-   "voor": "Baby's en peuters, en hun ouders.",
-   "niet": "Je een fotoalbum voor volwassenen zoekt."
-  },
-  "grotek-3c278b80de": {
-   "voor": "Puzzelaars die van sprookjesachtige illustraties houden.",
-   "niet": "Je een puzzel met duizenden stukjes zoekt."
-  },
-  "grotek-de8b2dd74d": {
-   "voor": "Kinderen die graag buiten spelen.",
-   "niet": "Je een echte honkbalknuppel zoekt."
-  },
-  "ledstr-bc45e94bf5": {
-   "voor": "Tieners die hun kamer willen versieren.",
-   "niet": "Je een kant-en-klare lamp zoekt."
-  },
-  "dvzn-0ac025f696": {
-   "voor": "Sporters en plantenliefhebbers met gevoel voor humor.",
-   "niet": "Je een echte bokszak zoekt."
+  "bol-9300000262922792": {
+   "voor": "Mario-fans met een gamehoek.",
+   "niet": "Je een lamp voor op tafel zoekt."
   },
   "parfum-9d1d4e3aea": {
    "voor": "Fans van Mickey Mouse.",
    "niet": "Je een groot cadeau zoekt."
   },
+  "mmf-bd900d7a3e": {
+   "voor": "Voetballers en supporters.",
+   "niet": "Je iets zoekt voor iemand die niets met voetbal heeft."
+  },
+  "bol-9300000240279358": {
+   "voor": "Kinderen vanaf 6 jaar die PAW Patrol kijken.",
+   "niet": "Je een kant-en-klaar lampje zoekt."
+  },
+  "bol-9300000167941628": {
+   "voor": "Star Wars-fans.",
+   "niet": "Je een lamp om bij te lezen zoekt."
+  },
+  "dvzn-b100994180": {
+   "voor": "Tieners en volwassenen die van rustig sfeerlicht houden.",
+   "niet": "Je een lampje voor jonge kinderen zoekt."
+  },
+  "country-de65c3195b": {
+   "voor": "Wie vogels in de tuin wil zien nestelen.",
+   "niet": "Je een voederhuisje zoekt."
+  },
+  "dkam-66968ae884": {
+   "voor": "Vogelliefhebbers.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
+  },
+  "tuince-83bb670977": {
+   "voor": "Iemand die van frisse geuren in huis houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "bol-9300000006117608": {
+   "voor": "Mario-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "yoursu-2c26e5e3ab": {
+   "voor": "Opa, oma en familie die graag foto's zien.",
+   "niet": "Je het na januari geeft."
+  },
+  "bol-9300000243871170": {
+   "voor": "Kunstliefhebbers die van Monet houden.",
+   "niet": "Je een kalender met data en jaartal zoekt."
+  },
+  "homeli-d3ac54d6e1": {
+   "voor": "Iemand die van interieur en bloemen houdt.",
+   "niet": "Je een grote vloervaas zoekt."
+  },
+  "bol-9300000234960796": {
+   "voor": "Kinderen en tieners die willen sparen.",
+   "niet": "Je een echte kluis voor waardevolle spullen zoekt."
+  },
+  "cadeau-1a0546e944": {
+   "voor": "Kinderen en kattenliefhebbers.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
   "dvzn-ec8fa6ca6d": {
    "voor": "Kinderen en tieners die van sfeerlicht en techniek houden.",
    "niet": "Je een nachtlampje voor peuters zoekt."
+  },
+  "mmf-154d63de5e": {
+   "voor": "Stellen met een bijzondere datum.",
+   "niet": "Je de datum en plek niet weet."
+  },
+  "dealdo-36fc43a6e6": {
+   "voor": "Iemand die graag voorbereid is.",
+   "niet": "Je een radio voor dagelijks gebruik zoekt."
+  },
+  "bol-9300000045216835": {
+   "voor": "Wie graag zelf iets wil kweken.",
+   "niet": "Je zaden verwacht, die zitten er niet bij."
+  },
+  "tuince-62d1d0fc74": {
+   "voor": "Fans van Disney en Mickey Mouse.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "badjas-bf8e6f11ea": {
+   "voor": "Kinderen die het graag warm hebben.",
+   "niet": "Je iets zoekt voor een volwassene."
+  },
+  "toptui-55373fd016": {
+   "voor": "Fans van Disney die van kerst houden.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "bol-9300000008038849": {
+   "voor": "Kinderen die van auto's houden.",
+   "niet": "Je een spaarpot voor volwassenen zoekt."
+  },
+  "bol-9300000162999387": {
+   "voor": "Wie van frisse, fruitige geuren en mooie verpakkingen houdt.",
+   "niet": "Je een zoete geur zoekt."
+  },
+  "bol-9300000135522037": {
+   "voor": "Jonge kinderen die naar het strand of zwembad gaan.",
+   "niet": "Je een groot badlaken voor volwassenen zoekt."
+  },
+  "bol-9200000103025050": {
+   "voor": "Kinderen die van Minecraft en verkleden houden.",
+   "niet": "Je een lamp zoekt."
+  },
+  "cg-10c20ba839": {
+   "voor": "Wie dol is op zijn hond of kat.",
+   "niet": "Je snel een cadeau nodig hebt; maken en bezorgen duurt even."
+  },
+  "bol-9200000050123380": {
+   "voor": "Kampeerders en buitenkoks.",
+   "niet": "Je een pan voor gewoon koken in de keuken zoekt."
+  },
+  "cadeau-7aa132e719": {
+   "voor": "Wandelaars, kampeerders en buitenmensen.",
+   "niet": "Je een sieraad zoekt."
+  },
+  "bol-9300000094144510": {
+   "voor": "Kinderen die van spionnen, bouwen en techniek houden.",
+   "niet": "Je een kant-en-klare kluis zoekt."
+  },
+  "warent-f14e1b1e10": {
+   "voor": "Hondenliefhebbers met een kleine hond.",
+   "niet": "Je iets zoekt voor iemand zonder hond."
+  },
+  "bol-9300000223888368": {
+   "voor": "Ouders van baby's en peuters.",
+   "niet": "Je een lamp voor oudere kinderen zoekt."
+  },
+  "cadeau-3ddcf9f9f3": {
+   "voor": "Tulpenliefhebbers en wie zijn bureau wil opvrolijken.",
+   "niet": "Je een groot bureau-organizer zoekt."
+  },
+  "cadeau-eb49fae40b": {
+   "voor": "Wie iemand wil laten weten dat hij of zij geliefd is.",
+   "niet": "Je een grote vaas voor een groot boeket zoekt."
+  },
+  "hema-d1776150b6": {
+   "voor": "Wie van knusse kerstsfeer in huis houdt.",
+   "niet": "Je een kussen voor het hele jaar zoekt."
+  },
+  "bol-9300000102229452": {
+   "voor": "Wie een sterke zaklamp wil voor buiten of klussen.",
+   "niet": "Je een simpel klein zaklampje zoekt."
+  },
+  "bbqkop-0a0031a8c3": {
+   "voor": "Barbecueliefhebbers die van houtskool houden.",
+   "niet": "Je een klein cadeau zoekt."
+  },
+  "bol-9300000178611653": {
+   "voor": "Fans van Wednesday en de Addams Family.",
+   "niet": "Je een gewone pennenbak zoekt."
+  },
+  "toptui-755b48eb62": {
+   "voor": "Iemand met weinig ruimte die toch een kerstboom wil.",
+   "niet": "Je een grote kerstboom zoekt."
+  },
+  "mmf-33a5d90360": {
+   "voor": "Iemand die van natuurlijke materialen houdt.",
+   "niet": "Je de foto nog niet hebt."
+  },
+  "bol-9300000342052694": {
+   "voor": "Wie van geurkaarsen en een knapperend vuurtje houdt.",
+   "niet": "Je een grote kaars voor de hele winter zoekt."
+  },
+  "bol-9300000131112068": {
+   "voor": "Wie van sfeerverlichting en retro lampen houdt.",
+   "niet": "Je een lamp om bij te lezen zoekt."
+  },
+  "bol-9300000117504352": {
+   "voor": "Fans van Jurassic Park.",
+   "niet": "Je een mat zonder print zoekt."
+  },
+  "dvzn-d78ea43752": {
+   "voor": "Wie van kaarsen en verrassingen houdt.",
+   "niet": "Je een kaars zonder druppels zoekt."
+  },
+  "bol-9300000340509943": {
+   "voor": "Fortnite-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "yoursu-714fffa594": {
+   "voor": "Opa en oma en familie die ver weg wonen.",
+   "niet": "Je iets zoekt voor iemand zonder wifi."
+  },
+  "cadeau-8cbd7e3115": {
+   "voor": "Plantenliefhebbers en wie van bijen houdt.",
+   "niet": "Je een grote pot voor buiten zoekt."
+  },
+  "bol-9300000112651423": {
+   "voor": "Wie spaart voor iets kleins of groots.",
+   "niet": "Je een spaarpot met slot zoekt."
+  },
+  "dkam-0cb6fc7891": {
+   "voor": "Plantenliefhebbers.",
+   "niet": "Je een grote pot voor buiten zoekt."
+  },
+  "yoursu-47d80b41f5": {
+   "voor": "Gezinnen die graag samen knutselen.",
+   "niet": "Je iets zoekt dat meteen klaar is."
+  },
+  "dkam-bb03265464": {
+   "voor": "Wie van grappige kerstversiering houdt.",
+   "niet": "Je kerstballen van glas zoekt."
+  },
+  "bol-9300000239239073": {
+   "voor": "Wie van sfeervol licht binnen en buiten houdt.",
+   "niet": "Je een felle werklamp zoekt."
+  },
+  "gestri-3f28e06342": {
+   "voor": "Iemand die van rustige sfeer in huis houdt.",
+   "niet": "Je iets zoekt voor iemand die geen kaarsen brandt."
+  },
+  "bol-9300000235328980": {
+   "voor": "Batman-fans van jong tot oud.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "fotof-5fe6698446": {
+   "voor": "Opa's en oma's, en wie foto's van de familie aan de muur wil.",
+   "niet": "Je snel een cadeau nodig hebt; de kalender wordt voor je gemaakt."
+  },
+  "bol-9300000169857494": {
+   "voor": "Marvel- en X-Men-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "cadeau-bf0c8f425d": {
+   "voor": "Wie van opvallende woonaccessoires houdt.",
+   "niet": "Je een klassieke glazen vaas zoekt."
+  },
+  "bol-9300000169857495": {
+   "voor": "Mario-fans met een gamehoek.",
+   "niet": "Je een klein nachtlampje zoekt."
+  },
+  "favosh-914d78e4b5": {
+   "voor": "Wie graag zelf pizza bakt.",
+   "niet": "Je een houtgestookte oven voor de tuin zoekt."
+  },
+  "bol-9300000128985063": {
+   "voor": "Kinderen die graag knutselen.",
+   "niet": "Je een kant-en-klare spaarpot zoekt."
+  },
+  "nedg-a183b6ec3a": {
+   "voor": "Minecraft-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000182232740": {
+   "voor": "Fans van Squid Game.",
+   "niet": "Je iets zoekt voor jonge kinderen."
+  },
+  "bushpa-55115ead5b": {
+   "voor": "Wie graag buiten kookt.",
+   "niet": "Je een pan voor het fornuis thuis zoekt."
+  },
+  "yoursu-18ac58d2a8": {
+   "voor": "Tieners en iemand van wie je houdt.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "warent-4081a5d8d2": {
+   "voor": "Iemand die van frisse geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "bol-9300000234076773": {
+   "voor": "Kinderen en volwassenen die Grogu schattig vinden.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "cadeau-820644943e": {
+   "voor": "Koukleumen en wie van knusse cadeaus houdt.",
+   "niet": "Je een elektrische warmtedeken zoekt."
+  },
+  "bol-9300000138912030": {
+   "voor": "Fans van One Piece.",
+   "niet": "Je een lamp voor op tafel zoekt."
   },
   "toptui-5feeb4d825": {
    "voor": "Iemand die graag vogels in de tuin ziet.",
    "niet": "Je een groot cadeau zoekt."
   },
-  "dkam-8236081e59": {
-   "voor": "Wie van natuurlijke kerstversiering houdt.",
-   "niet": "Je kerstballen van glas zoekt."
+  "bol-9300000223632473": {
+   "voor": "Wie graag foto's inplakt en versiert.",
+   "niet": "Je een album met insteekhoesjes zoekt."
   },
-  "bol-9300000090212850": {
-   "voor": "Wie op een balkon wil barbecueën.",
-   "niet": "Je een barbecue op houtskool zoekt."
-  },
-  "bol-9300000262462454": {
-   "voor": "Fans van KPop Demon Hunters.",
+  "tuince-168e1f159e": {
+   "voor": "Fans van Stitch.",
    "niet": "Je een felle leeslamp zoekt."
   },
-  "coppens-33304cc0cb": {
-   "voor": "Gezinnen die graag buiten spelen.",
-   "niet": "Je iets zoekt voor binnen."
+  "fiftie-803ba549c8": {
+   "voor": "Liefhebbers van industrieel en vintage design.",
+   "niet": "Je een lampje voor de kinderkamer zoekt."
   },
-  "bol-1004004006942021": {
-   "voor": "Kinderen en tieners die van skaten en surfen houden.",
-   "niet": "Je een gewoon skateboard zoekt."
+  "grotek-6f9d2d13a3": {
+   "voor": "Wie van een rustige tuin en natuurgeluiden houdt.",
+   "niet": "Je een stil decoratiestuk zoekt."
   },
-  "bol-9300000158667904": {
-   "voor": "Darters die een goed bord voor thuis willen.",
-   "niet": "Je een beginnersset met pijlen zoekt."
+  "nedg-d813d23447": {
+   "voor": "Fortnite-fans.",
+   "niet": "Je een lamp voor op het bureau zoekt."
   },
-  "bol-9300000169841525": {
-   "voor": "Kinderen en tieners die van Stitch houden.",
+  "bol-9300000271699954": {
+   "voor": "Wie van slimme verlichting en een klassieke look houdt.",
+   "niet": "Je geen lamp met E27-fitting hebt."
+  },
+  "mega-56606218d0": {
+   "voor": "Iemand die graag buiten en langzaam kookt.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "superz-d837111ce4": {
+   "voor": "Fans van The Hobbit en The Lord of the Rings.",
+   "niet": "Je iets zoekt voor iemand die niet van wierook houdt."
+  },
+  "mediye-0aa0b1a9c6": {
+   "voor": "Iemand die wierook brandt en van natuursteen houdt.",
+   "niet": "Je iets zoekt voor iemand die niet van rook in huis houdt."
+  },
+  "fiftie-f31d39d6ed": {
+   "voor": "Elvis-fans die kerst vieren.",
+   "niet": "Je een gewone kerstbal zoekt."
+  },
+  "legoshop-9570d78100": {
+   "voor": "LEGO-fans en wie van kleur houdt.",
+   "niet": "Je een lantaarn voor buiten zoekt."
+  },
+  "bol-9300000169821648": {
+   "voor": "Harry Potter-fans.",
+   "niet": "Je een gewone spaarpot zoekt."
+  },
+  "bol-9300000163387164": {
+   "voor": "Kersverse ouders en grootouders.",
+   "niet": "Je een gewone fotolijst zonder licht zoekt."
+  },
+  "bol-9300000230864555": {
+   "voor": "Fans van The Lord of the Rings.",
+   "niet": "Je een lamp zoekt."
+  },
+  "bol-9300000127739846": {
+   "voor": "Marvel-fans van jong tot oud.",
    "niet": "Je een felle leeslamp zoekt."
   },
-  "bol-9300000024173581": {
-   "voor": "Baby's en peuters die beginnen met puzzelen.",
-   "niet": "Je een puzzel voor oudere kinderen zoekt."
+  "toptui-0ce8fcf3cb": {
+   "voor": "Disney-fans met een tuin of balkon.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
   },
-  "bol-9300000228235616": {
-   "voor": "Wie van modern design en sfeerlicht houdt.",
-   "niet": "Je een felle werklamp zoekt."
-  },
-  "parfum-c2ce7d1466": {
-   "voor": "Iemand die van kerstsfeer in huis houdt.",
-   "niet": "Je iets zoekt voor na de feestdagen."
-  },
-  "games-3eedad7f59": {
-   "voor": "Gezinnen en vriendengroepen die van lachen houden.",
-   "niet": "Je een rustig denkspel zoekt."
-  },
-  "bol-9300000000592287": {
-   "voor": "Puzzelaars die weinig ruimte hebben of hun puzzel willen opbergen.",
-   "niet": "Je een puzzel zoekt, dit is de mat."
-  },
-  "invul-8a08bbd8c2": {
-   "voor": "Families die alle verjaardagen bij willen houden.",
-   "niet": "Je iets kleins zoekt."
-  },
-  "coppens-fb0ecc6884": {
-   "voor": "Kleuters en peuters vanaf ongeveer 3 jaar.",
-   "niet": "Je iets zoekt voor een ouder kind."
-  },
-  "wizard-e0acc74bcb": {
-   "voor": "Fans van Harry Potter.",
-   "niet": "Je een groot cadeau zoekt."
-  },
-  "bol-9300000224634595": {
-   "voor": "Kinderen en tieners die Naruto kijken.",
-   "niet": "Je een speaker met veel volume zoekt."
-  },
-  "vevor-d2a3518a00": {
-   "voor": "Iemand die thuis wil darten.",
-   "niet": "Je iets kleins zoekt."
-  },
-  "dkam-e0e00f8ea1": {
-   "voor": "Wie van kerstsfeer houdt.",
-   "niet": "Je een mok met naam zoekt."
+  "bol-9300000033612626": {
+   "voor": "Kinderen vanaf 7 jaar die van Mario houden.",
+   "niet": "Je een gewone legpuzzel zoekt."
   },
   "superz-fb5f55545b": {
    "voor": "Minecraft-fans.",
    "niet": "Je een felle leeslamp zoekt."
   },
-  "cadeau-476956e869": {
-   "voor": "Wie van Hollandse humor en snacks houdt.",
-   "niet": "Je een tegeltje met een eigen tekst zoekt."
-  },
-  "invul-e1cd7fe3e1": {
-   "voor": "Baby's en peuters.",
-   "niet": "Je iets zoekt voor een ouder kind."
-  },
-  "bol-9300000102316715": {
-   "voor": "Kinderen en tieners die graag rustig rondrijden.",
-   "niet": "Je een board voor trucs in het skatepark zoekt."
-  },
-  "yoursu-edd27a0a2f": {
-   "voor": "Jonge kinderen en opa en oma.",
-   "niet": "Je een uitdagende puzzel zoekt."
-  },
-  "bol-9200000119947712": {
-   "voor": "Fans van de film Gremlins.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "bol-9300000230219599": {
-   "voor": "Gezinnen die al met The Elf on the Shelf werken.",
-   "niet": "Je het elfje zelf zoekt, dat zit er niet bij."
-  },
-  "dgsw-8da421b034": {
-   "voor": "Wie graag buiten speelt in de tuin of op vakantie.",
-   "niet": "Je een complete set met net en palen zoekt."
-  },
-  "cadeau-9ec74474c3": {
-   "voor": "Wie iemand een hart onder de riem wil steken, met een knipoog.",
-   "niet": "Je een kaars zonder geur zoekt."
-  },
-  "bol-9200000063050676": {
-   "voor": "Volwassenen die van mooie, eenvoudige messen houden.",
-   "niet": "Je een mes van roestvrij staal zoekt, dit is carbon."
-  },
-  "yoursu-4c6489bc88": {
-   "voor": "Families die graag kaarten.",
-   "niet": "Je een nieuw spel zoekt."
-  },
-  "nedg-f0596b371c": {
-   "voor": "Pokémon-verzamelaars die ook Japanse kaarten sparen.",
-   "niet": "Je kaarten wilt om in het Nederlands mee te spelen."
-  },
-  "bol-9300000002888469": {
-   "voor": "Mario-fans die graag sparen.",
-   "niet": "Je een spaarpot met slot zoekt."
-  },
-  "games-cffd5a6476": {
-   "voor": "Spelers die van slimme dobbel- en schrijfspellen houden.",
-   "niet": "Je een spel met een speelbord zoekt."
-  },
-  "bol-9300000132695708": {
-   "voor": "Mario Kart-fans.",
-   "niet": "Je een felle leeslamp zoekt."
-  },
-  "superz-a434fd61f9": {
-   "voor": "Minions-fans, jong en oud.",
+  "dvzn-6ee077c28e": {
+   "voor": "Muziekliefhebbers en wie van retro houdt.",
    "niet": "Je een stille wekker zoekt."
   },
-  "games-2180683664": {
-   "voor": "Gezinnen met jonge kinderen die van dobbelen houden.",
-   "niet": "Je de gewone Clever voor volwassenen zoekt."
+  "hema-1b4a6fa112": {
+   "voor": "Een kraamcadeau of cadeautje voor de babykamer.",
+   "niet": "Je speelgoed voor een ouder kind zoekt."
   },
-  "bol-9200000025736551": {
-   "voor": "Barbecueliefhebbers die graag langzaam garen.",
-   "niet": "Je een cadeau voor iemand zonder barbecue zoekt."
+  "bol-9300000240964617": {
+   "voor": "Wie de voordeur of woonkamer sfeervol wil versieren.",
+   "niet": "Je een echte krans van verse takken zoekt."
   },
-  "dkam-45fa795a81": {
-   "voor": "Wie van gezelligheid en naturel wonen houdt.",
-   "niet": "Je een lantaarn voor buiten in de regen zoekt."
+  "fiftie-a885005169": {
+   "voor": "Betty Boop-fans en verzamelaars.",
+   "niet": "Je speelgoed voor kinderen zoekt."
   },
-  "grotek-b1a6ad848a": {
-   "voor": "Harry Potter-fans die graag bouwen.",
-   "niet": "Je een gewone legpuzzel zoekt."
+  "bol-9300000408895121": {
+   "voor": "Kinderen die op wintersport gaan.",
+   "niet": "Je een skibril voor volwassenen zoekt."
   },
-  "favosh-97a7ceb1f8": {
-   "voor": "Wie een betaalbare e-bike voor stad en toertochten zoekt.",
-   "niet": "Je een lichte racefiets zoekt."
+  "barbec-aacf42d18f": {
+   "voor": "Iemand die graag barbecuet.",
+   "niet": "Je iets zoekt voor iemand zonder barbecue."
   },
-  "bol-9300000060741945": {
-   "voor": "Pokémon-fans en Funko-verzamelaars.",
-   "niet": "Je speelgoed zoekt om mee te spelen."
+  "favosh-ec13cfc627": {
+   "voor": "Pizzaliefhebbers met een tuin.",
+   "niet": "Je een oven voor binnen zoekt."
   },
-  "bol-9300000225993473": {
-   "voor": "Wie van kaartspellen houdt, ook als lootje.",
-   "niet": "Je echte hengelspullen zoekt, dit is een kaartspel."
+  "dvzn-b7fa1d75f7": {
+   "voor": "Kinderen en tieners die van Tinker Bell houden.",
+   "niet": "Je een lamp met snoer en stekker erbij zoekt."
   },
-  "bol-9300000142415183": {
-   "voor": "Gezinnen met jonge kinderen die een nieuwe kersttraditie willen.",
-   "niet": "Je dit pas vlak voor kerst geeft, het is voor de weken ervoor."
+  "vevor-4a57021665": {
+   "voor": "Iemand die van rustgevend sfeerlicht houdt.",
+   "niet": "Je een felle leeslamp zoekt."
   },
-  "foodim-f110fde06b": {
-   "voor": "Iemand met een geurbrander.",
-   "niet": "Je iets zoekt voor iemand zonder geurbrander."
+  "bol-9300000164083703": {
+   "voor": "Kinderen en tieners die van bijzondere gadgets houden.",
+   "niet": "Je een lamp om bij te lezen zoekt."
+  },
+  "tuince-28311d1379": {
+   "voor": "Iemand die van sfeerverlichting en vogels houdt.",
+   "niet": "Je een klein cadeautje zoekt."
+  },
+  "bol-9300000171200524": {
+   "voor": "World of Warcraft-spelers die bij de Horde horen.",
+   "niet": "Je een cadeau voor iemand van de Alliance zoekt."
+  },
+  "dvzn-b1f525045b": {
+   "voor": "Kinderen die graag op ontdekking gaan, ook als het donker is.",
+   "niet": "Je een felle zaklamp voor volwassenen zoekt."
+  },
+  "bol-9300000063234951": {
+   "voor": "Kinderen en tieners die van sfeerlicht houden.",
+   "niet": "Je een lamp om bij te lezen zoekt."
+  },
+  "ijz-58accb4f7b": {
+   "voor": "Kitters en vakmensen in de afbouw.",
+   "niet": "Je iets zoekt voor iemand met een ander vak."
+  },
+  "bol-9300000229159366": {
+   "voor": "Kinderen en tieners die Astro Bot spelen.",
+   "niet": "Je een stille spaarpot zoekt."
+  },
+  "bol-9300000133140726": {
+   "voor": "Volwassenen die een klein, handig zakmesje willen.",
+   "niet": "Je een groot mes voor buiten zoekt."
+  },
+  "bol-9300000384469928": {
+   "voor": "Kinderen die van Playmobil en kerst houden.",
+   "niet": "Je een glazen kerstbal zoekt."
+  },
+  "fiftie-11cd0c66ba": {
+   "voor": "Volkswagenfans die graag barbecuen.",
+   "niet": "Je een complete barbecue zoekt."
+  },
+  "cg-7595c6f3a2": {
+   "voor": "Ondernemers, clubs en verenigingen.",
+   "niet": "Je een deurmat met een familienaam zoekt."
+  },
+  "dkam-2ded2d5dc4": {
+   "voor": "Vogelliefhebbers.",
+   "niet": "Je een groot vogelhuis zoekt."
   },
   "bol-9200000094381975": {
    "voor": "Wie van een opgeruimd bureau en strak design houdt.",
    "niet": "Je een leuk speels cadeau zoekt."
   },
-  "bol-9300000167049653": {
-   "voor": "Pokémon-fans en Funko-verzamelaars.",
-   "niet": "Je speelgoed zoekt om mee te spelen."
+  "cadeau-a7279e7958": {
+   "voor": "Kinderen die leren sparen, en spaarders van alle leeftijden.",
+   "niet": "Je een spaarpot met slot zoekt."
+  },
+  "tuince-9ba4431169": {
+   "voor": "Wie van frisse, zonnige huisgeuren houdt.",
+   "niet": "Je een zware, houtachtige geur zoekt."
+  },
+  "bol-9300000292742575": {
+   "voor": "Toy Story-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000374933436": {
+   "voor": "Wie veel films kijkt of gamet en van sfeer houdt.",
+   "niet": "Je een gewone lamp zoekt."
+  },
+  "bol-9300000410368328": {
+   "voor": "Wintersporters die een nieuwe bril willen.",
+   "niet": "Je een skibril met verwisselbare lenzen zoekt."
+  },
+  "hema-36c4a2d94f": {
+   "voor": "Wie het snel koud heeft en van knusse dingen houdt.",
+   "niet": "Je een elektrische warmtedeken zoekt."
+  },
+  "bol-9300000229498508": {
+   "voor": "Wie van vrolijke decoratie houdt.",
+   "niet": "Je een lange slinger voor een grote boom zoekt."
+  },
+  "superz-1e8eb6e324": {
+   "voor": "Stranger Things-fans en Funko-verzamelaars.",
+   "niet": "Je speelgoed voor jonge kinderen zoekt."
+  },
+  "toptui-f47629fcd1": {
+   "voor": "Iemand die veel hout klooft.",
+   "niet": "Je iets zoekt voor een kind."
+  },
+  "bol-9300000247523333": {
+   "voor": "Fans van Snoopy en de Peanuts.",
+   "niet": "Je een mok voor de vaatwasser zoekt."
+  },
+  "wizard-d3c061c6e6": {
+   "voor": "Fans van Harry Potter.",
+   "niet": "Je iets zoekt voor na de feestdagen."
+  },
+  "bol-9300000144148245": {
+   "voor": "Wie graag met geurolie of wax werkt.",
+   "niet": "Je geurolie of wax erbij verwacht, kijk bij de winkel wat erin zit."
+  },
+  "invul-e1cd7fe3e1": {
+   "voor": "Baby's en peuters.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "dvzn-59574c5d4b": {
+   "voor": "Hondenbaasjes.",
+   "niet": "Je een penning met gravure zoekt."
+  },
+  "bushpa-62a91bfaa3": {
+   "voor": "Buitenmensen en bushcrafters.",
+   "niet": "Je iets zoekt voor iemand onder de 18."
+  },
+  "dkam-9c3c3cb8f1": {
+   "voor": "Wie van grappige kaarsen houdt.",
+   "niet": "Je een geurkaars zoekt."
+  },
+  "bol-9300000169857498": {
+   "voor": "Star Wars-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "ww-67143dd62f": {
+   "voor": "Een gezellige kinderkamer.",
+   "niet": "Je een kussen voor de bank in de woonkamer zoekt."
+  },
+  "cadeau-b46e89dfcc": {
+   "voor": "Hondenliefhebbers en koukleumen.",
+   "niet": "Je een elektrisch warmtekussen zoekt."
+  },
+  "dkam-e0e00f8ea1": {
+   "voor": "Wie van kerstsfeer houdt.",
+   "niet": "Je een mok met naam zoekt."
+  },
+  "bol-9300000361345073": {
+   "voor": "Wie van frisse, houtige geuren en mooie kaarsen houdt.",
+   "niet": "Je een zoete geur zoekt."
+  },
+  "dvzn-0f406b94c8": {
+   "voor": "Ouder wordende jarigen met humor.",
+   "niet": "Je een luxe vulpen zoekt."
+  },
+  "bol-9300000170008238": {
+   "voor": "Harry Potter-fans met een bureau.",
+   "niet": "Je een nachtlampje zoekt."
+  },
+  "bol-9300000104898236": {
+   "voor": "Liefhebbers van Scandinavisch design, ook als kraamcadeau.",
+   "niet": "Je goedkoop speelgoed zoekt."
+  },
+  "toptui-f391deff78": {
+   "voor": "Mensen die van Den Bosch houden.",
+   "niet": "Je iets zoekt voor een kind."
+  },
+  "dgsw-925c6c96bb": {
+   "voor": "Stranger Things-fans die van verzamelen houden.",
+   "niet": "Je zelf wilt kiezen welk item je krijgt."
+  },
+  "homeli-24e318c258": {
+   "voor": "Iemand die van rustig, modern interieur houdt.",
+   "niet": "Je een klok met wekker zoekt."
+  },
+  "beauti-42859adb5a": {
+   "voor": "Iemand die je een foto wilt geven.",
+   "niet": "Je een lijst voor een staande foto zoekt."
+  },
+  "parfum-2decd4f14f": {
+   "voor": "Kinderen en volwassenen die van eenhoorns houden.",
+   "niet": "Je een gewone pantoffel zoekt."
+  },
+  "cadeau-a7f73ecabc": {
+   "voor": "Wie van wierook en vrolijke woonaccessoires houdt.",
+   "niet": "Je een geurkaars zoekt."
+  },
+  "parfum-7d3d7ca5ac": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "nedg-59cc212fe2": {
+   "voor": "Stranger Things-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "fiftie-c38f0716bf": {
+   "voor": "Liefhebbers van oude Franse auto's en surfsfeer.",
+   "niet": "Je een poster van papier zoekt."
+  },
+  "fiftie-5b58dfbb1b": {
+   "voor": "Barbie-verzamelaars.",
+   "niet": "Je een pop om mee te spelen zoekt."
+  },
+  "bol-9300000110078834": {
+   "voor": "Garfield-fans die verjaardagen willen onthouden.",
+   "niet": "Je een kalender met data en jaartal zoekt."
+  },
+  "cadeau-e4c76a3958": {
+   "voor": "Kinderen en tieners die van Super Mario houden.",
+   "niet": "Je een stille wekker zonder geluid zoekt."
+  },
+  "expert-37b8fd80ac": {
+   "voor": "Echte pizzaliefhebbers die binnen willen bakken.",
+   "niet": "Je een kleine of goedkope pizzamaker zoekt."
+  },
+  "bol-9300000159925272": {
+   "voor": "Tieners en volwassenen die hun kamer of bureau willen verlichten.",
+   "niet": "Je een lamp zonder app zoekt."
+  },
+  "ww-4a70d38773": {
+   "voor": "Wie het snel koud heeft.",
+   "niet": "Je een elektrische warmtedeken zoekt."
+  },
+  "bol-9300000231443052": {
+   "voor": "Wie van natuurlijke, kleurrijke woondecoratie houdt.",
+   "niet": "Je een strak, modern interieur hebt."
+  },
+  "bol-9200000031397903": {
+   "voor": "Volwassenen en studenten met gevoel voor humor.",
+   "niet": "Je een kinderspaarpot zoekt."
+  },
+  "cadeau-94aa2e97fd": {
+   "voor": "Wie iemand op een lieve manier wil laten weten dat hij of zij geliefd is.",
+   "niet": "Je een grote kaars voor in de woonkamer zoekt."
+  },
+  "bol-9300000281128667": {
+   "voor": "Stitch-fans met een tuin of balkon.",
+   "niet": "Je een lamp voor binnen zoekt."
+  },
+  "bol-9300000238421373": {
+   "voor": "Kinderen en volwassenen die van Dumbo houden.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "nedg-9bf405cfa3": {
+   "voor": "Xbox-gamers.",
+   "niet": "Je een gewone bureaulamp zoekt."
+  },
+  "foodim-f110fde06b": {
+   "voor": "Iemand met een geurbrander.",
+   "niet": "Je iets zoekt voor iemand zonder geurbrander."
+  },
+  "bol-9300000342058742": {
+   "voor": "Wie van knusse avonden op de bank houdt.",
+   "niet": "Je een vrolijke, gekleurde plaid zoekt."
+  },
+  "pazzox-c91f53967e": {
+   "voor": "Iemand die veel zit of het snel koud heeft.",
+   "niet": "Je een klein cadeautje zoekt."
+  },
+  "fotof-f25ad6d921": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je de foto nog niet hebt."
+  },
+  "dkam-bd56210e22": {
+   "voor": "Wie van kaarsen en mooi servies houdt.",
+   "niet": "Je een grote kandelaar voor meerdere kaarsen zoekt."
+  },
+  "cadeau-a590edfdb6": {
+   "voor": "Natuurliefhebbers en wie van sfeerlicht houdt.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "nedg-839b54e206": {
+   "voor": "Pokémon-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000261867033": {
+   "voor": "Gezinnen met een Elf on the Shelf.",
+   "niet": "Je de elf zelf nog niet hebt."
+  },
+  "bol-9200000078793556": {
+   "voor": "Volwassenen die veel buiten zijn, wandelen of kamperen.",
+   "niet": "Je een heel klein zakmesje zoekt."
+  },
+  "yoursu-9ae84c20e2": {
+   "voor": "Iemand die graag klust of buiten is.",
+   "niet": "Je iets zoekt voor iemand onder de 18."
+  },
+  "dvzn-b0df2e0b62": {
+   "voor": "Kersverse ouders.",
+   "niet": "Je een fotoboek dat je online laat drukken zoekt."
+  },
+  "bol-9200000120284455": {
+   "voor": "Wie van bloemen houdt maar geen groene vingers heeft.",
+   "niet": "Je een echte plant zoekt."
+  },
+  "barbec-3fd426ab79": {
+   "voor": "Barbecueliefhebbers met een tuin.",
+   "niet": "Je een klein cadeau zoekt."
+  },
+  "hema-6cd19dfb46": {
+   "voor": "Wie graag een eigen boodschap in huis zet.",
+   "niet": "Je een lamp zoekt."
+  },
+  "beauty-d17ace92e8": {
+   "voor": "Iemand die van frisse, luxe geuren houdt.",
+   "niet": "Je iets zoekt voor iemand die geen geur in huis wil."
+  },
+  "tuince-2b616581eb": {
+   "voor": "Stitch-fans die het snel koud hebben.",
+   "niet": "Je een elektrische warmtedeken zoekt."
+  },
+  "cadeau-476956e869": {
+   "voor": "Wie van Hollandse humor en snacks houdt.",
+   "niet": "Je een tegeltje met een eigen tekst zoekt."
+  },
+  "bol-9300000045069977": {
+   "voor": "Star Wars-fans.",
+   "niet": "Je een mat zonder print zoekt."
+  },
+  "bol-9300000405322477": {
+   "voor": "Wintersporters die een nieuwe skibril willen.",
+   "niet": "Je een skibril voor kinderen zoekt."
+  },
+  "bol-9300000284967304": {
+   "voor": "Toy Story-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "yoursu-4faca74916": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je de foto nog niet hebt."
+  },
+  "legoshop-0baa996245": {
+   "voor": "LEGO-fans en wie van kerstsfeer houdt.",
+   "niet": "Je een mok met naam zoekt."
+  },
+  "bol-9300000238899407": {
+   "voor": "Baby's en peuters, en hun ouders.",
+   "niet": "Je een fotoalbum voor volwassenen zoekt."
+  },
+  "interi-d86b366d32": {
+   "voor": "Iemand die van bloemen houdt maar geen groene vingers heeft.",
+   "niet": "Je verse bloemen zoekt."
+  },
+  "bol-9200000122577713": {
+   "voor": "Gezinnen die naar het strand of de camping gaan.",
+   "niet": "Je een tent om in te slapen zoekt."
+  },
+  "bol-9300000250609310": {
+   "voor": "Fietsers en wandelaars die een lichte rugzak willen.",
+   "niet": "Je een grote rugzak voor meerdaagse tochten zoekt."
+  },
+  "dkam-8236081e59": {
+   "voor": "Wie van natuurlijke kerstversiering houdt.",
+   "niet": "Je kerstballen van glas zoekt."
+  },
+  "gestri-f32f543ccb": {
+   "voor": "Tuinliefhebbers.",
+   "niet": "Je iets zoekt voor iemand zonder tuin of balkon."
+  },
+  "bol-9300000198110537": {
+   "voor": "Fans van One Piece.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000168702420": {
+   "voor": "Gitaristen en bassisten.",
+   "niet": "Je een zakmes voor buiten zoekt."
+  },
+  "dkam-e768b48696": {
+   "voor": "Wie het snel koud heeft of veel achter een bureau zit.",
+   "niet": "Je een elektrisch warmtekussen zoekt."
+  },
+  "bol-9300000247823159": {
+   "voor": "Gezinnen met Star Wars-fans.",
+   "niet": "Je het gewone Monopoly zoekt."
+  },
+  "bol-9300000225350520": {
+   "voor": "Liefhebbers van Pip Studio en vrolijke woonaccessoires.",
+   "niet": "Je één grote vaas zoekt."
+  },
+  "myzenf-1058a6d070": {
+   "voor": "Iemand die van natuurlijke woonspullen houdt.",
+   "niet": "Je een felle bureaulamp zoekt."
+  },
+  "bol-9300000266551964": {
+   "voor": "Wie de voordeur of woonkamer sfeervol wil versieren.",
+   "niet": "Je een echte krans van verse takken zoekt."
+  },
+  "tuince-ac257f7912": {
+   "voor": "Disney-fans die het snel koud hebben.",
+   "niet": "Je een elektrische warmtedeken zoekt."
+  },
+  "bol-9300000187809484": {
+   "voor": "Wie van romantische woondecoratie houdt.",
+   "niet": "Je echte bloemen zoekt."
+  },
+  "bloom-e29c72a7ba": {
+   "voor": "Wie een blijvend bloemengroetje wil sturen.",
+   "niet": "Je verse bloemen zoekt."
+  },
+  "tegelt-b52cc07bf7": {
+   "voor": "Iemand met een geliefd huisdier.",
+   "niet": "Je geen foto van het dier hebt."
+  },
+  "bol-9300000148123686": {
+   "voor": "Aanstaande of kersverse ouders van een tweeling.",
+   "niet": "Je een album voor één baby zoekt."
+  },
+  "kerstl-f968900ea2": {
+   "voor": "Wie een kleine plek kerstsfeer wil geven.",
+   "niet": "Je een grote kunstkerstboom zoekt."
+  },
+  "nedg-6d970cac1c": {
+   "voor": "Pokémon-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "ww-456667f7cd": {
+   "voor": "Wie thuis werkt of studeert.",
+   "niet": "Je een grote kast zoekt."
+  },
+  "bol-9200000012537424": {
+   "voor": "Wandelaars, vogelaars en wie graag naar sport kijkt.",
+   "niet": "Je een grote verrekijker voor sterren kijken zoekt."
+  },
+  "bbqkop-2759c52777": {
+   "voor": "Barbecueliefhebbers die het snel en makkelijk willen.",
+   "niet": "Je een klein cadeau zoekt."
+  },
+  "cadeau-4825dbaf52": {
+   "voor": "Dierenliefhebbers en dierenartsen.",
+   "niet": "Je een cadeau voor het huisdier zelf zoekt."
+  },
+  "bol-9300000167329923": {
+   "voor": "Minecraft-fans.",
+   "niet": "Je een plaid zoekt."
+  },
+  "superz-ab2e6e3328": {
+   "voor": "Harry Potter-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "superz-d070bd182c": {
+   "voor": "Fans van Winnie de Poeh.",
+   "niet": "Je een lamp met stekker zoekt."
+  },
+  "dagact-ddcbf55edd": {
+   "voor": "Wandelaars.",
+   "niet": "Je de maat niet weet."
+  },
+  "bol-9300000243481713": {
+   "voor": "Fans van The Nightmare Before Christmas en LEGO-bloemen.",
+   "niet": "Je een LEGO-set voor jonge kinderen zoekt."
+  },
+  "bol-9300000230191072": {
+   "voor": "Wie de tuin of het balkon sfeervol wil maken.",
+   "niet": "Je een lamp voor binnen zoekt."
+  },
+  "cadeau-02b70f7b4f": {
+   "voor": "Lilo & Stitch-fans en familiemensen.",
+   "niet": "Je een tegeltje met een eigen tekst zoekt."
+  },
+  "dkam-ba4600f59b": {
+   "voor": "Dierenliefhebbers en wie van vrolijke kerstversiering houdt.",
+   "niet": "Je kerstballen van glas zoekt."
+  },
+  "interi-313e65f69e": {
+   "voor": "Iemand die van bijzondere woonaccessoires houdt.",
+   "niet": "Je iets zoekt voor iemand die van strak modern houdt."
+  },
+  "bol-9300000278354912": {
+   "voor": "Minecraft-fans.",
+   "niet": "Je een gewone lamp zoekt."
+  },
+  "dvzn-b4e06d7c6d": {
+   "voor": "Wie van sfeer en lavalampen houdt.",
+   "niet": "Je een lamp zonder kaarsje zoekt."
+  },
+  "bol-9200000112370689": {
+   "voor": "Wie graag voorbereid is op stroomuitval.",
+   "niet": "Je een zaklamp voor buiten op pad zoekt."
+  },
+  "bol-9300000195397015": {
+   "voor": "Tieners die van glitter en sfeerlicht houden.",
+   "niet": "Je een lamp om bij te lezen zoekt."
+  },
+  "dealdo-5386b0e77c": {
+   "voor": "Iemand die graag buiten op vuur kookt.",
+   "niet": "Je iets kleins zoekt."
+  },
+  "bol-9300000230087825": {
+   "voor": "Toy Story-fans van jong tot oud.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bushpa-aa3db2842e": {
+   "voor": "Wandelaars en kampeerders.",
+   "niet": "Je een grote EHBO-koffer voor thuis zoekt."
+  },
+  "bol-9300000169841524": {
+   "voor": "Fans van Lilo & Stitch.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "parfum-73eb145ef4": {
+   "voor": "Iemand die het snel koud heeft.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "toptui-891347db63": {
+   "voor": "Wie van bloemen in huis houdt zonder groene vingers.",
+   "niet": "Je een echte plant zoekt."
+  },
+  "dvzn-3ab6da9dc8": {
+   "voor": "Hondenbaasjes met gevoel voor humor.",
+   "niet": "Je een cadeau voor de hond zelf zoekt."
+  },
+  "bol-9300000223443296": {
+   "voor": "Fans van The Lord of the Rings.",
+   "niet": "Je een lamp zoekt."
+  },
+  "cadeau-2dcf07cccc": {
+   "voor": "Wie van knusse woonaccessoires houdt.",
+   "niet": "Je een geurkaars zoekt."
+  },
+  "bol-9200000072900908": {
+   "voor": "Super Mario-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "bol-9300000196874552": {
+   "voor": "Wie een grote kerstboom heeft.",
+   "niet": "Je een klein snoertje voor een vensterbank zoekt."
+  },
+  "expert-4cbb7c23da": {
+   "voor": "Buitenkokers en pizzaliefhebbers met een tuin.",
+   "niet": "Je een oven voor binnen zoekt."
+  },
+  "bol-9300000231443048": {
+   "voor": "Wie van woondecoratie en bloemen houdt.",
+   "niet": "Je echte bloemen zoekt."
   }
  }
 }
