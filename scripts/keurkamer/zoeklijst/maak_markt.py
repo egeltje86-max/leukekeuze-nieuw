@@ -97,6 +97,8 @@ C('Speelgoed', [
         B('Dino\'s & dierenfiguren', 'schleich|dinosaurus figuur|dinofiguur|dino figuur|papo|jurassic world figuur|speelfiguur dier|boerderijdieren'),
         B('Fidgets & stressballen', 'fidget|stressbal|stress bal|pop it|squishy|needoh|nee doh|simple dimple|anti-stress'),
         B('Tollen & Beyblades', 'beyblade|tol |speeltol|spinning top|bey blade'),
+        # 29-11-2026 (Marius: 'meer slimme variatie'): nieuwe soorten achteraan, zodat de ids gelijk blijven
+        B('Verzamelspeelgoed & capsules', 'mini brands|smashers|bitzee|surprise bal|verrassingsei|blind box|mystery capsule|capsule speelgoed|verzamelfiguurtjes', 'funko|lego|pokemon|onderdeel|tire|wheel|reserve'),
     ], mn=3, mx=200),
     P('Knutselen', [
         B('Tekenen & kleuren', 'kleurpotloden|stiften set|viltstiften|tekenset kind|stabilo|crayola|faber-castell|kleurset|krijtjes|waskrijt'),
@@ -107,6 +109,7 @@ C('Speelgoed', [
         B('Knutselsets', 'knutselset|knutseldoos|knutselpakket|knutselkoffer|knutselen kinderen|creatieve set|craft set'),
         B('Schilderen voor kinderen', 'verfset kind|vingerverf|plakkaatverf|schilderset kind|ezel kind|schildersezel kind|waterverf kind'),
         B('Stickers & tattoos', 'stickerboek|stickerset|stickers kinderen|tattoo kind|tattoos kinderen|plaktattoo|nageltattoo kind'),
+        B('Magnetische tekenborden & doodles', 'magnetisch tekenbord|tekenbord|doodle board|lcd tekenbord|lcd tekentablet|magna doodle|etch a sketch|krasbord', 'whiteboard|krijtbord|stoepbord|menubord'),   # 29-11-2026
     ], mn=3, mx=100),
     P('Ontdekken & leren', [
         B('Experimenteren & scheikunde', 'experimenteer|scheikunde|proefjes|wetenschap|science|chemie|vulkaan|kristallen kweken|kristal kweken|clementoni wetenschap|national geographic|stem ', 'boek|paperback|hardback|pruik|heupfles'),
@@ -162,6 +165,7 @@ C('Spellen, puzzels & boeken', [
         B('Schaken & dammen', 'schaakbord|schaakspel|schaakset|damspel|dambord|backgammon|schaakklok'),
         B('Poker & casino', 'pokerset|poker set|pokerchips|roulette|blackjack|casino set'),
         B('Speelkaarten', 'speelkaarten|kaartspel met foto|playing cards'),
+        B('Reisspellen', 'reisspel|reiseditie|travel edition|reis editie|grab & go|grab and go|reisschaak|magnetisch schaakspel', 'reiskoffer|reistas|reisapotheek'),   # 29-11-2026
     ], mn=5, mx=120, niet='uitbreiding|expansion|engelstalig|english edition|drinkspel|drankspel'),
     P('Kinderspellen', [
         B('Klassiekers voor kinderen', 'memory|kwartet|lotto|domino kinder|stapelgek|halli galli junior|ganzenbord kind'),
@@ -322,6 +326,23 @@ C('Gaming & fans', [
         B('Friends & sitcoms', 'friends central perk|friends tv|central perk|the office|simpsons'),
         B('Funko Pops', 'funko pop|funko pocket pop|funko bitty pop|funko', 'sleutelhanger los|display case|opbergdoos|beschermdoos|protector'),
     ], mn=5, mx=200, niet='lego'),
+    # 29-11-2026 (Marius: 'meer slimme variatie'): helden van kinderen en sportfans, achteraan zodat de ids gelijk blijven
+    P('Helden van kinderen', [
+        B('Paw Patrol', 'paw patrol'),
+        B('Bluey', 'bluey'),
+        B('Peppa Pig', 'peppa pig|peppa '),
+        B('Nijntje', 'nijntje|miffy'),
+        B('Gabby\'s Dollhouse', 'gabby\'s dollhouse|gabbys dollhouse|gabby s dollhouse|gabby dollhouse', 'rosefield|chronograph'),
+        B('Frozen & Disney-prinsessen', 'frozen|disney prinses|disney princess|vaiana|encanto|rapunzel|kleine zeemeermin|assepoester', 'frozen gel|frozen deep|frozn|sportlife|ipuro|stardust|bevroren|diepvries'),
+        B('Minions', 'minion|despicable me|verschrikkelijke ikke', 'dominion|vitaminion|spawn'),
+        B('Sonic', 'sonic the hedgehog|sonic ', 'sonicare|ultrasonic|supersonic|philips|sonic toothbrush'),
+        B('Fortnite', 'fortnite', 'fortnitemares'),
+        B('Snoopy & Peanuts', 'snoopy|peanuts|woodstock', 'flos|pindakaas|pinda|noten|strohoed|pareo'),
+    ], mn=3, mx=150, niet='lego|crocs|clog|tandenborstel|tandpasta|shampoo|douchegel|zonnebrand|vitamin|gummies|pyjama|t-shirt|shirt |broek|jurk|legging|badpak|zwembroek|slipper|sandaal|schoenen|sokken|boek|paperback|hardback|luisterboek'),
+    P('Sportfans', [
+        B('Formule 1 & Max Verstappen', 'max verstappen|verstappen|formule 1|formula 1|red bull racing|f1 auto|f1 racewagen|mclaren f1|ferrari f1', 'prostaat|lever |nier|botformule|tabletten|capsules|honden|farmina|bonusan|boek|paperback|hardback|luisterboek|shirt|t-shirt|pet maat'),
+        B('Voetbalclubs', 'ajax|psv|feyenoord|fc twente|az alkmaar|fc utrecht|knvb|oranje leeuw', 'allesreiniger|reiniger|schoonmaak|novi8|water 12|boek|paperback|hardback|luisterboek|short|shirt|tenue|sok'),
+    ], mn=5, mx=250),
 ])
 
 # ---------------------------------------------------------------- 4 KNUS & SFEER
@@ -339,6 +360,7 @@ C('Knus & sfeer', [
         B('Wake-up lights', 'wake-up light|wake up light|wake-up-light|wakeup light|wekkerlamp|daglichtwekker|lichtwekker|sunrise alarm|slaaptrainer|sleep & wake|ok to wake'),
         B('Lampen met naam of foto', 'lamp|nachtlamp|lampje|lichtbak', '', ook='met naam|met foto|met eigen|naamlamp|gepersonaliseerd|met tekst|eigen foto|eigen tekst|spotify'),
         B('Design- en tafellampjes', 'tafellamp|bureaulamp design|sfeerlamp|oplaadbare tafellamp|paddenstoel lamp|lampje oplaadbaar', 'werklamp|minecraft|mario|pokemon'),
+        B('Glow in the dark & plafondsterren', 'glow in the dark|glow-in-the-dark|lichtgevende sterren|plafondsterren|sterren plafond|fluorescerende sterren|glow sterren|lichtgevend in het donker', 'condoom|ouch|spuitbus|verf |glow stick|breaklight|halloween|funko'),   # 29-11-2026
     ], mn=5, mx=150, niet=LAMP_NIET),
     P('Lampen van games & films', [
         B('Minecraft-lampjes', 'minecraft', ook=LOOK),
@@ -541,6 +563,7 @@ C('Sieraden & accessoires', [
         B('Medaillons', 'medaillon|fotomedaillon|locket'),
         B('Kettingen voor heren', 'herenketting|heren ketting|ketting heren|schakelketting heren'),
         B('Kettingen met kruis', 'ketting met kruis|kruisje ketting|kruis hanger|kruisketting'),
+        B('Sterrenbeeld & geboortebloem', 'sterrenbeeld|geboortebloem|zodiac|geboortesteen|birthstone|maandbloem'),   # 29-11-2026
     ], mn=8, mx=500, niet=SIER_NIET + '|fietsketting|sneeuwketting|hondenketting|sleutelketting'),
     P('Armbanden & bedels', [
         B('Armbanden voor dames', 'armband dames|damesarmband|zilveren armband|gouden armband|schakelarmband|bangle'),
@@ -548,6 +571,7 @@ C('Sieraden & accessoires', [
         B('Bedels & bedelarmbanden', 'bedel|bedelarmband| charm |charms|pandora', 'charmander|mega construx|game|ps5|xbox|playstation|switch'),
         B('Armbanden met naam', 'armband met naam|naamarmband|armband graveren|armband met tekst'),
         B('Sieradendozen', 'sieradendoos|sieradenkistje|sieradenbox|sieradenhouder|juwelendoos|sieradenstandaard'),
+        B('Manchetknopen & dasspelden', 'manchetknoop|manchetknopen|dasspeld|dasclip|tie clip|cufflinks', 'hanfu|mouwen', mn=10),   # 29-11-2026
     ], mn=8, mx=400, niet=SIER_NIET + '|horlogeband|zweetband|polsband ziekenhuis|armband hond'),
     P('Horloges', [
         B('Dameshorloges', 'dameshorloge|horloge dames|damenuhr|ladies watch'),
@@ -612,6 +636,7 @@ C('Wonen & keuken', [
         B('Fotoboeken & albums', 'fotoboek|fotoalbum|fotoalbum insteek|plakboek|scrapbook album'),
         B('Foto op canvas & glas', 'foto op canvas|foto op glas|foto op hout|foto op aluminium|foto op plexiglas'),
         B('Fotokalenders', 'fotokalender|kalender met foto|verjaardagskalender'),
+        B('Persoonlijke posters', 'sterrenhemel poster|sterrenposter|sterrenkaart|stadskaart|geboorteposter|trouwposter|poster met naam|poster met eigen', 'muursticker'),   # 29-11-2026
     ], mn=5, mx=150),
     P('Kussens & deurmatten', [
         B('Sierkussens', 'sierkussen|kussen met tekst|kussen met print|kussenhoes|knuffelkussen|vormkussen'),
@@ -633,6 +658,7 @@ C('Wonen & keuken', [
         B('Kleine kerstbomen & kransen', 'kerstboompje|mini kerstboom|tafelkerstboom|kerstkrans|deurkrans kerst'),
         B('Adventskalenders', 'adventskalender'),
         B('Kerstsokken & kerstservies', 'kerstsok|kerstsokken|kerst servies|kerstbord|kerstmok|kerst placemat'),
+        B('Elf on the Shelf', 'elf on the shelf|elf mates|scout elf', 'franstalig|frans |zonder popje', doel=4),   # 29-11-2026
     ], mn=3, mx=150),
 ])
 
