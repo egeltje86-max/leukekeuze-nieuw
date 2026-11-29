@@ -418,6 +418,142 @@
     return { aan: function () { return AAN; }, ctx: ctx, toelaat: toelaat, filter: filter, spreid: spreid, mensEerst: mensEerst, magVoor: magVoor, varieer: varieer, familie: famVan, beschermd: BESCHERMD };
   })();
 
+  /* ETALAGEKEURMEESTER (proef, 29-11-2026; rapport NOVA Operatie Etalage, Marius: 'Maak een Etalagekeurmeester naast onze bestaande Cadeaukeurmeester.
+     De beste, origineelste en aantrekkelijkste cadeaus moeten vooraan staan. De eerste indruk is cruciaal. Voorkom eentonigheid, te veel lampen, mokken en
+     dezelfde merken naast elkaar. Maak eerst een afgeschermde proefversie. Verwijder geen producten automatisch en behoud onze bestaande handmatige keuzes.
+     Niets live zonder mijn GO.')
+     De Cadeaukeurmeester blijft de harde toelating; dit bepaalt daarna alleen de volgorde vooraan: de eerste 24 van een lijst, de eerste 16 van een afdeling
+     of rij. Er gaat nooit iets weg en er komt niets bij van een andere pagina; alleen schuiven binnen wat al vooraan stond.
+     1. Pagina's waar Nova zelf koos (assets/js/etalage.js, 37 pagina's en de homepage): haar eerste 12 vooraan, de rest in de bestaande volgorde.
+     2. Daarna overal dezelfde regels:
+        - alledaagse spullen (haarmasker, vogelvoer, screenprotector, specerijen, hydrofieldoeken …) en cadeaus voor een smallere vraag
+          (de baas, voor het examen, een kinderboek over het ziekenhuis, een weddingplanner) niet in de eerste 12;
+        - op Spellen & puzzels geen lampen, posters of mokken in de eerste 12;
+        - in de eerste 6 hooguit 2 van dezelfde soort (lamp, mok, kaars, boek, sieraad, knuffel, puzzel, eten …) en 2 van hetzelfde merk of figuur
+          (Harry Potter, Pokémon, Minecraft, LEGO, Hello Kitty …), in de eerste 12 hooguit 3; nooit twee van dezelfde soort of hetzelfde merk naast elkaar;
+        - waar de pagina zelf over die soort of dat figuur gaat (Verlichting, de Hello Kitty-hoek, Mokken) geldt de grens niet;
+        - in de eerste 6 prijzen door elkaar (niet alleen dure of alleen goedkope).
+     3. Geen automatische voorrang meer voor nieuwe cadeaus uit de keurkamer (nieuwErin) en geen vaste plekken voor fanlampjes (lampErin): Nova: 'Nieuwe
+        producten krijgen geen automatische voorrang; behoud handtoppers en bestaande uitsluitingen.'
+     Alleen zichtbaar met ?proef=etalage (blijft in dat tabblad; uit: ?proef=etalage-uit). Zoekmachines, de bouw en andere bezoekers zien niets anders.
+     Meten zonder te kijken: window.LK_ETALAGE_LOG = [] vult per lijst wat er schoof. */
+  var ET = (function () {
+    var AAN = (function () { try { var q = location.search; if (/[?&]proef=etalage-uit(&|$)/.test(q)) sessionStorage.removeItem('lketalage'); else if (/[?&]proef=etalage(&|$)/.test(q)) sessionStorage.setItem('lketalage', '1');
+      return window.LK_ETALAGE_AAN === true || (sessionStorage.getItem('lketalage') === '1' && window.LK_ETALAGE_AAN !== false); } catch (e) { return window.LK_ETALAGE_AAN === true; } })();
+    var SOORT = [['lamp', /\b(lamp|lampje|lampen|nachtlampje|nachtlamp|leeslamp|leeslampje|bureaulamp|neonlamp|lavalamp|maanlamp|tafellamp|wandlamp|lichtsnoer|lichtslinger|lichtgordijn|lichtbol|plasmabol|sterrenprojector|projector|ledstrip|led-strip|lantaarn)\b|lampje\b|lamp\b|neon\b/i],
+      ['mok', /\b(mok|mokken|beker|bekers|drinkbeker|thermosbeker|kop en schotel|theeglas|theeglazen|travel mug)\b/i],
+      ['glas', /\b(glas|glazen|wijnglas|wijnglazen|bierglas|whiskyglas|whiskyglazen|champagneglas|karaf)\b/i],
+      ['kaars', /kaars|kandelaar|geurstokje|geurstokjes|wax ?melts?|wierook|theelicht/i],
+      ['tas', /\b(tas|tasje|tassen|handtas|schoudertas|crossbodytas|rugzak|rugtas|portemonnee|toilettas)\b/i],
+      ['sieraad', /ketting|armband|oorbel|oorring|oorknop|oorhanger|enkelband|bedel\b|bedels\b|\b(ring|ringen|hanger|zegelring)\b/i],
+      ['knuffel', /knuffel|pluche|squishmallow|jellycat|teddybeer|warmies/i],
+      ['puzzel', /puzzel/i],
+      ['boek', /\b(boek|boekje|roman|manga|kookboek|invulboek|dagboek|leesboek|prentenboek|voorleesboek|kleurboek|stickerboek|encyclopedie|atlas|bijbel)\b|boek\b/i],
+      ['sok', /\b(sok|sokken|huissok|huissokken|slof|sloffen|pantoffel|pantoffels)\b/i],
+      ['funko', /funko/i],
+      ['kleding', /\b(trui|hoodie|sweater|t-shirt|shirt|pyjama|onesie|badjas|kersttrui|sjaal|muts|pet)\b/i],
+      ['parfum', /eau de (parfum|toilette|cologne)|\bparfum\b|bodymist|body mist|aftershave/i],
+      ['spel', /\b(spel|kaartspel|bordspel|partyspel|dobbelspel|kinderspel|speelkaarten)\b/i],
+      ['tegel', /tegeltje|tegel\b/i],
+      ['poster', /\bposter\b/i],
+      ['sleutelhanger', /sleutelhanger|tashanger/i],
+      ['spaarpot', /spaarpot/i],
+      ['eten', /chocolade|chocola\b|bonbon|truffel|snoep|\bdrop\b|dropjes|lolly|koek|koekjes|stroopwafel|noten|notenmix|honing|\bthee\b|koffiebonen|\bsaus\b|sauzen|kruiden|tapenade|pepernoten|kruidnoten|marsepein|salami|kaas\b/i]];
+    var FRAN = [['harrypotter', /harry potter|zweinstein|hogwarts|griffoendor|zwadderich|ravenklauw|huffelpuf|gouden snaai|patronus|hedwig/i], ['pokemon', /pok[eé]mon|pikachu|eevee|evoli/i],
+      ['minecraft', /minecraft|creeper/i], ['lego', /\blego\b|\bduplo\b/i], ['hellokitty', /hello kitty|kuromi|cinnamoroll|my melody|sanrio/i], ['onepiece', /one piece|\bluffy\b/i],
+      ['starwars', /star wars|\byoda\b|grogu|mandalorian|darth vader/i], ['stitch', /stitch/i], ['disney', /disney|mickey|minnie|frozen|winnie de poeh/i],
+      ['mario', /super mario|mario kart|\bmario\b|luigi|yoshi|donkey kong|nintendo|zelda/i], ['marvel', /marvel|spider-?man|avengers|venom/i], ['batman', /batman/i],
+      ['strangerthings', /stranger things|demogorgon/i], ['kpop', /kpop|k-pop|demon hunters|huntrix|saja/i], ['anime', /naruto|dragon ball|demon slayer|jujutsu|totoro|ghibli/i],
+      ['squishmallow', /squishmallow/i], ['jellycat', /jellycat/i], ['nijntje', /nijntje|miffy/i], ['bluey', /bluey/i], ['pawpatrol', /paw patrol/i], ['barbie', /barbie/i],
+      ['f1', /\bf1\b|formule ?1|verstappen|red bull racing/i], ['tamagotchi', /tamagotchi/i], ['atelierrebul', /atelier rebul/i]];
+    /* Pagina's die zelf over een soort of figuur gaan: daar geldt de grens voor die soort of dat figuur niet. */
+    var ONDERWERP = [[/verlichting|lichtsnoer|nachtlamp|sfeerlamp|lampen|lavalamp|\/kamer\b/, 's:lamp'], [/mokken|mok\b|glazen|theeglazen/, 's:mok s:glas'], [/kaarsen|kaars|geur|huisgeuren|wierook/, 's:kaars'],
+      [/\/sieraden|ketting|armband|oorbel|\/ringen|bedels/, 's:sieraad'], [/tassen|rugzak|portemonnee/, 's:tas'], [/knuffel|squishmallow|poppen-knuffels/, 's:knuffel'], [/puzzel/, 's:puzzel'],
+      [/boeken|boek|kinderboeken|bijbel|lezen|kleurboek/, 's:boek'], [/pantoffel|sloffen|sokken|schoenen/, 's:sok'], [/funko|figuren/, 's:funko'],
+      [/kleding|pyjama|badjas|kersttrui|hoodie/, 's:kleding'], [/parfum/, 's:parfum'], [/spellen|spel|kaart-partyspellen|bordspellen|kinderspellen/, 's:spel'],
+      [/eten-drinken|chocolade|snoep|lekkernijen|delicatessen|cadeaupakketten/, 's:eten'], [/tegel|wanddecoratie/, 's:tegel s:poster'], [/sleutelhanger|tashanger|accessoires/, 's:sleutelhanger'],
+      [/spaarpot/, 's:spaarpot'], [/harry-potter|harry potter/, 'f:harrypotter'], [/pokemon/, 'f:pokemon'], [/minecraft/, 'f:minecraft'], [/\/lego/, 'f:lego'], [/hello-kitty/, 'f:hellokitty'],
+      [/one-piece|anime/, 'f:onepiece f:anime'], [/star-wars/, 'f:starwars'], [/kpop/, 'f:kpop'], [/disney|stitch/, 'f:disney f:stitch']];
+    var ALLEDAAGS = /haarmasker|shampoo|conditioner|screenprotector|beschermglas|vogelvoer|zonnebloempitten|pindakaas voor vogels|spice mix|specerijenmix|kruidenmix|hydrofiel|luiers?\b|batterij|batterijen|oplader|laadkabel|\bkabel\b|telefoonhoes|hoesje|tandpasta|deodorant|wasmiddel|keukenrol|bakpapier|vuilniszak|vaatdoek|theedoek|hondenvoer|kattenvoer|zalmsticks|kauwstaaf|kauwbot|navulling|navulpak|refill|vervangkop|reserve(onderdeel|kop)|haarklem|haarelastiek|wattenschijf|zakdoek/i;
+    function alledaags(t) { return ALLEDAAGS.test(t) || (/haarborstel/i.test(t) && !/mason pearson|christophe robin|aveda|\bghd\b|tangle teezer/i.test(t)); }
+    function smal(p, c) { /* cadeau voor een smallere vraag dan de pagina */
+      var t = p.titel || '';
+      if (/^\/voor\/collega/.test(c.pad) && /\b(baas|boss|manager|leidinggevende)\b/i.test(t)) return 1;
+      if (/^\/gelegenheid\/geslaagd/.test(c.pad) && /examen/i.test(t)) return 1;
+      if (/^\/gelegenheid\/beterschap/.test(c.pad) && c.pad.indexOf('kinderen') === -1 && /ziekenhuis/i.test(t) && /kinderboek|prentenboek|\bboek/i.test(t)) return 1;
+      if (/^\/gelegenheid\/jubileum/.test(c.pad) && /wedding planner|weddingplanner|trouwboekje|bruiloft (te )?plannen|gastenboek/i.test(t)) return 1;
+      if (/^\/c\/spellen-puzzels\/?$/.test(c.pad) && (/\b(lamp|lampje|poster|mok|beker|t-shirt|hoodie|rugzak|tas)\b|lampje\b|lamp\b/i.test(t))) return 1;
+      return 0;
+    }
+    function soortVan(p) { if (p._ets !== undefined) return p._ets; var t = (p.titel || ''); if (/book ?nook/i.test(t)) return (p._ets = 'booknook'); for (var i = 0; i < SOORT.length; i++) if (SOORT[i][1].test(t)) return (p._ets = SOORT[i][0]); return (p._ets = ''); }
+    function franVan(p) { if (p._etf !== undefined) return p._etf; var t = (p.titel || '') + ' ' + (p.merk || ''); for (var i = 0; i < FRAN.length; i++) if (FRAN[i][1].test(t)) return (p._etf = FRAN[i][0]); return (p._etf = ''); }
+    function merkVan(p) { var m = String(p.merk || '').toLowerCase().trim(); return m && m !== 'merkloos' && m !== 'onbekend' ? m : ''; }
+    function band(p) { var x = +p.prijs || 0; return x < 15 ? 0 : x <= 40 ? 1 : 2; }
+    function ctxVan(pad) {
+      var t = String(pad == null ? location.pathname + location.search : pad), i = t.indexOf('?'), pd = (i === -1 ? t : t.slice(0, i)).replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/';
+      var d = pd.split('/').filter(Boolean), vrij = {};
+      ONDERWERP.forEach(function (o) { if (o[0].test(pd)) o[1].split(' ').forEach(function (k) { vrij[k] = 1; }); });
+      return { pad: pd, vak: d[0] === 'c' && d.length >= 4, vrij: vrij, q: i === -1 ? '' : t.slice(i + 1) };
+    }
+    function sleutels(x, vrij) { var k = []; if (x.s && !vrij['s:' + x.s]) k.push('s:' + x.s); if (x.f && !vrij['f:' + x.f]) k.push('f:' + x.f); if (x.m && !vrij['m:' + x.m] && x.m !== x.f) k.push('m:' + x.m); return k; }
+    /* De regels op de eerste n van een lijst. kort = een rij (afdeling, kraampje, soort): dan in de eerste 4 hooguit 2 per soort of merk, in de eerste 8 hooguit 3. */
+    function keur(l, c, n, kort) {
+      if (!l || l.length < 4) return l;
+      n = Math.min(n, l.length);
+      var kop = l.slice(0, n), rest = l.slice(n), vrij = Object.assign({}, c.vrij);
+      var info = kop.map(function (p, i) { return { p: p, i: i, s: soortVan(p), f: franVan(p), m: merkVan(p), laag: !c.vak && (alledaags(p.titel || '') || smal(p, c)) }; });
+      /* gaat de lijst zelf over één soort of figuur (60% of meer)? dan geen grens daarvoor */
+      var tel = {}; info.forEach(function (x) { ['s:' + x.s, 'f:' + x.f, 'm:' + x.m].forEach(function (k) { if (!/:$/.test(k)) tel[k] = (tel[k] || 0) + 1; }); });
+      Object.keys(tel).forEach(function (k) { if (tel[k] >= kop.length * 0.6) vrij[k] = 1; });
+      var g1 = kort ? 4 : 6, g2 = kort ? 8 : 12, plaatsLaag = kort ? 4 : 12;
+      var pool = info.filter(function (x) { return !x.laag; }), laag = info.filter(function (x) { return x.laag; }), uit = [], cnt = {};
+      function grens(i) { return i < g1 ? 2 : i < g2 ? 3 : 1e9; }
+      function past(x, i) {
+        var ks = sleutels(x, vrij), v = uit[i - 1];
+        if (v && i < g2) { var vk = sleutels(v, vrij); for (var a = 0; a < ks.length; a++) if (vk.indexOf(ks[a]) !== -1) return false; }
+        var g = grens(i); for (var b = 0; b < ks.length; b++) if ((cnt[ks[b]] || 0) >= g) return false;
+        return true;
+      }
+      while (pool.length || laag.length) {
+        if (uit.length >= plaatsLaag && laag.length) { pool = pool.concat(laag).sort(function (a, b) { return a.i - b.i; }); laag = []; }
+        if (!pool.length) { pool = laag; laag = []; }
+        var i = uit.length, j = 0;
+        for (var k = 0; k < pool.length; k++) if (past(pool[k], i)) { j = k; break; }
+        var x = pool.splice(j, 1)[0]; uit.push(x); sleutels(x, vrij).forEach(function (s) { cnt[s] = (cnt[s] || 0) + 1; });
+      }
+      /* prijzen door elkaar in de eerste 6 (alleen lijsten, niet in een rij): staan er alleen dure of alleen goedkope, dan één uit een andere prijsklasse naar plek 6 */
+      if (!kort && uit.length > 6) {
+        var b0 = band(uit[0].p), een = uit.slice(0, 6).every(function (x) { return band(x.p) === b0; });
+        if (een) for (var z = 6; z < Math.min(uit.length, 24); z++) if (band(uit[z].p) !== b0 && !uit[z].laag) { var y = uit.splice(z, 1)[0]; uit.splice(5, 0, y); break; }
+      }
+      var r = uit.map(function (x) { return x.p; }).concat(rest);
+      if (window.LK_ETALAGE_LOG) window.LK_ETALAGE_LOG.push({ pad: c.pad, n: n, kort: !!kort, voor: kop.slice(0, 12).map(function (p) { return p.id; }), na: r.slice(0, 12).map(function (p) { return p.id; }) });
+      return r;
+    }
+    /* Nova's eigen keuze voor deze pagina (eerste 12) vooraan: alleen wat al in de lijst staat, of (met erbij) wat erbij mag volgens de pagina zelf. */
+    function nova(l, pad, erbij) {
+      var D = window.LK_ETALAGE; if (!D || !l) return l;
+      var ids = pad === '/' ? D.home : D.p && D.p[pad]; if (!ids || !ids.length) return l;
+      var plek = {}; l.forEach(function (p, i) { if (plek[p.id] === undefined) plek[p.id] = i; });
+      var voor = [], g = {};
+      ids.forEach(function (id) { var i = plek[id]; var p = i !== undefined ? l[i] : (erbij ? erbij(id) : null); if (p && !g[id]) { g[id] = 1; voor.push(p); } });
+      return voor.length ? voor.concat(l.filter(function (p) { return !g[p.id]; })) : l;
+    }
+    function lijst(l, pad, erbij) { if (!AAN || !l || l.length < 4) return l; var c = ctxVan(pad); return keur(nova(l, c.pad, erbij), c, 24, false); }
+    function rij(l, pad, n) { if (!AAN || !l || l.length < 4) return l; return keur(l, ctxVan(pad), n || 16, true); }
+    if (AAN) { /* een klein label, zodat duidelijk is dat dit de proef is */
+      var zetBalk = function () {
+        if (document.getElementById('et-proef') || !document.body) return;
+        var e = document.createElement('div'); e.id = 'et-proef';
+        e.style.cssText = 'position:fixed;left:8px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#F2CB74;color:#141A2A;font:700 13px/1.3 Manrope,system-ui,sans-serif;padding:7px 11px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.3)';
+        e.innerHTML = 'Proef Etalagekeurmeester · <a href="' + location.pathname + '?proef=etalage-uit" style="color:inherit;text-decoration:underline">uitzetten</a>';
+        document.body.appendChild(e);
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zetBalk); else zetBalk();
+    }
+    return { aan: function () { return AAN; }, lijst: lijst, rij: rij, keur: keur, ctx: ctxVan, soort: soortVan, fran: franVan, laag: function (p, pad) { var c = ctxVan(pad); return alledaags(p.titel || '') || !!smal(p, c); } };
+  })();
+
   /* FANLAMPJES HOGER (proef 26-11-2026, Marius: 'zet alle producten van deze soort hoger maar zorg dat het niet overheerst'; 'doe maar voor test').
      Aanleiding: het Minecraft-lampje Allay is twee keer verkocht (24 en 26-11), en eerder de Harry Potter Gouden Snaai-lamp.
      Een lampje van een game, film of serie (Minecraft, Harry Potter, Stitch, Mario, Pokémon …, tot € 40) dat al op de pagina staat, komt op plek 4, 11 en 19
@@ -430,7 +566,7 @@
   var FL_FAN = /minecraft|harry potter|zweinstein|snaai|patronus|hedwig|stitch|super mario|\bmario\b|pok[eé]mon|pikachu|sonic|zelda|playstation|game ?boy|nintendo|bluey|star wars|marvel|among us|fortnite|hello kitty|kuromi/i;
   function fanLamp(p) { return !!(p && p.titel && p.prijs <= 40 && FL_LAMP.test(p.titel) && FL_FAN.test(p.titel) && !/tuinlamp|zonne-?energie/i.test(p.titel) && !p.stil); }
   function lampErin(l) {
-    if (!FANLAMP_AAN || !l || l.length < 12) return l;
+    if (!FANLAMP_AAN || ET.aan() || !l || l.length < 12) return l; /* ETALAGEKEURMEESTER (proef): geen vaste plekken voor lampjes */
     var r = l.slice(), PLEK = [3, 10, 18], max = Math.min(24, r.length), al = 0, mc = 0, i;
     for (i = 0; i < max; i++) if (fanLamp(r[i])) { al++; if (/minecraft/i.test(r[i].titel)) mc++; }
     if (al >= 3) return r;
@@ -455,7 +591,7 @@
     return window.LK_NIEUW_ERIN !== false && sessionStorage.getItem('lknk') !== '0'; } catch (e) { return window.LK_NIEUW_ERIN !== false; } })() && Date.now() < Date.parse('2026-12-21T00:00:00+01:00');
   var NK_PLEK = [1, 4, 7, 9, 12, 15, 20, 23];
   function nieuwErin(l) {
-    if (!NK_AAN || !l || l.length < 6) return l;
+    if (!NK_AAN || ET.aan() || !l || l.length < 6) return l; /* ETALAGEKEURMEESTER (proef): geen automatische voorrang voor nieuw */
     var r = l.slice();
     for (var k = 0; k < NK_PLEK.length; k++) {
       var s = NK_PLEK[k]; if (s >= r.length) break;
@@ -490,8 +626,8 @@
       if (!voor.length) return l;
       return voor.concat(l.filter(function (p) { return !g[p.id]; }));
     }
-    function pagina(l, pad) { return lampErin(nieuwErin(orde(l, ids(pad)))); }
-    function schap(l, winkel, naam) { var D = window.LK_CADEAUZIEL; return lampErin(nieuwErin(AAN && D && D.s && D.s[winkel] ? orde(l, D.s[winkel][naam]) : l)); }
+    function pagina(l, pad) { var r = orde(l, ids(pad)); return ET.aan() ? ET.lijst(r, pad) : lampErin(nieuwErin(r)); } /* ETALAGEKEURMEESTER (proef) */
+    function schap(l, winkel, naam) { var D = window.LK_CADEAUZIEL, b = AAN && D && D.s && D.s[winkel] ? orde(l, D.s[winkel][naam]) : l; return ET.aan() ? ET.rij(b, location.pathname, 16) : lampErin(nieuwErin(b)); } /* ETALAGEKEURMEESTER (proef) */
     return { aan: function () { return AAN && !!window.LK_CADEAUZIEL; }, ids: ids, orde: orde, pagina: pagina, schap: schap, sleutel: sleutel };
   })();
 
@@ -499,7 +635,7 @@
     leesKeuringen: leesKeuringen, bewaarKeuringen: bewaarKeuringen, vergeetCache: vergeetCache,
     producten: producten, zichtbaar: zichtbaar, vind: vind, hoortBij: hoortBij, isNieuw: isNieuw,
     favorieten: favorieten, isFavoriet: isFavoriet, wisselFavoriet: wisselFavoriet,
-    esc: esc, euro: euro, icoon: icoon, productBeeld: productBeeld, productKaart: productKaart, zachtAf: zachtAf, nova: NOVA, cz: CZ, lampErin: lampErin, fanLamp: fanLamp, nieuwErin: nieuwErin
+    esc: esc, euro: euro, icoon: icoon, productBeeld: productBeeld, productKaart: productKaart, zachtAf: zachtAf, nova: NOVA, cz: CZ, lampErin: lampErin, fanLamp: fanLamp, nieuwErin: nieuwErin, etalage: ET
   };
 })();
 

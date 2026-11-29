@@ -287,6 +287,7 @@
   <script src="assets/js/data.js?v=57951685923459"></script>
   <script src="assets/js/teksten.js?v=75701365470467"></script>
   <script src="assets/js/gedeeld.js?v=55427628531482"></script>
+  <script>/* ETALAGEKEURMEESTER (proef 29-11-2026): Nova's keuze per pagina, alleen in de proef (?proef=etalage) */ try { if (sessionStorage.getItem('lketalage') === '1' || /[?&]proef=etalage(&|$)/.test(location.search)) document.write('<script src="assets/js/etalage.js?v=2911"><\/script>'); } catch (e) {}</script>
   <script>/* CADEAUZIEL (24-11-2026, Dark Nova): de openingen per pagina, alleen waar de winkelweergave of de straat staat (niet op productpagina's, gidsen en zoeken). */
     (function () { var s = "assets/js/cadeauziel.js?v=257821338100447"; if (!/^\/(p|gids|zoek|lootjes-trekken|sint-rijmmachine|woordzoeker|dobbelspel|vonk|favorieten|tiktok)\//.test(location.pathname)) document.write('<script src="' + s + '"><\/script>'); })();</script>
   <script src="assets/js/straat.js?v=220162878097582"></script>

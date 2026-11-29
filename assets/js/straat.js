@@ -377,6 +377,14 @@
       });
       et = CZ.orde(et.concat(erbij), czIds);
     }
+    var ETK = window.LK.etalage; /* ETALAGEKEURMEESTER (proef, 29-11-2026): Nova's keuze voor deze straat vooraan en de regels tegen eentonigheid. Wat Nova koos en nog niet in de etalage stond mag erbij als het door dezelfde regels komt. */
+    if (ETK && ETK.aan()) {
+      var etC = NV ? NV.ctx(pr.slug ? '/voor/' + pr.slug : '/') : null;
+      et = ETK.lijst(et, pr.slug ? '/voor/' + pr.slug : (max ? '/#tot-' + max : '/'), function (id) {
+        var p = K.PER[id];
+        return p && (!max || p.prijs <= max) && (!set || set[p.id]) && !p.drank && !K.drank(p) && !GROF.test(p.titel) && p.prijs >= 3 && (!etC || NV.filter([p], etC).length) ? p : null;
+      });
+    }
     var uit = { pr: pr, max: max, open: open, dicht: dicht, totaal: Object.keys(alleUit).length, etalage: et };
     CACHE[sleutel] = uit; return uit;
   }
@@ -644,7 +652,8 @@
       if (p.drank || K.drank(p) || GROF.test(p.titel)) return;
       rij[p.id] = 1; uit.push(p);
     });
-    return uit;
+    var ETK = window.LK && window.LK.etalage; /* ETALAGEKEURMEESTER (proef) */
+    return ETK && ETK.aan() ? ETK.rij(uit, location.pathname, MAX_IN_GANG) : uit;
   }
   function kraampjes(st) {
     var al = {}, kr = [], rest = [];
@@ -976,6 +985,8 @@
     if (!gangen.length || (gangen.length === 1 && gangen[0].top)) return '';
     var nvW = window.LK && window.LK.nova && window.LK.nova.aan() ? window.LK.nova : null, nvC = nvW && nvW.ctx(location.pathname + location.search);
     if (nvC && (nvC.soort === 'breed' || nvC.soort === 'onderwerp')) gangen = gangen.map(function (x) { return x.top || x.een ? x : Object.assign({}, x, { lijst: nvW.varieer(x.lijst, PER_KEER) }); }); /* DARK NOVA (proef); 29-11: eerste 8 verschillend (was 4) */
+    var ETW = window.LK && window.LK.etalage; /* ETALAGEKEURMEESTER (proef): ook in elke soort de regels tegen eentonigheid */
+    if (ETW && ETW.aan()) gangen = gangen.map(function (x) { return x.top || x.een ? x : Object.assign({}, x, { lijst: ETW.rij(x.lijst, location.pathname, MAX_IN_GANG) }); });
     huidig = { afd: gangen };
     var h = (o.terug ? '<a class="terug" href="' + o.terug[0] + '">‹ ' + esc(o.terug[1]) + '</a>' : '') + '<div class="lampjes" aria-hidden="true"></div>' +
       winkelKop({ label: o.label, h1: o.h1, tekst: o.tekst, rond: o.rond, kleur: o.kleur, totaal: o.totaal || lijst.length, van: van, extra: o.extra }, w);
