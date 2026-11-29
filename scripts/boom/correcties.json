@@ -59803,8 +59803,8 @@
   ],
   "hema-6cd19dfb46": [
    "wonen",
-   "verlichting",
-   "sfeerlampen"
+   "woondecoratie",
+   "beelden-decoratie"
   ],
   "ledstr-bc45e94bf5": [
    "wonen",
@@ -60599,7 +60599,7 @@
   "dkam-3adfdbb454": [
    "mode-sieraden",
    "tassen-portemonnees",
-   "handtassen"
+   "toilettassen"
   ],
   "bol-1004004011373540": [
    "speelgoed",
@@ -62037,9 +62037,9 @@
    "legpuzzels"
   ],
   "legoshop-0baa996245": [
-   "wonen",
-   "kerstdecoratie",
-   "kerstfiguren"
+   "koken-tafelen",
+   "mokken-glazen",
+   "mokken-theeglazen"
   ],
   "bol-9300000256044330": [
    "spellen-puzzels",
@@ -64252,9 +64252,9 @@
    "klei-slijm"
   ],
   "bol-9300000074407378": [
-   "spellen-puzzels",
-   "bordspellen",
-   "bordspellen-voor-het-gezin"
+   "speelgoed",
+   "leren-ontdekken",
+   "experimenteren-wetenschap"
   ],
   "bol-9200000072313648": [
    "speelgoed",
@@ -66402,9 +66402,9 @@
    "kerstbomen-kransen"
   ],
   "dkam-e0e00f8ea1": [
-   "wonen",
-   "kerstdecoratie",
-   "kerstfiguren"
+   "koken-tafelen",
+   "mokken-glazen",
+   "mokken-theeglazen"
   ],
   "yoursu-c27aef0c5b": [
    "wonen",
@@ -80792,7 +80792,396 @@
   "eufr-9d24082c7d": "De Le Male-cadeauset van Jean Paul Gaultier met een eau de toilette van 75 ml en een reisspray van 10 ml. Zo heeft hij zijn geur thuis én onderweg altijd bij de hand.",
   "eufr-497e02ab3d": "De Good Girl-bodycrème van Carolina Herrera, 200 ml, met de geur van de bekende Good Girl-parfumlijn: fruitig met amandel en koffie, jasmijn en tuberoos in het hart en tonkaboon en cederhout als basis. Rijk en verwennend voor de huid.",
   "eufr-cdac10ed7f": "De NutriPlenish multi-use haarolie van Aveda, 30 ml, voor alle haartypes. Met biologische granaatappelolie en kokosolie, en te gebruiken als serum, stylingproduct of als verzorgende behandeling voor het slapengaan.",
-  "eufr-4b9f1b80d4": "De aftershavebalsem van Versace Eros pour Homme, 100 ml, met de geur van Eros: munt en citroen bovenin, appel en geranium in het hart en tonkaboon en cederhout als basis. Een verzorgende stap na het scheren."
+  "eufr-4b9f1b80d4": "De aftershavebalsem van Versace Eros pour Homme, 100 ml, met de geur van Eros: munt en citroen bovenin, appel en geranium in het hart en tonkaboon en cederhout als basis. Een verzorgende stap na het scheren.",
+  "dk-00025946": "Een hamertje-tik van Dille & Kamille, gemaakt van hout en kurk. Het klassieke spelletje waarbij je met een hamertje houten figuurtjes op een kurken plank tikt en zo je eigen plaatjes maakt.",
+  "dkam-b1412ff2b5": "Een cadeaupakket rond thee van Dille & Kamille, samengesteld en klaar om te geven. Wat er precies in zit, zie je bij de winkel.",
+  "dkam-9ff4a1b5bc": "Een gebreid knuffeldoekje in de vorm van een beertje van Dille & Kamille, van GOTS-gecertificeerd katoen. Zacht om vast te houden en een lief kraamcadeau.",
+  "dkam-ea75e1bdc9": "Een dokterskoffertje van Dille & Kamille met houten accessoires. Zo kunnen kinderen dokter spelen en de knuffels beter maken, met speelgoed dat lang meegaat.",
+  "dkam-e768b48696": "Een kersenpitkussentje voor de nek van Dille & Kamille, van GOTS biokatoen, 35 bij 35 cm. Lekker warm om je nek en schouders op koude avonden op de bank.",
+  "dkam-5ea35d7230": "Een safety razor van roestvrij staal van Dille & Kamille, met 10 mesjes erbij. Klassiek scheren met een duurzaam scheermes dat jaren meegaat.",
+  "dkam-f5f17c8d02": "Biologische chocolade van 100% cacao van Dille & Kamille om echte chocolademelk mee te maken, 210 gram. Voor een rijke, volle kop warme chocolade.",
+  "dkam-a291356667": "Truffelolie van extra vierge olijfolie van Dille & Kamille, 100 ml. Een paar druppels over pasta, risotto of een eitje geeft meteen een feestelijke truffelsmaak.",
+  "dkam-2748e1009b": "Zout uit Guérande met truffel van Dille & Kamille, 60 gram. Een snufje over een gebakken ei, aardappels of een stukje vlees maakt het meteen bijzonder.",
+  "dkam-9afb317fec": "Biologische extra vierge olijfolie met citroen van Dille & Kamille, 100 ml. Fris over salades, vis en groenten.",
+  "dkam-f0a56b8728": "Biologische extra vierge olijfolie van één olijfsoort, de Biancolilla, van Dille & Kamille. Een mooie fles voor wie olijfolie echt proeft.",
+  "dkam-5446464088": "Een biologische hartige noten- en zadenmix van Dille & Kamille, 150 gram. Lekker als snack bij de borrel of over een salade.",
+  "dkam-24625efd6b": "Een potje biologische saffraan van Dille & Kamille, 0,5 gram. Een paar draadjes geven paella, risotto of een saus een feestelijke kleur en smaak.",
+  "dkam-d7d4052d67": "Een biologische pumpkin spice-mix van Dille & Kamille, 35 gram. Voor in de koffie, latte, pompoentaart of pannenkoeken in de herfst en winter.",
+  "dkam-6cb3c73eb6": "Het cadeaupakket 'koekmannetjes' van Dille & Kamille, samengesteld en klaar om te geven. Wat er precies in zit, zie je bij de winkel.",
+  "dkam-571ab72c4e": "Het cadeaupakket 'Borrel' van Dille & Kamille, samengesteld en klaar om te geven, om samen gezellig te borrelen. Wat er precies in zit, zie je bij de winkel.",
+  "dkam-61aa699277": "Biologische rabarbersiroop van Dille & Kamille, 500 ml. Aanlengen met water of bruiswater voor een frisse limonade, ook leuk in een mocktail.",
+  "dkam-2d45b038bb": "Een ovenwant van GOTS biokatoen van Dille & Kamille met een blauwe winterbloesemprint, 32 bij 14 cm. Mooi in de keuken en fijn om mee te bakken.",
+  "dkam-83cb42380d": "Een keukenschort van GOTS biokatoen van Dille & Kamille met de print perenoogst, 85 bij 90 cm. Voor wie graag in de keuken staat.",
+  "dkam-8236081e59": "Een kersthanger van vilt van Dille & Kamille: een pimpelmeesje met een sjaaltje. Lief in de kerstboom of aan een tak.",
+  "dkam-f0d82cf009": "Een kerstsok van gerecycled katoen van Dille & Kamille met de print bosvondsten, 35 cm. Vul hem met kleine cadeautjes en hang hem op.",
+  "dkam-f0e9568387": "Een A5-notitieboek van Dille & Kamille met droogbloemen. Voor plannen, ideeën of een dagboek, mooi om te geven en te krijgen.",
+  "dkam-39e8d3f61d": "Een nestkast voor pimpelmezen van Dille & Kamille, van FSC-elzenhout, 18,5 bij 20 bij 26 cm. Een thuis voor de vogels in je tuin.",
+  "dkam-5ba1550b43": "Een biologische kweekset met theekruiden van Dille & Kamille: een set van 3 potjes om zelf je kruiden voor verse thee te kweken.",
+  "dkam-2ded2d5dc4": "Biologisch vogelvoer van zonnebloempitten van Dille & Kamille, 350 gram. Zo help je de vogels in je tuin de winter door.",
+  "dkam-341303d396": "Een wollen vingerpopje van Dille & Kamille: een vos met een jong, 8 cm. Klein en lief, voor verhaaltjes en spelletjes.",
+  "dkam-0f631c45ed": "Een poppenwagen van papercord, metaal en rubberhout van Dille & Kamille. Om met de pop of knuffel te wandelen, in een natuurlijke stijl die mooi staat in de kinderkamer.",
+  "dkam-2d22ab7826": "Geurstokjes Eau de Dille van Dille & Kamille, 200 ml. Voor een fijne geur in huis, zonder dat je een kaars hoeft aan te steken.",
+  "dkam-eb1aa478b9": "Biologische etherische geurolie 'goed humeur' van Dille & Kamille, 10 ml. Voor in een geurbrander of verstuiver.",
+  "dkam-20b1bd5140": "Een handcrème met lavendel en ylang van Dille & Kamille, 100 ml. Een fijn klein verwencadeau voor koude dagen.",
+  "dkam-7dcf212815": "Een serum voor de gevoelige huid van Dille & Kamille, 30 ml. Een klein verzorgingscadeau voor wie elke dag even tijd voor zichzelf neemt.",
+  "dkam-731c7b3ce6": "Verkwikkend badzout van Dille & Kamille, 400 gram. Strooi het in een warm bad voor een fijn moment voor jezelf na een lange dag.",
+  "dkam-01f0533026": "Een haarmasker voor de gevoelige hoofdhuid van Dille & Kamille, 200 ml. Een verzorgend klein cadeau.",
+  "dkam-3adfdbb454": "Een middelgrote toilettas van GOTS biokatoen van Dille & Kamille in donkergroen, 20 bij 12 bij 9 cm. Handig voor reizen of het sportleven.",
+  "dkam-ca8cacec39": "Scheerzeep van Dille & Kamille, 70 gram. Voor een klassieke scheerbeurt met kwast, ook leuk bij een safety razor.",
+  "dkam-ae3a7203a8": "Een koektrommel met biologische speculaas-koekenmannetjes van Dille & Kamille, 130 gram. Lekker bij de koffie en de trommel blijft.",
+  "dkam-5e455a9ab9": "Amandelen in witte chocolade met pistache van Dille & Kamille, 100 gram. Een klein, lekker cadeautje bij de koffie.",
+  "dkam-997a4cfcac": "Kaasmesjes 'Gent' van roestvrij staal en esdoornhout van Dille & Kamille, een set van 3. Mooi op de kaasplank bij een borrel.",
+  "dkam-a75d9d633b": "Een kerstkrans met witte besjes van vilt van Dille & Kamille, 24 cm doorsnee. Voor aan de deur of de muur in de kersttijd.",
+  "dkam-ddbd278701": "Een nestkast voor koolmezen van Dille & Kamille, van FSC-elzenhout, 21 bij 22,5 bij 32 cm. Een thuis voor de vogels in je tuin.",
+  "dkam-9c3c3cb8f1": "Een vormkaars in de vorm van een sinaasappel van Dille & Kamille, 8 cm doorsnee. Bijna te mooi om aan te steken.",
+  "dkam-bd56210e22": "Een blauwe kandelaar van steengoed in de vorm van een bloem van Dille & Kamille, 11,5 cm doorsnee. Een vrolijke plek voor een kaars.",
+  "dkam-45fa795a81": "Een naturel lantaarn van rotan van Dille & Kamille, 21 cm doorsnee. Sfeervol voor binnen met een kaarsje of lampje erin.",
+  "dkam-35a16ca649": "Biologische balsamico met vijg van Dille & Kamille, 250 ml. Zoet en zacht, lekker over salade, kaas of geroosterde groenten.",
+  "dkam-0818e4926a": "Biologische strawberry curd van Dille & Kamille, 280 gram. Lekker op scones, toast of in een taartje.",
+  "dkam-ee61e0ce2d": "Honing met rozemarijn van Dille & Kamille, 250 gram. Lekker in de thee, op brood of bij kaas.",
+  "dkam-287960b488": "Extra-confituur met peer en speculaas van Dille & Kamille, 320 gram. Een winterse smaak voor op brood of bij de kaas.",
+  "dkam-5bc1252e57": "Een biologische zoete noten- en zadenmix van Dille & Kamille, 150 gram. Lekker als snack of over yoghurt.",
+  "dkam-7139574438": "Het cadeaupakket 'appeltaart' van Dille & Kamille, samengesteld en klaar om te geven, om samen een appeltaart te bakken. Wat er precies in zit, zie je bij de winkel.",
+  "dkam-dd8c5c2b50": "Biologische vlierbloesemsiroop van Dille & Kamille, 500 ml. Aanlengen met water of bruiswater voor een zachte, frisse limonade.",
+  "dkam-68e34698cd": "Biologische gembersiroop van Dille & Kamille, 500 ml. Pittig en fris, met water, bruiswater of in een warme thee.",
+  "dkam-0ed6f58c7d": "Biologische citroensiroop van Dille & Kamille, 500 ml. Aanlengen met water of bruiswater voor zelfgemaakte limonade.",
+  "dkam-4c5c913778": "Een snijplank voor kruiden van beukenhout van Dille & Kamille, 20 bij 20 cm. Klein en handig voor verse kruiden, knoflook en citroen.",
+  "dkam-ba4600f59b": "Kersthanger Pascal de panda (WWF) van vilt, van Dille & Kamille. Een lieve panda voor in de kerstboom.",
+  "dkam-bb03265464": "Een kersthanger van vilt van Dille & Kamille: een eendje met een kerstboompje. Vrolijk in de boom of aan een tak.",
+  "dkam-e0e00f8ea1": "Een mok van steengoed van Dille & Kamille met dieren in een kerstbos, 300 ml. Gezellig voor warme chocolademelk of thee in december.",
+  "dkam-cca82ec316": "Een houten bloemenpers van Dille & Kamille op A4-formaat, 29,7 bij 21 cm. Droog je mooiste bloemen en blaadjes voor kaarten of een plakboek.",
+  "dkam-66968ae884": "Een vogelvoedersilo voor pinda's van zwart metaal van Dille & Kamille. Vul hem en hang hem in de tuin, en kijk wie er komt eten.",
+  "dkam-0cb6fc7891": "Bloempot 'Mara' van groen aardewerk van Dille & Kamille, 13 cm doorsnee. Mooi voor een kamerplant of kruiden.",
+  "superz-b5b9457c21": "De Hot Wheels x Transformers Twin Mill van Hasbro: de bekende Hot Wheels-raceauto als Transformer. Een leuk verzamelobject voor fans van allebei.",
+  "superz-ab2e6e3328": "Een Patronus-lamp van Paladone uit de wereld van Harry Potter, die je bedient met een toverstok als afstandsbediening. Magisch sfeerlicht voor de kamer van een fan.",
+  "superz-fd53176e68": "Een Funko POP!-bobblehead van Maul uit Star Wars. Een verzamelfiguurtje voor op de plank of het bureau van een fan.",
+  "superz-3de749bab8": "Een Funko POP!-vijfpak met Marvel-bobbleheads. In één keer vijf helden voor de verzameling van een Marvel-fan.",
+  "superz-045694d2d7": "Een Funko POP! Rides-set met Batman in de Batwing. Een groter verzamelstuk voor op de plank van een Batman-fan.",
+  "superz-a51a8795a3": "Een extra grote Funko POP! van de Balrog uit The Lord of the Rings. Een indrukwekkend verzamelstuk voor de plank.",
+  "superz-1e8eb6e324": "Een Funko POP! van Vecna uit Stranger Things. Een verzamelfiguurtje voor fans van de Netflix-serie.",
+  "superz-48e82e999e": "Een Funko POP!-vijfpak uit One Piece. In één keer vijf figuurtjes uit de anime voor de verzameling.",
+  "superz-bc910adffe": "Een Funko POP! van een Dementor uit Harry Potter. Een spookachtig verzamelfiguurtje voor fans.",
+  "superz-a434fd61f9": "Een wekker van Paladone met de Minions, de Wrecker Alarm Clock. Een vrolijke manier om wakker te worden voor een Minions-fan.",
+  "superz-fb5f55545b": "Een bouwlamp van Paladone uit Minecraft, opgebouwd uit blokken in de bekende Minecraft-stijl. Een sfeervol lampje voor de kamer van een gamer.",
+  "superz-4dc154b107": "Een PlayStation-streaminglamp van Paladone, 26 cm. Sfeerlicht voor de gamekamer of achter het scherm.",
+  "superz-e7e3ced2d9": "Een lamp van Paladone in de vorm van Hedwig, de uil uit Harry Potter, 16 cm. Een zacht nachtlampje voor de kamer van een fan.",
+  "superz-d070bd182c": "Een LunaGlo-lamp op zonne-energie van Paladone met Winnie de Poeh, 26 cm. Laad hem op in de zon en geniet van een zacht lichtje.",
+  "superz-9f67e472a7": "Een Spider-Man-lamp van Paladone uit de Marvel-strips. Een sfeervol lampje voor de kamer van een Spider-Man-fan.",
+  "superz-8c02746826": "Een neon-wandlamp met het Superman-logo van Paladone. Een stoere blikvanger aan de muur van een DC-fan.",
+  "superz-d837111ce4": "Een wierookbrander in de vorm van de draak Smaug uit The Hobbit, van The Noble Collection. Een bijzonder stuk voor de verzameling van een Tolkien-fan.",
+  "superz-789d0a78cb": "Een sneeuwbol met Grogu uit Star Wars van Grupo Erik, 10 cm. Een lief decoratiestuk voor fans van The Mandalorian.",
+  "cl-diy-neon": "Een DIY-neonbord van CoolGift waarmee je zelf je eigen tekst maakt. Een persoonlijke lichtreclame voor de kamer, het bureau of een feestje.",
+  "suitab-cb07fc6886": "Cosyshoe-sloffen van Falke in antraciet: warme, zachte pantoffels voor thuis in de koude maanden. Je kiest de maat bij de winkel.",
+  "solive-55e1d959f8": "Zachte slippers van teddypluche van s.Oliver, heerlijk knus voor thuis. Je kiest de maat bij de winkel.",
+  "bgs-9468874c35": "Monopoly Deal, de kaartspelversie van Monopoly: verzamel straten, vraag huur en speel actiekaarten. Sneller gespeeld dan het bordspel en makkelijk mee te nemen.",
+  "legoshop-82a1d4cf31": "De LEGO Creator 3in1-set Piano met kat (31392): bouw een piano met een kat en bouw daarna andere modellen uit dezelfde stenen. Leuk om neer te zetten en opnieuw te bouwen.",
+  "legoshop-29672ee024": "De LEGO Donkey Kong-arcadekast (72051), een bouwset in de vorm van een klassieke speelhalkast. Een pronkstuk voor fans van Nintendo en retrogames.",
+  "yr-fe8189d697": "Een handcrème-trio van Yves Rocher in kersteditie: drie tubes handcrème in een feestelijke verpakking. Een fijn klein cadeau voor koude dagen.",
+  "tuince-2b616581eb": "Een handwarmer met Stitch: een zachte knuffel waar je je handen in steekt om ze lekker warm te houden op de bank of onder de deken.",
+  "tuince-ac257f7912": "Een handwarmer met Mickey Mouse: een zachte knuffel waar je je handen in steekt om ze lekker warm te houden op de bank of onder de deken.",
+  "cadeau-9df100f060": "Een knuffelsleutelhanger in de vorm van een paddenstoel van Cadeau.nl. Vrolijk aan je sleutels of tas, en een leuk klein cadeautje.",
+  "cadeau-149079728e": "Een knuffelsleutelhanger met een regenboog-smiley van Cadeau.nl. Vrolijk aan je sleutels of tas, en een leuk klein cadeautje.",
+  "legoshop-195a5be476": "Een Herschel Heritage-weekendtas in zwart met dwarrelende bloemen, uit de LEGO-winkel. Ruim genoeg voor een weekendje weg.",
+  "dvzn-ec201baeec": "De Curious Cat-flesopener van Ditverzinjeniet: een nieuwsgierige kat die je helpt bij het openen van je flesje. Een grappig klein cadeau.",
+  "toptui-891347db63": "Een kunstplant hortensia in blauw in een pot, 40 cm hoog. Altijd in bloei, zonder water geven.",
+  "tuince-1d2a05e8a5": "Een kerstgroep van polyresin met 8 figuren in kleur, voor bij de kerststal. Zo vertel je het kerstverhaal in je eigen huis.",
+  "bushpa-aa3db2842e": "Een kleine EHBO-set van Care Plus, de First Aid Roll Out Light & Dry, die je uitrolt en makkelijk meeneemt. Handig in de rugzak bij wandelen of kamperen.",
+  "bushpa-0c328872f0": "De Norden N12-kloofbijl van Fiskars, gemaakt om hout te klieven voor de kachel of het kampvuur.",
+  "bushpa-8aa77a2afd": "De Norden N10-outdoorbijl van Fiskars, een handige bijl voor kamperen en klusjes buiten, zoals hout hakken voor het kampvuur.",
+  "bushpa-55115ead5b": "Een 4-in-1-kampvuurpan van Origin Outdoors om boven het vuur mee te koken. Voor kampeerders en buitenkoks.",
+  "bushpa-62a91bfaa3": "Het Garberg Black Carbon-bushcraftmes van Mora of Sweden, met Multi Mount-schede. Een stevig mes voor buiten en bushcraft.",
+  "toptui-0663ae94bd": "Een 3D-tuinbeeld van Bambi van Disney, 30 cm. Een vrolijk figuurtje voor tussen de planten.",
+  "toptui-0ce8fcf3cb": "Een 3D-tuinbeeld van Mickey met een mok van Disney, 20 cm. Een vrolijk figuurtje voor tussen de planten.",
+  "toptui-7c4ed059ae": "Een 3D-tuinbeeld van Winnie de Poeh van Disney, met een liefdevol thema. Een vrolijk figuurtje voor tussen de planten.",
+  "toptui-975a652a67": "Een 3D-tuinbeeld van Minnie Mouse van Disney, 43 bij 15 cm. Een vrolijk figuur voor in de tuin of op het balkon.",
+  "dvzn-bdd5dae271": "Een lavalamp van Ditverzinjeniet met de iconen van PlayStation: driehoek, cirkel, kruis en vierkant. Rustgevend sfeerlicht voor de gamekamer.",
+  "legoshop-4b89f9671d": "Een puzzel van 500 stukjes met LEGO Ninjago. Een leuke puzzel voor jonge fans van de ninja's.",
+  "legoshop-d5680d2237": "Een LEGO-puzzel van 1000 stukjes met het thema Dierenvrienden. Een vrolijke puzzel voor lange avonden.",
+  "lampon-70f9e5e936": "De Dodo Bear-tafellamp van Lucide voor de kinderkamer: een beertje met een LED-lampje dat je in drie stappen dimt. Een zacht licht om bij in slaap te vallen.",
+  "hema-6cd19dfb46": "Een klapkrat-letterbord van HEMA in lichtroze, van gerecycled materiaal. Zet er je eigen tekst op en klap het in als je klaar bent.",
+  "legoshop-9570d78100": "Een kleurrijke lantaarn uit de LEGO-winkel. Vrolijk sfeerlicht voor op een kast of in de kinderkamer.",
+  "cadeau-3341e38cac": "Biersokken 'Ale' van Cadeau.nl, een grappig cadeautje voor een bierliefhebber. Leuk bij een flesje of als lootje.",
+  "legoshop-acc280c41d": "Een rugzak in de vorm van een LEGO-steen, in vurig oranje. Opvallend en vrolijk, voor school of een dagje uit.",
+  "legoshop-7775e9a148": "Een bagagelabel met een Stormtrooper uit Star Wars, uit de LEGO-winkel. Zo vind je je koffer of tas meteen terug.",
+  "legoshop-baeea23f65": "Een thermosfles met wilde bloemen uit de LEGO-winkel. Voor warme of koude drankjes onderweg, met een vrolijk bloemenmotief.",
+  "legoshop-b607d41cc4": "Een vaas met wilde bloemen uit de LEGO-winkel, een vrolijke vaas voor in huis. Mooi bij een bos bloemen of de LEGO-bloemen.",
+  "tuince-3d23618619": "Een kerststal van mdf en polyresin, 27 bij 7 bij 22 cm, met de figuren in kleur. Klein genoeg voor een kast of vensterbank.",
+  "legoshop-0baa996245": "Een keramische kerstmok met de Kerstman uit de LEGO-winkel. Gezellig voor warme chocolademelk in december.",
+  "boekw-2d3fb4a9d5": "Een dot-to-dot puzzelboek: verbind de stipjes en ontdek de tekening. Een rustgevend cadeau voor wie van puzzelen houdt.",
+  "boekw-273555e33b": "Vriendenboekje Camille, een hardcover vriendenboek om door vriendjes en vriendinnetjes in te laten vullen. Een herinnering voor later.",
+  "boekw-662e6d3af5": "Een knisperboek met bijtring voor baby's: zacht, met knisperende pagina's en een bijtring eraan. Om te voelen, horen en op te kauwen.",
+  "legoshop-e3ebe88ef1": "Een notitieboek met Yoda uit Star Wars, uit de LEGO-winkel. Voor schoolwerk, tekeningen of geheimen.",
+  "applam-f0e8862905": "De Philips Hue Essential LED-strip, een lichtstrip voor sfeerlicht in elke kleur, te bedienen met de Hue-app.",
+  "applam-48f7702078": "Een Mi-Light Prime LED-strip met 60 LEDs per meter, voor gekleurd en wit licht, als complete set. Voor sfeerlicht achter de tv, het bed of in de kast.",
+  "toptui-bef87b8caa": "Een klein monumenthuisje 'De Moriaan', gemaakt naar een echt Nederlands monument. Leuk om te verzamelen en neer te zetten in de vensterbank of op een plank, en makkelijk aan te vullen met andere huisjes uit de reeks.",
+  "toptui-37d335bce7": "Een klein monumenthuisje 'Kruisstraat', gemaakt naar een echt Nederlands monument. Leuk om te verzamelen en neer te zetten in de vensterbank of op een plank, en makkelijk aan te vullen met andere huisjes uit de reeks.",
+  "toptui-de9863e4c7": "Een klein monumenthuisje 'De Gouden Appel', gemaakt naar een echt Nederlands monument. Leuk om te verzamelen en neer te zetten in de vensterbank of op een plank, en makkelijk aan te vullen met andere huisjes uit de reeks.",
+  "toptui-663fe65cd5": "Een klein monumenthuisje 'De Dry Hamerkens', gemaakt naar een echt Nederlands monument. Leuk om te verzamelen en neer te zetten in de vensterbank of op een plank, en makkelijk aan te vullen met andere huisjes uit de reeks.",
+  "toptui-51bfd60001": "Een klein monumenthuisje 'Het Keershuis', gemaakt naar een echt Nederlands monument. Leuk om te verzamelen en neer te zetten in de vensterbank of op een plank, en makkelijk aan te vullen met andere huisjes uit de reeks.",
+  "toptui-2d4b3b2946": "Een klein monumenthuisje 'De Oranjeboom', gemaakt naar een echt Nederlands monument. Leuk om te verzamelen en neer te zetten in de vensterbank of op een plank, en makkelijk aan te vullen met andere huisjes uit de reeks.",
+  "toptui-a7e4904822": "Een klein monumenthuisje 'Postelstraat', gemaakt naar een echt Nederlands monument. Leuk om te verzamelen en neer te zetten in de vensterbank of op een plank, en makkelijk aan te vullen met andere huisjes uit de reeks.",
+  "toptui-c0344c8a67": "Een klein monumenthuisje 'St. Jorisstraat', gemaakt naar een echt Nederlands monument. Leuk om te verzamelen en neer te zetten in de vensterbank of op een plank, en makkelijk aan te vullen met andere huisjes uit de reeks.",
+  "toptui-f14f848eb7": "Een klein monumenthuisje 'De Sester', gemaakt naar een echt Nederlands monument. Leuk om te verzamelen en neer te zetten in de vensterbank of op een plank, en makkelijk aan te vullen met andere huisjes uit de reeks.",
+  "toptui-7dd697ebb8": "Een klein monumenthuisje 'De Pluim', gemaakt naar een echt Nederlands monument. Leuk om te verzamelen en neer te zetten in de vensterbank of op een plank, en makkelijk aan te vullen met andere huisjes uit de reeks.",
+  "toptui-8cd4802313": "Een klein monumenthuisje 'De Put', gemaakt naar een echt Nederlands monument. Leuk om te verzamelen en neer te zetten in de vensterbank of op een plank, en makkelijk aan te vullen met andere huisjes uit de reeks.",
+  "sif-1a983fec9f": "Een sieradendoosje voor op reis van Sif Jakobs Jewellery. Zo neem je je ringen, oorbellen en kettingen netjes en veilig mee.",
+  "ww-30d6f3cbce": "Een marmeren juwelendoos Venice van Westwing, een stijlvol doosje voor je sieraden op de kaptafel of in de badkamer.",
+  "bartog-8d81c2361c": "De Ultra Compact-paraplu van Hunter in zwart, unisex. Klein opgevouwen, dus hij past in je tas voor als het onverwacht gaat regenen.",
+  "nedg-449f0eb689": "Een Tamagotchi in de rode uitvoering met TinyTAN, de figuurtjes van BTS. Zorg voor je eigen digitale huisdiertje: een klassieker die al 30 jaar bestaat, nu met BTS.",
+  "nedg-c0d19fdf10": "Een Carrera-racebaan met Mario Kart: race met de bekende figuren uit de game over je eigen baan. Een spannend cadeau voor fans van Mario Kart.",
+  "nedg-c08ab6679c": "Een Minecraft Core actiefiguur van de Creeper, het bekendste monster uit de game. Om mee te spelen of neer te zetten.",
+  "nedg-f1e4befaad": "Een draadloze Xbox Series X|S-controller in Carbon Black. Een tweede controller om samen te gamen, of een nieuwe als de oude versleten is.",
+  "nedg-37402486f4": "Een Sony DualSense draadloze controller in de limited edition Marathon. Een opvallende tweede controller voor PS5-gamers.",
+  "nedg-c7e30cfa4c": "Pixel Ripped: Dot's Double Pack van Limited Run Games, een verzameleditie voor PlayStation VR2. Je hebt de PS VR2-bril nodig om te spelen. Nedgame verkoopt nieuw en tweedehands: kijk bij de winkel welke je krijgt.",
+  "nedg-a5140f8952": "De Pokémon TCG Pitch Black Booster Bundle, een bundel boosterpakjes uit de set Pitch Black. Openen en kijken welke kaarten erin zitten, de spanning die elke verzamelaar kent.",
+  "nedg-2f649e7ea5": "Een Japans Pokémon TCG-boosterpakje van Battle Partners. De kaarten zijn in het Japans, wat ze extra leuk maakt voor verzamelaars.",
+  "nedg-824efbee5d": "Een PVC-beeld van Shinobu Kocho uit Demon Slayer op schaal 1:7. Een mooi verzamelstuk voor de plank van een anime-fan.",
+  "nedg-e76693067a": "Een Q Posket-figuur van Zenitsu Agatsuma uit Demon Slayer (versie A). Een schattig verzamelfiguurtje voor anime-fans.",
+  "nedg-5aaa61a8c0": "Een muziekdoosje met slinger van Mijn buurman Totoro, met herfstbladeren. Draai aan de slinger en hoor het bekende muziekje uit de film van Studio Ghibli.",
+  "nedg-c2719c1d4c": "Een Relax Time-figuur van Frieren uit Frieren: Beyond Journey's End. Een rustig verzamelfiguurtje voor fans van de anime.",
+  "nedg-c1fbf220d1": "Een gebreide kersttrui met het Atari-logo. Voor de retrogamer die met kerst wil laten zien waar zijn hart ligt. Je kiest de maat bij de winkel.",
+  "nedg-bb27baf49a": "De My Arcade Micro Player met Bubble Bobble: een mini-speelkast van de klassieke arcadegame. Klein genoeg voor op het bureau en echt te spelen.",
+  "nedg-a168bfae16": "The Spectrum in de White Edition, een moderne heruitgave van de klassieke ZX Spectrum-computer om oude games op te spelen. Nedgame verkoopt nieuw en tweedehands: kijk bij de winkel welke je krijgt.",
+  "nedg-7d63de6523": "De Atari The400 Mini, een kleine heruitgave van de klassieke Atari 400 om oude games op te spelen op je tv. Nedgame verkoopt nieuw en tweedehands: kijk bij de winkel welke je krijgt.",
+  "nedg-4a6b526ee9": "De Nintendo Game & Watch met The Legend of Zelda: een handheld in de stijl van de klassieke Game & Watch, met Zelda-games om te spelen.",
+  "nedg-6506077d2f": "Een Xbox One-console met 500 GB in zwart, een betaalbare manier om Xbox-games te spelen. Nedgame verkoopt nieuw en tweedehands: kijk bij de winkel welke je krijgt.",
+  "nedg-0dfae38d68": "Een Pokémon Clip 'n' Go-figuurtje van Eevee met een Premier Ball. Klein en leuk om mee te nemen of te verzamelen.",
+  "nedg-839b54e206": "Een LED-lamp van Snorlax uit Pokémon, 25 cm. Een sfeervol lampje voor de kamer van een fan.",
+  "nedg-6d970cac1c": "Een Pokémon-lamp van Teknofun met een staande Pikachu. Een vrolijk lampje voor de kamer van een fan.",
+  "nedg-9bf405cfa3": "Een lamp met het groene Xbox-logo, die sfeervol licht geeft in de gamekamer of naast de tv. Een leuk cadeau voor een Xbox-fan.",
+  "nedg-03ac028ccd": "Een Kirby Cuties-verrassingscapsule met een pluche Kirby. Klein, zacht en leuk om te verzamelen.",
+  "nedg-d6c0c5bc2c": "Madison VR: Cursed Edition, een spannende game voor PlayStation VR2. Je hebt de PS VR2-bril nodig om te spelen. Nedgame verkoopt nieuw en tweedehands: kijk bij de winkel welke je krijgt.",
+  "nedg-fb3c645bcc": "De Xbox Wireless Stereo Headset uit 2024, de draadloze headset van Xbox. Om te gamen en tegelijk met vrienden te praten.",
+  "nedg-adc908993a": "De 8BitDo 64 Bluetooth-controller in zwart, een controller in de stijl van de Nintendo 64. Retro gevoel voor moderne games.",
+  "nedg-6573132ce1": "Een gamingheadset van Hori in Wood Brown, met Animal Crossing-ontwerp. Een lieve headset voor fans van de game.",
+  "nedg-d218eb83b2": "Een Minecraft-bureaumat die oplicht. Een groot muismat-bureauvlak met Minecraft-sfeer voor de gamekamer.",
+  "nedg-8845aed385": "Een Pokémon TCG-album met Lillie en Clefairy om je kaarten in te bewaren. Zo blijft de verzameling netjes en mooi.",
+  "nedg-2fa9ecf770": "Een Pokémon TCG-deckbox met Mega Charizard Y om je speeldeck in te bewaren en mee te nemen.",
+  "nedg-0e30763e90": "Een Japanse Pokémon TCG Mega Starter Deck Set met Eevee EX. De kaarten zijn in het Japans, leuk voor verzamelaars.",
+  "nedg-0712f67f28": "Een figuur van Palkia, de legendarische Pokémon. Een mooi verzamelstuk voor op de plank of het bureau van een Pokémon-fan.",
+  "nedg-2643ec8914": "Een grote pluche knuffel van Toge Inumaki uit Jujutsu Kaisen. Zacht en groot, voor fans van de anime.",
+  "nedg-a183b6ec3a": "Een nachtlampje van de Creeper uit Minecraft. Een zacht lichtje voor de kamer van een fan.",
+  "nedg-bd1ca6a1d5": "Een Mario Kart-mok die van uiterlijk verandert als je er iets warms in schenkt. Een verrassing bij elke kop thee of chocolademelk.",
+  "nedg-9b64696088": "Een DXF-figuur uit One Piece, The Grandline Series Special. Een verzamelstuk voor de plank van een fan.",
+  "nedg-df425be198": "Een Carrera Go!-racebaan met Sonic the Hedgehog: race met Sonic over je eigen baan. Snel en spannend, net als de game.",
+  "nedg-92c759b6f3": "Een One Piece-lamp in de vorm van de Smoke-Smoke Fruit, de duivelsvrucht uit de anime. Sfeerlicht voor de kamer van een fan.",
+  "nedg-0297c3ce18": "Een Super Mario-mok met het retrotitelscherm. Voor koffie of thee met een klassieke game-twist.",
+  "nedg-ced307e4bd": "Tennis On-Court, een tennisgame voor PlayStation VR2. Je hebt de PS VR2-bril nodig om te spelen. Nedgame verkoopt nieuw en tweedehands: kijk bij de winkel welke je krijgt.",
+  "nedg-f5ea8fc524": "Synth Riders Remastered Edition, een ritmegame voor PlayStation VR2 waarbij je beweegt op de muziek. Je hebt de PS VR2-bril nodig om te spelen. Nedgame verkoopt nieuw en tweedehands: kijk bij de winkel welke je krijgt.",
+  "nedg-35abbe39c1": "De Hori Fighting Stick Alpha voor PS4 en PS5, een arcadestick voor vechtgames. Speel zoals in de speelhal.",
+  "nedg-43201d2603": "De 8BitDo All-Button Arcade-controller voor Xbox, met grote knoppen in arcadestijl. Voor vechtgames en retrospellen.",
+  "nedg-110e04ae12": "Een Xbox-opbergbox die ook een klapstoel is. Handig voor het opbergen van spullen en een plekje om te zitten in de gamekamer.",
+  "nedg-f981ba966f": "De Atari 7800+, een moderne heruitgave van de klassieke Atari-console om oude games op je tv te spelen. Nedgame verkoopt nieuw en tweedehands: kijk bij de winkel welke je krijgt.",
+  "nedg-68155e0c4b": "De Intellivision Sprint, een heruitgave van de klassieke Intellivision-console om oude games op je tv te spelen. Nedgame verkoopt nieuw en tweedehands: kijk bij de winkel welke je krijgt.",
+  "nedg-5a8b84c157": "De Sega Astro City Mini V, een kleine staande arcadekast met klassieke Sega-games. Een pronkstuk voor de gamekamer. Nedgame verkoopt nieuw en tweedehands: kijk bij de winkel welke je krijgt.",
+  "nedg-e439b382ab": "De Nintendo Game & Watch met Super Mario Bros: een handheld in de stijl van de klassieke Game & Watch, met Mario-games om te spelen.",
+  "nedg-9a4aafc57a": "De Pokémon TCG 30th Anniversary Binder Collection, een verzamelset rond 30 jaar Pokémon met een map voor je kaarten.",
+  "nedg-1f45af2eda": "Een ONE Touch Edge magnetische display voor drie Pokémon-kaarten. Zo laat je je mooiste kaarten zien en blijven ze beschermd.",
+  "nedg-f0596b371c": "Een Japanse Pokémon TCG Mega Starter Deck Set met Sprigatito en Meowscarada EX. De kaarten zijn in het Japans, leuk voor verzamelaars.",
+  "nedg-a490020339": "Een Japanse Pokémon TCG Mega Starter Deck Set met Zorua en Zoroark EX. De kaarten zijn in het Japans, leuk voor verzamelaars.",
+  "nedg-6744a0d1c9": "Een Pokémon-dekbedovertrek in de stijl van Pokémon Blue. Zo slaap je tussen je favoriete Pokémon.",
+  "nedg-6ab1206916": "Een Dragon Ball Z-modelbouwkit van Android 18. Zelf in elkaar zetten en daarna neerzetten.",
+  "nedg-182a4c055c": "Een Funko Pop! Moment uit Demon Slayer met Tanjiro tegen Rui. Een bekende scène uit de anime als verzamelstuk.",
+  "nedg-7f08792713": "Een modelbouwkit van Studio Ghibli uit The Wind Rises: het vogelvormige vliegtuig van Jirô. Zelf bouwen en neerzetten.",
+  "nedg-d813d23447": "Een LED-neonlamp met het Fortnite-logo om aan de muur te hangen. Een opvallende blikvanger in de gamekamer.",
+  "nedg-59cc212fe2": "Een LED-neonlamp in de vorm van een D20-dobbelsteen uit Stranger Things. Voor fans van de serie en van Dungeons & Dragons.",
+  "bol-9300000039602281": "Het boek 'De rijmpiet dichtte zich te pletter bij deze chocoladeletter', vol Sinterklaasrijmpjes. Handig als je zelf even geen inspiratie hebt voor het gedicht bij de surprise.",
+  "bol-9300000003082043": "Een Mega Pokémon-bouwset van Charmander met 180 bouwstenen. Bouw je eigen Charmander en zet hem neer.",
+  "bol-9300000244057774": "Een set van 5 metalen Formule 1-speelgoedauto's van Hot Wheels. Voor kleine racefans en verzamelaars.",
+  "bol-9300000230406014": "Een Fidget Go-piano, een anti-stressspeeltje om op te drukken en mee te friemelen. Lekker bezig met je handen, thuis of onderweg.",
+  "bol-9300000091864771": "De Construct & Create 5-in-1 Mechanical Coding Robot: bouw vijf verschillende robots en leer de basis van programmeren.",
+  "bol-9300000251920282": "Een foam-waterpistool van Nijntje van Rubo Toys, 15 cm en geel. Klein en licht voor de jongste waterspetteraars.",
+  "bol-9300000070572649": "De Nerf Super Soaker Torrent-waterblaster: pomp hem op en spuit een vloedgolf aan water. Voor zomerse watergevechten in de tuin.",
+  "bol-9300000157261810": "Een waterpistool van Stitch van Sambro met een tank als rugzak. Zo heb je lang water voor een watergevecht.",
+  "bol-9300000252297519": "Een houten loopfiets van Little Dutch in het thema Safari Friends, van FSC-hout. Een mooie eerste fiets om te leren sturen en balanceren.",
+  "bol-1004004013327846": "Een deluxe pijl-en-boogset voor kinderen om buiten te spelen en te oefenen met mikken op een doel, in de tuin of in het park.",
+  "bol-9300000049384955": "Het prentenboek 'Papa is moe', een herkenbaar en grappig verhaal om samen voor te lezen, bijvoorbeeld bij het slapengaan.",
+  "bol-9300000158582336": "Een hoes voor je spelcomputer met Harry Potter van Freaks and Geeks. Zo bescherm je de console in stijl.",
+  "bol-9300000396427365": "De Hello Kitty Instant Fun-rugzak in roze, 27 bij 21 bij 8 cm. Een vrolijke rugzak voor school of een dagje uit.",
+  "bol-9300000159103541": "Een Dragon Stars-beeldje van Bandai uit Dragon Ball Super, 17 cm. Een verzamelfiguur voor op de plank.",
+  "bol-9300000226703674": "Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles 2, een actiegame in de wereld van de populaire anime. Kijk bij de winkel voor welke spelcomputer.",
+  "bol-9300000159910531": "Een gamingheadset met Jujutsu Kaisen en een inklapbare microfoon. Gamen en praten met vrienden in anime-stijl.",
+  "bol-9300000165814412": "De Reisenthel Toiletbag XL, een toilettas van 4 liter met haak om op te hangen, in herringbone zand. Alles overzichtelijk bij elkaar op reis.",
+  "bol-9200000026739669": "Het Casio Vintage Mini LA670WEGA-1EF, een klein digitaal dameshorloge van 25 mm in de klassieke Casio-stijl.",
+  "bol-9300000007338971": "Een 3D-mok van Taz uit Looney Tunes, 330 ml. Een grappige mok voor bij de koffie of thee, die meteen opvalt op tafel.",
+  "bol-9300000229499568": "Een borrelplank met kommetjes van Alpina, een tapasplank van 30 bij 18 cm. Handig voor nootjes, olijven en hapjes bij de borrel.",
+  "bol-9300000148964867": "Wijnglazen Distinction van Chef & Sommelier, 28 cl. Klassieke, elegante glazen om samen van een goede wijn te genieten.",
+  "bol-9300000328981932": "Een hangende kerstdecoratie van Fawkes, de feniks uit Harry Potter, van Nemesis Now. Een bijzonder ornament voor in de kerstboom.",
+  "bol-9300000428491076": "De JBL Tune 730BT, een draadloze over-ear koptelefoon met Bluetooth 6.0. Voor muziek, series en bellen onderweg.",
+  "bol-9300000301804813": "Een handleiding voor epoxyharskunst voor beginners. Leer stap voor stap mooie dingen maken met epoxyhars.",
+  "bol-9300000265780890": "'Harskunst maken', een complete gids voor resin art. Vol uitleg om zelf mooie dingen met hars te maken.",
+  "bol-9300000258589532": "'Sieraden maken met epoxyhars voor beginners', een boek om zelf sieraden van hars te leren maken.",
+  "bol-9300000165635511": "Een elektronisch basketbalarcadespel met neonlicht voor 2 spelers. Wie scoort het meest? Leuk voor op de kamer of in de mancave.",
+  "bol-9300000169798461": "Een verrekijker voor kinderen van Freek Vonk en Bresser. Op ontdekkingsreis in het bos, de tuin of op vakantie.",
+  "bol-9300000187249747": "Een LEGO Marvel-bouwset met het Marvel-logo en minifiguren, als decoratie en om mee te spelen.",
+  "bol-9300000247823110": "De Nerf Super Soaker Hop & Chomp-watersproeier voor in de tuin. Spelen met water op warme dagen.",
+  "bol-9300000192901214": "Uncle Bubble Catch & Stack Magic-bellenblaas: bellen die je kunt vangen en stapelen. Magisch bellenblaasplezier.",
+  "bol-9200000071254086": "Een gastenboek voor een 60e verjaardag, waarin gasten hun wensen en herinneringen schrijven. Een blijvende herinnering aan het feest.",
+  "bol-9300000250802099": "Een keramische mok met My Melody van Karaktermania. Een schattige mok voor Sanrio-fans, voor thee of warme chocolademelk.",
+  "bol-9300000250305519": "Een Hello Kitty-fleeceplaid van 100 bij 150 cm met een kussen van 40 bij 40 cm. Knus op de bank of het bed.",
+  "bol-9300000197049358": "Een kleine pluche knuffelbeer met een hart, 15 cm, zacht en lief. Een klein cadeautje met een grote boodschap.",
+  "bol-9300000226764060": "Een Peppa Pig-karaokeset voor kinderen met een draadloze microfoon en speaker. Zingen en optreden als een echte ster.",
+  "bol-9300000439864249": "Snoopy met Emilio, een pluche knuffel van Simba Toys van 60 cm. Groot en zacht om mee te knuffelen.",
+  "bol-9300000261867033": "Elf on the Shelf Polar Props: Filmavond, 16,5 bij 4,5 bij 19 cm, voor kinderen vanaf 3 jaar. Accessoires waarmee je elf een filmavond houdt.",
+  "bol-9300000247823061": "Een Marvel Spider-Man ActionVerse-actiefiguur van Miles Morales. Om mee te spelen of neer te zetten.",
+  "bol-9300000257616519": "Het Atelier de Bijoux van Sycomore, een set om zelf sieraden te maken. Een creatieve middag voor kleine ontwerpers.",
+  "bol-9300000239672424": "Een stickerstempel van Spin Master: maak met een stempel je eigen stickers. Creatief bezig zijn en alles beplakken.",
+  "bol-9200000072900908": "Een 3D-lamp van Mario van Paladone, 20 cm. Een vrolijk lampje voor de kamer van een Mario-fan.",
+  "bol-9300000077446109": "Gucci Guilty Pour Homme Intense, een eau de parfum voor mannen van 50 ml. Een krachtige geur van Gucci.",
+  "bol-9300000402693055": "The Ritual of Homme Trial Set 2026 van Rituals, een cadeauset voor mannen met kleinere verzorgingsproducten om de lijn te leren kennen.",
+  "bol-9300000132891316": "Het Nerf Super Soaker Wave Spray-waterpistool voor zomerse watergevechten in de tuin of op het strand.",
+  "bol-9300000196801737": "Een duopack Nerf Super Soaker Dunk-Fill-waterpistolen: dompel ze onder om te vullen. Met z'n tweeën een watergevecht houden.",
+  "bol-9300000246179230": "Een waterpistool van kunststof van Eddy Toys, de Water Shooter. Simpel en leuk voor de zomer.",
+  "bol-9300000265438493": "Een bellenblaasmachine in de vorm van een grasmaaier, met 118 ml bellenblaas. Duwen en er komen bellen uit.",
+  "bol-9300000148125933": "Een bellenblaasmachine van Grafix die vanzelf bellen blaast. Leuk voor in de tuin of op een feestje.",
+  "bol-9300000229496208": "De Bubble Shark-bellenblaasmachine van Eddy Toys, een haai die vanzelf bellen blaast. Leuk voor in de tuin.",
+  "bol-9300000229498881": "Een zandkarretje van Eddy Toys: een kruiwagen met zandspeelgoed. Klaar voor de zandbak of het strand.",
+  "bol-9200000076201268": "Een zand- en watertafel van Exit Aksent met parasol en tuingereedschap. Spelen met zand en water in de tuin, in de schaduw.",
+  "bol-9300000227318415": "Een bolderkar met zandspeelgoed van Cavallino, met onder andere een gieter en een schep. Klaar voor de zandbak of het strand.",
+  "bol-9300000031079803": "Een mandala-kleurboek voor volwassenen. Rustig kleuren aan mooie patronen, en even helemaal niets aan je hoofd.",
+  "bol-9200000046563532": "De FroliCat Cheese, een automatische kattenplager: een kaasvormig speeltje dat je kat uitdaagt om te spelen.",
+  "bol-9300000013239991": "De Hori Nintendo Switch Pro Controller, officieel gelicenseerd. Een comfortabele controller voor langer gamen.",
+  "bol-9300000024583593": "Een neon-flipperkast van #Winning, de Arcade Deluxe. Een speelkast voor op tafel met neonlicht.",
+  "bol-9200000051474085": "De Cotman Aquarelverf Travel Set van Winsor & Newton, een kleine aquarelset om mee te nemen. Schilderen op reis of buiten.",
+  "bol-9300000138927981": "Een Anime Heroes-actiefiguur van Bandai uit Naruto Shippuden. Om mee te spelen of neer te zetten.",
+  "bol-9200000098473060": "De soundtrack van Mijn buurman Totoro, de muziek uit de film van Studio Ghibli. Kijk bij de winkel of het een cd of lp is.",
+  "bol-9300000239874376": "Stitch Fruit Mission van Ravensburger, een kinderspel met Stitch uit Disney. Samen spelen voor het hele gezin.",
+  "bol-9300000074407378": "Het Glowing Solar System van SES Creative: maak je eigen zonnestelsel dat in het donker oplicht. Leren en knutselen in één.",
+  "bol-9300000224779589": "De Fold Case-toilettas van Reisenthel, 1,5 liter, in Leo Macchiato bruin. Een handige make-up- en toilettas voor op reis.",
+  "bol-9200000099321218": "Oorringen met hangers met zirkonia van Marie Celeste, 11 mm. Fijn en glinsterend voor elke dag.",
+  "bol-9300000111819658": "Een reistas van Thule van 28 liter, als weekendtas of sporttas te gebruiken. Handig voor een paar dagen weg of de wekelijkse training.",
+  "dc-cfc7d36d14": "Noval Fine Tawny Port van Quinta do Noval uit de Dourovallei: een versterkte wijn van verschillende oogstjaren, vooral van Touriga Franca, Tinta Roriz en Tinta Barroca. Zacht en evenwichtig, een klassieker uit Porto voor na het eten.",
+  "dc-05f3d33cfc": "Bucciarelli Chianti Classico 2019 van Antico Podere Casanova, een rode wijn uit de Chianti Classico die 8 maanden op eikenhouten vaten rijpte. Natuurlijk en ecologisch gemaakt.",
+  "dc-8f9c824aa1": "San Marzano Talò Primitivo di Manduria 2023, een rode wijn uit Zuid-Italië die 6 maanden rijpte op Franse en Amerikaanse eikenhouten vaten.",
+  "dc-a127ed2708": "Günther Steinmetz Pinot Noir Mülheimer Sonnenlay 2022, een rode wijn van de Moezel die 12 maanden op eikenhouten vaten rijpte.",
+  "dc-e10f3e2c57": "Jean-Marc Brocard Chablis 2025, een ecologische witte wijn uit de Chablis. Een mooi startpunt voor wie Chablis wil leren kennen.",
+  "dc-04d04c750c": "Hunter's Sauvignon Blanc 2025 uit Marlborough in Nieuw-Zeeland: tropisch fruit zoals ananas en passievrucht, met de frisheid van limoen. Vegan en op droesem gemaakt.",
+  "dc-52a233f0c6": "Bott-Geyl Riesling Grafenreben 2021, een biodynamische riesling uit één wijngaard in de Elzas, 9 maanden op droesem gerijpt.",
+  "dc-088ec398d0": "Barahonda Rosado Organic 2025, een jonge, ecologische en vegan rosé uit Yecla in Spanje. Fris voor elk moment.",
+  "dc-2017338037": "Chivite Las Fincas Rosado 2025, een rosé die 4 maanden op droesem rijpte: verse aardbei, grapefruit en sinaasappel, fruitig en licht. Mooi bij een goed diner.",
+  "dc-6e7ee8f1e3": "Amanda Rosado de Lágrima 2023 van Alfredo Maestro, een jonge, natuurlijke en vegan rosé van garnacha uit Castilla y León.",
+  "dc-a8f3e323b2": "Albino Armani Prosecco Rosé, een droge mousserende wijn van glera en pinot noir uit Veneto, met verse aardbei en witte bloemen en een fijne bruis.",
+  "dc-d1d86ecae8": "Sorelle Bronca Valdobbiadene Prosecco Superiore Particella 232 Nature 2024, een extra brut, ecologische prosecco van een bijzonder perceel.",
+  "dc-1de72de784": "Tanqueray 0.0%, de alcoholvrije variant van Tanqueray met jeneverbes, pittige koriander en drop. Ideaal voor een alcoholvrije gin-tonic of cocktail.",
+  "dc-8a4cf362ec": "Puerto de Indias Fresa 0.0%, een alcoholvrije aardbeiengin uit Andalusië: rijpe aardbei en citrus, fris en sappig met jeneverbes. Lekker met tonic.",
+  "dc-f9b701b832": "Tissot Arbois Patchwork Chardonnay 2024, een natuurlijke, biodynamische chardonnay uit de Jura die 12 maanden in grote houten vaten rijpte.",
+  "dc-b49902e8bc": "Yann Alexandre Champagne Brut Noir 2019, een ecologische champagne die 60 maanden op fles rijpte: romig, met appel, peer en een vleugje citrus.",
+  "dc-beeb233849": "Taylor's Fine Tawny, een port van het huis Taylor's (opgericht in 1692) die drie jaar op houten vaten rijpte: rijpe bessen, karamel, vijgen en gedroogde pruimen. Rond en zacht.",
+  "dc-c37de5ea4d": "Noval Fine Ruby Port van Quinta do Noval, een versterkte wijn met een robijnrode kleur en tonen van kersen. Evenwichtig en fruitig.",
+  "dc-c2a5d51dc9": "Suntory The Yamazaki 12 Year, een Japanse single malt in geschenkverpakking van de distilleerderij Yamazaki (opgericht in 1923). Fruitig met perzik en gekonfijte sinaasappel, en in de mond kokos en zoete gember.",
+  "dc-f3fa644606": "Gin Gold 999.9 uit Frankrijk, 70 cl: mandarijn, frisse bloemen, gember en koriander, met een afdronk van amandel en vanille. Een gin die je ook puur kunt proeven.",
+  "dc-fe1450408f": "Clément VSOP, een rum van Habitation Clément uit Martinique in geschenkverpakking: gedroogd fruit, gekonfijte sinaasappel, vanille en karamel. Gemaakt van vers suikerrietsap.",
+  "dc-893e1c67f4": "Opthimus 25 Jaar, een rum uit de Dominicaanse Republiek van 25 jaar oude solera's: fruitig, met vanille, amandel en oud eikenhout. Krachtig en vol.",
+  "dc-4c772b1dc1": "Cardenal Mendoza Solera Gran Reserva, een brandy uit Jerez die sinds 1887 wordt gemaakt: evenwichtig en zacht, met tonen van rozijnen en pruimen.",
+  "dc-8db3ad76df": "Fattoria Selvapiana Vigneto Bucerchiale Chianti Rufina Riserva 2022, een rode wijn die alleen in goede jaargangen wordt gemaakt en 10 maanden op eikenhouten vaten rijpte.",
+  "dc-e9622f532e": "Reyneke Biodynamic Estate Sauvignon Blanc 2024 uit Stellenbosch in Zuid-Afrika: limoen, kiwi, zwarte bes en vlierbloesem, levendig en fris. Biodynamisch gemaakt.",
+  "dc-3d0b7fce0f": "Château des Ferrages Mon Plaisir Rosé 2025, een biodynamische rosé uit de Côtes de Provence Sainte-Victoire, op droesem gemaakt.",
+  "dc-0c8df31d2c": "Domaine Bonnardot Crémant de Bourgogne, een biodynamische mousserende wijn die 12 maanden op fles rijpte: witte bloemen, vers fruit en citrus, met fijne bubbels.",
+  "dc-e45f19a944": "Ramos Pinto Porto Ruby, een versterkte wijn uit Porto met een intens robijnrode kleur: kersen, bramen en pruimen met een vleugje kaneel. Vol en levendig.",
+  "dc-aa5d77db68": "Whitley Neill Blood Orange Gin uit Engeland, 70 cl. Een gin met bloedsinaasappel, lekker in een frisse gin-tonic.",
+  "dc-7eff917f0a": "Zacapa Centenario Sistema Solera 23, een rum uit Guatemala die rijpte op vaten van Pedro Ximénez, bourbon en sherry: karamel, geroosterde hazelnoot, rijpe banaan en honing.",
+  "dc-a1eeb68eac": "Alma de Magno Solera Gran Reserva van Osborne, een brandy uit Jerez gemaakt volgens het soleras-systeem op Amerikaanse eikenhouten vaten. Zacht en fluwelig, met noten, cacao en zoethout.",
+  "dc-bad7409b2f": "Tequila Herradura Añejo uit Mexico, 70 cl: zacht, met gekookte agave en gedroogd fruit, en een romige afdronk. Een tequila om rustig van te genieten.",
+  "dc-8c00a4080f": "Adriatico Amaretto Bianco uit Italië, 70 cl. Een amandellikeur voor bij de koffie of in een cocktail.",
+  "dvzn-6efd9b39dc": "Vier ijskogels van roestvrij staal in de vorm van een kogel. Leg ze in de vriezer en ze koelen je whisky zonder dat hij waterig wordt: de whisky blijft zoals hij bedoeld is. Een stoer cadeau dat bij elke fles past.",
+  "dvzn-6b51fbf57e": "Een zware flesopener in de vorm van een schedel, met een magneet die het dopje opvangt. Geen dopjes meer op de vloer, en een stoere blikvanger aan de bar of in de mancave.",
+  "eufr-e9bdfba383": "Montblanc Legend, een frisse herengeur van een bekend merk, in een flesje van 30 ml. Een betaalbaar merkcadeau dat er meteen goed uitziet als hij het uitpakt.",
+  "dvzn-334815": "Een lamp in de vorm van de helm van de Mandalorian uit Star Wars. Sfeervol licht en een echte blikvanger op de kamer van een fan.",
+  "eufr-05067e3d29": "Diesel Fuel for Life, een kruidige herengeur in de bekende fles, 50 ml. Een merkgeur die je herkent en die netjes binnen een klein budget past.",
+  "fiftie-6ae21b4e36": "Een metalen wandbord met reliëf van de BMW M3 E30 van BMW Motorsport, 30 bij 40 cm. Voor in de garage, de schuur of de mancave van een autoliefhebber.",
+  "massa-9d603b47c2": "Een rond metalen bord met 'Mancave' erop, 40 cm breed. Klaar om op te hangen in de schuur, de garage of bij de bar, zodat iedereen weet wiens plek het is.",
+  "eufr-f903abb919": "Een stuk zeep van 150 gram met de geur van Chanel No. 5. Een betaalbare manier om iemand echt Chanel te geven, en elke keer handen wassen voelt even luxe.",
+  "eufr-887e573360": "Montblanc Lady Emblem, een eau de parfum van 75 ml in een flacon met de facetten van een edelsteen. Een merkparfum dat al mooi staat voor je het opent.",
+  "sissyb-d1d7a3aa18": "Zachte wanten van nepbont in beige van Sissy-Boy. Lekker warm in de winter en net iets chiquer dan gewone handschoenen.",
+  "sissyb-cbcecf7cb6": "Een portemonnee met luipaardprint van Sissy-Boy. Opvallend en vrolijk, en elke keer bij het afrekenen een kleine glimlach.",
+  "sissyb-af8a603223": "Een grote klauwclip in schildpadlook met een strikje van Sissy-Boy. Een klein cadeautje dat er duurder uitziet dan het is.",
+  "ww-d9366a7ae7": "Een kleine designvaas Bia van Westwing, 18 cm hoog. Mooi met een paar takken of droogbloemen, en een cadeau dat meteen een plekje in huis krijgt.",
+  "ww-204738027b": "Bumble van het Deense merk Hoptimist: een vrolijk houten poppetje van 8 cm dat wiebelt als je het aanraakt. Een klassieker uit de jaren 70 die altijd een glimlach geeft.",
+  "sissyb-d6f1c06012": "Een zacht tasje van nepbont met luipaardprint van Sissy-Boy. Een opvallend winteraccessoire waarmee een gewone outfit meteen af is.",
+  "sissyb-29a3f1d66e": "Een portemonnee van echt leer in donkerrood van Sissy-Boy. Mooi en tijdloos, een cadeau dat jaren meegaat.",
+  "expert-a7f712f26d": "De bekende retrobroodrooster van Smeg in pastelgroen, voor 2 sneden. Een pronkstuk op het aanrecht voor wie van mooie spullen houdt, en elke ochtend een vrolijk begin.",
+  "legoshop-fb6167ad68": "Het huis van Bluey en haar familie in LEGO (11203), met Bluey, Bingo, mama Chilli en papa Bandit. Zo speelt een Bluey-fan de afleveringen gewoon na.",
+  "nedg-a831689c30": "Een Minecraft-lamp om zelf te bouwen: stapel de blokjes die oplichten en maak je eigen lamp, net als in de game. Voor de echte Minecraft-fan.",
+  "legoshop-1ae0c988a1": "Het LEGO Friends-reuzenrad van snoep en cupcakes (42700) dat echt draait, met kraampjes en een knuffel om te winnen. Groot en vrolijk, een feest voor Friends-fans.",
+  "dgsw-780a605d79": "De Robo Alive Mega Dino Fossil Find: eerst graaf je de dino uit, daarna speel je ermee. Twee keer plezier voor kinderen die gek zijn op dinosaurussen.",
+  "dgsw-4e2de9f551": "Een groot schuimpijltjesgeweer van X-Shot, de Insanity Blitz Hammer, met 48 darts. Klaar voor een flink gevecht in de tuin of de gang.",
+  "dgsw-c7416f7ea7": "Hamster Coco van Little Live Pets Ouchies met een dokterskoffertje: je verzorgt hem als hij een ouchie heeft. Zorgen voor een huisdiertje, zonder echt huisdier.",
+  "dgsw-7ae9147fcc": "Een startset van Miniverse Spaces om zelf een piepklein kamertje in te richten. Miniverse is een van de hypes van dit jaar, en dit is een mooi begin van de verzameling.",
+  "dgsw-4cb6fe9077": "De VTech Music'Kid-karaokeset met microfoon en knoppen voor muziek en geluidjes. Volgens de doos voor 2 tot 7 jaar: zingen en optreden als een echte ster.",
+  "dgsw-aefdca8b7b": "Een groene dino van Grossmos die kan vliegen. Een grappig vliegend speeltje dat elke dinofan wil laten zien.",
+  "dgsw-ef164ff607": "De magische spiegel van Magic Mixies: een speelset waarin een magisch wezentje tevoorschijn komt. Bekend van de reclame en vaak gevraagd op verlanglijstjes.",
+  "legoshop-e9b3f96bf6": "LEGO BrickHeadz uit Stranger Things (40879) met Elf, Max, de Demogorgon en Holly: vier bouwbare figuren voor op de plank van een fan.",
+  "superz-0822a9bfef": "Een buigbare bureaulamp van 28 cm met de strohoed van Luffy uit One Piece. Zet hem in de stand die je wilt: een echt fanstuk voor op het bureau.",
+  "emp-57d18696ac": "Een kleine zwarte rugzak in de vorm van Kuromi, met haar oortjes en het roze doodshoofdje. Schattig en stoer tegelijk.",
+  "dvzn-6222e3a3cc": "Een lamp van Astro Bot, het robotje uit de PlayStation-game. Een vrolijk lichtje op de kamer van een gamer.",
+  "legoshop-a562bf61fe": "LEGO Wicked: Glinda en Elphaba bezoeken Munchkinland (75690), met huisjes uit Munchkinland en de twee heksen. Voor fans van de film om de verhalen na te spelen.",
+  "sissyb-e9d1e8ef6e": "De Jellycat Amuseable croissant: een croissant om te knuffelen, zacht en goudbruin met een gezichtje en pootjes. Zo schattig dat iedereen er even voor stilstaat.",
+  "superz-a7eab2cf97": "Een grote drinkbeker van 900 ml met rietje in de stijl van Stranger Things. Voor fans die de hele dag iets te drinken bij zich willen hebben.",
+  "dvzn-f340506b1e": "Een lampje in de vorm van een kom ramen. Grappig en sfeervol op de kamer van iemand die van ramen of anime houdt.",
+  "superz-0b9a889198": "Een wekker in Minecraft-stijl, zodat een Minecraft-fan 's ochtends wat makkelijker zijn bed uit komt.",
+  "emp-f0e78533e5": "Een zwarte Harry Potter-badjas met een kraag in de rood-gele strepen van Griffoendor en het wapen van Zweinstein op de borst. Maten S-M, L-XL en XXL-3XL; je kiest de maat bij de winkel.",
+  "dvzn-7622a9390c": "Een radiometer van Kikkerland: een glazen bol met een molentje dat gaat draaien zodra er licht op valt, zonder batterijen. Mooi in de vensterbank en rustgevend om naar te kijken.",
+  "dkam-f1fdd608e4": "Een set van 6 stuks klein tuingereedschap in een etui van Dille & Kamille. Handig voor de tuin, het balkon of de potplanten.",
+  "amz-b0hsm5vpdx": "'Weet je nog van vroeger?': 80 woordzoekers in grote letters, elk over iets van toen, zoals de kolenkachel, wasdag, de melkboer, knikkeren en de kermis. De letters die overblijven vormen een gezegde van vroeger. Gemaakt door Marius van LeukeKeuze.",
+  "amz-b0hsm1d278": "Sudoku Groot Letter: 100 sudoku's met grote, duidelijke cijfers, één per bladzijde. Het boek begint makkelijk en wordt stap voor stap moeilijker, en alle oplossingen staan achterin. Gemaakt door Marius van LeukeKeuze.",
+  "invul-c27b2ed978": "'Oma, vertel eens' van Elma van Vliet: het bekende invulboek met vragen over het leven van oma. Zij vult het in en geeft het terug, en dan heb je een herinnering voor altijd.",
+  "dgsw-f30c446872": "Een legpuzzel van Jan van Haasteren met 1000 stukjes: Het Tuincentrum, vol grappige details en gekke situaties. Uren puzzelplezier met af en toe een lach.",
+  "dgsw-effe0066bc": "Rondje Texel van Jan van Haasteren, 1000 stukjes: een drukke, grappige tekening van Texel vol kleine grapjes. Een Hollandse puzzel voor lange avonden.",
+  "dgsw-ff3db86da4": "Een Wasgij Original-puzzel in de Efteling, de wereld van Sindbad, 1000 stukjes. Twee Hollandse favorieten in één doos, met een verrassende twist.",
+  "dgsw-e5f2369fbc": "Een zachte knuffelgans van Little Dutch die zachtjes licht geeft en rustgevende geluidjes maakt. Een lief maatje voor in bed bij het slapengaan.",
+  "mmf-526d449463": "Een geboortetegel met je eigen foto van de baby, in Delfts-blauwe stijl of in kleur, van Make Me Famous. Een blijvende herinnering aan de eerste dagen.",
+  "hema-46fa895660": "Drie katoenen hydrofiele doeken met nijntje van HEMA, 60 bij 60 cm. Elke ouder gebruikt ze elke dag, dus altijd welkom bij een kraamvisite.",
+  "knufp-e08ac76258": "Een cadeauset van Happy Horse met lammetje Lammy: een knuffeldoekje, een rammelaar en babyslofjes. Drie lieve dingen in één, klaar om te geven bij de kraamvisite.",
+  "hema-a82ac86009": "Een muziekmobiel met Takkie en Siepie van HEMA om boven het bedje of de box te hangen. Iets om naar te kijken en bij weg te dromen.",
+  "dgsw-f931d871fc": "Philou, een zachte eerste babypop van Little Dutch. Lekker om vast te houden en mee te knuffelen, voor jongens en meisjes. Een lief kraamcadeau of een cadeautje voor de eerste verjaardag.",
+  "bloom-129c2c9f6f": "Een geboorteboompje dat door de brievenbus komt, met een kaartje erbij. De ouders planten het en zien het samen met hun kindje groeien: een cadeau dat nog jaren meegaat.",
+  "dgsw-074dfafa4e": "Houten raceauto's van Little Dutch: trek ze naar achteren, laat los en ze schieten weg. In elke auto zit een houten coureur die je kunt wisselen, en de rubberen wieltjes rijden soepel over de vloer. Mooi houten speelgoed dat niet snel stukgaat.",
+  "dvzn-5e2b855171": "Een legpuzzel van 618 stukjes in de vorm van een döner kebab, op ware grootte. Iedereen lacht als hij hem uitpakt, en daarna is het gewoon een flinke puzzel.",
+  "dvzn-797f418c07": "Twee handwarmers die eruitzien als ingepakte snoepjes. Klein, vrolijk en handig op koude dagen: een leuk lootje of iets voor in de schoen.",
+  "dgsw-d4414b0434": "Mario en Yoshi in hun kart uit Mario Kart World, het grote spel van de Switch 2. Zo speel je de race ook na als de spelcomputer uit staat.",
+  "legoshop-52923aafc7": "Een bouwbaar Stitch-figuurtje van LEGO BrickHeadz (40674). Snel gebouwd en schattig op de plank: een leuk lootje of schoencadeau voor een Stitch-fan.",
+  "bol-9300000274067861": "Vier kleine NeeDoh-katjes in vier kleuren om in te knijpen en te kneden. Zacht en rekbaar, en fijn om in je hand te hebben. Volgens de verpakking vanaf 3 jaar.",
+  "legoshop-8fbee4b220": "Hagrid op de vliegende motor met Harry in het zijspan (76459): de ontsnapping uit de Ligusterlaan, een scène die elke fan herkent. Een fijne kleine set om mee te beginnen.",
+  "legoshop-dc17624678": "Een speeltuintje met Bluey en haar vriendinnetje Chloé (11201). Een klein Bluey-cadeau voor in de schoen of voor een verjaardagje.",
+  "lego-11387": "Oma's kersthuis in LEGO (11387): een gezellig huis met oma en de hele familie om de kerst in te vieren. Een set die je elk jaar weer neerzet, als een stukje traditie.",
+  "legoshop-066404f501": "Een LEGO-minifiguur als peperkoekmeisje om in de kerstboom te hangen. Een klein kerstcadeau dat elk jaar weer tevoorschijn komt.",
+  "g999-19814045ea": "Een legpuzzel van 1000 stukjes van Schmidt: de Kerstman die zijn lijst nakijkt, geschilderd door Thomas Kinkade Studios. Warme kleuren en veel kleine details voor gezellige winteravonden.",
+  "legoshop-72f01120dc": "Het huis uit Home Alone in LEGO (21330), met de valstrikken van Kevin. Een groot bouwproject voor de kerstvakantie, en daarna een pronkstuk voor elke fan van de film.",
+  "coolbl-ac34ab6501": "De Marshall Milton: een draadloze koptelefoon met ruisonderdrukking en het bekende design van Marshall. Lekker muziek luisteren in de trein of op de bank, zonder de rest van de wereld.",
+  "legoshop-42ba599ad3": "Een adventskalender van LEGO met 12 kleine puzzels met minifiguren. Elke dag één puzzel om af te tellen naar kerst: een gezellige manier om de dagen te tellen.",
+  "legoshop-2a3c00e8da": "Bouw vier schattige kerstornamenten van LEGO (40862) voor in de boom. Klein, goedkoop en leuk om samen te bouwen in de decembermaand.",
+  "massa-9716883190": "Een verjaardagskalender met de spreuken van Loesje. Nooit meer een verjaardag vergeten, en elke maand een glimlach op de wc.",
+  "bol-9300000166501433": "Een complete dartset met een dartbord in de kleuren en met het logo van Feyenoord, dartpijlen en een scorebord. Ophangen en meteen beginnen: een cadeau voor elke Feyenoord-fan.",
+  "fitwin-2fb5629699": "Een groot dubbel golfnet van SKLZ om thuis met elke club te oefenen. Klap het daarna op en berg het op. Zo kan een golfer ook op een gewone avond even slaan.",
+  "bol-9300000250805955": "Een miniatuur van de kampioensschaal van de Eredivisie van 1998-1999, het jaar dat Feyenoord kampioen werd. Doorsnee 7 cm, met een houder. Volgens de verkoper kan de rode inlay iets afwijken van de foto.",
+  "fitwin-ffe29a908d": "Een goudkleurige speedball van RDX van kunstleer, met een stalen draaipunt erbij. Om snel en precies te stoten, zoals in de boksfilms: goed voor je ritme en reactie.",
+  "eufr-395dd71203": "Boss Bottled, de bekende herengeur in het grijze flesje: fris, met appel en hout. Een geur die je herkent en die bij bijna elke man past, in een flesje van 50 ml.",
+  "eufr-e65531de66": "Kleine flesjes herenparfum van Versace in een doos. Zo kan hij een paar geuren proberen en kiezen welke hij het mooist vindt, en ze passen in elke tas.",
+  "eufr-947a727ac1": "Armaf Club de Nuit Intense: een rokerige, fruitige herengeur in een zwart flesje van 105 ml. Een opvallende geur voor de avond, voor een vriendelijke prijs.",
+  "eufr-ef57eeaeb5": "Viktor & Rolf Spicebomb: een kruidige, warme herengeur in het flesje in de vorm van een granaat. Het flesje alleen al is een gesprek waard.",
+  "legoshop-2b86fcc96f": "De F1-helm van Oscar Piastri in LEGO (43017), om neer te zetten. Een pronkstuk voor op de plank van een McLaren- of F1-fan, en hij past naast de helm van Lando Norris.",
+  "legoshop-4eb3e495a4": "De LEGO Ideas Minifigurenautomaat (21358): een automaat die echt een capsule geeft als je aan de knop draait. Bijzonder om te bouwen en daarna speels om te laten zien.",
+  "legoshop-635ee431e5": "LEGO Editions Lionel Messi – Viering (43018): een 3D-kunstwerk van Messi om op te hangen. Voor de voetbalfan die zijn held aan de muur wil.",
+  "coolbl-8a926a3fd6": "Een grote LEGO Technic-bouwset van de Koenigsegg Sadair's Spear (42232). Uren bouwen aan een supersnelle auto, en daarna een pronkstuk. Volgens LEGO voor 18 jaar en ouder.",
+  "coolbl-18d628671b": "De Logitech G Pro X Superlight 2: een draadloze gamingmuis van ongeveer 60 gram, waar veel profspelers mee spelen. De batterij gaat volgens Logitech zo'n 95 uur mee.",
+  "bol-9300000236202343": "De Logitech MX Master 4 voor werk, met een stil scrollwiel dat heel snel door lange pagina's gaat, een duimwiel en een knop die trilt als je hem gebruikt. PCMag noemt hem een van de fijnste muizen voor werk van 2026.",
+  "bol-9200000132213001": "De Hobbit van J.R.R. Tolkien in een gebonden uitgave: het avontuur van Bilbo Balings dat aan In de ban van de ring voorafgaat. Een boek om te bewaren en steeds opnieuw te lezen.",
+  "bol-9300000175374973": "Een korte geschiedenis van de tijd van Stephen Hawking: over het heelal, zwarte gaten en de tijd, uitgelegd voor iedereen. Voor wie zich afvraagt hoe de wereld en het heelal werken.",
+  "coolbl-3b45af31e9": "De House of Marley Stir It Up Wireless 2: een platenspeler van bamboe en hout die draadloos speelt via een Bluetooth-speaker. Mooi om te zien en fijn om weer echt een plaat op te zetten.",
+  "cl-dirkjan-28": "Dirkjan 28 van Mark Retera: een nieuw album vol droge grappen van de bekendste mug van Nederland. Lachen voor jong en oud, en lekker kort tussendoor te lezen.",
+  "bol-9200000124410563": "De Bosatlas van de Tweede Wereldoorlog: heldere kaarten, infographics en echte foto's laten zien wat er gebeurde. Een gebonden boek voor wie wil weten hoe het vroeger was, om samen in te bladeren.",
+  "fiftie-7e8b64cb3e": "Een draagbare platenspeler in een koffer met de hoes van Let It Be van The Beatles. Leuk om te zien en om je oude platen weer te draaien: een cadeau voor de echte Beatles-fan.",
+  "bol-9300000233085397": "In de ban van de ring van J.R.R. Tolkien in een gebonden uitgave: het grote verhaal van Frodo en de Ring. Een boek om te bewaren en steeds opnieuw te lezen.",
+  "sif-edd2ff1df4": "Set Ovale van Sif Jakobs: een ketting en bijpassende oorknopjes van 925 sterling zilver. Twee sieraden die bij elkaar horen, samen in één cadeau.",
+  "sif-a6cbd13dde": "Ketting Ovale van het Deense sieradenmerk Sif Jakobs, van 925 sterling zilver. Een sierlijke ketting die bij alles past, van werk tot feest.",
+  "sif-6539acde15": "Armband Sarzana Uno Creolo van Sif Jakobs, een bangle van 925 sterling zilver met blauwe steentjes. Een vrolijke kleur om de pols, mooi met of zonder horloge.",
+  "sif-143d55fc7f": "Ring Ellera van Sif Jakobs, verguld met 18 karaat goud en met roze steentjes. Een vrolijke ring met een kleurtje. Je kiest de ringmaat bij de winkel (maten 50 tot 60).",
+  "dgsw-d862b88f58": "Een puzzel van 1000 stukjes van Ravensburger vol met Stitch, uit de reeks Challenge. Bijna alles lijkt op elkaar, dus het is een echte uitdaging voor wie al veel heeft gepuzzeld.",
+  "grotek-6b1015b7fc": "Een puzzel van 1000 stukjes van New York Puzzle Company met cadeaus uitpakken, getekend in de stijl van de omslagen van The New Yorker. Gezellig voor de feestdagen, met veel grappige details.",
+  "fotof-ac90b6d942": "Een puzzel in de vorm van een hart (19 bij 19 cm) met je eigen foto, van Fotofabriek. Een lief cadeau voor iemand van wie je houdt, en snel gelegd.",
+  "dgsw-e40dcbeec6": "Een puzzel van 1000 stukjes van Ravensburger met het kasteel van Assepoester, uit de reeks Disney Castles. Sprookjesachtig mooi en daarna waard om in te lijsten.",
+  "sif-008dcdd940": "Dameshorloge Valeria van Sif Jakobs, van goudkleurig roestvrij staal met een groene wijzerplaat en witte zirkonia. Een sieraad en een horloge in één.",
+  "sif-93081d119b": "Cadeauset Aurora van Sif Jakobs: een dameshorloge van roestvrij staal met witte zirkonia en een armband van 925 sterling zilver, samen in een doos. Klaar om te geven."
  },
  "voorWeg": {
   "cl-tony-reep": [
@@ -81087,10 +81476,6 @@
    "kinderen"
   ],
   "dk-00025947": [
-   "kind",
-   "kinderen"
-  ],
-  "dk-00025946": [
    "kind",
    "kinderen"
   ],
@@ -92262,6 +92647,53 @@
   ],
   "myka-e13028002e": [
    "baby"
+  ],
+  "dkam-f0e9568387": [
+   "kind"
+  ],
+  "lampon-70f9e5e936": [
+   "haar",
+   "iedereen",
+   "opa-oma"
+  ],
+  "applam-f0e8862905": [
+   "iedereen",
+   "kind"
+  ],
+  "applam-48f7702078": [
+   "iedereen",
+   "kind"
+  ],
+  "boekw-273555e33b": [
+   "haar"
+  ],
+  "tuince-2b616581eb": [
+   "iedereen"
+  ],
+  "tuince-ac257f7912": [
+   "iedereen"
+  ],
+  "nedg-03ac028ccd": [
+   "baby"
+  ],
+  "bol-9300000244057774": [
+   "iedereen"
+  ],
+  "bol-9300000070572649": [
+   "iedereen"
+  ],
+  "bol-9300000252297519": [
+   "iedereen"
+  ],
+  "bol-9300000169798461": [
+   "iedereen"
+  ],
+  "bol-9300000197049358": [
+   "baby"
+  ],
+  "bol-9300000039602281": [
+   "iedereen",
+   "tiener"
   ]
  },
  "status": {
@@ -125285,6 +125717,57 @@
   ],
   "myka-91cca8479e": [
    "kind"
+  ],
+  "dk-00025946": [
+   "kind"
+  ],
+  "dkam-f0e9568387": [
+   "collega",
+   "haar"
+  ],
+  "lampon-70f9e5e936": [
+   "baby",
+   "kind"
+  ],
+  "applam-f0e8862905": [
+   "haar",
+   "hem"
+  ],
+  "applam-48f7702078": [
+   "hem"
+  ],
+  "bol-9300000244057774": [
+   "hem",
+   "kind"
+  ],
+  "bol-9300000070572649": [
+   "kind",
+   "tiener"
+  ],
+  "bol-9300000252297519": [
+   "kind"
+  ],
+  "bol-9300000169798461": [
+   "kind"
+  ],
+  "bol-9300000197049358": [
+   "haar",
+   "kind"
+  ],
+  "bol-9300000074407378": [
+   "kind"
+  ],
+  "bol-9300000039602281": [
+   "collega",
+   "haar",
+   "hem"
+  ],
+  "bol-9200000124410563": [
+   "haar",
+   "hem",
+   "kind",
+   "opa-oma",
+   "tiener"
   ]
  },
  "nietIn": {
@@ -300677,8 +301160,8 @@
    "niet": "Je de maat niet weet; vraag dat eerst."
   },
   "fitwin-ffe29a908d": {
-   "voor": "Wie bokst en al een vaste plek heeft om te trainen.",
-   "niet": "Er geen houder of plafondbevestiging is; die koop je los."
+   "voor": "Wie bokst of fit wil blijven.",
+   "niet": "Je geen plek hebt om hem op te hangen."
   },
   "fitwin-66fcfee5f0": {
    "voor": "Een basketbalfan, voor op de kamer.",
@@ -300741,8 +301224,8 @@
    "niet": "Er geen water in de buurt is."
   },
   "fitwin-2fb5629699": {
-   "voor": "Een golfer met een tuin.",
-   "niet": "Er geen tuin is."
+   "voor": "Golfers.",
+   "niet": "Je een kleine tuin zonder ruimte hebt."
   },
   "sissyb-2bdb7ebd05": {
    "voor": "Tieners, vrouwen en kinderen die van zachte knuffels houden; de eten-knuffels zijn ook leuk voor volwassenen.",
@@ -300753,8 +301236,8 @@
    "niet": "Je een knuffel met een naam of tekst erop zoekt."
   },
   "sissyb-e9d1e8ef6e": {
-   "voor": "Tieners, vrouwen en kinderen die van zachte knuffels houden; de eten-knuffels zijn ook leuk voor volwassenen.",
-   "niet": "Je een knuffel met een naam of tekst erop zoekt."
+   "voor": "Jellycat-fans van alle leeftijden.",
+   "niet": "Je een grote knuffel zoekt."
   },
   "sissyb-db0d2580f6": {
    "voor": "Tieners, vrouwen en kinderen die van zachte knuffels houden; de eten-knuffels zijn ook leuk voor volwassenen.",
@@ -300849,16 +301332,16 @@
    "niet": "Het voor een kind onder de 3 jaar is."
   },
   "bol-9300000274067861": {
-   "voor": "Kinderen en tieners die graag iets in hun handen hebben om in te knijpen.",
-   "niet": "Het voor een kind onder de 3 jaar is."
+   "voor": "Kinderen en tieners die graag friemelen.",
+   "niet": "Je één groot knijpdier zoekt."
   },
   "bol-9300000155138677": {
    "voor": "Kinderen en tieners die graag iets in hun handen hebben om in te knijpen.",
    "niet": "Het voor een kind onder de 3 jaar is."
   },
   "nedg-449f0eb689": {
-   "voor": "KPop- en BTS-fans en wie vroeger zelf een Tamagotchi had.",
-   "niet": "Je zeker wilt weten dat hij nieuw is: vraag dat bij de winkel na."
+   "voor": "BTS-fans en Tamagotchi-verzamelaars.",
+   "niet": "Je een spel voor een spelcomputer zoekt."
   },
   "dgsw-a4dd2285ed": {
    "voor": "Kinderen die graag voor een diertje zorgen.",
@@ -300869,8 +301352,8 @@
    "niet": "Je een gewone knuffel zonder geluid zoekt."
   },
   "dgsw-c7416f7ea7": {
-   "voor": "Kinderen die graag voor een diertje zorgen.",
-   "niet": "Je een gewone knuffel zonder geluid zoekt."
+   "voor": "Kinderen die graag verzorgen.",
+   "niet": "Je een echt huisdier zoekt."
   },
   "dgsw-dcefc773bf": {
    "voor": "Kinderen die graag voor een diertje zorgen.",
@@ -300889,8 +301372,8 @@
    "niet": "Je precies één bepaalde figuur wilt: bij sommige weet je niet welke je krijgt."
   },
   "dgsw-f30c446872": {
-   "voor": "Opa, oma en iedereen die graag puzzelt en van grappige details houdt.",
-   "niet": "Iemand een rustige puzzel zonder drukte wil."
+   "voor": "Puzzelaars die van Jan van Haasteren houden.",
+   "niet": "Je een puzzel met grote stukken zoekt."
   },
   "dgsw-af1ea8fe99": {
    "voor": "Opa, oma en iedereen die graag puzzelt en van grappige details houdt.",
@@ -302141,8 +302624,8 @@
    "niet": "Wie liever lang nadenkt over een spel."
   },
   "bgs-9468874c35": {
-   "voor": "Een gezin, vriendengroep of collega's die samen willen lachen.",
-   "niet": "Wie liever lang nadenkt over een spel."
+   "voor": "Families en vrienden die van Monopoly houden.",
+   "niet": "Je het grote bordspel zoekt."
   },
   "dgsw-71791ae24e": {
    "voor": "Een gezin, vriendengroep of collega's die samen willen lachen.",
@@ -302361,8 +302844,8 @@
    "niet": "Iemand die liever bouwt of knutselt dan met figuren speelt."
   },
   "dgsw-d4414b0434": {
-   "voor": "Een kind dat graag verhalen naspeelt met figuren.",
-   "niet": "Iemand die liever bouwt of knutselt dan met figuren speelt."
+   "voor": "Kinderen die Mario Kart spelen.",
+   "niet": "Je het spel zelf zoekt."
   },
   "dgsw-6a45f342b1": {
    "voor": "Een kind dat graag verhalen naspeelt met figuren.",
@@ -302505,8 +302988,8 @@
    "niet": "Een klein kind onder de leeftijd op de doos: er zitten kleine onderdelen in."
   },
   "dgsw-effe0066bc": {
-   "voor": "Iemand die graag rustig puzzelt, alleen of samen.",
-   "niet": "Iemand die niet van lang stilzitten houdt."
+   "voor": "Puzzelaars en Texelliefhebbers.",
+   "niet": "Je een puzzel met grote stukken zoekt."
   },
   "dgsw-2f67201ded": {
    "voor": "Iemand die graag rustig puzzelt, alleen of samen.",
@@ -302525,8 +303008,8 @@
    "niet": "Iemand die niet van lang stilzitten houdt."
   },
   "dgsw-ff3db86da4": {
-   "voor": "Iemand die graag rustig puzzelt, alleen of samen.",
-   "niet": "Iemand die niet van lang stilzitten houdt."
+   "voor": "Puzzelaars en Efteling-fans.",
+   "niet": "Je een gewone afbeelding zoekt; bij Wasgij puzzel je wat er gebeurt."
   },
   "dgsw-e32925b320": {
    "voor": "Iemand die graag rustig puzzelt, alleen of samen.",
@@ -302569,8 +303052,8 @@
    "niet": "Iemand die niet van lang stilzitten houdt."
   },
   "dvzn-5e2b855171": {
-   "voor": "Iemand die van een grap houdt.",
-   "niet": "Iemand die niet van lang stilzitten houdt."
+   "voor": "Puzzelaars met gevoel voor humor.",
+   "niet": "Je een rustige puzzel met een landschap zoekt."
   },
   "dvzn-d64b50505f": {
    "voor": "Iemand die graag rustig puzzelt, alleen of samen.",
@@ -302621,8 +303104,8 @@
    "niet": "Iemand die gevoelig is voor sterke geuren, of als je zijn of haar smaak niet kent."
   },
   "dgsw-f931d871fc": {
-   "voor": "Een kersverse ouder of een baby tot ongeveer 2 jaar.",
-   "niet": "Een kind dat al groter is."
+   "voor": "Baby's en dreumesen.",
+   "niet": "Je een pop met kleertjes om aan te kleden zoekt."
   },
   "dgsw-3f4d999126": {
    "voor": "Een kersverse ouder of een baby tot ongeveer 2 jaar.",
@@ -302641,8 +303124,8 @@
    "niet": "Een kind dat al groter is."
   },
   "hema-46fa895660": {
-   "voor": "Een kersverse ouder of een baby tot ongeveer 2 jaar.",
-   "niet": "Een kind dat al groter is."
+   "voor": "Nieuwe ouders.",
+   "niet": "Je een groot kraamcadeau zoekt."
   },
   "gestri-7e06e4ad86": {
    "voor": "Een kersverse ouder of een baby tot ongeveer 2 jaar.",
@@ -302733,28 +303216,12 @@
    "niet": "Wie niets met paarden heeft."
   },
   "amz-b0hsm1d278": {
-   "voor": "Iemand die graag sudoku's maakt maar kleine cijfers lastig vindt, zoals opa of oma; het begint makkelijk.",
-   "niet": "Een fanatieke sudokuspeler die alleen nog de allermoeilijkste wil.",
-   "meer": [
-    [
-     "Alle puzzelboeken",
-     "/c/boeken-media/boeken/puzzelboeken"
-    ]
-   ]
+   "voor": "Sudokufans die van grote letters houden.",
+   "niet": "Je een spel voor samen zoekt."
   },
   "amz-b0hsm5vpdx": {
-   "voor": "Iemand die opgroeide in de jaren 50, 60 of 70 en het leuk vindt om terug te denken; fijn om samen over te praten.",
-   "niet": "Een jonge puzzelaar: de onderwerpen gaan over vroeger.",
-   "meer": [
-    [
-     "Gratis woordzoekers om te printen",
-     "/woordzoeker/"
-    ],
-    [
-     "Alle puzzelboeken",
-     "/c/boeken-media/boeken/puzzelboeken"
-    ]
-   ]
+   "voor": "Opa's, oma's en iedereen die graag terugdenkt.",
+   "niet": "Je een puzzelboek voor kinderen zoekt."
   },
   "amz-b0hsfrggcl": {
    "voor": "Iemand die de Bijbel kent en graag woordzoekers maakt, bijvoorbeeld opa of oma of iemand uit de kerk.",
@@ -302789,8 +303256,8 @@
    "niet": "Wie lampjes op zijn muis wil, of een kleinere prijs: de SteelSeries Rival 3 is ook goed."
   },
   "coolbl-18d628671b": {
-   "voor": "Een gamer die een lichte, betrouwbare topmuis wil.",
-   "niet": "Wie veel knoppen nodig heeft voor MMO-games: kijk dan naar de Corsair Scimitar."
+   "voor": "Fanatieke gamers.",
+   "niet": "Je een muis voor kantoorwerk zoekt."
   },
   "coolbl-70bbb741b7": {
    "voor": "Een gamer die competitief speelt en het nieuwste van het nieuwste wil.",
@@ -302829,8 +303296,8 @@
    "niet": "Een linkshandige: deze muis is alleen voor rechts."
   },
   "bol-9300000236202343": {
-   "voor": "Wie de hele dag achter de computer werkt en het fijnste wil.",
-   "niet": "Een gamer: kies dan een gamingmuis."
+   "voor": "Wie elke dag achter de computer werkt.",
+   "niet": "Je een gamingmuis zoekt."
   },
   "coolbl-c51b2b5e7d": {
    "voor": "Wie met de laptop onderweg werkt.",
@@ -302901,16 +303368,16 @@
    "niet": "Een groter kind dat al grote sets bouwt: kijk dan bij LEGO Technic of Creator."
   },
   "legoshop-1ae0c988a1": {
-   "voor": "Groot en vrolijk. Vanaf 7 jaar.",
-   "niet": "Een groter kind dat al grote sets bouwt: kijk dan bij LEGO Technic of Creator."
+   "voor": "Kinderen die van LEGO Friends houden.",
+   "niet": "Je een kleine set zoekt."
   },
   "legoshop-fb6167ad68": {
-   "voor": "De grote Bluey-set. Vanaf 4 jaar.",
-   "niet": "Een groter kind dat al grote sets bouwt: kijk dan bij LEGO Technic of Creator."
+   "voor": "Kinderen die gek zijn op Bluey.",
+   "niet": "Je een kleine DUPLO-set zoekt."
   },
   "legoshop-dc17624678": {
-   "voor": "Klein Bluey-cadeau voor in de schoen of een verjaardagje. Vanaf 4 jaar.",
-   "niet": "Een groter kind dat al grote sets bouwt: kijk dan bij LEGO Technic of Creator."
+   "voor": "Kinderen die van Bluey houden.",
+   "niet": "Je het hele huis van Bluey zoekt."
   },
   "legoshop-06c7aff504": {
    "voor": "Frozen voor een prijs die past bij Sinterklaas. Vanaf 5 jaar.",
@@ -302961,24 +303428,24 @@
    "niet": "Wie de film, serie of game niet kent: kies dan een gewone LEGO City- of Creator-set."
   },
   "legoshop-8fbee4b220": {
-   "voor": "Herkenbare scène voor € 20. Vanaf 8 jaar.",
-   "niet": "Wie de film, serie of game niet kent: kies dan een gewone LEGO City- of Creator-set."
+   "voor": "Harry Potter-fans.",
+   "niet": "Je Kasteel Zweinstein zoekt."
   },
   "legoshop-a562bf61fe": {
-   "voor": "Wicked: For Good draait nu in de bioscoop (\"LEGO Wicked\" 1.300 per maand). We hebben nog geen Wicked-LEGO. Vanaf 9 jaar.",
-   "niet": "Wie de film, serie of game niet kent: kies dan een gewone LEGO City- of Creator-set."
+   "voor": "Fans van Wicked.",
+   "niet": "Je een kleine set zoekt."
   },
   "legoshop-858fd15fdd": {
    "voor": "Kleine Wicked-set onder de € 25. Vanaf 7 jaar.",
    "niet": "Wie de film, serie of game niet kent: kies dan een gewone LEGO City- of Creator-set."
   },
   "legoshop-52923aafc7": {
-   "voor": "Stitch voor € 13: lootje of schoencadeau. Klein (BrickHeadz-formaat).",
-   "niet": "Wie de film, serie of game niet kent: kies dan een gewone LEGO City- of Creator-set."
+   "voor": "Stitch-fans.",
+   "niet": "Je een grote bouwset zoekt."
   },
   "legoshop-e9b3f96bf6": {
-   "voor": "Het laatste seizoen is net uit en \"LEGO Stranger Things\" wordt 4.400 keer per maand gezocht. We hebben er niets van. Vanaf 10 jaar.",
-   "niet": "Wie de film, serie of game niet kent: kies dan een gewone LEGO City- of Creator-set."
+   "voor": "Fans van Stranger Things.",
+   "niet": "Je een grote bouwset zoekt."
   },
   "legoshop-cc3ea06d7b": {
    "voor": "Shrek wordt 2.900 keer per maand gezocht. Vanaf 10 jaar.",
@@ -303021,8 +303488,8 @@
    "niet": "Een jong kind: Speed Champions hebben kleine onderdelen en zijn vanaf 10 jaar."
   },
   "legoshop-82a1d4cf31": {
-   "voor": "Grappig en mooi. Vanaf 9 jaar, maar ook leuk voor volwassenen.",
-   "niet": "Een jong kind dat er vooral mee wil spelen: dit is meer om neer te zetten."
+   "voor": "Bouwers die van muziek en katten houden.",
+   "niet": "Je een set voor jonge kinderen zoekt."
   },
   "legoshop-e6d0596e48": {
    "voor": "Leuk voor op een bureau. Vanaf 8 jaar.",
@@ -303053,12 +303520,12 @@
    "niet": "Een jong kind dat er vooral mee wil spelen: dit is meer om neer te zetten."
   },
   "legoshop-29672ee024": {
-   "voor": "Retro-pronkstuk voor gamers. Voor volwassenen.",
-   "niet": "Een jong kind dat er vooral mee wil spelen: dit is meer om neer te zetten."
+   "voor": "Fans van Nintendo en retrogames.",
+   "niet": "Je een kleine, snelle bouwset zoekt."
   },
   "legoshop-4eb3e495a4": {
-   "voor": "Bijzonder en speels. Voor volwassenen.",
-   "niet": "Een jong kind dat er vooral mee wil spelen: dit is meer om neer te zetten."
+   "voor": "Volwassen LEGO-bouwers die van iets aparts houden.",
+   "niet": "Je een set voor een jong kind zoekt."
   },
   "legoshop-84b99ee8dc": {
    "voor": "Blikvanger voor de plank. Voor volwassenen.",
@@ -303069,12 +303536,12 @@
    "niet": "Een jong kind dat er vooral mee wil spelen: dit is meer om neer te zetten."
   },
   "legoshop-2b86fcc96f": {
-   "voor": "We hebben de helm van Lando Norris. Vanaf 14 jaar.",
-   "niet": "Een jong kind dat er vooral mee wil spelen: dit is meer om neer te zetten."
+   "voor": "F1-fans.",
+   "niet": "Je een rijdende raceauto zoekt."
   },
   "legoshop-635ee431e5": {
-   "voor": "\"LEGO Messi\" wordt 2.400 keer per maand gezocht. Vanaf 14 jaar.",
-   "niet": "Een jong kind dat er vooral mee wil spelen: dit is meer om neer te zetten."
+   "voor": "Voetbalfans en Messi-fans.",
+   "niet": "Je een gewone bouwset om mee te spelen zoekt."
   },
   "legoshop-a2e348bbf5": {
    "voor": "Voor voetbalfans. Vanaf 12 jaar.",
@@ -303085,8 +303552,8 @@
    "niet": "Een jong kind dat er vooral mee wil spelen: dit is meer om neer te zetten."
   },
   "legoshop-066404f501": {
-   "voor": "Klein kerstcadeau. Vanaf 12 jaar.",
-   "niet": "Wie een groot cadeau zoekt: dit is een klein extraatje."
+   "voor": "LEGO-fans en wie van kerst houdt.",
+   "niet": "Je een grote bouwset zoekt."
   },
   "legoshop-9dc316c7e5": {
    "voor": "Leuk voor in de boom. Vanaf 12 jaar.",
@@ -303097,16 +303564,16 @@
    "niet": "Wie een groot cadeau zoekt: dit is een klein extraatje."
   },
   "legoshop-2a3c00e8da": {
-   "voor": "Goedkoop en leuk om samen te bouwen. Vanaf 6 jaar.",
-   "niet": "Wie een groot cadeau zoekt: dit is een klein extraatje."
+   "voor": "LEGO-fans en wie van kerst houdt.",
+   "niet": "Je een grote bouwset zoekt."
   },
   "legoshop-1ea152c9e4": {
    "voor": "Grappig voor Star Wars-fans. Knuffel, geen bouwset.",
    "niet": "Wie een groot cadeau zoekt: dit is een klein extraatje."
   },
   "legoshop-72f01120dc": {
-   "voor": "Kerstklassieker. Voor volwassenen. Duur.",
-   "niet": "Wie een klein budget heeft: dit is een groot en duur pronkstuk."
+   "voor": "Volwassen LEGO-bouwers en fans van de film.",
+   "niet": "Je een kleine set voor een kind zoekt."
   },
   "legoshop-5313f35f7a": {
    "voor": "Goedkope Harry Potter voor de schoen. Vanaf 8 jaar.",
@@ -303117,8 +303584,8 @@
    "niet": "Een jong kind dat er vooral mee wil spelen: dit is meer om neer te zetten."
   },
   "lego-11387": {
-   "voor": "Nummer 3 op de bestsellerlijst van LEGO Nederland, nu in de kerstweken. Voor volwassenen.",
-   "niet": "Wie een klein budget heeft: dit is een groot en duur pronkstuk."
+   "voor": "Wie van kerst en LEGO houdt, jong of oud.",
+   "niet": "Je een klein kerstcadeautje zoekt."
   },
   "lego-10294": {
    "voor": "\"LEGO Titanic\" wordt 8.100 keer per maand gezocht. Voor volwassenen. Heel duur, echt een pronkstuk.",
@@ -303133,20 +303600,20 @@
    "niet": "Je een felle bureaulamp zoekt."
   },
   "sissyb-af8a603223": {
-   "voor": "Voor wie lang haar heeft en het graag snel opsteekt.",
-   "niet": "Voor wie kort haar heeft."
+   "voor": "Vrouwen en tieners met lang haar.",
+   "niet": "Je een set elastiekjes zoekt."
   },
   "butchery-0ccacfe2d7": {
    "voor": "Wie graag pizza bakt of op tafel zet.",
    "niet": "Je een losse pizzasnijder zoekt."
   },
   "dvzn-6b51fbf57e": {
-   "voor": "Voor wie een thuisbar of mancave heeft en van stoere spullen houdt.",
-   "niet": "Voor wie geen bier drinkt."
+   "voor": "Mannen met een eigen bar of mancave.",
+   "niet": "Je een kurkentrekker voor wijn zoekt."
   },
   "dvzn-6efd9b39dc": {
-   "voor": "Voor de whiskydrinker die zijn glas koud wil zonder dat het waterig wordt.",
-   "niet": "Voor wie geen whisky drinkt."
+   "voor": "Whiskydrinkers die hun glas puur houden.",
+   "niet": "Je iets zoekt voor iemand die geen sterke drank drinkt."
   },
   "dvzn-dab07fd10d": {
    "voor": "Bierliefhebbers die van fitness houden.",
@@ -303157,20 +303624,20 @@
    "niet": "Voor wie niets met motoren heeft."
   },
   "massa-9d603b47c2": {
-   "voor": "Voor wie een schuur, garage of eigen bar inricht.",
-   "niet": "Voor wie liever iets voor in de woonkamer zoekt."
+   "voor": "Mannen met een eigen hoek in huis.",
+   "niet": "Je iets persoonlijks met naam zoekt."
   },
   "expert-a7f712f26d": {
-   "voor": "Voor wie van mooie, retro keukenspullen houdt en elke ochtend toast eet.",
-   "niet": "Voor wie een goedkope broodrooster zoekt."
+   "voor": "Wie van retrodesign in de keuken houdt.",
+   "niet": "Je een goedkope broodrooster zoekt."
   },
   "sissyb-29a3f1d66e": {
-   "voor": "Voor wie een mooie leren portemonnee zoekt die jaren meegaat.",
-   "niet": "Voor wie alleen nog met de telefoon betaalt."
+   "voor": "Wie van klassieke leren accessoires houdt.",
+   "niet": "Je een portemonnee met print zoekt."
   },
   "eufr-887e573360": {
-   "voor": "Voor wie van een zoete, bloemige merkgeur houdt.",
-   "niet": "Voor wie liever een frisse of houtachtige geur draagt."
+   "voor": "Vrouwen die van een elegante geur houden.",
+   "niet": "Je een klein proefflesje zoekt."
   },
   "butchery-a10c7369b9": {
    "voor": "Voor wie graag kookt en een mooi, goed mes waardeert.",
@@ -303201,36 +303668,36 @@
    "niet": "Voor wie niet rookt en nooit vuur maakt."
   },
   "eufr-e9bdfba383": {
-   "voor": "Voor wie een frisse merkgeur wil proberen zonder er veel aan uit te geven.",
-   "niet": "Voor wie een zware, zoete geur zoekt."
+   "voor": "Mannen die van een frisse, nette geur houden.",
+   "niet": "Je een grote fles zoekt."
   },
   "eufr-97c1ca58b9": {
    "voor": "Voor wie van een houtachtige, frisse herengeur houdt.",
    "niet": "Voor wie liever een zoete geur draagt."
   },
   "sissyb-cbcecf7cb6": {
-   "voor": "Voor wie van opvallende accessoires met een print houdt.",
-   "niet": "Voor wie liever iets simpels en effen heeft."
+   "voor": "Vrouwen die van een opvallend accessoire houden.",
+   "niet": "Je een ingetogen zwarte portemonnee zoekt."
   },
   "sissyb-d1d7a3aa18": {
-   "voor": "Voor wie het snel koud heeft en van zachte accessoires houdt.",
-   "niet": "Voor wie liever handschoenen met vingers draagt."
+   "voor": "Wie het snel koud heeft aan de handen.",
+   "niet": "Je handschoenen voor sport zoekt."
   },
   "sissyb-d6f1c06012": {
-   "voor": "Voor wie van opvallende, zachte tasjes houdt.",
-   "niet": "Voor wie een grote tas voor elke dag zoekt."
+   "voor": "Vrouwen die van opvallende accessoires houden.",
+   "niet": "Je een grote werktas zoekt."
   },
   "eufr-f903abb919": {
-   "voor": "Voor wie van Chanel No. 5 houdt of eens iets echt luxe wil krijgen.",
-   "niet": "Voor wie geen sterke bloemengeur prettig vindt."
+   "voor": "Vrouwen die van klassieke luxe houden.",
+   "niet": "Je het parfum zelf zoekt."
   },
   "ww-d9366a7ae7": {
-   "voor": "Voor wie van mooie spullen in huis houdt en vaak bloemen of takken neerzet.",
-   "niet": "Voor wie een grote vaas voor een flinke bos zoekt."
+   "voor": "Wie van mooie interieurspullen houdt.",
+   "niet": "Je een grote vloervaas zoekt."
   },
   "ww-204738027b": {
-   "voor": "Voor wie van Scandinavisch design en vrolijke details houdt.",
-   "niet": "Voor kleine kinderen; het is decoratie, geen speelgoed."
+   "voor": "Wie van Scandinavisch design en vrolijke details houdt.",
+   "niet": "Je speelgoed voor jonge kinderen zoekt."
   },
   "butchery-488fcb5be7": {
    "voor": "Lekkerbekken en wie van een borrelplank houdt.",
@@ -303245,16 +303712,16 @@
    "niet": "Je een klein bordje zoekt."
   },
   "fiftie-6ae21b4e36": {
-   "voor": "Voor fans van BMW en autosport.",
-   "niet": "Voor wie niets met auto's heeft."
+   "voor": "BMW- en autoliefhebbers.",
+   "niet": "Je een poster van papier zoekt."
   },
   "fiftie-78c9b02cdc": {
    "voor": "Voor wie een Zippo wil geven die meteen te gebruiken is.",
    "niet": "Voor wie niet rookt en nooit vuur maakt."
   },
   "eufr-05067e3d29": {
-   "voor": "Voor wie van een kruidige herengeur houdt.",
-   "niet": "Voor wie liever een frisse geur draagt."
+   "voor": "Mannen die van een kruidige geur houden.",
+   "niet": "Je een frisse sportgeur zoekt."
   },
   "eufr-a34a928f8e": {
    "voor": "Voor wie van de frisse geur van Rituals Karma houdt; een klein merkcadeau.",
@@ -303277,48 +303744,44 @@
    "niet": "Je iets zoekt dat helemaal niet kliederig is."
   },
   "dgsw-4e2de9f551": {
-   "voor": "Kinderen en tieners die van schietspellen met schuimpijltjes houden.",
-   "niet": "Je iets rustigs zoekt voor binnen: dit is een grote blaster."
+   "voor": "Kinderen en tieners die van actie houden.",
+   "niet": "Je speelgoed voor peuters zoekt."
   },
   "dgsw-780a605d79": {
-   "voor": "Kinderen die gek zijn op dinosaurussen en graag eerst iets uitgraven.",
-   "niet": "Je een gewone dinofiguur zoekt zonder uitgraven."
+   "voor": "Dinofans.",
+   "niet": "Je een knuffeldino zoekt."
   },
   "dgsw-789fcade0d": {
    "voor": "Kinderen die Smashers sparen en van griezelige verrassingen houden.",
    "niet": "Het kind snel schrikt van griezelige dingen."
   },
   "dgsw-7ae9147fcc": {
-   "voor": "Kinderen en tieners die graag piepkleine dingen maken en inrichten.",
-   "niet": "Je iets zoekt voor een kind dat niet van priegelwerk houdt."
+   "voor": "Kinderen en tieners die van miniaturen houden.",
+   "niet": "Je iets voor jonge kinderen zoekt; er zitten kleine onderdelen in."
   },
   "dgsw-aefdca8b7b": {
-   "voor": "Kinderen die van dino's en vliegend speelgoed houden.",
-   "niet": "Je een echte drone met camera zoekt."
+   "voor": "Dinofans.",
+   "niet": "Je een stille knuffel zoekt."
   },
   "dvzn-7622a9390c": {
-   "voor": "Iemand die van mooie, rustige dingen in de vensterbank houdt, zoals opa of oma.",
-   "niet": "Je iets zoekt dat je kunt gebruiken: dit is vooral mooi om naar te kijken."
+   "voor": "Wie van wetenschap en mooie dingen houdt.",
+   "niet": "Je iets zoekt dat op een donkere plek moet staan."
   },
   "dkam-b1412ff2b5": {
-   "voor": "Een collega, opa of oma of iemand die graag thee drinkt.",
-   "niet": "Iemand die geen thee drinkt."
+   "voor": "Theeliefhebbers, collega's en wie je wilt bedanken.",
+   "niet": "Je iets voor een koffiedrinker zoekt."
   },
   "dkam-f1fdd608e4": {
-   "voor": "Iemand die graag in de tuin of met potplanten bezig is.",
-   "niet": "Je groot tuingereedschap zoekt voor zwaar werk."
-  },
-  "dvzn-f340506b1e": {
-   "voor": "Tieners die van ramen of anime houden en iets grappigs voor hun kamer willen.",
-   "niet": "Je een lamp zoekt die veel licht geeft om bij te lezen."
+   "voor": "Wie graag tuiniert of met planten bezig is.",
+   "niet": "Je groot tuingereedschap zoekt."
   },
   "dvzn-244ef57cf2": {
    "voor": "Iemand die van sfeerlicht op het nachtkastje houdt.",
    "niet": "Je een gewone leeslamp zoekt."
   },
   "dvzn-6222e3a3cc": {
-   "voor": "Gamers die Astro Bot op de PlayStation hebben gespeeld.",
-   "niet": "Je een lamp zoekt die veel licht geeft."
+   "voor": "Gamers en PlayStation-fans.",
+   "niet": "Je een felle leeslamp zoekt."
   },
   "dvzn-3583f90c36": {
    "voor": "Fans van Super Mario, jong en oud.",
@@ -303329,20 +303792,20 @@
    "niet": "Je een grote lamp zoekt: dit is de kleine uitvoering."
   },
   "superz-0822a9bfef": {
-   "voor": "Fans van One Piece die een lamp voor hun bureau willen.",
-   "niet": "De ontvanger One Piece niet kent."
+   "voor": "One Piece-fans.",
+   "niet": "Je een plafondlamp zoekt."
   },
   "superz-623865c396": {
    "voor": "Fans van Harry Potter, ook volwassenen, die van een magisch lampje houden.",
    "niet": "Je een echte kaars met vlam zoekt: dit is een ledkaars."
   },
   "superz-a7eab2cf97": {
-   "voor": "Tieners en volwassenen die Stranger Things kijken.",
-   "niet": "Je een beker zoekt die warme dranken warm houdt."
+   "voor": "Stranger Things-fans.",
+   "niet": "Je een kleine mok zoekt."
   },
   "superz-0b9a889198": {
-   "voor": "Minecraft-fans die 's ochtends op tijd uit bed moeten.",
-   "niet": "De ontvanger Minecraft niet speelt."
+   "voor": "Minecraft-fans.",
+   "niet": "Je een stille wekker zoekt."
   },
   "sissyb-a2473ff9d5": {
    "voor": "Vrouwen en meiden die hun haar graag opsteken en van een chique accessoire houden.",
@@ -303565,8 +304028,8 @@
    "niet": "Ze een gevoelige huid heeft of niet van zoete geuren houdt."
   },
   "yr-fe8189d697": {
-   "voor": "Een collega, juf of lootje: een klein, verzorgd cadeautje onder € 11.",
-   "niet": "Je een groot cadeau zoekt; dit is een kleine set."
+   "voor": "Collega's, vriendinnen en lootjes.",
+   "niet": "Je een groot verwenpakket zoekt."
   },
   "yr-b68359fc04": {
    "voor": "Vrouwen die van verzorging met een lekkere geur houden.",
@@ -303653,8 +304116,8 @@
    "niet": "Een fanatieke darter: die gooit vaak met pijlen van tungsten, die zijn dunner."
   },
   "bol-9300000166501433": {
-   "voor": "Een Feyenoord-fan die thuis wil gaan darten.",
-   "niet": "Wie al een dartbord heeft: kies dan de Feyenoord-dartpijlen."
+   "voor": "Feyenoord-supporters die graag darten.",
+   "niet": "Je een wedstrijdbord van sisal zoekt."
   },
   "bol-9300000250575765": {
    "voor": "Een Feyenoord-fan die iets van zijn club aan de muur wil.",
@@ -303665,8 +304128,8 @@
    "niet": "Wie een grote poster zoekt: deze is A4."
   },
   "bol-9300000250805955": {
-   "voor": "Een Feyenoord-fan die het kampioensjaar 1999 nog weet.",
-   "niet": "Een kind: dit is een beeldje voor op de kast, geen speelgoed."
+   "voor": "Feyenoord-supporters met herinneringen aan dat jaar.",
+   "niet": "Je iets van een andere club zoekt."
   },
   "bol-9300000197337969": {
    "voor": "Een Feyenoord-supporter die ook golft.",
@@ -303901,8 +304364,8 @@
    "niet": "Wie een grote set zoekt: dit is een kleinere set."
   },
   "coolbl-8a926a3fd6": {
-   "voor": "Een autoliefhebber die een groot en uitdagend Technic-project wil.",
-   "niet": "Wie een kleiner budget heeft: dit is een dure set."
+   "voor": "Volwassen LEGO Technic-bouwers en autoliefhebbers.",
+   "niet": "Je een set voor een kind zoekt."
   },
   "coolbl-6fc3c29442": {
    "voor": "Een Star Trek-fan.",
@@ -304101,8 +304564,8 @@
    "niet": "Wie een groot model zoekt: dit is een kleine set."
   },
   "g999-19814045ea": {
-   "voor": "Wie elk jaar met kerst een puzzel op tafel legt.",
-   "niet": "Wie een makkelijke puzzel zoekt: 1000 stukjes is voor de echte puzzelaar."
+   "voor": "Puzzelaars die van kerst houden.",
+   "niet": "Je een puzzel met grote stukken zoekt."
   },
   "g999-9f5f86b7d4": {
    "voor": "Een puzzelaar die van besneeuwde kersttaferelen houdt.",
@@ -304129,8 +304592,8 @@
    "niet": "Wie al A Disney Christmas heeft: de sfeer is hetzelfde."
   },
   "grotek-6b1015b7fc": {
-   "voor": "Een echte puzzelaar die van mooie, stijlvolle puzzels houdt.",
-   "niet": "Wie een goedkope puzzel zoekt: deze kost bijna € 28."
+   "voor": "Puzzelaars die van kerst houden.",
+   "niet": "Je een puzzel met grote stukken zoekt."
   },
   "grotek-2db72c5515": {
    "voor": "Een puzzelaar die van kleur en drukte houdt.",
@@ -304141,12 +304604,12 @@
    "niet": "Wie een goedkope puzzel zoekt."
   },
   "legoshop-42ba599ad3": {
-   "voor": "Een kind dat van LEGO houdt en graag aftelt naar kerst.",
-   "niet": "Wie een kalender met 24 vakjes zoekt: deze heeft er 12."
+   "voor": "Kinderen die van LEGO en puzzelen houden.",
+   "niet": "Je een bouwset zoekt."
   },
   "dgsw-d862b88f58": {
-   "voor": "Een fan van Stitch die van een moeilijke puzzel houdt.",
-   "niet": "Wie een ontspannen puzzel zoekt: deze is echt moeilijk."
+   "voor": "Puzzelaars en Stitch-fans.",
+   "niet": "Je een makkelijke puzzel zoekt."
   },
   "g999-275ee91a2a": {
    "voor": "Een Star Wars-fan die ook graag puzzelt.",
@@ -304157,8 +304620,8 @@
    "niet": "Wie de films niet kent."
   },
   "dgsw-e40dcbeec6": {
-   "voor": "Wie van Disney-sprookjes houdt.",
-   "niet": "Een jong kind: 1000 stukjes is voor oudere puzzelaars."
+   "voor": "Disneyfans die graag puzzelen.",
+   "niet": "Je een puzzel voor jonge kinderen zoekt."
   },
   "dgsw-b0da755150": {
    "voor": "Een Harry Potter-fan, als klein cadeau.",
@@ -304245,8 +304708,8 @@
    "niet": "Wie meteen iets wil meenemen: je bestelt hem met je eigen foto."
   },
   "fotof-ac90b6d942": {
-   "voor": "Je lief, met Valentijn of een jubileum.",
-   "niet": "Wie een grote puzzel zoekt: dit is een kleine."
+   "voor": "Je partner, of een moeder of oma.",
+   "niet": "Je het morgen al nodig hebt; hij wordt met jouw foto gemaakt."
   },
   "mmf-0a5b632dc1": {
    "voor": "Iemand die graag puzzelt, met een foto die jullie samen hebben.",
@@ -304281,8 +304744,8 @@
    "niet": "Iemand van wie je niet weet welke geuren hij of zij mooi vindt: kies dan liever een miniatuurset."
   },
   "eufr-395dd71203": {
-   "voor": "Wie van bekende merkparfums houdt en deze geur al kent of mooi vindt.",
-   "niet": "Iemand van wie je niet weet welke geuren hij of zij mooi vindt: kies dan liever een miniatuurset."
+   "voor": "Mannen die van een frisse, nette geur houden.",
+   "niet": "Je een zware avondgeur zoekt."
   },
   "eufr-dd9224d518": {
    "voor": "Wie van bekende merkparfums houdt en deze geur al kent of mooi vindt.",
@@ -304357,8 +304820,8 @@
    "niet": "Wie al weet welke geur hij of zij wil: dan is een groot flesje beter."
   },
   "eufr-e65531de66": {
-   "voor": "Iemand van wie je de lievelingsgeur niet weet: zo kan hij of zij er meerdere proberen.",
-   "niet": "Wie al weet welke geur hij of zij wil: dan is een groot flesje beter."
+   "voor": "Mannen die graag verschillende geuren proberen.",
+   "niet": "Je één grote fles zoekt."
   },
   "eufr-4660619e52": {
    "voor": "Iemand van wie je de lievelingsgeur niet weet: zo kan hij of zij er meerdere proberen.",
@@ -304389,8 +304852,8 @@
    "niet": "Wie al weet welke geur hij of zij wil: dan is een groot flesje beter."
   },
   "eufr-ef57eeaeb5": {
-   "voor": "Een man die graag een goed geurtje draagt.",
-   "niet": "Iemand van wie je niet weet welke geuren hij of zij mooi vindt: kies dan liever een miniatuurset."
+   "voor": "Mannen die van een warme, kruidige geur houden.",
+   "niet": "Je een lichte zomergeur zoekt."
   },
   "eufr-2007106f5b": {
    "voor": "Een man die graag een goed geurtje draagt.",
@@ -304409,8 +304872,8 @@
    "niet": "Iemand van wie je niet weet welke geuren hij of zij mooi vindt: kies dan liever een miniatuurset."
   },
   "eufr-947a727ac1": {
-   "voor": "Wie een veel besproken geur wil proberen voor weinig geld.",
-   "niet": "Iemand van wie je niet weet welke geuren hij of zij mooi vindt: kies dan liever een miniatuurset."
+   "voor": "Mannen die van een sterke geur houden.",
+   "niet": "Je een frisse sportgeur zoekt."
   },
   "eufr-8c8dea1b1e": {
    "voor": "Wie een veel besproken geur wil proberen voor weinig geld.",
@@ -304433,8 +304896,8 @@
    "niet": "Een ouder kind: dit is voor de allerkleinsten."
   },
   "dgsw-e5f2369fbc": {
-   "voor": "Een kersverse baby en de ouders: een nachtlampje en knuffel in één: een cadeau waar ouders echt iets aan hebben.",
-   "niet": "Een ouder kind: dit is voor de allerkleinsten."
+   "voor": "Baby's en peuters, of als kraamcadeau.",
+   "niet": "Je een speeltje voor overdag zoekt."
   },
   "knufp-427606269a": {
    "voor": "Een kersverse baby en de ouders: happy Horse is een bekend Nederlands merk voor kraamcadeaus.",
@@ -304497,8 +304960,8 @@
    "niet": "Een ouder kind: dit is voor de allerkleinsten."
   },
   "mmf-526d449463": {
-   "voor": "Een kersverse baby en de ouders: persoonlijk en om te bewaren.",
-   "niet": "Wie iets wil meenemen op kraamvisite dezelfde dag: dit wordt bezorgd."
+   "voor": "Een kraamcadeau voor nieuwe ouders of grootouders.",
+   "niet": "Je het morgen al nodig hebt; hij wordt met jouw foto gemaakt."
   },
   "pillow-b13849567f": {
    "voor": "Een kersverse baby en de ouders: persoonlijk kraamcadeau.",
@@ -304509,8 +304972,8 @@
    "niet": "Een ouder kind: dit is voor de allerkleinsten."
   },
   "bloom-129c2c9f6f": {
-   "voor": "Een kersverse baby en de ouders: voor wie niet langs kan; het boompje groeit mee met de baby.",
-   "niet": "Wie iets wil meenemen op kraamvisite dezelfde dag: dit wordt bezorgd."
+   "voor": "Nieuwe ouders.",
+   "niet": "Je iets voor in de babykamer zoekt."
   },
   "bloom-e353aaa04f": {
    "voor": "Een kersverse baby en de ouders: voor wie niet op kraamvisite kan.",
@@ -304537,16 +305000,16 @@
    "niet": "Een ouder kind: dit is voor de allerkleinsten."
   },
   "knufp-e08ac76258": {
-   "voor": "Een kersverse baby en de ouders: compleet kraamcadeau voor € 33,27, met slofjes erbij (op 'babyslofjes' wordt 3.600 keer per maand gezocht).",
-   "niet": "Een ouder kind: dit is voor de allerkleinsten."
+   "voor": "Een kraamcadeau.",
+   "niet": "Je speelgoed voor een ouder kind zoekt."
   },
   "dkam-0f6ecede55": {
    "voor": "Een kersverse baby en de ouders: natuurlijke materialen; past bij ouders die daar op letten.",
    "niet": "Een ouder kind: dit is voor de allerkleinsten."
   },
   "hema-a82ac86009": {
-   "voor": "Een kersverse baby en de ouders: nijntje is in Nederland het bekendste babyfiguur; € 14,99.",
-   "niet": "Een ouder kind: dit is voor de allerkleinsten."
+   "voor": "Een kraamcadeau of voor de babykamer.",
+   "niet": "Je speelgoed voor een ouder kind zoekt."
   },
   "grotek-243c5c9382": {
    "voor": "Een kersverse baby en de ouders: klein, betaalbaar cadeau.",
@@ -304613,8 +305076,8 @@
    "niet": "Wie iets lekkers zoekt om op te eten: dit is een cadeau om te houden."
   },
   "dvzn-797f418c07": {
-   "voor": "Klein, grappig en handig in de winter: € 8,99.",
-   "niet": "Wie iets lekkers zoekt om op te eten: dit is een cadeau om te houden."
+   "voor": "Iedereen die het snel koud heeft aan de handen.",
+   "niet": "Je echte snoepjes zoekt."
   },
   "dvzn-3195fa76f0": {
    "voor": "Grappig cadeau, ook voor de tandarts.",
@@ -304653,8 +305116,8 @@
    "niet": "Wie het stil wil houden in huis."
   },
   "dgsw-4cb6fe9077": {
-   "voor": "Een peuter of kleuter die graag zingt en op knopjes drukt (2 tot 7 jaar volgens de doos).",
-   "niet": "Een ouder kind: kies dan de iDance of de Kidi Karaoke."
+   "voor": "Jonge kinderen die graag zingen.",
+   "niet": "Je een karaokeset voor volwassenen zoekt."
   },
   "dgsw-8c555b82e6": {
    "voor": "Kinderen die samen willen zingen: er zitten twee microfoons bij.",
@@ -304717,12 +305180,12 @@
    "niet": "Een audiofiel die het beste geluid zoekt: kies dan een losse platenspeler met losse speakers."
   },
   "fiftie-7e8b64cb3e": {
-   "voor": "Een Beatles-fan die platen draait.",
-   "niet": "Wie geen Beatles-fan is: de koffer is helemaal Let It Be."
+   "voor": "Beatles-fans.",
+   "niet": "Je een platenspeler voor een audiofiel zoekt."
   },
   "coolbl-3b45af31e9": {
-   "voor": "Wie een mooie platenspeler van natuurlijke materialen wil.",
-   "niet": "Wie nog geen speaker heeft: die heb je erbij nodig (bijv. de Get Together Duo 2)."
+   "voor": "Wie van vinyl en natuurlijke materialen houdt.",
+   "niet": "Je geen speaker hebt en ook geen wilt kopen."
   },
   "coolbl-345cc9b636": {
    "voor": "Wie een platenspeler of tv mooi wil laten klinken in de kamer.",
@@ -304745,8 +305208,8 @@
    "niet": "Een klein budget."
   },
   "coolbl-ac34ab6501": {
-   "voor": "Een Marshall-fan die rust wil in trein of op kantoor.",
-   "niet": "Wie een sobere koptelefoon wil."
+   "voor": "Wie veel muziek luistert.",
+   "niet": "Je oordopjes voor het sporten zoekt."
   },
   "coolbl-718443b45b": {
    "voor": "Wie kleine draadloze oordopjes met ruisonderdrukking wil.",
@@ -304825,8 +305288,8 @@
    "niet": "Wie geen zin heeft in uitleg en feiten."
   },
   "bol-9300000175374973": {
-   "voor": "Volwassenen en oudere tieners: wie zich verwondert over sterren, planeten en hoe de wereld werkt.",
-   "niet": "Wie geen zin heeft in uitleg en feiten."
+   "voor": "Nieuwsgierige lezers.",
+   "niet": "Je een luchtige roman zoekt."
   },
   "bol-9300000196244262": {
    "voor": "Volwassenen en oudere tieners: wie zich verwondert over sterren, planeten en hoe de wereld werkt.",
@@ -305045,8 +305508,8 @@
    "niet": "Wie geschiedenis saai vindt."
   },
   "bol-9200000124410563": {
-   "voor": "Kinderen: wie graag weet hoe het vroeger was.",
-   "niet": "Wie geschiedenis saai vindt."
+   "voor": "Wie geïnteresseerd is in geschiedenis.",
+   "niet": "Je een luchtig boek zoekt."
   },
   "bol-9300000181895354": {
    "voor": "Liefhebbers van geschiedenis en curieuze verhalen.",
@@ -305133,12 +305596,12 @@
    "niet": "Wie de boeken al in de kast heeft staan."
   },
   "bol-9200000132213001": {
-   "voor": "Fans die de verhalen willen bewaren in een mooie uitgave.",
-   "niet": "Wie de boeken al in de kast heeft staan."
+   "voor": "Fantasyliefhebbers en wie Tolkien wil ontdekken.",
+   "niet": "Je een prentenboek zoekt."
   },
   "bol-9300000233085397": {
-   "voor": "Fans die de verhalen willen bewaren in een mooie uitgave.",
-   "niet": "Wie de boeken al in de kast heeft staan."
+   "voor": "Fantasyliefhebbers.",
+   "niet": "Je een kort boek zoekt."
   },
   "bol-9300000111059001": {
    "voor": "Fans die de verhalen willen bewaren in een mooie uitgave.",
@@ -305329,8 +305792,8 @@
    "niet": "Niet voor wie liever opvallende, grote sieraden draagt."
   },
   "sif-a6cbd13dde": {
-   "voor": "Voor wie van verfijnde sieraden houdt; mooi voor een verjaardag, Moederdag of Kerst.",
-   "niet": "Niet voor wie liever opvallende, grote sieraden draagt."
+   "voor": "Vrouwen die van zilver houden.",
+   "niet": "Je een ketting met naam zoekt."
   },
   "sif-ac934aed95": {
    "voor": "Voor wie van verfijnde sieraden houdt; mooi voor een verjaardag, Moederdag of Kerst.",
@@ -305389,8 +305852,8 @@
    "niet": "Niet als je haar ringmaat niet weet: vraag die eerst stiekem na."
   },
   "sif-143d55fc7f": {
-   "voor": "Voor wie van verfijnde sieraden houdt; mooi voor een verjaardag, Moederdag of Kerst.",
-   "niet": "Niet als je haar ringmaat niet weet: vraag die eerst stiekem na."
+   "voor": "Vrouwen die van een opvallende ring houden.",
+   "niet": "Je haar ringmaat helemaal niet weet."
   },
   "sif-f0ffa949bd": {
    "voor": "Voor wie van verfijnde sieraden houdt; mooi voor een verjaardag, Moederdag of Kerst.",
@@ -305425,8 +305888,8 @@
    "niet": "Niet voor wie liever opvallende, grote sieraden draagt."
   },
   "sif-6539acde15": {
-   "voor": "Voor wie van verfijnde sieraden houdt; mooi voor een verjaardag, Moederdag of Kerst.",
-   "niet": "Niet voor wie liever opvallende, grote sieraden draagt."
+   "voor": "Vrouwen die van een kleurtje houden.",
+   "niet": "Je een armband met naam zoekt."
   },
   "sif-aa6c6f72e1": {
    "voor": "Voor wie van verfijnde sieraden houdt; mooi voor een verjaardag, Moederdag of Kerst.",
@@ -305481,8 +305944,8 @@
    "niet": "Niet voor wie een slim horloge met meldingen en stappenteller zoekt."
   },
   "sif-008dcdd940": {
-   "voor": "Voor wie een sierlijk horloge draagt als sieraad; mooi voor een verjaardag of jubileum.",
-   "niet": "Niet voor wie een slim horloge met meldingen en stappenteller zoekt."
+   "voor": "Vrouwen die van een opvallend horloge houden.",
+   "niet": "Je een sporthorloge zoekt."
   },
   "sif-df9c354429": {
    "voor": "Voor wie een sierlijk horloge draagt als sieraad; mooi voor een verjaardag of jubileum.",
@@ -305505,12 +305968,12 @@
    "niet": "Niet voor wie geen gaatjes in de oren heeft."
   },
   "sif-edd2ff1df4": {
-   "voor": "Een compleet cadeau: ketting en oorbellen passen bij elkaar.",
-   "niet": "Niet voor wie geen gaatjes in de oren heeft."
+   "voor": "Vrouwen die van strakke zilveren sieraden houden.",
+   "niet": "Je iets in goud zoekt."
   },
   "sif-93081d119b": {
-   "voor": "Een compleet cadeau in een doos: horloge en armband horen bij elkaar.",
-   "niet": "Niet voor wie een slim horloge met meldingen zoekt."
+   "voor": "Vrouwen die van zilver en een mooi horloge houden.",
+   "niet": "Je een horloge in goud zoekt."
   },
   "sif-79b8f384d6": {
    "voor": "Een compleet cadeau: ketting en oorbellen passen bij elkaar.",
@@ -305541,8 +306004,8 @@
    "niet": "Je een stille knuffel voor in bed zoekt."
   },
   "dgsw-ef164ff607": {
-   "voor": "Kinderen die van magie, toverspullen en Magic Mixies houden.",
-   "niet": "Het kind Magic Mixies al te kinderachtig vindt."
+   "voor": "Kinderen die van magie en verrassingen houden.",
+   "niet": "Je een knuffel zonder speelset zoekt."
   },
   "dgsw-a085d2239d": {
    "voor": "Kinderen die van rekbare actiefiguren en zelf bouwen houden.",
@@ -305641,8 +306104,8 @@
    "niet": "Je iets voor een tiener zoekt."
   },
   "invul-c27b2ed978": {
-   "voor": "Kleinkinderen die meer willen weten over het leven van hun oma.",
-   "niet": "Oma niet graag schrijft."
+   "voor": "Kleinkinderen die oma's verhalen willen bewaren.",
+   "niet": "Je een boek om te lezen zoekt."
   },
   "dgsw-d6260d64fb": {
    "voor": "Fans van TOPModel die graag schrijven.",
@@ -306053,8 +306516,8 @@
    "niet": "Je een lamp zoekt om bij te lezen of een hele kamer te verlichten: dit is vooral sfeerlicht."
   },
   "nedg-a831689c30": {
-   "voor": "Minecraft-fans die hun kamer, bureau of boekenkast willen aankleden.",
-   "niet": "Je een lamp zoekt om bij te lezen of een hele kamer te verlichten: dit is vooral sfeerlicht."
+   "voor": "Minecraft-fans.",
+   "niet": "Je een felle leeslamp zoekt."
   },
   "dvzn-1b8d448443": {
    "voor": "Minecraft-fans die hun kamer, bureau of boekenkast willen aankleden; ook leuk als klein cadeautje of lootje.",
@@ -312079,6 +312542,1426 @@
   "dgsw-1bcfbea8e1": {
    "voor": "Kinderen die de Zoete Zusjes volgen.",
    "niet": "Je een boek voor tieners zoekt."
+  },
+  "dk-00025946": {
+   "voor": "Kleuters die graag bouwen en knutselen.",
+   "niet": "Je speelgoed zonder kleine onderdelen zoekt."
+  },
+  "dkam-5ea35d7230": {
+   "voor": "Mannen die graag klassiek scheren.",
+   "niet": "Je een elektrisch scheerapparaat zoekt."
+  },
+  "dkam-f5f17c8d02": {
+   "voor": "Liefhebbers van echte chocolademelk.",
+   "niet": "Je zoete chocolaatjes om te snoepen zoekt."
+  },
+  "dkam-a291356667": {
+   "voor": "Fijnproevers en hobbykoks.",
+   "niet": "Je iets zoet zoekt."
+  },
+  "dkam-2748e1009b": {
+   "voor": "Fijnproevers en wie graag kookt.",
+   "niet": "Je een groot pakket zoekt."
+  },
+  "dkam-9afb317fec": {
+   "voor": "Wie graag kookt en van frisse smaken houdt.",
+   "niet": "Je een grote fles olijfolie voor elke dag zoekt."
+  },
+  "dkam-f0a56b8728": {
+   "voor": "Fijnproevers en olijfolieliefhebbers.",
+   "niet": "Je een gewone bakolie zoekt."
+  },
+  "dkam-5446464088": {
+   "voor": "Wie van gezonde snacks houdt.",
+   "niet": "Je iets zoekt voor iemand met een notenallergie."
+  },
+  "dkam-24625efd6b": {
+   "voor": "Hobbykoks die graag iets bijzonders maken.",
+   "niet": "Je een kant-en-klaar pakket zoekt."
+  },
+  "dkam-d7d4052d67": {
+   "voor": "Wie van herfstsmaken en bakken houdt.",
+   "niet": "Je een groot cadeau zoekt."
+  },
+  "dkam-6cb3c73eb6": {
+   "voor": "Wie een lief en lekker cadeautje wil geven.",
+   "niet": "Je iets hartigs zoekt."
+  },
+  "dkam-571ab72c4e": {
+   "voor": "Borrelliefhebbers, collega's en vrienden.",
+   "niet": "Je iets zoets zoekt."
+  },
+  "dkam-61aa699277": {
+   "voor": "Wie van limonade zonder alcohol houdt.",
+   "niet": "Je een kant-en-klare frisdrank zoekt."
+  },
+  "dkam-2d45b038bb": {
+   "voor": "Wie graag kookt of bakt.",
+   "niet": "Je een complete keukenset zoekt."
+  },
+  "dkam-83cb42380d": {
+   "voor": "Hobbykoks en bakkers.",
+   "niet": "Je een schort met naam zoekt."
+  },
+  "dkam-f0e9568387": {
+   "voor": "Wie graag schrijft of plant.",
+   "niet": "Je een agenda met data zoekt."
+  },
+  "dkam-20b1bd5140": {
+   "voor": "Collega's, vriendinnen en wie je wilt bedanken.",
+   "niet": "Je iets zoekt voor iemand die niet van parfumgeuren houdt."
+  },
+  "dkam-7dcf212815": {
+   "voor": "Wie goed voor haar huid zorgt.",
+   "niet": "Je een complete verzorgingsset zoekt."
+  },
+  "dkam-731c7b3ce6": {
+   "voor": "Wie graag in bad gaat.",
+   "niet": "Je iets zoekt voor iemand zonder bad."
+  },
+  "dkam-01f0533026": {
+   "voor": "Wie goed voor haar haar zorgt.",
+   "niet": "Je een stijltang of föhn zoekt."
+  },
+  "dkam-3adfdbb454": {
+   "voor": "Wie vaak op reis gaat.",
+   "niet": "Je een grote reistas zoekt."
+  },
+  "dkam-ca8cacec39": {
+   "voor": "Mannen die klassiek scheren.",
+   "niet": "Je een scheergel uit een bus zoekt."
+  },
+  "dkam-ae3a7203a8": {
+   "voor": "Wie van speculaas houdt, ook voor in de schoen.",
+   "niet": "Je iets zoekt voor iemand met een glutenallergie."
+  },
+  "dkam-5e455a9ab9": {
+   "voor": "Zoetekauwen en notenliefhebbers.",
+   "niet": "Je iets zoekt voor iemand met een notenallergie."
+  },
+  "dkam-997a4cfcac": {
+   "voor": "Kaasliefhebbers en wie graag gasten ontvangt.",
+   "niet": "Je een complete borrelplank zoekt."
+  },
+  "dkam-35a16ca649": {
+   "voor": "Fijnproevers en wie graag kookt.",
+   "niet": "Je iets zoet om te snoepen zoekt."
+  },
+  "dkam-0818e4926a": {
+   "voor": "Wie van high tea en zoet ontbijt houdt.",
+   "niet": "Je iets hartigs zoekt."
+  },
+  "dkam-ee61e0ce2d": {
+   "voor": "Theeliefhebbers en fijnproevers.",
+   "niet": "Je iets zoekt voor een vegan."
+  },
+  "dkam-287960b488": {
+   "voor": "Wie van een feestelijk ontbijt houdt.",
+   "niet": "Je iets hartigs zoekt."
+  },
+  "dkam-5bc1252e57": {
+   "voor": "Wie van gezond snacken houdt.",
+   "niet": "Je iets zoekt voor iemand met een notenallergie."
+  },
+  "dkam-7139574438": {
+   "voor": "Wie graag bakt.",
+   "niet": "Je een kant-en-klare taart zoekt."
+  },
+  "dkam-dd8c5c2b50": {
+   "voor": "Wie van limonade zonder alcohol houdt.",
+   "niet": "Je een kant-en-klare frisdrank zoekt."
+  },
+  "dkam-68e34698cd": {
+   "voor": "Wie van pittige smaken houdt.",
+   "niet": "Je een kant-en-klare frisdrank zoekt."
+  },
+  "dkam-0ed6f58c7d": {
+   "voor": "Wie van frisse limonade houdt.",
+   "niet": "Je een kant-en-klare frisdrank zoekt."
+  },
+  "dkam-4c5c913778": {
+   "voor": "Hobbykoks.",
+   "niet": "Je een grote serveerplank zoekt."
+  },
+  "dkam-cca82ec316": {
+   "voor": "Wie graag knutselt en van de natuur houdt.",
+   "niet": "Je een kant-en-klaar boeket zoekt."
+  },
+  "cl-diy-neon": {
+   "voor": "Wie zijn kamer een eigen tintje wil geven.",
+   "niet": "Je een kant-en-klaar lampje zoekt."
+  },
+  "suitab-cb07fc6886": {
+   "voor": "Wie het snel koud heeft aan de voeten.",
+   "niet": "Je stevige schoenen voor buiten zoekt."
+  },
+  "solive-55e1d959f8": {
+   "voor": "Wie van knusse sloffen houdt.",
+   "niet": "Je pantoffels met een dichte hiel zoekt."
+  },
+  "cadeau-9df100f060": {
+   "voor": "Wie van schattige kleine dingen houdt.",
+   "niet": "Je een stevige sleutelhanger van metaal zoekt."
+  },
+  "cadeau-149079728e": {
+   "voor": "Wie van vrolijke kleine dingen houdt.",
+   "niet": "Je een stevige sleutelhanger van metaal zoekt."
+  },
+  "legoshop-195a5be476": {
+   "voor": "Wie vaak een weekendje weggaat.",
+   "niet": "Je een grote koffer zoekt."
+  },
+  "dvzn-ec201baeec": {
+   "voor": "Kattenliefhebbers die van een borrel houden.",
+   "niet": "Je een kurkentrekker voor wijn zoekt."
+  },
+  "tuince-1d2a05e8a5": {
+   "voor": "Wie elk jaar een kerststal opzet.",
+   "niet": "Je een kerststal met stal zoekt."
+  },
+  "legoshop-4b89f9671d": {
+   "voor": "Kinderen en tieners die van Ninjago houden.",
+   "niet": "Je een puzzel met grote stukken voor peuters zoekt."
+  },
+  "cadeau-3341e38cac": {
+   "voor": "Bierliefhebbers die van een grapje houden.",
+   "niet": "Je sokken voor een kind zoekt."
+  },
+  "legoshop-acc280c41d": {
+   "voor": "LEGO-fans, jong en oud.",
+   "niet": "Je een grote reisrugzak zoekt."
+  },
+  "legoshop-7775e9a148": {
+   "voor": "Star Wars-fans die op reis gaan.",
+   "niet": "Je een grote koffer zoekt."
+  },
+  "legoshop-baeea23f65": {
+   "voor": "LEGO-fans en wie veel onderweg is.",
+   "niet": "Je een grote kan voor thuis zoekt."
+  },
+  "tuince-3d23618619": {
+   "voor": "Wie met kerst een kerststal wil neerzetten.",
+   "niet": "Je een grote kerststal voor in de kerk zoekt."
+  },
+  "boekw-2d3fb4a9d5": {
+   "voor": "Puzzelaars van alle leeftijden.",
+   "niet": "Je een boek om te lezen zoekt."
+  },
+  "boekw-273555e33b": {
+   "voor": "Kinderen die op school zitten.",
+   "niet": "Je een dagboek met slot zoekt."
+  },
+  "boekw-662e6d3af5": {
+   "voor": "Baby's en als kraamcadeau.",
+   "niet": "Je een voorleesboek voor peuters zoekt."
+  },
+  "legoshop-e3ebe88ef1": {
+   "voor": "Star Wars- en LEGO-fans.",
+   "niet": "Je een agenda met data zoekt."
+  },
+  "toptui-bef87b8caa": {
+   "voor": "Verzamelaars en liefhebbers van oud-Hollandse gebouwen.",
+   "niet": "Je speelgoed voor kinderen zoekt."
+  },
+  "toptui-37d335bce7": {
+   "voor": "Verzamelaars en liefhebbers van oud-Hollandse gebouwen.",
+   "niet": "Je speelgoed voor kinderen zoekt."
+  },
+  "toptui-de9863e4c7": {
+   "voor": "Verzamelaars en liefhebbers van oud-Hollandse gebouwen.",
+   "niet": "Je speelgoed voor kinderen zoekt."
+  },
+  "toptui-663fe65cd5": {
+   "voor": "Verzamelaars en liefhebbers van oud-Hollandse gebouwen.",
+   "niet": "Je speelgoed voor kinderen zoekt."
+  },
+  "toptui-51bfd60001": {
+   "voor": "Verzamelaars en liefhebbers van oud-Hollandse gebouwen.",
+   "niet": "Je speelgoed voor kinderen zoekt."
+  },
+  "toptui-2d4b3b2946": {
+   "voor": "Verzamelaars en liefhebbers van oud-Hollandse gebouwen.",
+   "niet": "Je speelgoed voor kinderen zoekt."
+  },
+  "toptui-a7e4904822": {
+   "voor": "Verzamelaars en liefhebbers van oud-Hollandse gebouwen.",
+   "niet": "Je speelgoed voor kinderen zoekt."
+  },
+  "toptui-c0344c8a67": {
+   "voor": "Verzamelaars en liefhebbers van oud-Hollandse gebouwen.",
+   "niet": "Je speelgoed voor kinderen zoekt."
+  },
+  "toptui-f14f848eb7": {
+   "voor": "Verzamelaars en liefhebbers van oud-Hollandse gebouwen.",
+   "niet": "Je speelgoed voor kinderen zoekt."
+  },
+  "toptui-7dd697ebb8": {
+   "voor": "Verzamelaars en liefhebbers van oud-Hollandse gebouwen.",
+   "niet": "Je speelgoed voor kinderen zoekt."
+  },
+  "toptui-8cd4802313": {
+   "voor": "Verzamelaars en liefhebbers van oud-Hollandse gebouwen.",
+   "niet": "Je speelgoed voor kinderen zoekt."
+  },
+  "sif-1a983fec9f": {
+   "voor": "Wie graag sieraden draagt en vaak op reis gaat.",
+   "niet": "Je een grote sieradenkast zoekt."
+  },
+  "ww-30d6f3cbce": {
+   "voor": "Wie van sieraden en mooie interieurspullen houdt.",
+   "niet": "Je een sieradendoos voor op reis zoekt."
+  },
+  "bartog-8d81c2361c": {
+   "voor": "Wie elke dag onderweg is.",
+   "niet": "Je een grote golfparaplu zoekt."
+  },
+  "nedg-f1e4befaad": {
+   "voor": "Xbox-gamers.",
+   "niet": "Je een controller voor PlayStation zoekt."
+  },
+  "nedg-37402486f4": {
+   "voor": "PS5-gamers en verzamelaars.",
+   "niet": "Je een controller voor Xbox zoekt."
+  },
+  "nedg-c7e30cfa4c": {
+   "voor": "PS VR2-gamers en verzamelaars.",
+   "niet": "Je iets zoekt voor iemand zonder PS VR2-bril."
+  },
+  "nedg-c1fbf220d1": {
+   "voor": "Retrogamers en Atari-fans.",
+   "niet": "Je een trui zonder kerstthema zoekt."
+  },
+  "nedg-bb27baf49a": {
+   "voor": "Retrogamers.",
+   "niet": "Je een moderne spelcomputer zoekt."
+  },
+  "nedg-a168bfae16": {
+   "voor": "Retrogamers die met de ZX Spectrum zijn opgegroeid.",
+   "niet": "Je een moderne spelcomputer zoekt."
+  },
+  "nedg-7d63de6523": {
+   "voor": "Retrogamers en Atari-fans.",
+   "niet": "Je een moderne spelcomputer zoekt."
+  },
+  "nedg-4a6b526ee9": {
+   "voor": "Zelda-fans en verzamelaars.",
+   "niet": "Je een Nintendo Switch zoekt."
+  },
+  "nedg-6506077d2f": {
+   "voor": "Wie goedkoop wil beginnen met Xbox.",
+   "niet": "Je de nieuwste Xbox Series X zoekt."
+  },
+  "nedg-d6c0c5bc2c": {
+   "voor": "PS VR2-gamers die van griezelen houden.",
+   "niet": "Je iets zoekt voor iemand zonder PS VR2-bril."
+  },
+  "nedg-fb3c645bcc": {
+   "voor": "Xbox-gamers.",
+   "niet": "Je een headset voor PlayStation zoekt."
+  },
+  "nedg-adc908993a": {
+   "voor": "Retrogamers en Nintendo-fans.",
+   "niet": "Je een standaard PlayStation-controller zoekt."
+  },
+  "nedg-6573132ce1": {
+   "voor": "Animal Crossing-fans.",
+   "niet": "Je een headset voor serieuze e-sporters zoekt."
+  },
+  "nedg-d218eb83b2": {
+   "voor": "Minecraft-fans en gamers.",
+   "niet": "Je een kleine muismat zoekt."
+  },
+  "nedg-bd1ca6a1d5": {
+   "voor": "Mario Kart-fans.",
+   "niet": "Je een mok voor de vaatwasser zoekt."
+  },
+  "nedg-0297c3ce18": {
+   "voor": "Mario-fans en retrogamers.",
+   "niet": "Je een mok met naam zoekt."
+  },
+  "nedg-ced307e4bd": {
+   "voor": "PS VR2-gamers die van sport houden.",
+   "niet": "Je iets zoekt voor iemand zonder PS VR2-bril."
+  },
+  "nedg-f5ea8fc524": {
+   "voor": "PS VR2-gamers die van muziek houden.",
+   "niet": "Je iets zoekt voor iemand zonder PS VR2-bril."
+  },
+  "nedg-35abbe39c1": {
+   "voor": "Gamers die van vechtgames houden.",
+   "niet": "Je een gewone controller zoekt."
+  },
+  "nedg-43201d2603": {
+   "voor": "Xbox-gamers die van arcade houden.",
+   "niet": "Je een gewone controller zoekt."
+  },
+  "nedg-110e04ae12": {
+   "voor": "Xbox-fans.",
+   "niet": "Je een gamestoel met rugleuning zoekt."
+  },
+  "nedg-f981ba966f": {
+   "voor": "Retrogamers en Atari-fans.",
+   "niet": "Je een moderne spelcomputer zoekt."
+  },
+  "nedg-68155e0c4b": {
+   "voor": "Retrogamers.",
+   "niet": "Je een moderne spelcomputer zoekt."
+  },
+  "nedg-5a8b84c157": {
+   "voor": "Retrogamers en Sega-fans.",
+   "niet": "Je een moderne spelcomputer zoekt."
+  },
+  "nedg-e439b382ab": {
+   "voor": "Mario-fans en verzamelaars.",
+   "niet": "Je een Nintendo Switch zoekt."
+  },
+  "bol-9300000039602281": {
+   "voor": "Wie elk jaar gedichten moet maken voor pakjesavond.",
+   "niet": "Je een kinderboek om voor te lezen zoekt."
+  },
+  "bol-9300000003082043": {
+   "voor": "Pokémon-fans die graag bouwen.",
+   "niet": "Je een kant-en-klare knuffel zoekt."
+  },
+  "bol-9300000049384955": {
+   "voor": "Jonge kinderen en hun vader om voor te lezen.",
+   "niet": "Je een boek voor oudere kinderen zoekt."
+  },
+  "bol-9300000158582336": {
+   "voor": "Harry Potter-fans die gamen.",
+   "niet": "Je een spel zoekt."
+  },
+  "bol-9300000165814412": {
+   "voor": "Wie vaak op reis gaat.",
+   "niet": "Je een kleine make-uptas zoekt."
+  },
+  "bol-9200000026739669": {
+   "voor": "Wie van retro horloges houdt.",
+   "niet": "Je een smartwatch zoekt."
+  },
+  "bol-9300000007338971": {
+   "voor": "Looney Tunes-fans.",
+   "niet": "Je een mok voor de vaatwasser zoekt."
+  },
+  "bol-9300000229499568": {
+   "voor": "Wie graag gasten ontvangt.",
+   "niet": "Je een grote kaasplank zoekt."
+  },
+  "bol-9300000148964867": {
+   "voor": "Wijnliefhebbers.",
+   "niet": "Je een gegraveerd glas zoekt."
+  },
+  "bol-9300000428491076": {
+   "voor": "Wie graag muziek luistert.",
+   "niet": "Je in-ear oordopjes zoekt."
+  },
+  "bol-9300000301804813": {
+   "voor": "Wie wil beginnen met epoxy.",
+   "niet": "Je een kant-en-klare set met hars zoekt."
+  },
+  "bol-9300000265780890": {
+   "voor": "Wie wil beginnen met resin art.",
+   "niet": "Je een kant-en-klare set met hars zoekt."
+  },
+  "bol-9300000258589532": {
+   "voor": "Wie graag zelf sieraden maakt.",
+   "niet": "Je kant-en-klare sieraden zoekt."
+  },
+  "bol-9300000165635511": {
+   "voor": "Wie van spelletjes en een beetje competitie houdt.",
+   "niet": "Je een buitenspel voor de tuin zoekt."
+  },
+  "bol-9300000187249747": {
+   "voor": "Marvel-fans die graag bouwen.",
+   "niet": "Je een grote LEGO-set zoekt."
+  },
+  "bol-9200000071254086": {
+   "voor": "Wie een 60e verjaardag viert of organiseert.",
+   "niet": "Je een cadeau voor een andere leeftijd zoekt."
+  },
+  "bol-9300000077446109": {
+   "voor": "Mannen die van een uitgesproken geur houden.",
+   "niet": "Je een frisse sportieve geur zoekt."
+  },
+  "bol-9300000402693055": {
+   "voor": "Mannen die van verzorging houden.",
+   "niet": "Je een parfum zoekt."
+  },
+  "bol-9300000031079803": {
+   "voor": "Volwassenen die graag kleuren.",
+   "niet": "Je een kleurboek voor kinderen zoekt."
+  },
+  "bol-9200000046563532": {
+   "voor": "Katten en hun baasjes.",
+   "niet": "Je speelgoed voor een hond zoekt."
+  },
+  "bol-9300000013239991": {
+   "voor": "Nintendo Switch-gamers.",
+   "niet": "Je een controller voor PlayStation zoekt."
+  },
+  "bol-9300000024583593": {
+   "voor": "Wie van flipperen en retro houdt.",
+   "niet": "Je een grote echte flipperkast zoekt."
+  },
+  "bol-9200000051474085": {
+   "voor": "Wie graag schildert, ook onderweg.",
+   "niet": "Je een grote ezel en doeken zoekt."
+  },
+  "bol-9300000224779589": {
+   "voor": "Wie vaak op reis gaat.",
+   "niet": "Je een grote reistas zoekt."
+  },
+  "bol-9200000099321218": {
+   "voor": "Wie van fijne oorbellen houdt.",
+   "niet": "Je grote statementoorbellen zoekt."
+  },
+  "bol-9300000111819658": {
+   "voor": "Wie vaak een weekendje weggaat of sport.",
+   "niet": "Je een grote koffer zoekt."
+  },
+  "dc-cfc7d36d14": {
+   "voor": "Liefhebbers van port.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "dc-05f3d33cfc": {
+   "voor": "Liefhebbers van Italiaanse rode wijn.",
+   "niet": "Je een lichte, frisse wijn zoekt."
+  },
+  "dc-8f9c824aa1": {
+   "voor": "Liefhebbers van volle rode wijn.",
+   "niet": "Je een lichte witte wijn zoekt."
+  },
+  "dc-a127ed2708": {
+   "voor": "Liefhebbers van pinot noir en Duitse wijn.",
+   "niet": "Je een zware, krachtige rode wijn zoekt."
+  },
+  "dc-e10f3e2c57": {
+   "voor": "Liefhebbers van frisse witte wijn.",
+   "niet": "Je een zoete wijn zoekt."
+  },
+  "dc-04d04c750c": {
+   "voor": "Liefhebbers van frisse, fruitige witte wijn.",
+   "niet": "Je een rode wijn zoekt."
+  },
+  "dc-52a233f0c6": {
+   "voor": "Liefhebbers van riesling.",
+   "niet": "Je een rode wijn zoekt."
+  },
+  "dc-088ec398d0": {
+   "voor": "Wie van frisse rosé houdt.",
+   "niet": "Je een zware rode wijn zoekt."
+  },
+  "dc-2017338037": {
+   "voor": "Wie van fruitige rosé houdt.",
+   "niet": "Je een zoete wijn zoekt."
+  },
+  "dc-6e7ee8f1e3": {
+   "voor": "Liefhebbers van natuurwijn.",
+   "niet": "Je een klassieke rode wijn zoekt."
+  },
+  "dc-a8f3e323b2": {
+   "voor": "Wie iets te vieren heeft.",
+   "niet": "Je een zoete mousserende wijn zoekt."
+  },
+  "dc-d1d86ecae8": {
+   "voor": "Liefhebbers van droge bubbels.",
+   "niet": "Je een zoete mousserende wijn zoekt."
+  },
+  "dc-1de72de784": {
+   "voor": "Wie geen alcohol drinkt maar wel van gin-tonic houdt.",
+   "niet": "Je een gin met alcohol zoekt."
+  },
+  "dc-8a4cf362ec": {
+   "voor": "Wie geen alcohol drinkt maar wel van gin houdt.",
+   "niet": "Je een gin met alcohol zoekt."
+  },
+  "dc-f9b701b832": {
+   "voor": "Liefhebbers van natuurwijn.",
+   "niet": "Je een rode wijn zoekt."
+  },
+  "dc-b49902e8bc": {
+   "voor": "Wie iets bijzonders te vieren heeft.",
+   "niet": "Je een goedkope prosecco zoekt."
+  },
+  "dc-beeb233849": {
+   "voor": "Liefhebbers van port.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "dc-c37de5ea4d": {
+   "voor": "Liefhebbers van port.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "dc-c2a5d51dc9": {
+   "voor": "Whiskyliefhebbers.",
+   "niet": "Je een goedkope whisky zoekt."
+  },
+  "dc-f3fa644606": {
+   "voor": "Ginliefhebbers.",
+   "niet": "Je een alcoholvrije gin zoekt."
+  },
+  "dc-fe1450408f": {
+   "voor": "Rumliefhebbers.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "dc-893e1c67f4": {
+   "voor": "Rumliefhebbers.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "dc-4c772b1dc1": {
+   "voor": "Liefhebbers van brandy en cognac.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "dc-8db3ad76df": {
+   "voor": "Liefhebbers van Italiaanse rode wijn.",
+   "niet": "Je een lichte witte wijn zoekt."
+  },
+  "dc-e9622f532e": {
+   "voor": "Liefhebbers van frisse witte wijn.",
+   "niet": "Je een rode wijn zoekt."
+  },
+  "dc-3d0b7fce0f": {
+   "voor": "Wie van Provençaalse rosé houdt.",
+   "niet": "Je een rode wijn zoekt."
+  },
+  "dc-0c8df31d2c": {
+   "voor": "Wie bubbels zoekt voor een feestje.",
+   "niet": "Je een zoete mousserende wijn zoekt."
+  },
+  "dc-e45f19a944": {
+   "voor": "Liefhebbers van port.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "dc-aa5d77db68": {
+   "voor": "Ginliefhebbers die van fruitige gin houden.",
+   "niet": "Je een alcoholvrije gin zoekt."
+  },
+  "dc-7eff917f0a": {
+   "voor": "Rumliefhebbers.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "dc-a1eeb68eac": {
+   "voor": "Liefhebbers van brandy.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "dc-bad7409b2f": {
+   "voor": "Tequilaliefhebbers.",
+   "niet": "Je iets zoekt voor iemand die geen alcohol drinkt."
+  },
+  "dc-8c00a4080f": {
+   "voor": "Liefhebbers van likeur.",
+   "niet": "Je iets zoekt voor iemand met een notenallergie."
+  },
+  "dvzn-334815": {
+   "voor": "Star Wars-fans.",
+   "niet": "Je een felle leeslamp zoekt."
+  },
+  "emp-57d18696ac": {
+   "voor": "Kuromi- en Sanrio-fans.",
+   "niet": "Je een grote schooltas zoekt."
+  },
+  "emp-f0e78533e5": {
+   "voor": "Harry Potter-fans die van knus houden.",
+   "niet": "Je een badjas voor een kind zoekt."
+  },
+  "dgsw-074dfafa4e": {
+   "voor": "Peuters en kleuters die van auto's houden.",
+   "niet": "Je een racebaan met afstandsbediening zoekt."
+  },
+  "massa-9716883190": {
+   "voor": "Wie van Loesje en een goede grap houdt.",
+   "niet": "Je een agenda voor op het werk zoekt."
+  },
+  "cl-dirkjan-28": {
+   "voor": "Fans van Dirkjan.",
+   "niet": "Je een spannende roman zoekt."
+  },
+  "bol-9300000227400178": {
+   "voor": "Kinderen vanaf 4 jaar die van honden houden.",
+   "niet": "Je een grote set zoekt."
+  },
+  "dgsw-0d1ae49655": {
+   "voor": "Kinderen en tieners die Star Wars en LEGO leuk vinden.",
+   "niet": "Je een grote displayset voor volwassenen zoekt."
+  },
+  "bol-9300000170755926": {
+   "voor": "Baby's.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "grotek-3481dedf50": {
+   "voor": "Kinderen die van Barbie, dieren en bouwen houden.",
+   "niet": "Je LEGO zoekt."
+  },
+  "bol-9300000237949303": {
+   "voor": "Kindjes van 10 tot 36 maanden.",
+   "niet": "Je iets voor een pasgeboren baby zoekt."
+  },
+  "sissyb-35876e3263": {
+   "voor": "Vrouwen en tieners die van kleur houden.",
+   "niet": "Je de ringmaat niet weet."
+  },
+  "bol-9300000187249770": {
+   "voor": "Fortnite-fans vanaf 10 jaar.",
+   "niet": "Je iets voor een jong kind zoekt."
+  },
+  "bol-9300000228763327": {
+   "voor": "Peuters die van auto's houden.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "bol-9300000237345406": {
+   "voor": "Star Wars-fans vanaf 8 jaar.",
+   "niet": "Je een grote set zoekt."
+  },
+  "hema-624369dcf7": {
+   "voor": "Baby's en peuters.",
+   "niet": "Je speelgoed voor een ouder kind zoekt."
+  },
+  "zinzi-b3f448990e": {
+   "voor": "Vrouwen met gaatjes in de oren.",
+   "niet": "Je iets zoekt voor iemand zonder gaatjes in de oren."
+  },
+  "bol-9300000265640016": {
+   "voor": "Volwassen LEGO-bouwers.",
+   "niet": "Je iets voor een kind zoekt."
+  },
+  "grotek-6ecf8b33b7": {
+   "voor": "Dreumesen die leren lopen en graag bouwen.",
+   "niet": "Je bouwspeelgoed voor oudere kinderen zoekt."
+  },
+  "bol-9300000269454431": {
+   "voor": "Wie graag met weinig op pad gaat.",
+   "niet": "Je een grote portemonnee met muntvak zoekt."
+  },
+  "bol-9300000237345464": {
+   "voor": "Kinderen vanaf 7 jaar.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "grotek-1381d002d5": {
+   "voor": "Peuters die leren fietsen.",
+   "niet": "Je een loopfiets voor oudere kinderen zoekt."
+  },
+  "dgsw-12c5d63527": {
+   "voor": "Kleuters en jonge kinderen die graag bouwen.",
+   "niet": "Je een grote knikkerbaan met elektronica zoekt."
+  },
+  "bol-9300000192425958": {
+   "voor": "Minecraft-fans vanaf 10 jaar.",
+   "niet": "Je iets voor een jong kind zoekt."
+  },
+  "keymom-22bdec4fe9": {
+   "voor": "Vrouwen en tieners met gaatjes in de oren.",
+   "niet": "Je iets zoekt voor iemand zonder gaatjes in de oren."
+  },
+  "myka-399b6a5c5f": {
+   "voor": "Een partner of vriend die je iets persoonlijks wilt geven.",
+   "niet": "Je de ringmaat niet weet; je kiest de maat bij de winkel."
+  },
+  "lgt-c9de301d34": {
+   "voor": "Wie van fijne sieraden met een natuurdetail houdt.",
+   "niet": "Je een brede ring zoekt; je kiest de maat bij de winkel."
+  },
+  "bol-9300000222631576": {
+   "voor": "Kinderen die van Vaiana houden.",
+   "niet": "Je iets voor een tiener zoekt."
+  },
+  "bol-9300000261765831": {
+   "voor": "Baby's.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "bol-9300000175725354": {
+   "voor": "Star Wars-fans vanaf 10 jaar.",
+   "niet": "Je iets voor een jong kind zoekt."
+  },
+  "bol-9300000264837106": {
+   "voor": "Baby's en peuters.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "gestri-916b5420af": {
+   "voor": "Iemand die met weinig spullen op pad gaat.",
+   "niet": "Je iets zoekt voor iemand die veel contant geld heeft."
+  },
+  "dgsw-152b25c57b": {
+   "voor": "Kinderen die al een LEGO Mario-startset hebben.",
+   "niet": "Je kind nog geen startset met interactieve figuur heeft."
+  },
+  "bol-9300000157956311": {
+   "voor": "Volwassenen die van fotografie en LEGO houden.",
+   "niet": "Je een echte camera zoekt."
+  },
+  "bol-9300000221675722": {
+   "voor": "Kinderen die van mode en glitter houden.",
+   "niet": "Je echte oorbellen zoekt."
+  },
+  "bol-9300000287757257": {
+   "voor": "Kinderen die van mooie spulletjes houden.",
+   "niet": "Je een sieradendoos voor volwassenen zoekt."
+  },
+  "bol-9300000190514596": {
+   "voor": "Baby's vanaf 3 maanden.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "bol-9300000237345447": {
+   "voor": "Frozen-fans vanaf 7 jaar.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "bol-9300000237345472": {
+   "voor": "Harry Potter-fans vanaf 8 jaar.",
+   "niet": "Je iets voor een jong kind zoekt."
+  },
+  "bol-9200000107825791": {
+   "voor": "Dreumesen die Bumba kennen.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "bol-9300000170755919": {
+   "voor": "Peuters van 1 tot 3 jaar.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "fashio-60e5156dea": {
+   "voor": "Wie van vrolijke kleuren en handgemaakte looks houdt.",
+   "niet": "Je een grote shopper zoekt."
+  },
+  "bol-9300000101922785": {
+   "voor": "Pasgeboren baby's.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "bol-9300000178890191": {
+   "voor": "Pasgeboren baby's.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "wizard-d19d277c06": {
+   "voor": "Fans van Harry Potter en Luna.",
+   "niet": "Je een nette leren portemonnee zoekt."
+  },
+  "lgt-551ece09ec": {
+   "voor": "Mannen die van een stoere, stevige ring houden.",
+   "niet": "Je de ringmaat niet weet; je kiest de maat bij de winkel."
+  },
+  "lgt-690a59c043": {
+   "voor": "Wie van moderne, glinsterende ringen houdt.",
+   "niet": "Je een ring van echt zilver zoekt."
+  },
+  "bol-9300000190291915": {
+   "voor": "Baby's en dreumesen.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "bol-9300000177738849": {
+   "voor": "Fans van Wednesday.",
+   "niet": "Je een gewone schooltas zoekt."
+  },
+  "bol-9300000178890177": {
+   "voor": "Baby's en peuters die graag in bad spelen.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "bol-9300000137836640": {
+   "voor": "Disney- en Pixar-fans vanaf 9 jaar.",
+   "niet": "Je iets voor een jong kind zoekt."
+  },
+  "hema-e0ed4f48fa": {
+   "voor": "Baby's en peuters die graag in bad spelen.",
+   "niet": "Je speelgoed voor een ouder kind zoekt."
+  },
+  "bol-9300000237345475": {
+   "voor": "Kinderen vanaf 4 jaar.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "keymom-5fd5755c22": {
+   "voor": "Moeders en oma's die hun kinderen bij zich willen dragen.",
+   "niet": "Je iets zoekt voor iemand die geen sieraden draagt."
+  },
+  "bol-9300000051241744": {
+   "voor": "Baby's die leren lopen.",
+   "niet": "Je iets voor een peuter zoekt die al loopt."
+  },
+  "dgsw-d131b8b062": {
+   "voor": "Jonge kinderen die van Ariël houden.",
+   "niet": "Je een grote LEGO-set zoekt."
+  },
+  "dealdo-23683c7aed": {
+   "voor": "Iemand die vaak een weekend weggaat of sport.",
+   "niet": "Je een nette handtas zoekt."
+  },
+  "houten-0fa4d9eecc": {
+   "voor": "Baby's en dreumesen tot ongeveer 3 jaar.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "babysl-c423f31546": {
+   "voor": "Baby's die tandjes krijgen.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "toprc-027a54634f": {
+   "voor": "Kinderen vanaf 6 jaar die van auto's houden.",
+   "niet": "Je iets zoekt voor een peuter."
+  },
+  "bol-9300000223703764": {
+   "voor": "Kleine kinderen.",
+   "niet": "Je een rugzak voor een tiener zoekt."
+  },
+  "bol-9300000166596826": {
+   "voor": "Disney-fans.",
+   "niet": "Je een simpele tas zoekt."
+  },
+  "bol-9300000230767162": {
+   "voor": "Fans van Gremlins en de jaren '80.",
+   "niet": "Je iets voor een kind zoekt."
+  },
+  "bol-9300000237345483": {
+   "voor": "Harry Potter-fans vanaf 8 jaar.",
+   "niet": "Je iets voor een jong kind zoekt."
+  },
+  "bol-9300000008133915": {
+   "voor": "Vrouwen die van een kleine leren portemonnee houden.",
+   "niet": "Je een grote portemonnee zoekt."
+  },
+  "bol-9300000247832875": {
+   "voor": "Pasgeboren baby's.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "dgsw-bcc4f64f75": {
+   "voor": "Jonge kinderen die met auto's spelen.",
+   "niet": "Je een zacht babykleed zoekt."
+  },
+  "bol-9300000237345423": {
+   "voor": "Autofans vanaf 10 jaar.",
+   "niet": "Je iets voor een jong kind zoekt."
+  },
+  "bol-9200000029228785": {
+   "voor": "Vrouwen die van echt goud houden.",
+   "niet": "Je een klein budget hebt."
+  },
+  "bol-9300000257637885": {
+   "voor": "Volwassen Star Wars-fans.",
+   "niet": "Je iets voor een kind zoekt."
+  },
+  "knufp-3d5d52a70f": {
+   "voor": "Baby's.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "dindio-a1e9eb44d6": {
+   "voor": "Wie een persoonlijk sieraad met naam wil geven.",
+   "niet": "Je een massief gouden ketting zoekt."
+  },
+  "sissyb-883a574c0b": {
+   "voor": "Vrouwen en tieners met gaatjes in de oren.",
+   "niet": "Je iets zoekt voor iemand zonder gaatjes in de oren."
+  },
+  "bol-9300000221571850": {
+   "voor": "Wie van LEGO-bloemen houdt.",
+   "niet": "Je een groot boeket zoekt."
+  },
+  "bol-9300000266727736": {
+   "voor": "Harry Potter-fans vanaf 8 jaar.",
+   "niet": "Je iets voor een jong kind zoekt."
+  },
+  "bol-9300000153748091": {
+   "voor": "Kinderen vanaf 3 jaar die van Gabby houden.",
+   "niet": "Je iets voor een tiener zoekt."
+  },
+  "bol-9300000266727643": {
+   "voor": "Minecraft-fans vanaf 8 jaar.",
+   "niet": "Je iets voor een jong kind zoekt."
+  },
+  "coppens-b221bf51a6": {
+   "voor": "Kinderen vanaf ongeveer 8 jaar die graag bouwen.",
+   "niet": "Je iets zoekt voor een peuter."
+  },
+  "yoursu-326ea6ec83": {
+   "voor": "Iemand die je met een foto wilt verrassen.",
+   "niet": "Je echt speelgoed zoekt."
+  },
+  "bol-9300000265640002": {
+   "voor": "Volwassen bouwers die van kleur houden.",
+   "niet": "Je iets voor een kind zoekt."
+  },
+  "bol-9300000227400183": {
+   "voor": "Kinderen vanaf 8 jaar.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "bol-9200000122597748": {
+   "voor": "Baby's en dreumesen.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "fashio-ba2d1e21ad": {
+   "voor": "Vrouwen die van een nette tas houden.",
+   "niet": "Je een grote tas voor alles zoekt."
+  },
+  "myka-e13028002e": {
+   "voor": "Moeders die je wilt bedanken.",
+   "niet": "Je een eenvoudige ketting zoekt."
+  },
+  "bol-9300000187249666": {
+   "voor": "Kinderen vanaf 4 jaar.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "bol-9300000237345407": {
+   "voor": "Kinderen die van axolotls houden.",
+   "niet": "Je een grote set zoekt."
+  },
+  "bol-9300000120152421": {
+   "voor": "Vrouwen die van stoere sieraden houden.",
+   "niet": "Je kleurige oorbellen zoekt."
+  },
+  "bol-9200000026554897": {
+   "voor": "Meiden en tieners.",
+   "niet": "Je grote oorbellen zoekt."
+  },
+  "keymom-bbfef64195": {
+   "voor": "Vrouwen die van een klein, persoonlijk sieraad houden.",
+   "niet": "Je de geboortemaand niet weet."
+  },
+  "bol-9200000035728191": {
+   "voor": "Vrouwen die van grotere oorringen houden.",
+   "niet": "Je kleine oorknopjes zoekt."
+  },
+  "bol-9300000227400194": {
+   "voor": "NINJAGO-fans vanaf 6 jaar.",
+   "niet": "Je een grote set zoekt."
+  },
+  "bol-9300000175331639": {
+   "voor": "Kindjes vanaf 12 maanden.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "myka-7f5df31695": {
+   "voor": "Iemand die van een elegant, persoonlijk sieraad houdt.",
+   "niet": "Je een eenvoudige ketting zonder naam zoekt."
+  },
+  "bedsho-351e1f9400": {
+   "voor": "Vrouwen en tieners die van Pip Studio houden.",
+   "niet": "Je iets zoekt voor iemand die van strak en simpel houdt."
+  },
+  "bol-9300000261371871": {
+   "voor": "Disney-fans die Darkwing Duck nog kennen.",
+   "niet": "Je een leren portemonnee zoekt."
+  },
+  "bol-9300000148369201": {
+   "voor": "Kinderen die graag bouwen.",
+   "niet": "Je LEGO zoekt."
+  },
+  "bol-9200000026554847": {
+   "voor": "Meiden en tieners.",
+   "niet": "Je gouden oorbellen zoekt."
+  },
+  "bol-9200000054971993": {
+   "voor": "Vrouwen en meiden die van luchtige sieraden houden.",
+   "niet": "Je grote oorbellen zoekt."
+  },
+  "lgt-da7187b34c": {
+   "voor": "Wie van de zee en vrolijke oorbellen houdt.",
+   "niet": "Je kleine oorknopjes zoekt."
+  },
+  "bol-9300000166892414": {
+   "voor": "Baby's en peuters.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "bol-9300000150268264": {
+   "voor": "Volwassenen die tot rust willen komen.",
+   "niet": "Je iets voor een kind zoekt."
+  },
+  "bol-9300000103276652": {
+   "voor": "Creatieve kinderen.",
+   "niet": "Je iets voor een peuter zoekt: de stukjes zijn klein."
+  },
+  "bol-9300000117203935": {
+   "voor": "Vrouwen die van een handige tas houden.",
+   "niet": "Je een grote shopper zoekt."
+  },
+  "bol-9300000266727668": {
+   "voor": "Kinderen die van bloemen en LEGO houden.",
+   "niet": "Je iets voor een kind onder de 3 jaar zoekt: er zitten kleine onderdelen in."
+  },
+  "myka-0ee7dc00af": {
+   "voor": "Iemand die je een persoonlijk sieraad wilt geven.",
+   "niet": "Je een ketting zonder naam zoekt."
+  },
+  "lgt-d2bc6d48b1": {
+   "voor": "Mannen die van een stoere ring met een natuurlijk detail houden.",
+   "niet": "Je de ringmaat niet weet; je kiest de maat bij de winkel."
+  },
+  "lgt-098d4f3804": {
+   "voor": "Wie van opvallende oorbellen in vintage-stijl houdt.",
+   "niet": "Je oorbellen van echt zilver of goud zoekt."
+  },
+  "bol-9300000159789665": {
+   "voor": "Volwassen bouwers die van vliegtuigen houden.",
+   "niet": "Je iets voor een kind zoekt."
+  },
+  "bol-9300000192425972": {
+   "voor": "Vaiana-fans.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "yoursu-43c4a8e21c": {
+   "voor": "Vrouwen en tieners die van zachte kleuren houden.",
+   "niet": "Je de polsmaat niet weet."
+  },
+  "keymom-dd9fe3b759": {
+   "voor": "Iemand die je een persoonlijk sieraad wilt geven.",
+   "niet": "Je de ringmaat niet weet."
+  },
+  "dbl-22cf08b82a": {
+   "voor": "Kinderen met gaatjes in de oren.",
+   "niet": "Je iets zoekt voor een volwassene."
+  },
+  "bol-9300000229414167": {
+   "voor": "Baby's en peuters.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "bol-9300000175725370": {
+   "voor": "Star Wars-fans.",
+   "niet": "Je iets voor een jong kind zoekt."
+  },
+  "coppens-73c8cbae95": {
+   "voor": "Baby's.",
+   "niet": "Je iets zoekt met geluid of lichtjes."
+  },
+  "knufp-c7e1b06b78": {
+   "voor": "Een kraamcadeau voor een pasgeboren baby.",
+   "niet": "Je speelgoed voor een ouder kind zoekt."
+  },
+  "yoursu-5da8f00db2": {
+   "voor": "Iemand die je een persoonlijk sieraad wilt geven.",
+   "niet": "Je iets zoekt voor iemand die geen sieraden draagt."
+  },
+  "bol-9300000265079781": {
+   "voor": "Fans van Bridgerton.",
+   "niet": "Je een grote rugzak voor school zoekt."
+  },
+  "dgsw-0abc017e29": {
+   "voor": "Kinderen die van Frozen en bouwen houden.",
+   "niet": "Je een knikkerbaan voor oudere kinderen zoekt."
+  },
+  "dvzn-a282043572": {
+   "voor": "Wie sieraden draagt en ze mooi wil bewaren.",
+   "niet": "Je een grote sieradenkist zoekt."
+  },
+  "bol-9300000190291920": {
+   "voor": "Baby's en dreumesen.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "bol-9300000134818942": {
+   "voor": "Kindjes vanaf 1 jaar.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "lgt-83c1224cbe": {
+   "voor": "Een vriendin, zus of partner.",
+   "niet": "Je een ring van echt goud zoekt."
+  },
+  "lgt-7a9f511ef9": {
+   "voor": "Wie van een sieraad met een kleurtje houdt.",
+   "niet": "Je een herenring zoekt."
+  },
+  "bol-9200000061637749": {
+   "voor": "Meiden en tieners.",
+   "niet": "Je grote oorbellen zoekt."
+  },
+  "bol-9300000042392268": {
+   "voor": "Disney-fans.",
+   "niet": "Je een grote tas zoekt."
+  },
+  "bol-9200000072638160": {
+   "voor": "Baby's die tandjes krijgen.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "yoursu-e70c234193": {
+   "voor": "Baby's vanaf 12 maanden.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "bol-9200000080154165": {
+   "voor": "Vrouwen die van klassieke sieraden houden.",
+   "niet": "Je kleurige oorbellen zoekt."
+  },
+  "dealdo-79ce1e6497": {
+   "voor": "Iemand met een automatisch horloge.",
+   "niet": "Je iets zoekt voor iemand met een horloge op batterij."
+  },
+  "bol-9300000241164285": {
+   "voor": "Peuters die graag in bad spelen.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "bol-9300000237520141": {
+   "voor": "Baby's die tandjes krijgen.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "bol-9300000237345479": {
+   "voor": "Kinderen vanaf 6 jaar.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "bol-9300000261519080": {
+   "voor": "Baby's en dreumesen.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "bol-9300000187249668": {
+   "voor": "NINJAGO-fans vanaf 6 jaar.",
+   "niet": "Je een grote set zoekt."
+  },
+  "lgt-9400b0db43": {
+   "voor": "Mannen die graag een overhemd met manchetten dragen.",
+   "niet": "Je iets voor dagelijks casual gebruik zoekt."
+  },
+  "bol-9300000265640059": {
+   "voor": "Autofans vanaf 10 jaar.",
+   "niet": "Je iets voor een jong kind zoekt."
+  },
+  "bol-9200000109023541": {
+   "voor": "Kindjes vanaf 1 jaar die leren lopen.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "myka-91cca8479e": {
+   "voor": "Meisjes die van kleur houden.",
+   "niet": "Je een armband voor een volwassene zoekt."
+  },
+  "bol-9300000187249735": {
+   "voor": "NINJAGO-fans vanaf 6 jaar.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "dgsw-dae421244f": {
+   "voor": "Kinderen en tieners die van Stitch houden.",
+   "niet": "Je een leren portemonnee zoekt."
+  },
+  "megach-e53e5fc51f": {
+   "voor": "Dreumesen vanaf 18 maanden.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "bol-9300000237345528": {
+   "voor": "Kinderen vanaf 7 jaar.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "bol-9300000252325450": {
+   "voor": "Kinderen van 1 tot 3 jaar.",
+   "niet": "Je een fiets met trappers zoekt."
+  },
+  "bol-9200000133030291": {
+   "voor": "Vrouwen die van een beetje glans houden.",
+   "niet": "Je grote oorringen zoekt."
+  },
+  "dgsw-3ee6284033": {
+   "voor": "Kinderen die Minecraft en LEGO leuk vinden.",
+   "niet": "Je een grote LEGO-set zoekt."
+  },
+  "yoursu-b6f29db6b5": {
+   "voor": "Vaders die een armband dragen.",
+   "niet": "Je iets zoekt voor iemand die geen sieraden draagt."
+  },
+  "bol-9300000119587364": {
+   "voor": "Baby's.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "bol-9300000187249758": {
+   "voor": "Harry Potter-fans vanaf 8 jaar.",
+   "niet": "Je iets voor een jong kind zoekt."
+  },
+  "bol-9300000194454384": {
+   "voor": "Kinderen vanaf 3 jaar.",
+   "niet": "Je een grote set voor een ouder kind zoekt."
+  },
+  "megach-0e79a89fc2": {
+   "voor": "Peuters vanaf 18 maanden.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "yoursu-05f6821637": {
+   "voor": "Iemand die vaak op reis gaat.",
+   "niet": "Je iets zoekt voor iemand die nooit weggaat."
+  },
+  "bol-9300000266727692": {
+   "voor": "Kinderen die van bouwmachines houden.",
+   "niet": "Je iets voor een kind onder de 3 jaar zoekt: er zitten kleine onderdelen in."
+  },
+  "bol-9300000120157814": {
+   "voor": "Vrouwen die van echt goud houden.",
+   "niet": "Je een klein budget hebt."
+  },
+  "bol-9300000266727677": {
+   "voor": "Kinderen die van LEGO Friends houden.",
+   "niet": "Je iets voor een kind onder de 3 jaar zoekt: er zitten kleine onderdelen in."
+  },
+  "bol-9300000170755925": {
+   "voor": "Peuters die graag in bad spelen.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "bol-9300000187249556": {
+   "voor": "Minecraft-fans vanaf 8 jaar.",
+   "niet": "Je een grote set zoekt."
+  },
+  "myka-d35afe2510": {
+   "voor": "Wie van fijne, glinsterende oorbellen houdt.",
+   "niet": "Je grote statementoorbellen zoekt."
+  },
+  "bol-9200000026557292": {
+   "voor": "Vrouwen die van echt goud houden.",
+   "niet": "Je een klein budget hebt."
+  },
+  "bol-9300000187249536": {
+   "voor": "Minecraft-fans vanaf 8 jaar.",
+   "niet": "Je een grote set zoekt."
+  },
+  "cadeau-cc65fca12a": {
+   "voor": "Wie sieraden draagt en ze mooi wil bewaren.",
+   "niet": "Je een afsluitbare sieradendoos zoekt."
+  },
+  "homeli-e6738d69bf": {
+   "voor": "Iemand met een paar horloges.",
+   "niet": "Je iets zoekt voor iemand zonder horloge."
+  },
+  "bol-9300000170755948": {
+   "voor": "Kinderen die van dino's en knikkerbanen houden.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "bol-9300000363816501": {
+   "voor": "Vrouwen die van een merk-portemonnee houden.",
+   "niet": "Je een kleine pasjeshouder zoekt."
+  },
+  "myka-3eafd2fc53": {
+   "voor": "Iemand die je een persoonlijk sieraad wilt geven.",
+   "niet": "Je een armband zonder naam zoekt."
+  },
+  "bol-9300000157956337": {
+   "voor": "Kinderen vanaf 5 jaar.",
+   "niet": "Je een grote set zoekt."
+  },
+  "dgsw-edeca44ac5": {
+   "voor": "Kinderen die met LEGO Super Mario willen beginnen.",
+   "niet": "Je kind al een startset heeft en alleen een uitbreiding zoekt."
+  },
+  "yoursu-2568ad58d3": {
+   "voor": "Baby's en hun ouders.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "bol-9300000403699541": {
+   "voor": "Snoopy-fans.",
+   "niet": "Je een kleine tas zoekt."
+  },
+  "bol-9300000174941798": {
+   "voor": "Formule 1-fans.",
+   "niet": "Je iets zoekt voor iemand die niet van F1 houdt."
+  },
+  "bedsho-9925d815b6": {
+   "voor": "Vrouwen en tieners die van Pip Studio houden.",
+   "niet": "Je iets zoekt voor iemand die van strak en simpel houdt."
+  },
+  "yoursu-1fa0d985f3": {
+   "voor": "Baby's die bijna gaan lopen.",
+   "niet": "Je iets zoekt voor een ouder kind."
+  },
+  "bol-9300000237345438": {
+   "voor": "Kinderen vanaf 5 jaar die van auto's houden.",
+   "niet": "Je een grote set zoekt."
+  },
+  "hema-0a9d177df0": {
+   "voor": "Baby's en dreumesen.",
+   "niet": "Je speelgoed voor oudere kinderen zoekt."
+  },
+  "country-3a5f389744": {
+   "voor": "Wie van bloemenprints houdt en vaak onderweg is.",
+   "niet": "Je een grote reistas zoekt."
+  },
+  "bol-9300000187249551": {
+   "voor": "Minecraft-fans vanaf 7 jaar.",
+   "niet": "Je een grote set zoekt."
+  },
+  "myka-3a1eef2b55": {
+   "voor": "Iemand die je een persoonlijk sieraad wilt geven.",
+   "niet": "Je de ringmaat niet weet; je kiest de maat bij de winkel."
+  },
+  "zinzi-562bdf7a7a": {
+   "voor": "Vrouwen die van fijne gouden sieraden houden.",
+   "niet": "Je de ringmaat niet weet."
+  },
+  "zinzi-f7577a55be": {
+   "voor": "Vrouwen die van zilveren sieraden houden.",
+   "niet": "Je de ringmaat niet weet."
+  },
+  "keymom-d9a32512e6": {
+   "voor": "Iemand die een sieraad met betekenis wil.",
+   "niet": "Je de ringmaat niet weet."
+  },
+  "bol-9300000190291914": {
+   "voor": "Pasgeboren baby's.",
+   "niet": "Je iets voor een peuter zoekt."
+  },
+  "bol-9200000042917729": {
+   "voor": "Vrouwen die van een kleur steen houden.",
+   "niet": "Je oorknopjes zoekt."
+  },
+  "bol-9300000242268378": {
+   "voor": "Harry Potter-fans.",
+   "niet": "Je een grote rugzak voor school zoekt."
+  },
+  "myka-02ae8469f4": {
+   "voor": "Mannen die een persoonlijk, stoer sieraad willen.",
+   "niet": "Je een ketting met een hele naam zoekt."
+  },
+  "yoursu-ff0f58d0d8": {
+   "voor": "Iemand die graag reist.",
+   "niet": "Je iets zoekt voor iemand die nooit reist."
+  },
+  "bol-9300000022610070": {
+   "voor": "Bouwers die van schepen houden.",
+   "niet": "Je LEGO zoekt."
+  },
+  "bol-9300000022309739": {
+   "voor": "Meiden en tieners die van eenhoorns houden.",
+   "niet": "Je oorbellen voor volwassenen zoekt."
+  },
+  "bol-9200000059089025": {
+   "voor": "Kinderen die van knikkerbanen houden.",
+   "niet": "Je een elektrische baan zoekt."
+  },
+  "bol-9300000229141724": {
+   "voor": "Kindjes vanaf 1 jaar.",
+   "niet": "Je iets voor een pasgeboren baby zoekt."
+  },
+  "bol-9300000263419260": {
+   "voor": "Baby's en dreumesen.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "dgsw-999c22e415": {
+   "voor": "Kinderen en tieners die The Mandalorian kijken.",
+   "niet": "Je een grote displayset voor volwassenen zoekt."
+  },
+  "lgt-97329db8a1": {
+   "voor": "Mannen die van een stoere ring houden.",
+   "niet": "Je de ringmaat niet weet; je kiest de maat bij de winkel."
+  },
+  "megach-75270981db": {
+   "voor": "Vrouwen en tieners die van een glinsterend detail houden.",
+   "niet": "Je de ringmaat niet weet."
+  },
+  "bol-9300000270837687": {
+   "voor": "Minecraft-fans die naar school gaan.",
+   "niet": "Je een kleine tas zoekt."
+  },
+  "hema-cf45167729": {
+   "voor": "Bubble tea-fans en tieners.",
+   "niet": "Je een grote toilettas zoekt."
+  },
+  "bol-9200000082329322": {
+   "voor": "Vrouwen die van kleur en glans houden.",
+   "niet": "Je een klein budget hebt."
+  },
+  "bol-9300000157956210": {
+   "voor": "Autofans vanaf 9 jaar.",
+   "niet": "Je iets voor een jong kind zoekt."
+  },
+  "bol-9300000385251981": {
+   "voor": "Disney-fans.",
+   "niet": "Je een simpele tas zoekt."
+  },
+  "bol-9300000187249754": {
+   "voor": "Kinderen die van Spider-Man houden.",
+   "niet": "Je een grote set zoekt."
+  },
+  "bol-9300000150451532": {
+   "voor": "Baby's en peuters.",
+   "niet": "Je iets voor een ouder kind zoekt."
+  },
+  "myka-43219c681c": {
+   "voor": "Moeders en oma's, bijvoorbeeld voor Moederdag.",
+   "niet": "Je de ringmaat niet weet; je kiest de maat bij de winkel."
+  },
+  "myka-755c3f01d6": {
+   "voor": "Iemand die zijn of haar naam in Arabisch schrift wil dragen.",
+   "niet": "Je een ketting met Latijnse letters zoekt."
+  },
+  "bol-9300000135522005": {
+   "voor": "Peuters vanaf 1,5 jaar.",
+   "niet": "Je iets voor een baby zoekt."
   }
  }
 }
