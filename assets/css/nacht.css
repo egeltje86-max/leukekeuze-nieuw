@@ -178,9 +178,16 @@ html.nacht .sh .gv-tel{font-size:13.5px}
 html.nacht .sh .gv-label{top:6px;right:6px;font-size:11px;padding:5px 8px}
 }
 
-/* GEKLEURDE RONDJES (29-11-2026, Marius koos uit vier voorbeelden: 'ik wil de gekleurde rondjes van de categorieën zowiezo; kerstnacht het mooist, maar onze het mooiste').
-   De rest van de boulevard blijft zoals hij was; alleen de rondjes van categorieën en soorten krijgen om en om een gekleurde ring met gloed in kerstkleuren (rood, goud, groen). */
-html.nacht .srij-item:nth-child(3n+1){--rc:#E0393E}
-html.nacht .srij-item:nth-child(3n+2){--rc:#F2C14E}
-html.nacht .srij-item:nth-child(3n){--rc:#3FBF7F}
+/* GEKLEURDE RONDJES (29-11-2026, Marius koos uit vier voorbeelden: 'ik wil de gekleurde rondjes van de categorieën zowiezo; kerstnacht het mooist, maar onze het mooiste'; daarna 'ja' op regenboog na de kerst).
+   De rest van de boulevard blijft zoals hij was; alleen de rondjes van categorieën en soorten krijgen om en om een gekleurde ring met gloed.
+   Van 15 november t/m 26 december kerstkleuren (rood, goud, groen; klasse nacht-kerst, gezet in sjabloon.html), de rest van het jaar zes vrolijke kleuren. */
+html.nacht .srij-item:nth-child(6n+1){--rc:#FF5C8A}
+html.nacht .srij-item:nth-child(6n+2){--rc:#FFC23D}
+html.nacht .srij-item:nth-child(6n+3){--rc:#3DDC97}
+html.nacht .srij-item:nth-child(6n+4){--rc:#4FB3FF}
+html.nacht .srij-item:nth-child(6n+5){--rc:#B27CFF}
+html.nacht .srij-item:nth-child(6n){--rc:#FF8A3D}
+html.nacht.nacht-kerst .srij-item:nth-child(3n+1){--rc:#E0393E}
+html.nacht.nacht-kerst .srij-item:nth-child(3n+2){--rc:#F2C14E}
+html.nacht.nacht-kerst .srij-item:nth-child(3n){--rc:#3FBF7F}
 html.nacht .srij .srij-rond,html.nacht .srij-raster .srij-rond{box-shadow:0 0 0 3px var(--rc,#F2C14E),0 0 20px -2px var(--rc,#F2C14E)!important}
