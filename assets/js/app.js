@@ -7091,7 +7091,7 @@
         { kop: 'Creatief en ontspannen', tekst: 'Voor de vrouw die graag iets met haar handen doet, of even helemaal uit wil schakelen.',
           ids: ['bol-9300000087608265', 'bol-9300000238015446', 'bol-9300000071174759', 'bol-9300000189482940'] },
         { kop: 'Voor je moeder (€15 tot €35)', tekst: 'Moeders denken vaak eerst aan een ander. Geef haar dus iets wat alleen voor haar is: om te verwennen of om van te snoepen bij de koffie.',
-          ids: ['cl-rit-sakura', 'dw-4000161100379', 'dk-00043581', 'cl-bodyshop-set'] }
+          ids: ['gestr-fe3d14ff38', 'dw-4000161100379', 'dk-00043581', 'cl-bodyshop-set'] }
       ],
       slot: 'Meer ideeën vind je bij <a href="/voor/haar">Cadeaus voor haar</a> en <a href="/gids/sinterklaas-voor-volwassenen">Sinterklaascadeaus voor volwassenen</a>. Maak je ook een surprise? Kijk dan bij <a href="/gids/surprise-maken">Surprise maken</a>.' },
     { slug: 'surprise-maken', beeld: 'cl-amsterdam-meng', vakken: ['cadeaus/sinterklaas', 'cadeaus/sint-onder-15', 'speelgoed/knutselen-kleuren', 'hobby/origami-scrapbooking'],
@@ -7154,7 +7154,7 @@
         { kop: 'Spullen om je surprise te maken', tekst: 'Met deze spullen kun je bijna elke surprise maken. Een lijmpistool is echt een aanrader: alles zit in een paar seconden vast.',
           ids: ['cl-amsterdam-meng', 'bol-9300000146207567', 'bol-9200000052919661'] },
         { kop: 'Kleine cadeautjes voor in je surprise', tekst: 'Bij lootjes trekken spreek je vaak een bedrag af. Deze cadeautjes passen in bijna elke surprise en blijven onder de €15.',
-          ids: ['cl-cr-geur', 'bol-9300000138803498', 'cl-buki-graaf', 'dvzn-8e1b865150', 'bol-9300000017407527', 'bol-9300000240237143'] },
+          ids: ['cl-cr-geur', 'bol-9300000138803498', 'cl-buki-graaf', 'dvzn-8e1b865150', 'stroop-1c22f3d939', 'bol-9300000240237143'] },
         { kop: 'Iets lekkers erbij', tekst: 'Een chocoladeletter of kruidnoten horen er gewoon bij. Leuk om in of naast je surprise te leggen.',
           ids: ['bol-9300000010371405', 'bol-9300000044730933', 'dk-00030960'] },
         { kop: 'Tips voor het gedicht', tekst: 'Het gedicht is minstens zo belangrijk als de surprise. Het mag plagen, maar houd het lief: iedereen moet erom kunnen lachen.',
@@ -7314,7 +7314,7 @@
         { kop: "Zo kies je een klein cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kijk naar zijn hobby: gamen, F1, darten, de barbecue of een biertje. Daar zit bijna altijd een leuk klein cadeau.", "Een grap werkt goed bij lootjes of een collega, zolang het niet gemeen is.", "Iets lekkers gaat altijd op: nougat, drop of goede koffiebonen.", "Doe er een kaartje of een gedichtje bij. Dat maakt een klein cadeau persoonlijk."] },
         { kop: "Om te lachen", tekst: "Voor een man met gevoel voor humor.", ids: ["dvzn-1a61ae70d9", "cg-toilet-football", "dvzn-dcc8e0b22d", "dvzn-7ed319ef34"] },
         { kop: "Voor bij een biertje", tekst: "Een tegeltje met een knipoog, een flesopener of een tas voor zes flesjes.", ids: ["dvzn-c15dcffb40", "dvzn-0b435dbafd", "dvzn-5718c70e17", "dvzn-60b44dfc7a"] },
-        { kop: "Voor de gamer en de F1-fan", tekst: "Van een controller van chocolade tot een LEGO-coureur.", ids: ["cg-chocolade-game-controller", "dvzn-660eedfb42", "legoshop-05f7335d75", "dvzn-726291"] },
+        { kop: "Voor de gamer en de F1-fan", tekst: "Van een controller van chocolade tot een LEGO-coureur.", ids: ["cg-chocolade-game-controller", "dvzn-660eedfb42", "parfum-4b477c5c6c", "dvzn-726291"] },
         { kop: "Iets lekkers", tekst: "Nougat, drop, koffie of iets voor de barbecue.", ids: ["dw-4000161210283", "dw-5400265034324", "cl-hema-kerstbonen", "dk-00040236"] },
         { kop: "Spelletjes", tekst: "Kaartspellen voor een avond met vrienden of de familie.", ids: ["cl-flip7", "cl-lama", "bol-1004004005605390", "cl-uno"] },
         { kop: "Handig en knus", tekst: "Warme sokken, iets voor in de keuken of op het bureau.", ids: ["hema-a7c1cc7068", "dvzn-56f047311d", "dvzn-279882", "grotek-57e49bc6a4"] }
@@ -7369,7 +7369,7 @@
         { kop: "Puzzelen en spelen", tekst: "Om rustig aan te bouwen, of om samen met de familie te spelen.", ids: ["dg-311a752fd8", "bol-1004004000008403", "grotek-e10d77bab5", "dgsw-5c21b285d9"] },
         { kop: "Een borrel en iets lekkers", tekst: "Voor bij de open haard. De drank zelf koop je los.", ids: ["cg-rocking-whisky-glazen", "cadeau-8662e89ec8", "dvzn-243456", "dw-4101730003029"] },
         { kop: "Warm en makkelijk", tekst: "Warme voeten en een warme stoel: daar is elke opa blij mee in de winter.", ids: ["cg-magnetron-sloffen", "bt-51963303362899", "coolgi-29be901732", "ex-inventum-hb185"] },
-        { kop: "Voor in huis", tekst: "Een radio met bluetooth, goede koffie en iets om te lezen.", ids: ["fs-crosley-tribute", "bol-9200000127709459", "bol-9200000105015747", "bol-9300000178939057"] }
+        { kop: "Voor in huis", tekst: "Een radio met bluetooth, goede koffie en iets om te lezen.", ids: ["fs-crosley-tribute", "dvzn-284527", "bol-9200000105015747", "bol-9300000178939057"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/voor/opa-oma\">Cadeaus voor opa en oma</a>, in de gids <a href=\"/gids/cadeau-voor-oma\">Cadeau voor oma</a> en bij <a href=\"/gids/kerstcadeau-opa-oma\">Kerstcadeau voor opa en oma</a>." },
     { slug: "cadeau-voor-vriend", beeld: "dvzn-648493", vakken: ["cadeaus/voor-hem"],
@@ -7392,7 +7392,7 @@
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kijk naar zijn hobby: darten, F1, de barbecue, gamen of een biertje. Daar zit bijna altijd het beste cadeau.", "Een man die alles al heeft? Kies iets om te doen of iets lekkers: dat raakt nooit op de verkeerde manier op.", "Grappig mag, zolang hij er zelf om kan lachen.", "Twijfel je over een geurtje of een maat? Kies dan iets anders, of iets waarvan hij de kleur zelf kan kiezen."] },
         { kop: "Voor bij een goed glas", tekst: "Whiskyglazen, een karaf of een set in een doos die klaar is om te geven.", ids: ["dvzn-63fc8fc0bd", "cadeau-aa0550d68e", "hobbym-cc513083ec", "dvzn-332357"] },
         { kop: "Voor de barbecue", tekst: "Voor de man die de baas is bij de barbecue.", ids: ["butchery-8ba201a540", "butchery-26811de868", "dvzn-1deadb3602", "cl-weber-kettle"] },
-        { kop: "Darten, F1 en gamen", tekst: "Om te bouwen, te gooien of te spelen.", ids: ["legoshop-05f7335d75", "cl-cg-max", "bol-9300000163354878", "tf-465bd8d2c7"] },
+        { kop: "Darten, F1 en gamen", tekst: "Om te bouwen, te gooien of te spelen.", ids: ["coolbl-9e1184c3a9", "cl-cg-max", "bol-9300000163354878", "tf-465bd8d2c7"] },
         { kop: "Handig om te hebben", tekst: "Een multitool en goed geluid: dingen die hij elke week gebruikt.", ids: ["cl-vx-huntsman", "cl-lm-skeletool", "cl-emberton3", "cl-xm5"] },
         { kop: "Om te lachen", tekst: "Kleine grappen waar hij nog lang over praat.", ids: ["dvzn-c15dcffb40", "dvzn-a003b63b40", "cg-pratende-flessenopener", "dvzn-dcf2cec7a7"] },
         { kop: "Verzorging en warm", tekst: "Een geurtje, een scheerset, baardolie of warme sokken.", ids: ["cl-kingc-starter", "eufr-e624d8bb76", "hema-a7c1cc7068", "parfum-79e274528c"] }
@@ -7418,7 +7418,7 @@
       intro: "Secret Santa is lootjes trekken voor kerst. Iedereen trekt een naam, koopt voor die persoon een cadeau binnen het afgesproken budget en niemand weet van wie hij iets krijgt. Het is populair op het werk, in de vriendengroep en in de familie. De lootjes trek je gratis op LeukeKeuze: je deelt één linkje in de groepsapp en iedereen ziet alleen zijn eigen lootje. Hieronder staat hoe het werkt, met 24 cadeaus die het goed doen bij Secret Santa.",
       delen: [
         { kop: "Zo werkt Secret Santa", tekst: "In vier stappen:", lijst: ["Spreek een budget af. 10, 15 of 25 euro is gebruikelijk.", "Trek de lootjes online, dan hoeft niemand bij elkaar te komen. Niemand trekt zichzelf.", "Wie zijn naam kiest, kan een verlanglijstje maken. Wie hem getrokken heeft, ziet dat bij zijn lootje.", "Spreek een moment af om de cadeaus uit te pakken, bijvoorbeeld bij de kerstborrel of het kerstdiner."] },
-        { kop: "Tot 10 euro", tekst: "Klein, maar je moet er wel om lachen.", ids: ["dvzn-1a61ae70d9", "dvzn-22f0aff1dc", "mega-a6823ad51f", "bgs-9468874c35"] },
+        { kop: "Tot 10 euro", tekst: "Klein, maar je moet er wel om lachen.", ids: ["dvzn-1a61ae70d9", "dvzn-22f0aff1dc", "mega-a6823ad51f", "bol-9300000192994012"] },
         { kop: "Tot 15 euro", tekst: "Het budget dat op het werk het vaakst wordt afgesproken.", ids: ["cg-7fbf7836d1", "dvzn-afce12f961", "dvzn-befe32d2ff", "dvzn-268544"] },
         { kop: "Tot 25 euro", tekst: "Voor de familie of de vriendengroep.", ids: ["cl-hitster", "dvzn-561478", "cg-useless-box", "cg-b320632dae"] },
         { kop: "Voor een collega", tekst: "Voor op het bureau of bij de koffie.", ids: ["coolgi-098cedb937", "dvzn-279882", "dvzn-aea1a3388a", "cadeau-13138252a6"] },
@@ -7471,7 +7471,7 @@
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Vraag wat er op de verlanglijst staat: op deze leeftijd weten ze vaak precies wat ze willen.", "Een game? Vraag eerst welke spelcomputer er staat.", "Iets voor de kamer (een lamp, een deken) wordt elke dag gebruikt.", "Een geurtje of verzorging? Kies iets frisses dat bij de leeftijd past."] },
         { kop: "Lampen voor de kamer", tekst: "Voor sfeer op de slaapkamer.", ids: ["dvzn-87965e50f5", "dvzn-154853", "amz-b0bkv168nr", "dvzn-880877"] },
-        { kop: "Gamen", tekst: "Voor wie altijd achter de console zit.", ids: ["cl-spiderman2", "cl-mario-party", "amz-b0cx9gt83j", "cl-cloud3s"] },
+        { kop: "Gamen", tekst: "Voor wie altijd achter de console zit.", ids: ["cl-spiderman2", "cl-mario-party", "amz-b0cx9gt83j", "tf-106481001"] },
         { kop: "Muziek en foto", tekst: "Oordopjes, een instant camera en licht voor selfies en filmpjes.", ids: ["bol-9300000189466514", "bol-9300000303263562", "dvzn-6109bcaff3", "dvzn-82c9fc5824"] },
         { kop: "Geur en verzorging", tekst: "Een lekkere mist of een eerste parfum.", ids: ["bol-9300000084268898", "cl-ariana-cloud", "cl-eilish", "parfum-80840d7cc9"] },
         { kop: "Spellen met vrienden", tekst: "Snel uit te leggen en altijd lachen.", ids: ["dgsw-f8d291bf6b", "999g-999wiz01b", "cl-uno", "dvzn-airhockey"] },
@@ -7523,7 +7523,7 @@
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kijk naar zijn hobby: daar zit bijna altijd het beste cadeau.", "Grappig mag, zolang hij er zelf om kan lachen.", "Samen met je andere broers of zussen geven? Dan kun je iets groters kiezen.", "Een game? Vraag eerst welke spelcomputer hij heeft."] },
         { kop: "Gamen", tekst: "Voor de broer die altijd achter de console zit.", ids: ["cl-dualsense", "dvzn-a4ed4f69b9", "cg-chocolade-game-controller", "dvzn-9688f84b76"] },
-        { kop: "LEGO en F1", tekst: "Om te bouwen, of voor aan de muur.", ids: ["lego-77243", "legoshop-f91cb50b25", "legoshop-05f7335d75", "lego-77257"] },
+        { kop: "LEGO en F1", tekst: "Om te bouwen, of voor aan de muur.", ids: ["lego-77243", "legoshop-f91cb50b25", "coolbl-9e1184c3a9", "lego-77257"] },
         { kop: "Darten en voetbal", tekst: "Voor de sportieve broer, ook als hij alleen op de bank meekijkt.", ids: ["cl-winmau-neutron", "grotek-57e49bc6a4", "dvzn-4863c18136", "cg-toilet-football"] },
         { kop: "Voor bij een biertje", tekst: "Een vilten tas voor zes flesjes, glazen met jullie foto of een flesopener die zijn biertjes telt.", ids: ["dvzn-5718c70e17", "smartp-1ed3987d88", "cg-pratende-flessenopener", "fiftie-b848fd6c6e"] },
         { kop: "Om te lachen", tekst: "Gekke cadeaus waar hij nog lang over praat.", ids: ["cg-useless-box", "dvzn-dcf2cec7a7", "dvzn-a003b63b40", "t2-cadeau-nl-31dfd27d21"] },
@@ -7553,7 +7553,7 @@
         { kop: "Gamen", tekst: "Een spelcomputer, een game of een extra controller.", ids: ["bol-9300000223645302", "cl-mkw", "cl-dualsense", "cl-minecraft"] },
         { kop: "LEGO", tekst: "Voor kinderen en voor volwassenen.", ids: ["lego-77243", "bol-9300000237345401", "bol-9300000131876375", "legoshop-29672ee024"] },
         { kop: "Muziek en foto", tekst: "Een speaker of een camera die meteen afdrukt.", ids: ["bol-9300000303263562", "bol-9300000252617200", "bol-9300000193746659", "bol-9300000113711298"] },
-        { kop: "Geur en verzorging", tekst: "Mooie sets om cadeau te geven.", ids: ["cl-sdj-oil", "cl-laneige-lip", "parfum-6aae891b32", "parfum-80840d7cc9"] },
+        { kop: "Geur en verzorging", tekst: "Mooie sets om cadeau te geven.", ids: ["bol-9300000084268898", "cl-laneige-lip", "parfum-6aae891b32", "parfum-80840d7cc9"] },
         { kop: "Voor in huis", tekst: "Voor wie van ijs, sfeerlicht of een gezellige avond houdt.", ids: ["bol-9300000193639901", "bol-9300000239958237", "dvzn-995816", "hema-efaa95f521"] }
       ],
       slot: "Alle kortingen van onze winkels staan op <a href=\"/collectie/black-friday\">Black Friday deals</a>. Op zoek naar iets voor in de schoen? Kijk bij <a href=\"/collectie/schoencadeautjes\">Schoencadeautjes</a> en <a href=\"/c/cadeaus/sinterklaas\">Sinterklaascadeaus</a>." },
@@ -7677,7 +7677,7 @@
       intro: "Wat stop je in een kerstpakket? Iets waar de ontvanger samen met anderen van kan genieten. In plaats van zelf een pakket samen te stellen, kun je ook een kant-en-klaar pakket of een cadeauset geven: chocolade, een borrelpakket, iets voor bij de thee, een goede fles of een filmavond. Hieronder staan 28 ideeën in zeven soorten, van een blik stroopwafels tot een luxe cadeauset, met ook een rij voor je personeel of klanten.",
       delen: [
         { kop: "Zo kies je het goede kerstpakket", tekst: "Vier dingen die helpen:", lijst: ["Een pakket voor collega's? Kies iets dat iedereen kan gebruiken; niet iedereen drinkt alcohol.", "Iets om samen te doen, zoals een filmavond of een borrel, maakt er een gezellige avond van.", "Een brievenbuspakket hoeft niet thuis afgehaald te worden: het past door de brievenbus.", "Bestel op tijd: rond Kerst is het druk bij de bezorgers."] },
-        { kop: "Verwenpakketten", tekst: "Een cadeauset met zeep, douchegel en lotion: om van te genieten.", ids: ["cl-rit-sakura", "cl-grace-cole", "parfum-7e28f46e8a", "parfum-45d8b68540"] },
+        { kop: "Verwenpakketten", tekst: "Een cadeauset met zeep, douchegel en lotion: om van te genieten.", ids: ["gestr-fe3d14ff38", "bol-9300000241034185", "parfum-7e28f46e8a", "parfum-45d8b68540"] },
         { kop: "Zoet en lekker", tekst: "Chocolade en karamel om te delen.", ids: ["bol-9300000251768734", "bol-9200000117297651", "bol-9300000158510566", "bol-9300000000837154"] },
         { kop: "Borrelpakketten", tekst: "Voor bij de borrel, de barbecue of een pastadiner: hapjes, sauzen en truffel.", ids: ["butchery-80f271721c", "bp-l229", "cl-jackdaniels-bbq", "bol-9300000250399375"] },
         { kop: "Echte kerstpakketten", tekst: "Kant-en-klaar in een mooie doos: voor collega's, familie of vrienden.", ids: ["bol-9300000444859249", "bol-9300000195684144", "bol-9300000057001441", "bol-9300000442610569"] },
@@ -7703,7 +7703,7 @@
       intro: "Wat geef je een kind van 2? Iets om mee te bouwen, te rijden of te doen alsof. Een kind van 2 rent, klimt, praat in korte zinnetjes en speelt graag na wat het ziet: koken, de pop verzorgen, met een auto rijden. Grote bouwblokken zoals DUPLO, een loopfiets, een babypop of een stevig boekje passen goed. Hieronder staan 19 ideeën in vijf soorten.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kies grote onderdelen: DUPLO in plaats van gewone LEGO.", "Een loopfiets is een cadeau waar een kind jaren plezier van heeft, en het leert er later makkelijker door fietsen.", "Doen alsof is op deze leeftijd het leukste spel: een babypop, een keukentje of een gereedschapsset.", "Geef je een boekje? Kies er een met grote plaatjes en weinig tekst."] },
-        { kop: "Bouwen met grote blokken", tekst: "DUPLO en houten blokken: groot genoeg voor kleine handjes.", ids: ["cl-duplo-10421", "dk-00040686", "lego-10473", "cl-duplo-10427"] },
+        { kop: "Bouwen met grote blokken", tekst: "DUPLO en houten blokken: groot genoeg voor kleine handjes.", ids: ["cl-duplo-10421", "dk-00040686", "lego-10473", "bol-9300000243481703"] },
         { kop: "Duwen, rijden en lopen", tekst: "Een loopfiets of loopwagen: een cadeau waar ze jaren mee spelen.", ids: ["cl-vtech-sorteerwagen", "cl-bol-janod-ezel", "cl-puky-lino", "bol-9300000154284828"] },
         { kop: "Poppen en knuffels", tekst: "Een pop om te verzorgen of een knuffel om mee te slapen.", ids: ["hema-d2cd56c14b", "cl-steiff-trex", "cl-hema-knuffel", "cl-nijntje-ld"] },
         { kop: "Boekjes", tekst: "Voorlezen is op deze leeftijd een van de leukste dingen. Stevige boekjes met grote plaatjes.", ids: ["cl-nijntje", "cl-rupsje-nooitgenoeg", "cl-dikkie-dik-bad"] },
@@ -7728,7 +7728,7 @@
       intro: "Wat geef je een kind van 4? Iets voor de fantasie. Een kind van 4 gaat naar groep 1, verkleedt zich graag, speelt hele verhalen na met figuurtjes en kan de eerste echte spelletjes spelen. Playmobil, een verkleedpak, een eerste spel of iets om mee te knutselen passen goed. Hieronder staan 24 ideeën in zes soorten.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Een kind van 4 speelt hele verhalen na. Figuurtjes met een huis, boot of stal zijn daar perfect voor.", "Eerste spelletjes zijn kort en makkelijk: om de beurt, en geluk telt mee.", "Verkleden blijft leuk tot ver na deze leeftijd. Kies een maat groter.", "Voor een feestje van een vriendje uit de klas staat in elke soort ook iets kleiners."] },
-        { kop: "Spelen met figuren", tekst: "Figuurtjes met een huis, stal of voertuig: daar spelen ze hele verhalen mee.", ids: ["dg-73874cdb55", "bol-9300000261530226", "cl-sl-stal", "cl-pm-piratenschip"] },
+        { kop: "Spelen met figuren", tekst: "Figuurtjes met een huis, stal of voertuig: daar spelen ze hele verhalen mee.", ids: ["dg-73874cdb55", "bol-9300000261530226", "cl-sl-stal", "dg-f6a956e27f"] },
         { kop: "Doen alsof en verkleden", tekst: "Even iemand anders zijn: brandweerman, prinses of kok.", ids: ["cl-k-miele", "cl-v-anna", "cl-v-chase", "cl-v-brandweer"] },
         { kop: "Eerste spelletjes en puzzels", tekst: "Korte spelletjes om samen te spelen, waarbij geluk ook meetelt.", ids: ["bol-9300000280626381", "bol-9300000167890550", "cl-stratego-jr", "bol-9300000277602217"] },
         { kop: "Kleuren, kleien en knutselen", tekst: "Iets maken met de handen: kleuren, kleien of punniken.", ids: ["dgsw-2befde714d", "cl-pd-8", "dk-00025947", "bol-9200000088209209"] },
@@ -7741,7 +7741,7 @@
       intro: "Wat geef je een kind van 5? Iets om zelf te bouwen of te spelen. Een kind van 5 zit in groep 2, kan al goed met de handen en wil dingen zelf doen. De eerste kleine LEGO-sets van City en Friends passen nu, net als Playmobil, verkleedspullen en spelletjes met eenvoudige regels. Hieronder staan 24 ideeën in zes soorten.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kleine LEGO-sets van City en Friends staan op de doos vaak 'vanaf 4' of 'vanaf 5'. Een grote set is nog lastig.", "Kies spelletjes die kort duren en die het kind kan winnen.", "Verkleden en doen alsof blijft heel populair.", "Voor een feestje uit de klas: in elke soort staat ook iets van rond de 10 euro of minder."] },
-        { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["lego-60312", "bol-9300000157956217", "bol-9300000237345490", "bol-9300000266727667"] },
+        { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["lego-60312", "bol-9300000157956337", "bol-9300000237345490", "bol-9300000266727667"] },
         { kop: "Spelen met figuren", tekst: "Figuurtjes met een huis, stal of voertuig: daar spelen ze hele verhalen mee.", ids: ["dg-f6a956e27f", "bol-9200000088621923", "dg-73874cdb55", "bol-9300000261530226"] },
         { kop: "Doen alsof en verkleden", tekst: "Even iemand anders zijn: brandweerman, prinses of kok.", ids: ["cl-k-miele", "cl-k-janod", "cl-v-anna", "cl-v-chase"] },
         { kop: "Eerste spelletjes", tekst: "Korte spelletjes om samen te spelen, waarbij geluk ook meetelt.", ids: ["bol-9300000280626381", "bol-9300000281033787", "bol-9300000167890550", "999g-999jak04"] },
@@ -7762,12 +7762,12 @@
         { kop: "Buiten", tekst: "Voor het kind dat niet stil kan zitten.", ids: ["cl-adidas-bal", "cl-nerf-target", "cl-gl-goup", "bol-9300000220460976"] }
       ],
       slot: "Veel meer staat bij <a href=\"/voor/kinderen\">Cadeaus voor kinderen</a> en <a href=\"/collectie/schoencadeautjes\">Schoencadeautjes</a>. Iets jonger of ouder? Kijk bij <a href=\"/gids/cadeau-kind-5-jaar\">een kind van 5</a> en <a href=\"/gids/cadeau-kind-7-jaar\">een kind van 7</a>." },
-    { slug: "cadeau-kind-7-jaar", beeld: "lego-72045", vakken: [], leeftijd: 7,
+    { slug: "cadeau-kind-7-jaar", beeld: "legoshop-9b4fcf055a", vakken: [], leeftijd: 7,
       titel: "Cadeau voor een jongen of meisje van 7 jaar: 24 ideeën", kort: "Voor je kind, kleinkind, neefje, nicht of een klasgenootje uit groep 4.",
       intro: "Wat geef je een kind van 7? Iets om mee aan de slag te gaan. Een kind van 7 zit in groep 4, kan al aardig lezen en bouwt zelf een LEGO-set met het boekje erbij. Spellen met echte regels, slijm of squishy's maken en verzamelen zijn nu favoriet, en Pokémon is op deze leeftijd vaak een grote hype. Hieronder staan 24 ideeën in zes soorten.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Een kind van 7 bouwt zelf. LEGO Mario Kart staat op de doos 'vanaf 7'.", "Verzamelen is op deze leeftijd heel populair: Pokémonkaarten, Squishmallows of figuurtjes.", "Kies een spel dat het hele gezin kan spelen, dan wordt het vaak gespeeld.", "Voor een feestje van een klasgenootje: in elke soort staat ook iets van rond de 10 euro of minder."] },
-        { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["lego-72045", "bol-9300000266727667", "bol-9300000237345416", "cl-maxbricks"] },
+        { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["legoshop-9b4fcf055a", "bol-9300000266727667", "bol-9300000237345416", "cl-maxbricks"] },
         { kop: "Spellen", tekst: "Spellen om samen te spelen, met het gezin of met vriendjes.", ids: ["cl-uno", "bol-9300000280626381", "bol-9300000002863037", "bol-9300000281033787"] },
         { kop: "Knutselen en maken", tekst: "Kraskaarten, klei en slijm: iets maken dat je daarna kunt laten zien.", ids: ["cl-pd-supercolor", "cl-pd-peppa", "dgsw-d88cc64fa3", "dgsw-4af34c3018"] },
         { kop: "Figuren en fans", tekst: "Pokémon en Squishmallows: als je weet waar een kind fan van is, zit je goed.", ids: ["cl-sq-eevee", "cl-pk-booster", "cl-pk-charizard-tin", "cl-pk-battledeck"] },
@@ -7787,7 +7787,7 @@
             'Voor een feestje van een klasgenootje: in elke soort hieronder staat ook iets van rond de 10 euro of minder.'
           ] },
         { kop: 'Bouwen', tekst: 'Een kind van 8 bouwt al zelf, met het boekje erbij. Een knikkerbaan of een auto die echt rijdt houdt het lang leuk.',
-          ids: ['lego-72045', 'bol-9300000237345490', 'bol-9300000157956303', 'cl-bol-gravitrax-start'] },
+          ids: ['legoshop-8fbee4b220', 'bol-9300000237345490', 'bol-9300000157956303', 'cl-bol-gravitrax-start'] },
         { kop: 'Spellen voor het hele gezin', tekst: 'Snelle spellen die een kind van 8 zelf kan winnen, ook van de grote mensen.',
           ids: ['cl-uno', 'bol-9300000276376648', 'bol-9300000002863037', 'bol-9200000111976144'] },
         { kop: 'Proefjes en ontdekken', tekst: 'Slijm, stuiterballen en toverdrankjes: proefjes waarbij echt iets gebeurt.',
@@ -7805,10 +7805,10 @@
       intro: "Wat geef je een kind van 9? Iets met een uitdaging. Een kind van 9 zit in groep 6 en wil iets dat niet te makkelijk is: een knikkerbaan om zelf te ontwerpen, een spel waarbij je moet nadenken, een echte proefjesdoos of een game. Pokémon en Minecraft zijn nog altijd populair. Hieronder staan 24 ideeën in zes soorten.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kies iets met een uitdaging. Op deze leeftijd is 'vanaf 8' of 'vanaf 9' op de doos precies goed.", "Spellen als Exploding Kittens en Ticket to Ride zijn ook leuk voor de grote mensen.", "Een game? Vraag eerst welke spelcomputer het kind heeft.", "Voor een feestje van een klasgenootje: in elke soort staat ook iets van rond de 10 tot 15 euro."] },
-        { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["cl-bol-gravitrax-start", "lego-72045", "bol-9300000157956303", "cl-bol-gravitrax-pro"] },
+        { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["cl-bol-gravitrax-start", "legoshop-8fbee4b220", "bol-9300000157956303", "cl-bol-gravitrax-pro"] },
         { kop: "Spellen", tekst: "Spellen om samen te spelen, met het gezin of met vriendjes.", ids: ["cl-exploding", "cl-uno", "cl-ttr-europe", "cl-mens-erger"] },
         { kop: "Proefjes en techniek", tekst: "Kristallen kweken, triops uitbroeden of toverdrankjes maken: proefjes die echt werken.", ids: ["bol-9300000031046461", "bol-9200000032539667", "cl-ko-stuiter", "cl-ko-triops"] },
-        { kop: "Zelf iets maken", tekst: "Iets maken dat je daarna kunt laten zien of weggeven.", ids: ["dgsw-ded7cea22a", "dgsw-4af34c3018", "cl-scratch-maskers", "bol-9300000143961709"] },
+        { kop: "Zelf iets maken", tekst: "Iets maken dat je daarna kunt laten zien of weggeven.", ids: ["dgsw-ded7cea22a", "dgsw-4af34c3018", "cl-scratch-maskers", "cl-ko-kristal"] },
         { kop: "Gamen en fans", tekst: "Pokémon, Minecraft en Mario: grote favorieten op het schoolplein.", ids: ["cl-pk-booster", "cl-minecraft", "cl-legends-za", "cl-mkw"] },
         { kop: "Buiten", tekst: "Voor het kind dat niet stil kan zitten.", ids: ["cl-adidas-bal", "cl-nerf-target", "cl-exost-rocket", "dgsw-bcb99cad72"] }
       ],
@@ -7821,9 +7821,9 @@
         { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["lego-77243", "bol-9300000157956303", "cl-bol-gravitrax-start", "lego-21595"] },
         { kop: "Spellen", tekst: "Spellen om samen te spelen, met het gezin of met vriendjes.", ids: ["cl-exploding", "cl-ttr-europe", "cl-lama", "cl-the-mind"] },
         { kop: "Proefjes en techniek", tekst: "Kristallen kweken, triops uitbroeden of toverdrankjes maken: proefjes die echt werken.", ids: ["cl-ko-spy", "cl-ko-triops", "bol-9300000277687709", "cl-ko-brain"] },
-        { kop: "Zelf iets maken", tekst: "Iets maken dat je daarna kunt laten zien of weggeven.", ids: ["bol-9300000143961709", "cl-ses-hp-diamond", "dvzn-565641", "hema-d1e85c2ec7"] },
+        { kop: "Zelf iets maken", tekst: "Iets maken dat je daarna kunt laten zien of weggeven.", ids: ["cl-ko-kristal", "cl-ses-hp-diamond", "dvzn-565641", "hema-d1e85c2ec7"] },
         { kop: "Gamen en fans", tekst: "Pokémon, Minecraft en Mario: grote favorieten op het schoolplein.", ids: ["cl-pk-booster", "cl-minecraft", "cl-legends-za", "cl-mkw"] },
-        { kop: "Buiten", tekst: "Voor het kind dat niet stil kan zitten.", ids: ["cl-exost-rocket", "cl-adidas-bal", "bol-9300000225966664", "dvzn-207301"] }
+        { kop: "Buiten", tekst: "Voor het kind dat niet stil kan zitten.", ids: ["cl-exost-rocket", "cl-adidas-bal", "dgsw-c4a008b2a4", "dvzn-207301"] }
       ],
       slot: "Veel meer staat bij <a href=\"/voor/kinderen\">Cadeaus voor kinderen</a> en <a href=\"/collectie/schoencadeautjes\">Schoencadeautjes</a>. Iets jonger of ouder? Kijk bij <a href=\"/gids/cadeau-kind-9-jaar\">een kind van 9</a> en <a href=\"/gids/cadeau-kind-11-jaar\">een kind van 11</a>." },
     { slug: "cadeau-kind-11-jaar", beeld: "cl-minecraft", vakken: [], leeftijd: 11,
@@ -7836,7 +7836,7 @@
         { kop: "Spellen met vrienden", tekst: "Snelle spellen om te spelen met vrienden of de hele familie.", ids: ["cl-exploding", "cl-lama", "cl-the-mind", "cl-flip7"] },
         { kop: "Zelf iets maken", tekst: "Iets maken dat je daarna kunt laten zien of weggeven.", ids: ["dvzn-114084", "bol-9300000291508370", "cl-fimo-effect-24", "cl-tombow-manga"] },
         { kop: "Lezen", tekst: "Spannende en grappige boeken om zelf te lezen.", ids: ["cl-griezelbus-1", "cl-alex-tweelingbroer", "cl-waterpark", "cl-loser-20"] },
-        { kop: "Buiten en sport", tekst: "Voor buiten: springen, voetballen of een Nerf-gevecht.", ids: ["bol-9200000086849983", "dgsw-044a7d56b1", "bol-9300000225966664", "bol-9300000239466618"] }
+        { kop: "Buiten en sport", tekst: "Voor buiten: springen, voetballen of een Nerf-gevecht.", ids: ["bol-9200000086849983", "dgsw-044a7d56b1", "dgsw-c4a008b2a4", "bol-9300000239466618"] }
       ],
       slot: "Veel meer staat bij <a href=\"/voor/kinderen\">Cadeaus voor kinderen</a> en <a href=\"/voor/tieners\">Cadeaus voor tieners</a>. Iets jonger of ouder? Kijk bij <a href=\"/gids/cadeau-kind-10-jaar\">een kind van 10</a> en <a href=\"/gids/cadeau-kind-12-jaar\">een kind van 12</a>." },
     { slug: "cadeau-kind-12-jaar", beeld: "cl-hitster", vakken: ['voor/tieners'], leeftijd: 12,
@@ -7849,7 +7849,7 @@
         { kop: "Spellen met vrienden", tekst: "Snelle spellen om te spelen met vrienden of de hele familie.", ids: ["cl-exploding", "cl-hitster", "cl-30seconds", "cl-lama"] },
         { kop: "Zelf iets maken", tekst: "Iets maken dat je daarna kunt laten zien of weggeven.", ids: ["dvzn-606537", "dgsw-dea8de843c", "cl-fimo-effect-24", "cl-tombow-manga"] },
         { kop: "Lezen", tekst: "Spannende en grappige boeken om zelf te lezen.", ids: ["cl-demon-slayer-1", "cl-jujutsu-kaisen-1", "cl-griezelbus-1", "cl-alex-tweelingbroer"] },
-        { kop: "Buiten en sport", tekst: "Voor buiten: springen, voetballen of een Nerf-gevecht.", ids: ["dvzn-207301", "cl-adidas-bal", "bol-9300000225966664", "cl-exost-rocket"] }
+        { kop: "Buiten en sport", tekst: "Voor buiten: springen, voetballen of een Nerf-gevecht.", ids: ["dvzn-207301", "cl-adidas-bal", "dgsw-c4a008b2a4", "cl-exost-rocket"] }
       ],
       slot: "Veel meer staat bij <a href=\"/voor/kinderen\">Cadeaus voor kinderen</a> en <a href=\"/voor/tieners\">Cadeaus voor tieners</a>. Iets jonger of ouder? Kijk bij <a href=\"/gids/cadeau-kind-11-jaar\">een kind van 11</a> en <a href=\"/gids/cadeau-13-jaar\">13 jaar</a>." },
     { slug: 'kerstcadeau-tiener', beeld: 'tt-dvzn-d0fc92f962', vakken: ['cadeaus/kerst', 'speelgoed/hypes-trends', 'elektronica/gaming', 'sieraden/kettingen', 'voor/tieners'],
@@ -7912,7 +7912,7 @@
         { kop: 'Water en eten voor 3 dagen', tekst: 'Water is het allerbelangrijkst. Bewaar flessen water of lang houdbaar drinkwater, en zorg voor een filter voor als het water uit de kraan niet meer te vertrouwen is. Noodrantsoen is klein, licht en jarenlang houdbaar.',
           ids: ['cl-nalgene', 'bushpa-9b7ba2d30d'] }, /* 13-11 avond: de LifeStraw-fles is weg (WEG-lijst 12) */
         { kop: 'Licht als het donker wordt', tekst: 'Een hoofdlamp is handiger dan een zaklamp: je hebt je handen vrij. Een lamp die je met zonlicht of een slinger kunt opladen, heeft geen batterijen nodig.',
-          ids: ['cl-bd-astro', 'cl-flextail-helio', 'cl-kampeerlantaarn', 'bol-9300000234717251'] },
+          ids: ['bol-9300000170743133', 'cl-flextail-helio', 'cl-kampeerlantaarn', 'bol-9300000234717251'] },
         { kop: 'EHBO en warmte', tekst: 'Een goede EHBO-set hoort in elk huis, ook zonder noodsituatie. Een nooddeken weegt bijna niets en houdt je warm als de verwarming uitvalt.',
           ids: ['bol-9300000340502828', 'hema-804b7f818c'] },
         { kop: 'Kant-en-klaar noodpakket kopen of zelf samenstellen?', tekst: 'Een kant-en-klaar pakket is makkelijk: je hebt meteen een tas met de basis. Maar let op. Volgens de Consumentenbond en Kassa missen veel pakketten juist water, hygiënespullen en contant geld, en zitten er soms gadgets in die je nooit gebruikt. Sommige pakketten kosten honderden euro’s. Mijn advies: koop een eenvoudig basispakket of stel het zelf samen, en geef je geld vooral uit aan een goede noodradio, een waterfilter en een fijne hoofdlamp.',
@@ -7941,7 +7941,7 @@
         { kop: 'Samen spelen op pakjesavond', tekst: 'Sjoelen met kruidnoten, een boek vol spelletjes of een kaartspel voor na het uitpakken.', ids: ['bol-9300000182484627', 'hema-90cecb0d49', 'dvzn-045d07751b', 'cl-flip7'] }
       ],
       slot: 'Meer ideeën: <a href="/collectie/schoencadeautjes">Schoencadeautjes</a>, <a href="/gids/sinterklaas-onder-10">Sinterklaascadeaus onder de €10</a>, <a href="/gids/sinterklaas-voor-volwassenen">Sinterklaas voor volwassenen</a> en <a href="/c/cadeaus/sinterklaas">alle sinterklaascadeaus</a>. Een gedicht maak je gratis met de <a href="/sint-rijmmachine/">Sint-rijmmachine</a>, lootjes trek je met <a href="/lootjes-trekken/">Lootjes trekken</a>.' },
-    { slug: 'sinterklaas-onder-10', beeld: 'bol-9300000157956217', vakken: ['cadeaus/sinterklaas', 'cadeaus/sint-onder-15', 'cadeaus/voor-kinderen', 'cadeaus/onder-15', 'speelgoed'], titel: 'Sinterklaascadeaus onder de €10: voor in de schoen en als klein pakje', kort: 'Kleine cadeautjes voor de schoen en pakjesavond, allemaal onder een tientje.',
+    { slug: 'sinterklaas-onder-10', beeld: 'lego-60312', vakken: ['cadeaus/sinterklaas', 'cadeaus/sint-onder-15', 'cadeaus/voor-kinderen', 'cadeaus/onder-15', 'speelgoed'], titel: 'Sinterklaascadeaus onder de €10: voor in de schoen en als klein pakje', kort: 'Kleine cadeautjes voor de schoen en pakjesavond, allemaal onder een tientje.',
       intro: 'Elke avond een schoen zetten, en dan ook nog pakjesavond: dat loopt snel op. Daarom koos ik cadeautjes onder de 10 euro waar kinderen echt blij van worden. Kleine setjes, boekjes en spelletjes, van merken die je kent.',
       delen: [
         { kop: 'Voor in de schoen', tekst: 'Klein genoeg om in een schoen te passen, en toch iets om mee te spelen.',
@@ -7949,15 +7949,15 @@
         { kop: 'Zelf maken en ontdekken (€5 tot €10)', tekst: 'Knutselen en proefjes doen: daar zijn ze na pakjesavond nog dagen mee bezig.',
           ids: ['bol-9300000169748884', 'bol-9300000071114106', 'bol-9200000104835927', 'bol-9300000168680075'] },
         { kop: 'Boekjes en spelletjes (tot €10)', tekst: 'Een sinterklaasboekje om voor te lezen, of een spel om meteen samen te spelen.',
-          ids: ['hema-90cecb0d49', 'bol-9200000006380085', 'bol-9300000157956217'] }
+          ids: ['hema-90cecb0d49', 'bol-9200000006380085', 'lego-60312'] }
       ],
       slot: 'Meer kleine cadeautjes staan bij <a href="/c/cadeaus/sint-onder-15">Sinterklaas onder €15</a>. Alles voor pakjesavond vind je bij <a href="/c/cadeaus/sinterklaas">Sinterklaas</a>.' },
     { slug: 'speelgoed-van-het-jaar-2026', beeld: 'bol-9300000246863962', vakken: ['speelgoed', 'speelgoed/bord-kaartspellen', 'speelgoed/lego', 'speelgoed/autos-treinen-rc', 'speelgoed/baby-houten', 'cadeaus/voor-kinderen', 'cadeaus/sinterklaas'],
       titel: 'Speelgoed van het Jaar 2026: de winnaars op een rij', kort: 'Bekroond speelgoed en spellen, gekozen door een vakjury en door heel Nederland.',
       intro: 'Elk jaar kiest een vakjury het beste speelgoed van Nederland, en daarna stemt heel Nederland mee voor de publieksprijs. Zo’n winnaar is een veilige keuze: getest, leuk om mee te spelen en vaak een echte hit. Hier staan de winnaars van 2026 die je bij ons vindt, op een rij per soort.',
       delen: [
-        { kop: 'Spellen voor het hele gezin', tekst: 'Snelle kaartspellen en spannende bordspellen voor aan tafel. Swapybara en Vogelvrij wonnen ook de publieksprijs.',
-          ids: ['bol-9300000262897603', 'bol-9300000256918140', 'bol-9300000246863962', 'bol-9300000277694649'] },
+        { kop: 'Spellen voor het hele gezin', tekst: 'Snelle kaartspellen en spannende bordspellen voor aan tafel. Vogelvrij won ook de publieksprijs.',
+          ids: ['bol-9300000256918140', 'bol-9300000246863962', 'bol-9300000277694649'] },
         { kop: 'Leren met plezier', tekst: 'Rekenen, tekenen, stroom en je eigen lichaam: zo leren kinderen zonder dat het voelt als school.',
           ids: ['bol-9300000257685097', 'bol-9300000229236515', 'bol-9300000240660521', 'bol-9300000272107345'] },
         { kop: 'Bouwen en puzzelen', tekst: 'Van DUPLO voor peuters tot een denkspel met dino’s waar kinderen zelf mee puzzelen.',
@@ -8104,7 +8104,7 @@
       intro: 'Parfum is een van de populairste cadeaus, en er gebeurt veel. Ontdekkingssets met kleine flesjes zijn in, net als "layeren": twee geuren over elkaar dragen voor je eigen mix. Daarnaast blijven de grote klassiekers het altijd goed doen. Hier staan de mooiste, voor haar en voor hem, van klein tot luxe.',
       delen: [
         { kop: 'Ontdekkingssets: eerst proeven', tekst: 'Kleine flesjes van verschillende geuren. Ideaal als je niet weet welke geur iemand mooi vindt.',
-          ids: ['bol-9300000176004073', 'bol-9300000183855220', 'bol-9300000183494175', 'bol-9300000291533838'] },
+          ids: ['eufr-43860261e5', 'bol-9300000183855220', 'bol-9300000183494175', 'bol-9300000291533838'] },
         { kop: 'Layeren en parfumbalsems', tekst: 'Een parfumolie of balsem draag je los of over je eigen parfum. Vaak ook nog voordelig.',
           ids: ['bol-9300000003438540', 'bol-9300000240443530', 'bol-9300000318870515'] },
         { kop: 'Klassiekers voor haar', tekst: 'Deze flesjes herkent iedereen. Een cadeau waar je nooit mee misgaat.',
@@ -8168,7 +8168,7 @@
         { kop: 'Voor op de nieuwe werkplek (€10 tot €30)', tekst: 'Iets handigs voor de nieuwe baan, zodat ze bij elke kop koffie even aan jullie denken.',
           ids: ['dvzn-339379', 'bol-9300000023740845', 'gt-lexon-usb-lamp', 'cg-newton-kinetic-balls'] },
         { kop: 'Met het hele team (€20 en meer)', tekst: 'Als iedereen een paar euro geeft, kun je samen voor iets moois gaan.',
-          ids: ['cl-rit-sakura', 'bol-9300000244686329', 'butchery-80f271721c', 'bol-9300000141326647'] },
+          ids: ['gestr-fe3d14ff38', 'bol-9300000244686329', 'butchery-80f271721c', 'bol-9300000141326647'] },
         { kop: 'Zo regel je het samen in 4 stappen', tekst: 'Met een paar afspraken is het zo geregeld.',
           stappen: [
             'Spreek af wie het regelt en hoeveel iedereen ongeveer geeft. Een vast bedrag van 5 of 10 euro per persoon voorkomt gedoe.',
@@ -8178,7 +8178,7 @@
           ] }
       ],
       slot: 'Meer ideeën staan bij <a href="/voor/collega">Cadeau voor collega</a> en in de gids <a href="/gids/cadeau-voor-collega">Cadeau voor een collega</a>. Gaat iemand met pensioen? Lees dan <a href="/gids/cadeau-voor-pensioen">Cadeau voor pensioen</a>.' },
-    { slug: 'cadeau-voor-pensioen', beeld: 'bol-9300000171232502', vakken: ['cadeaus/collega', 'cadeaus/opa-oma'],
+    { slug: 'cadeau-voor-pensioen', beeld: 'dk-00041649', vakken: ['cadeaus/collega', 'cadeaus/opa-oma'],
       titel: 'Cadeau voor pensioen: voor een collega, je vader of je moeder', kort: 'Grappige cadeaus, iets om te bewaren en spullen voor de nieuwe hobby. Van 9 tot 259 euro.',
       intro: 'Na jaren werken eindelijk met pensioen. Daar hoort een cadeau bij! Maar wat geef je iemand die ineens alle tijd heeft? Iets grappigs voor de afscheidsreceptie, iets om de herinneringen aan het werk te bewaren, of juist iets voor de hobby waar nu eindelijk tijd voor is: vogels kijken, fietsen of tuinieren. Ik zette de beste ideeën op een rij.',
       delen: [
@@ -8187,7 +8187,7 @@
         { kop: 'Om te bewaren', tekst: 'Laat collega’s, familie en vrienden iets schrijven. Dat leest iemand later nog vaak terug.',
           ids: ['amz-b0b3tdry1m', 'cl-clipon', 'invul-c1d20d9a6d', 'amz-9465708399'] },
         { kop: 'Voor de nieuwe hobby', tekst: 'Eindelijk tijd voor wat je altijd al wilde doen. Met deze cadeaus kan iemand meteen beginnen.',
-          ids: ['bol-9300000171232502', 'bol-9200000018494649', 'bol-9200000056314395', 'dvzn-198055', 'bol-9200000091821418'] },
+          ids: ['dk-00041649', 'bol-9200000018494649', 'bol-9200000056314395', 'dvzn-198055', 'bol-9200000091821418'] },
         { kop: 'Tip: geef er een afspraak bij', tekst: 'Het mooiste cadeau voor iemand met pensioen is soms gewoon tijd samen. Schrijf op een kaartje bij je cadeau een afspraak: samen fietsen, samen naar de vogels kijken of een dagje uit. Dan heeft het cadeau meteen een plan erbij.' }
       ],
       slot: 'Meer ideeën staan bij <a href="/voor/collega">Cadeau voor collega</a>, <a href="/c/tuin-klussen/tuin-planten">Tuin & planten</a> en <a href="/c/sport-outdoor/fietsen-steps">Fietsen & steps</a>. Gaat er een collega weg naar een nieuwe baan? Lees dan <a href="/gids/afscheidscadeau-collega">Afscheidscadeau voor een collega</a>.' },
@@ -8205,7 +8205,7 @@
         { kop: 'Sieraden die ze elke dag draagt', tekst: 'Een sieraad zie je terug, elke dag weer. Kies iets fijns en eenvoudigs, dan past het bij alles.',
           ids: ['bp-l311', 'cl-myka-naam-hart', 'louiz-c49b9a4a17', 'cl-guess-moon'] },
         { kop: 'Even helemaal verwend', tekst: 'Een fijne geur, een bad vol bruisballen of een kaars voor lange avonden: een moment voor haarzelf.',
-          ids: ['cl-rit-sakura', 'eufr-cb9957ae0a', 'dvzn-43cb3e6645', 'cl-ww-trilogy'] },
+          ids: ['gestr-fe3d14ff38', 'eufr-cb9957ae0a', 'dvzn-43cb3e6645', 'cl-ww-trilogy'] },
         { kop: 'Iets om samen te doen', tekst: 'Een spel voor jullie twee of met vrienden, of mooie glazen om op iets te proosten.',
           ids: ['999g-999win01', 'cl-ttr-europe', 'cl-the-mind', 'dc-2163335415'] },
         { kop: 'Mooi voor in huis', tekst: 'Bloemen die nooit verwelken, een lamp die overdag zonlicht opslaat en een camera voor alle mooie momenten.',
@@ -8226,7 +8226,7 @@
         { kop: 'Iets persoonlijks', tekst: 'Een armband met de geboortestenen van haar kinderen, een fotoboek of een camera voor nieuwe herinneringen.',
           ids: ['cl-myka-mama', 'cl-pf-hardcover', 'bp-l311', 'bol-9300000303263562'] },
         { kop: 'Om even tot rust te komen', tekst: 'Warm, zacht en lekker ruikend: helemaal goed voor een avond op de bank.',
-          ids: ['dk-00044258', 'cl-ww-trilogy', 'cl-beurer-fb12', 'cl-rit-sakura'] },
+          ids: ['dk-00044258', 'cl-ww-trilogy', 'cl-beurer-fb12', 'gestr-fe3d14ff38'] },
         { kop: 'Voor de keuken en bij de thee', tekst: 'Een kookboek dat ze echt gebruikt, een doos fijne thee of iets lekkers om uit te delen.',
           ids: ['bol-9300000258651028', 'bol-9300000182901246', 'dkam-b1412ff2b5', 'bol-9300000158510566'] },
         { kop: 'Bloemen die blijven', tekst: 'Bloemen van LEGO om samen te bouwen, of droogbloemen die gewoon door de brievenbus passen.',
@@ -8249,7 +8249,7 @@
         { kop: 'Voor de keuken en de barbecue', tekst: 'Dingen die hij elke week gebruikt, en die net wat beter zijn dan wat hij al heeft.',
           ids: ['bol-9300000083266771', 'dvzn-859756', 'bol-9300000258651028'] },
         { kop: 'Voor zijn hobby en ontspanning', tekst: 'Een mooi schaakbord, een dartset, een spel voor de familie of warme pantoffels voor de avond.',
-          ids: ['bol-9300000271848241', 'bol-9300000163354878', 'cl-7wonders', 'bt-51963303362899'] },
+          ids: ['bol-9300000074050633', 'bol-9300000163354878', 'cl-7wonders', 'bt-51963303362899'] },
         { kop: 'Om te dragen en te gebruiken', tekst: 'Een stoer horloge, een klassieke geur, een goede koptelefoon of een hoofdlamp voor buiten.',
           ids: ['bol-9300000176286400', 'cl-le-male', 'cl-xm5', 'cl-flextail-helio'] }
       ],
@@ -8268,7 +8268,7 @@
         { kop: 'Samen met de kleinkinderen', tekst: 'Spelletjes die oma nog kent van vroeger en die kleinkinderen ook leuk vinden, en een invulboek voor samen.',
           ids: ['bol-1004004000008403', 'bol-9200000108574427', 'bol-9300000132852206', 'cl-wasgij'] },
         { kop: 'Warm en gezellig', tekst: 'Voor lange avonden in haar favoriete stoel.',
-          ids: ['cl-17724', 'cl-rohde', 'cl-beurer-fb12', 'bol-9200000075452260'] },
+          ids: ['cl-17724', 'shoesb-440e5ca055', 'cl-beurer-fb12', 'bol-9200000075452260'] },
         { kop: 'Herinneringen', tekst: 'Een album om foto’s in te plakken of een fotolijst waar de familie zelf nieuwe foto’s naartoe stuurt.',
           ids: ['cl-pf-linnen', 'bol-9300000167329318'] },
         { kop: 'Iets lekkers bij de koffie', tekst: 'Marsepein, boterkoek door de brievenbus, stroopwafels of een pakket om zelf koekmannetjes te bakken.',
@@ -8282,7 +8282,7 @@
         { kop: 'Iets van jullie twee', tekst: 'Een invulboek om samen te maken, een ketting met een knipoog of een boek over zussen.',
           ids: ['bol-9300000147583964', 'cl-lucardi-sister', 'bol-9200000089454350'] },
         { kop: 'Om haar te verwennen', tekst: 'Een fijne geur, bruisballen voor in bad en een kaars die heerlijk ruikt.',
-          ids: ['cl-rit-sakura', 'cl-ch-goodgirl', 'dvzn-43cb3e6645', 'cl-ww-trilogy'] },
+          ids: ['gestr-fe3d14ff38', 'cl-ch-goodgirl', 'dvzn-43cb3e6645', 'cl-ww-trilogy'] },
         { kop: 'Samen spelen', tekst: 'Een spel voor jullie twee, of voor de hele familie tijdens de feestdagen.',
           ids: ['cl-the-mind', 'cl-pictionary', 'cl-ttr-europe'] },
         { kop: 'Mooi voor in huis', tekst: 'Bloemen die blijven, een lamp op zonne-energie en een camera voor jullie mooiste momenten.',
@@ -8346,7 +8346,7 @@
         { kop: 'Voor aan tafel', tekst: 'Een borrelplank met hun nieuwe stad, een flinke serveerplank en een borrelpakket: zo is de eerste borrel meteen geregeld.',
           ids: ['bol-9300000221559933', 'tt-country-acc-40291bdfe5', 'dille-58dac9bd47', 'butchery-80f271721c'] },
         { kop: 'Vrolijke details', tekst: 'Een wiebelend geluksmannetje, een knipogende kattenklok of een vaas met kleur: kleine dingen die een huis eigen maken.',
-          ids: ['westwing-0f62b95423', 't2-fiftiesstore-52c8a41b59', 't2-hema-52e407e77f'] },
+          ids: ['westwing-0f62b95423', 'dvzn-614881', 't2-hema-52e407e77f'] },
         { kop: 'Om te proosten op het nieuwe huis', tekst: 'Mooie glazen, een karaf of een cocktailset: het eerste feestje in het nieuwe huis kan beginnen.',
           ids: ['dc-2163335415', 'bol-9300000225911874', 'bol-9300000123232813'] }
       ],
@@ -8425,7 +8425,7 @@
         { kop: 'Iets van jullie twee', tekst: 'Twee vogeltjes tegen elkaar aan of een kistje voor jullie herinneringen.',
           ids: ['ww-kaj73364965349', 'bol-9300000181912357'] },
         { kop: 'Samen iets doen', tekst: 'Vragen die jullie nog nooit aan elkaar stelden, een puzzel voor een rustige avond of warme chocolade om fruit in te dippen.',
-          ids: ['bol-9300000226609761', 'bol-9300000161370142', 'bol-9300000075413777', '999g-sch58877', 'bol-9300000227831932'] },
+          ids: ['bol-9300000226609761', 'bol-9300000161370142', 'dvzn-801397', '999g-sch58877', 'bol-9300000227831932'] },
         { kop: 'Een klein gebaar', tekst: 'Een rood neonhart of een fonduepannetje voor twee. Klein, maar het zegt genoeg.',
           ids: ['bol-9300000084984419', 'bol-9300000164551900'] },
         { kop: 'Tip: maak er een dag van', tekst: 'Ga terug naar de plek waar jullie elkaar voor het eerst zagen, of doe nog eens wat jullie op jullie eerste date deden. Het cadeau maakt de dag compleet.' }
@@ -8600,26 +8600,26 @@
     "klein-cadeautje-vrouw": { top: [["Onze topkeuze", "hema-efaa95f521"], ["Onder de 10 euro", "parfum-5519078921"], ["Met een knipoog", "cadeau-c3439f355f"]], faq: [["Wat is een leuk klein cadeautje voor een vrouw?", "Iets om even te verwennen of het thuis gezellig te maken: een handcrème, een hoodie-deken van HEMA, een leeslampje of een koekjesmok met ogen."], ["Wat geef je een vrouw voor 10 euro?", "Een handcrème, een bodyscrub van Dille & Kamille, huissokken, een leeslampje in de vorm van een tulp of een koekjesmok met ogen."], ["Wat geef je een collega die een vrouw is?", "Iets kleins en fijns: een handcrème, iets lekkers voor bij de thee, een thee-ei in de vorm van een vos of een slaapmasker met een grappige tekst."], ["Wat is een leuk lootjescadeau voor een vrouw?", "Iets om te verwennen of iets warms doet het bijna altijd goed. In deze gids staan 24 ideeën tot 15 euro."]] },
     "kerstpakket-ideeen": { top: [["Onze topkeuze", "butchery-80f271721c"], ["Om te verwennen", "parfum-7e28f46e8a"], ["Samen thuis", "bol-9300000340258889"]], faq: [["Wat stop je in een kerstpakket?", "Iets om van te genieten, het liefst samen: chocolade, hapjes voor de borrel, thee en koekjes of een filmavond met popcorn. Je kunt ook een kant-en-klaar pakket of een cadeauset geven."], ["Wat is een goed kerstpakket voor collega's?", "Iets dat iedereen kan gebruiken, zoals chocolade, iets voor bij de thee of een borrelpakket. Niet iedereen drinkt alcohol, dus kies daar voorzichtig mee."], ["Kan een kerstpakket door de brievenbus?", "Ja, er zijn brievenbuspakketten, zoals het borrelpakketje van Bloompost. Dan hoeft de ontvanger niet thuis te zijn."]] },
     "cadeau-kind-1-jaar": { top: [["Onze topkeuze", "cl-vtech-speeltafel"], ["Onder de 10 euro", "cl-fp-ringpiramide"], ["Iets groters", "cl-bol-janod-ezel"]], faq: [["Wat geef je een kind van 1 jaar?", "Iets om mee te ontdekken: stapelbekers, een ringpiramide, een loopwagen of een stevig eerste boekje zoals Nijntje. Kies speelgoed zonder kleine onderdelen."], ["Wat kan een kind van 1 al?", "Veel kinderen gaan rond hun eerste verjaardag staan of lopen, ze stapelen en sorteren en kijken graag naar plaatjes. Elk kind gaat in zijn eigen tempo."], ["Waar let ik op bij speelgoed voor een kind van 1?", "Op kleine onderdelen: alles gaat in de mond. Kijk op de doos vanaf welke leeftijd het is, en kies stevig speelgoed van hout of zacht materiaal."]] },
-    "cadeau-kind-2-jaar": { top: [["Onze topkeuze", "cl-duplo-10421"], ["Onder de 10 euro", "cl-nijntje"], ["Iets groters", "cl-duplo-10427"]], faq: [["Wat geef je een kind van 2 jaar?", "DUPLO, een loopfiets, een babypop of knuffel, of muziekspeelgoed zoals een xylofoon. Op deze leeftijd spelen kinderen graag na wat grote mensen doen."], ["Wat is een leuk cadeau voor een jongen van 2?", "Iets om mee te rijden of te bouwen: een loopfiets, DUPLO of een loopwagen. Maar ook jongens van 2 spelen graag met een pop of een keukentje. Kijk vooral naar wat hij nu leuk vindt."], ["Wat is een leuk cadeau voor een meisje van 2?", "Een babypop, DUPLO, een loopfiets of een xylofoon. Ook hier geldt: kijk naar wat ze nu graag doet."], ["Hoeveel geef je uit aan een cadeau voor een kind van 2?", "Dat bepaal je zelf. In deze gids staat van alles iets, van een boekje van een paar euro tot een loopfiets."]] },
+    "cadeau-kind-2-jaar": { top: [["Onze topkeuze", "cl-duplo-10421"], ["Onder de 10 euro", "cl-nijntje"], ["Iets groters", "bol-9300000243481703"]], faq: [["Wat geef je een kind van 2 jaar?", "DUPLO, een loopfiets, een babypop of knuffel, of muziekspeelgoed zoals een xylofoon. Op deze leeftijd spelen kinderen graag na wat grote mensen doen."], ["Wat is een leuk cadeau voor een jongen van 2?", "Iets om mee te rijden of te bouwen: een loopfiets, DUPLO of een loopwagen. Maar ook jongens van 2 spelen graag met een pop of een keukentje. Kijk vooral naar wat hij nu leuk vindt."], ["Wat is een leuk cadeau voor een meisje van 2?", "Een babypop, DUPLO, een loopfiets of een xylofoon. Ook hier geldt: kijk naar wat ze nu graag doet."], ["Hoeveel geef je uit aan een cadeau voor een kind van 2?", "Dat bepaal je zelf. In deze gids staat van alles iets, van een boekje van een paar euro tot een loopfiets."]] },
     "cadeau-kind-3-jaar": { top: [["Onze topkeuze", "cl-k-miele"], ["Onder de 10 euro", "bol-9300000263559033"], ["Iets groters", "cl-gl-goup"]], faq: [["Wat geef je een kind van 3 jaar?", "Iets om te doen alsof, zoals een speelkeuken of dierenartsset, een treinbaan of DUPLO, dieren van Schleich, of een eerste step. Ook kleuren en kleien vinden kinderen van 3 leuk."], ["Wat is een leuk cadeau voor een jongen van 3?", "Een treinbaan, DUPLO, dino's, een step of een gereedschapsset. Kijk vooral naar waar hij nu gek op is."], ["Wat is een leuk cadeau voor een meisje van 3?", "Een speelkeuken, een pop, paarden van Schleich, een step of iets om mee te kleuren. Ook hier: haar favoriete spel zegt meer dan of het een meisje is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 3?", "Dat bepaal je zelf. In deze gids staat van alles iets, van een Schleich-dier van een paar euro tot een houten speelkeuken."]] },
     "cadeau-kind-4-jaar": { top: [["Onze topkeuze", "dg-73874cdb55"], ["Onder de 10 euro", "cl-skippy"], ["Voor het hele gezin", "bol-9300000280626381"]], faq: [["Wat geef je een kind van 4 jaar?", "Iets voor de fantasie: Playmobil of Schleich, een verkleedpak, een eerste spelletje, klei of een step. Op deze leeftijd spelen kinderen hele verhalen na."], ["Wat is een leuk cadeau voor een jongen van 4?", "Een brandweer- of politiepak, Playmobil, een PAW Patrol-figuur, een step of een eerste spelletje. Kijk vooral naar zijn favoriete serie of speelgoed."], ["Wat is een leuk cadeau voor een meisje van 4?", "Een verkleedjurk, paarden van Schleich, een speelkeuken, klei of een eerste spelletje. Ook hier: kijk waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 4?", "Dat bepaal je zelf. Voor een vriendje uit de klas kiezen veel mensen iets kleins, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
     "cadeau-kind-5-jaar": { top: [["Onze topkeuze", "lego-60312"], ["Onder de 10 euro", "cl-skippy"], ["Voor het hele gezin", "bol-9300000280626381"]], faq: [["Wat geef je een kind van 5 jaar?", "Een kleine LEGO City- of Friends-set, Playmobil, een verkleedpak, een spelletje of iets om te knutselen. Een kind van 5 wil dingen graag zelf doen."], ["Wat is een leuk cadeau voor een jongen van 5?", "Een LEGO City-auto, Playmobil, een verkleedpak, een step of een grappig spel. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 5?", "Een LEGO Friends-set, een verkleedjurk, Schleich-dieren, klei of een spelletje. Ook hier: kijk naar waar ze nu gek op is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 5?", "Dat bepaal je zelf. Voor een klasgenootje kiezen veel mensen iets kleins, zoals een LEGO-setje van 10 euro. In deze gids staat van elk bedrag iets."]] },
     "cadeau-kind-6-jaar": { top: [["Onze topkeuze", "bol-9300000266727667"], ["Onder de 10 euro", "cl-mc-pikachu"], ["Voor het hele gezin", "cl-uno"]], faq: [["Wat geef je een kind van 6 jaar?", "Een LEGO City- of Friends-set, een spel zoals UNO of Speed Cups, iets om te knutselen, Pokémonkaarten of een Squishmallow, of iets om buiten mee te spelen."], ["Wat is een leuk cadeau voor een jongen van 6?", "LEGO City, Pokémonkaarten, een voetbal, een Nerf-set met doel of een spel. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 6?", "LEGO Friends, een Squishmallow, iets om te knutselen, een spel of iets om mee te ontdekken. Kijk vooral naar waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 6?", "Dat bepaal je zelf. Voor een klasgenootje kiezen veel mensen iets van rond de 10 euro, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
-    "cadeau-kind-7-jaar": { top: [["Onze topkeuze", "lego-72045"], ["Onder de 10 euro", "dgsw-d88cc64fa3"], ["Voor het hele gezin", "cl-uno"]], faq: [["Wat geef je een kind van 7 jaar?", "Een LEGO-set zoals Mario Kart, een spel voor het hele gezin, iets om zelf te maken zoals slijm of squishy's, Pokémonkaarten of iets om buiten mee te spelen."], ["Wat is een leuk cadeau voor een jongen van 7?", "LEGO Mario Kart of City, Pokémonkaarten, een voetbal, een Nerf-set of een spel. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 7?", "LEGO Friends, squishy's of slijm maken, een Squishmallow, een spel of iets om te ontdekken. Kijk vooral naar waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 7?", "Dat bepaal je zelf. Voor een klasgenootje kiezen veel mensen iets van rond de 10 euro, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
+    "cadeau-kind-7-jaar": { top: [["Onze topkeuze", "legoshop-9b4fcf055a"], ["Onder de 10 euro", "dgsw-d88cc64fa3"], ["Voor het hele gezin", "cl-uno"]], faq: [["Wat geef je een kind van 7 jaar?", "Een LEGO-set, een spel voor het hele gezin, iets om zelf te maken zoals slijm of squishy's, Pokémonkaarten of iets om buiten mee te spelen."], ["Wat is een leuk cadeau voor een jongen van 7?", "LEGO Mario Kart of City, Pokémonkaarten, een voetbal, een Nerf-set of een spel. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 7?", "LEGO Friends, squishy's of slijm maken, een Squishmallow, een spel of iets om te ontdekken. Kijk vooral naar waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 7?", "Dat bepaal je zelf. Voor een klasgenootje kiezen veel mensen iets van rond de 10 euro, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
     'cadeau-kind-8-jaar': { top: [['Onze topkeuze', 'cl-bol-gravitrax-start'], ['Onder de 10 euro', 'cl-pk-booster'], ['Voor het hele gezin', 'bol-9300000002863037']], faq: [
       ['Wat geef je een kind van 8 jaar?', 'Iets om te doen: een bouwset zoals LEGO of een GraviTrax-knikkerbaan, een spel voor het hele gezin zoals UNO of Speed Cups, of een proefjesdoos. Is het kind fan van Pokémon, Minecraft of KPop Demon Hunters, dan zit je met iets daarvan bijna altijd goed.'],
       ['Wat is een leuk cadeau voor een jongen van 8?', 'Veel jongens van 8 houden van bouwen en winnen: LEGO Mario Kart, een knikkerbaan, Pokémonkaarten, een voetbal of een Nerf-set met doel. Maar kijk vooral naar zijn hobby, die zegt meer dan of het een jongen is.'],
       ['Wat is een leuk cadeau voor een meisje van 8?', 'Zelf armbandjes, slijm of squishy\'s maken, LEGO Friends, een proefjesdoos, Pokémon of iets van KPop Demon Hunters. Ook hier geldt: kijk naar waar ze nu fan van is.'],
       ['Hoeveel geef je uit aan een cadeau voor een kind van 8?', 'Dat bepaal je zelf. Voor een klasgenootje kiezen veel mensen iets van rond de 10 euro, voor een eigen kind, neef of kleinkind vaak meer. In deze gids staat van elk bedrag iets, van een pakje kaarten tot een knikkerbaan.']] },
-    "cadeau-kind-9-jaar": { top: [["Onze topkeuze", "cl-bol-gravitrax-start"], ["Onder de 10 euro", "cl-pk-booster"], ["Voor het hele gezin", "cl-exploding"]], faq: [["Wat geef je een kind van 9 jaar?", "Iets met een uitdaging: een GraviTrax-knikkerbaan of LEGO Technic, een spel zoals Exploding Kittens, een proefjesdoos zoals kristallen kweken, of een game zoals Minecraft."], ["Wat is een leuk cadeau voor een jongen van 9?", "LEGO Technic, een knikkerbaan, een bestuurbare auto, Pokémon of een game. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 9?", "Iets om te maken zoals een pottenbakkerij of squishy's, een proefjesdoos, een spel of een knikkerbaan. Kijk vooral naar waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 9?", "Dat bepaal je zelf. Voor een klasgenootje kiezen veel mensen iets van 10 tot 15 euro, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
-    "cadeau-kind-10-jaar": { top: [["Onze topkeuze", "lego-77243"], ["Onder de 10 euro", "cl-pk-booster"], ["Voor het hele gezin", "cl-exploding"]], faq: [["Wat geef je een kind van 10 jaar?", "Iets dat niet kinderachtig is: LEGO Speed Champions of Technic, een knikkerbaan, een spel voor met vrienden, een proefjesdoos of een game."], ["Wat is een leuk cadeau voor een jongen van 10?", "LEGO Speed Champions, een bestuurbare auto, een voetbal, Pokémon of een game. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 10?", "Iets om te maken zoals diamond painting of een pottenbakkerij, een proefjesdoos, een kaartspel of iets van haar favoriete game. Kijk vooral naar waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 10?", "Dat bepaal je zelf. Voor een klasgenootje kiezen veel mensen iets van 10 tot 15 euro, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
+    "cadeau-kind-9-jaar": { top: [["Onze topkeuze", "cl-bol-gravitrax-start"], ["Onder de 10 euro", "cl-pk-booster"], ["Voor het hele gezin", "cl-exploding"]], faq: [["Wat geef je een kind van 9 jaar?", "Iets met een uitdaging: een GraviTrax-knikkerbaan of LEGO Technic, een spel zoals Exploding Kittens, een proefjesdoos zoals kristallen kweken, of een game zoals Minecraft."], ["Wat is een leuk cadeau voor een jongen van 9?", "LEGO Technic, een knikkerbaan, een bestuurbare auto, Pokémon of een game. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 9?", "Iets om te maken zoals kristallen kweken of squishy's, een proefjesdoos, een spel of een knikkerbaan. Kijk vooral naar waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 9?", "Dat bepaal je zelf. Voor een klasgenootje kiezen veel mensen iets van 10 tot 15 euro, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
+    "cadeau-kind-10-jaar": { top: [["Onze topkeuze", "lego-77243"], ["Onder de 10 euro", "cl-pk-booster"], ["Voor het hele gezin", "cl-exploding"]], faq: [["Wat geef je een kind van 10 jaar?", "Iets dat niet kinderachtig is: LEGO Speed Champions of Technic, een knikkerbaan, een spel voor met vrienden, een proefjesdoos of een game."], ["Wat is een leuk cadeau voor een jongen van 10?", "LEGO Speed Champions, een bestuurbare auto, een voetbal, Pokémon of een game. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 10?", "Iets om te maken zoals diamond painting of kristallen kweken, een proefjesdoos, een kaartspel of iets van haar favoriete game. Kijk vooral naar waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 10?", "Dat bepaal je zelf. Voor een klasgenootje kiezen veel mensen iets van 10 tot 15 euro, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
     "cadeau-kind-11-jaar": { top: [["Onze topkeuze", "cl-minecraft"], ["Klein cadeau", "cl-the-mind"], ["Voor het hele gezin", "cl-exploding"]], faq: [["Wat geef je een kind van 11 jaar?", "Iets voor de eigen hobby: een game, LEGO Speed Champions, een kaartspel voor met vrienden, tekenspullen, een spannend boek of iets om buiten mee te sporten."], ["Wat is een leuk cadeau voor een jongen van 11?", "Een game, LEGO Speed Champions, een bestuurbare auto, een Nerf-blaster of een spannend boek. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 11?", "Tekenspullen zoals Stabilo-stiften, FIMO-klei, een kaartspel, een boek of een game. Kijk vooral naar waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 11?", "Dat bepaal je zelf. Voor een klasgenootje kiezen veel mensen iets van 10 tot 15 euro, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
     "cadeau-kind-12-jaar": { top: [["Onze topkeuze", "cl-minecraft"], ["Klein cadeau", "cl-lama"], ["Voor het hele gezin", "cl-exploding"]], faq: [["Wat geef je een kind van 12 jaar?", "Iets dat bij een bijna-tiener past: een game, een spel voor met vrienden zoals Hitster, manga, LEGO Speed Champions, tekenspullen of iets om buiten mee te sporten."], ["Wat is een leuk cadeau voor een jongen van 12?", "Een game of controller, LEGO Speed Champions, een bestuurbare auto, manga of een Nerf-blaster. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 12?", "Tekenspullen, FIMO-klei, manga, een spel voor met vriendinnen zoals Hitster of een game. Kijk vooral naar waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 12?", "Dat bepaal je zelf. Voor een vriend of vriendin kiezen veel mensen iets van 15 tot 20 euro, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
     'kerstcadeau-tiener': { top: [['Onze topkeuze', 'bol-9300000189466514'], ['Voor de gamer', 'joybuy-6a6fbf11cb'], ['Voor haar', 'pry-zh2x']], faq: [
       ['Wat geef je een tiener die alles al heeft?', 'Iets voor hun eigen kamer of hun hobby: een lamp, oordopjes van een bekend merk of iets voor het gamen. Of iets van een film of serie waar ze nu fan van zijn.'],
       ['Is geld geven aan een tiener een goed idee?', 'Veel tieners vinden geld prima, maar het voelt minder persoonlijk. Een tussenweg: een klein cadeau dat bij ze past, met wat geld erbij voor iets groters.'],
       ['Wat kost een goed kerstcadeau voor een tiener?', 'In deze gids lopen de cadeaus van 15 tot 79 euro. Rond de 25 tot 50 euro vind je al echte merkspullen, zoals oordopjes of een controller.']] },
-    'noodpakket-checklist': { top: [['Begin hiermee', 'bol-9300000184877600'], ['Water bewaren', 'cl-nalgene'], ['Licht', 'cl-bd-astro']], faq: [
+    'noodpakket-checklist': { top: [['Begin hiermee', 'bol-9300000184877600'], ['Water bewaren', 'cl-nalgene'], ['Licht', 'bol-9300000170743133']], faq: [
       ['Wat moet er minimaal in een noodpakket?', 'Water (3 liter per persoon per dag), eten dat je zonder koken kunt eten, een radio op batterijen of een opwindradio, een zaklamp, een EHBO-set, contant geld en een volle powerbank. Dat is de basis voor 72 uur.'],
       ['Hoeveel water heb je nodig voor 3 dagen?', 'Reken op 3 liter per persoon per dag. Voor een gezin van vier is dat 36 liter voor drie dagen. Vergeet je huisdieren niet.'],
       ['Krijg je een gratis noodpakket van de overheid?', 'Nee. Berichten over een gratis noodpakket waarvoor je moet klikken of betalen zijn bijna altijd oplichting. Klik niet op de link.']] },
@@ -8628,11 +8628,11 @@
       ['Wat is een leuk sinterklaascadeau?', 'Voor kinderen iets om mee te spelen, zoals LEGO, een raket om te bouwen of een lampje. Voor tieners iets wat ze zelf ook willen, zoals een lamp van hun favoriete film of game. Bij lootjes iets grappigs of iets lekkers.'],
       ['Wat doe je in de schoen?', 'Iets kleins tot 10 euro: een chocoladeletter, een knuffel die naar chocola ruikt, een squishy, een pakje Pokémon-kaarten of een grappige pen. Meer ideeën staan bij Schoencadeautjes.'],
       ['Hoeveel geef je uit bij lootjes met Sinterklaas?', 'Dat spreek je samen af. Vaak is het 10, 15 of 20 euro. In deze gids staan genoeg ideeën onder de 15 euro.']] },
-    'sinterklaas-onder-10': { top: [['Onze topkeuze', 'bol-9300000157956217'], ['Voor in de schoen', 'dgsw-190e813ae6'], ['Om voor te lezen', 'bol-9200000006380085']], faq: [
+    'sinterklaas-onder-10': { top: [['Onze topkeuze', 'lego-60312'], ['Voor in de schoen', 'dgsw-190e813ae6'], ['Om voor te lezen', 'bol-9200000006380085']], faq: [
       ['Wat koop je voor een kind voor onder de 10 euro?', 'Kleine LEGO- en Playmobil-setjes, knutselsetjes, dierfiguren en sinterklaasboekjes. Alles in deze gids kost minder dan een tientje.'],
       ['Is 10 euro genoeg voor een sinterklaascadeau?', 'Voor in de schoen of als extra pakje zeker. Kinderen kijken meer naar het uitpakken dan naar de prijs.'],
       ['Waar let ik op bij goedkoop speelgoed?', 'Op veiligheid: kijk naar de leeftijd die op de verpakking staat en kies bekende merken. Alles in deze gids is van merken als LEGO, Playmobil, Schleich en SES.']] },
-    'speelgoed-van-het-jaar-2026': { top: [['Onze topkeuze', 'bol-9300000262897603'], ['Leren met plezier', 'bol-9300000257685097'], ['Voor de kleintjes', 'bol-9300000266727635']], faq: [
+    'speelgoed-van-het-jaar-2026': { top: [['Onze topkeuze', 'bol-9300000256918140'], ['Leren met plezier', 'bol-9300000257685097'], ['Voor de kleintjes', 'bol-9300000266727635']], faq: [
       ['Wat is Speelgoed van het Jaar?', 'Een jaarlijkse verkiezing van het beste speelgoed in Nederland, per leeftijdsgroep. Naast de vakjury kan ook het publiek meestemmen.'],
       ['Welke winnaar past bij welke leeftijd?', 'Op de productpagina zie je vanaf welke leeftijd iets geschikt is. Voor peuters kies je DUPLO, voor het hele gezin een van de spellen.'],
       ['Zijn de winnaars snel uitverkocht?', 'Populaire winnaars zijn rond Sinterklaas en Kerst vaak snel weg. Bestel dus liever op tijd.']] },
@@ -8686,7 +8686,7 @@
       ['Wanneer geef je het afscheidscadeau?', 'Op de laatste werkdag, met een kort praatje. Een paar zinnen is genoeg.'],
       ['Wat schrijf je in een afscheidsboek voor een collega?', 'Een herinnering aan iets wat jullie samen meemaakten, waarom je haar of hem gaat missen en een wens voor wat komt. Kort en eerlijk is genoeg; een grapje dat alleen jullie snappen maakt het persoonlijk.'],
       ['Wat is een grappig afscheidscadeau voor een collega?', 'Een mok of tegeltje met een knipoog, of iets voor op de laatste borrel. Houd het vriendelijk, zodat iedereen erom kan lachen, ook de collega die weggaat.']] },
-    'cadeau-voor-pensioen': { top: [['Onze topkeuze', 'bol-9300000171232502'], ['Met een knipoog', 'dvzn-734300'], ['Om te bewaren', 'amz-b0b3tdry1m']], faq: [
+    'cadeau-voor-pensioen': { top: [['Onze topkeuze', 'dk-00041649'], ['Met een knipoog', 'dvzn-734300'], ['Om te bewaren', 'amz-b0b3tdry1m']], faq: [
       ['Wat geef je iemand die met pensioen gaat?', 'Iets voor de hobby waar nu eindelijk tijd voor is, iets om herinneringen aan het werk te bewaren, of iets grappigs voor op de afscheidsreceptie.'],
       ['Wat is een leuk pensioencadeau van collega’s?', 'Een gastenboek waarin iedereen iets schrijft, samen met een groter cadeau voor de nieuwe hobby, zoals een verrekijker of een fietstas.'],
       ['Wat schrijf je op een pensioenkaart?', 'Bedank voor de fijne samenwerking, noem een mooie herinnering en wens iemand veel plezier met alle vrije tijd.']] },
