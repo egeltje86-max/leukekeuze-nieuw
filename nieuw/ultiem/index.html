@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LeukeKeuze (testversie)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Testversie van de nieuwe LeukeKeuze: kies voor wie en hoeveel, en de hele pagina denkt mee.">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/logo-icoon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/manrope-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-display-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ultiem.css?v=3011b">
+<!-- TESTVERSIE (30-11-2026, opdracht Marius): een complete nieuwe LeukeKeuze naast de echte site. Niet in Google (noindex + robots.txt /nieuw/). -->
+</head>
+<body>
+<div class="testbalk">Testversie van de nieuwe LeukeKeuze · <a href="/">naar de huidige site</a></div>
+<header class="kop">
+  <div class="binnen kop-rij">
+    <a class="logo" href="#/" aria-label="LeukeKeuze, naar het begin">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="22" height="15" rx="2.5" fill="#1F2B48"/><rect x="3.5" y="9" width="25" height="5.5" rx="1.8" fill="#B8862E"/><rect x="14.3" y="9" width="3.4" height="19" fill="#F2CB74"/><path d="M16 9c-2.6-5.4-8-4.2-6.2-1.1C11 10 16 9 16 9Zm0 0c2.6-5.4 8-4.2 6.2-1.1C21 10 16 9 16 9Z" fill="none" stroke="#B8862E" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <b>Leuke<i>Keuze</i></b>
+    </a>
+    <nav class="kop-nav" aria-label="Hoofdmenu">
+      <a href="#/">Voor wie</a>
+      <button type="button" data-cats>Categorieën</button>
+      <a class="sint" href="#/cadeaus?thema=sint">Sinterklaas</a>
+      <a class="kerst" href="#/cadeaus?thema=kerst">Kerst</a>
+      <a href="/gids/">Gidsen</a>
+    </nav>
+    <div class="kop-rechts">
+      <a class="ikoon-knop" href="#/lijstje" aria-label="Mijn lijstje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span class="teller" data-teller hidden>0</span></a>
+    </div>
+    <div class="kop-zoek">
+    <button class="zoekveld" type="button" data-zoek aria-label="Zoek een cadeau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Zoek een cadeau, bijv. lampje of LEGO</span></button>
+    </div>
+  </div>
+</header>
+<main id="app"><div class="binnen" style="padding-top:20px"><div class="skelet"></div></div></main>
+<nav class="onderbalk" aria-label="Snel naar">
+  <a href="#/" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/></svg>Home</a>
+  <button type="button" data-cats><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Categorieën</button>
+  <button type="button" data-zoek><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Zoeken</button>
+  <a href="#/lijstje" data-tab="lijstje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>Lijstje<span class="teller" data-teller hidden>0</span></a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/assets/js/data.js" defer></script>
+<script src="/assets/js/topkeuze.js" defer></script>
+<script src="/assets/js/producten-site.js" defer></script>
+<script src="ultiem.js?v=3011b" defer></script>
+</body>
+</html>
