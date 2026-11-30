@@ -51,8 +51,8 @@ jobs:
           LK_GIDS_ZACHT: '1'
           # 30-11-2026: bol haalt elke dag zo'n 80 cadeaus uit zijn aanbod en zet er zo'n 80 terug. Met de grens van 100
           # hield de seowacht de piloot op 27, 28 en 29-11 tegen, dus kwamen er geen nieuwe prijzen op de site.
-          # 350 is het aantal per keer dat Marius op 29-11 goedkeurde ('we doen 350 per keer'). Terug: deze regel weghalen.
-          LK_SEO_GRENS: '350'
+          # 30-11-2026: Marius koos 500 ('maak er 500 van'). Terug: deze regel weghalen (dan weer 100).
+          LK_SEO_GRENS: '500'
         run: |
           UUR=$(TZ=Europe/Amsterdam date +%H)
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
