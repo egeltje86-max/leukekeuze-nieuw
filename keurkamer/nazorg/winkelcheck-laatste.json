@@ -1,21 +1,19 @@
 {
- "datum": "2026-11-29",
- "nagekeken": 796,
- "klopt": 365,
- "prijs": 11,
- "weg": 0,
- "onbekend": 419,
- "zonderAdres": 73,
+ "datum": "2026-11-30",
+ "nagekeken": 541,
+ "klopt": 312,
+ "prijs": 8,
+ "weg": 7,
+ "onbekend": 214,
+ "zonderAdres": 83,
  "twijfelWinkels": [],
- "grotePrijssprong": [
-  "ww-vod70130736634: Glazen kersthanger speculaaskoekje van 14.99 naar 6.99"
- ],
+ "grotePrijssprong": [],
  "nietLeesbaar": [
-  "Decantalo: 245",
-  "Joybuy: 36",
-  "Kaartje2go: 34",
-  "Wijnkring: 29",
-  "Dille & Kamille: 20",
-  "Trendmax: 18"
+  "Decantalo: 77",
+  "Kaartje2go: 35",
+  "Joybuy: 21",
+  "Dille & Kamille: 21",
+  "Trendmax: 16",
+  "Megagadgets: 10"
  ]
 }
