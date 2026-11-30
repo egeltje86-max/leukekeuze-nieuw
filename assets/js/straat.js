@@ -696,8 +696,8 @@
        van de homepage. Wie iemand anders wil kiezen, vindt de keuze onder de winkels ('andere keuze' springt erheen). */
     var kh = opt.voor ? 'h1' : 'h2';
     var kop = '<section class="straat-kop" id="straat-kop"><' + kh + '>' + esc(st.pr.wie ? naam : 'Alle winkels') + (st.max ? ' <span>' + esc(tekstBedrag(st.max)) + '</span>' : '') + '</' + kh + '>' +
-      '<p class="stand"><b>' + st.open.length + ' winkels open</b>' + (st.totaal > 150 ? '' : ' · ' + getal(st.totaal) + ' cadeaus') +
-      (keuze ? ' · <button type="button" class="link" data-sh-naar-kies>andere keuze</button> · <a href="#straat" data-sh-kies>alles weer tonen</a>' : '') + '</p></section>';
+      '<p class="stand"><b>' + st.open.length + ' winkels open</b>' + (st.totaal > 150 ? '' : '<span class="st-sep" aria-hidden="true">·</span>' + getal(st.totaal) + ' cadeaus') +
+      (keuze ? '<span class="st-sep" aria-hidden="true">·</span><button type="button" class="link" data-sh-naar-kies>andere keuze</button><span class="st-sep" aria-hidden="true">·</span><a href="#straat" data-sh-kies>alles weer tonen</a>' : '') + '</p></section>'; /* 30-11-2026: netjes op één lijn, met puntjes ertussen (flex in straat.css, 'NETJES') */
     /* ULTIEM (30-11-2026): op /voor/haar staan de bedragen meteen onder de kop (eerst alleen onderaan, en die gingen naar de homepage) */
     var geld = opt.voor && opt.slug && window.LK_ULT_AAN ? '<nav class="ult-geld" aria-label="Bedrag"><span>Bedrag</span><div>' + BEDRAG.map(function (b) {
       var aan = b[0] === st.max;

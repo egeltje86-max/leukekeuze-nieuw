@@ -531,3 +531,8 @@ html.combi .sh .cb-cat p{margin:0 0 12px;color:#5F667A;font-size:15px}
 .sh .pk-oudrij .pk-oud{margin:0}
 .sh .pk-echt{font:800 12.5px/1.2 Manrope,system-ui,sans-serif;color:#1F5B3A}
 html.donker .sh .pk-echt{color:#7FD3A2}
+
+/* NETJES (30-11-2026, Marius: 'lijn alles mooi uit'): 'n winkels open · andere keuze · alles weer tonen' als één nette rij, ook als hij doorloopt */
+.sh .stand{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:0}
+.sh .stand .link,.sh .stand a{min-height:36px;display:inline-flex;align-items:center}
+.sh .stand .st-sep{opacity:.6}
