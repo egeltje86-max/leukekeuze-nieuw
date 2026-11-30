@@ -7208,7 +7208,7 @@
           ids: ['bol-9300000320406800', 'bol-9300000042944655', 'cl-sinterklaas-voorlees'] }
       ],
       slot: 'Maak je er ook een surprise bij? Lees dan <a href="/gids/surprise-maken">Surprise maken: 25 ideeën</a>. Zoek je nog een cadeautje? Kijk bij <a href="/gids/sinterklaas-onder-15">Sinterklaascadeaus onder de €15</a> en <a href="/gids/schoencadeautjes">Schoencadeautjes</a>.' },
-    { slug: 'adventskalender-kiezen', beeld: 'bol-9300000186028245', vakken: ['cadeaus/kerst', 'eten-drinken/adventskalenders', 'eten-drinken/chocolade-snoep', 'wonen/kerstdecoratie'],
+    { slug: 'adventskalender-kiezen', beeld: 'bol-9300000237632552', vakken: ['cadeaus/kerst', 'eten-drinken/adventskalenders', 'eten-drinken/chocolade-snoep', 'wonen/kerstdecoratie'],
       titel: 'Adventskalender kopen: de leukste kalenders van 2026', kort: 'Chocolade, thee, popcorn of een kaars: 24 dagen aftellen naar Kerst. Van €7 tot €65.',
       intro: 'Vanaf 1 december elke dag een vakje openmaken: een adventskalender maakt van het wachten op Kerst een klein feestje. Vroeger zat er alleen een plaatje of een chocolaatje in, nu is er voor iedereen wat: thee voor je moeder, popcorn voor filmavonden, een puzzelverhaal dat je in 24 dagen oplost. Het is ook een heel dankbaar cadeau, want je geeft eigenlijk 24 cadeautjes tegelijk. Ik zette de leukste op een rij, van klein tot flink uitpakken. Eén tip vooraf: bestel vóór eind november, want op 1 december wil je beginnen en de populairste kalenders zijn dan op.',
       delen: [
@@ -7221,7 +7221,7 @@
             'Bestel op tijd: een adventskalender die op 3 december binnenkomt, mist precies waar hij voor bedoeld is.'
           ] },
         { kop: 'De chocolade-klassiekers', tekst: 'Je kunt niet misgaan met chocolade. Dit zijn de bekende merken, van Tony’s tot Lindt.',
-          ids: ['bol-9300000186028245', 'bol-9300000187297428', 'bol-9300000237632552', 'dw-7622202032967'] },
+          ids: ['bol-9300000237632552', 'dw-4260611772017', 'kantine-7101f4d048', 'dw-7622202032967'] },
         { kop: 'Net even anders', tekst: 'Voor wie elk jaar al een chocoladekalender krijgt: mini-puzzels, thee, popcorn, geurkaarsjes of een puzzelverhaal dat je in 24 dagen oplost.',
           ids: ['bol-9300000224606020', 'bol-9300000360844904', 'mindf-6e1985bec2', 'wwk-2280887', '999g-999exi30'] },
         { kop: 'Voor kinderen', tekst: 'Elke ochtend een vakje voor het naar school gaan. Deze zijn gemaakt voor kleine handen.',
@@ -7576,9 +7576,9 @@
       titel: "Cadeau voor een zwangere vrouw: 20 ideeën om haar te verwennen", kort: "Iets om de zwangerschap te onthouden, om haar te verwennen, met een knipoog, iets warms en alvast iets voor de baby.",
       intro: "Een zwangere vrouw krijgt vaak cadeautjes voor de baby. Maar zij zelf verdient ook aandacht: negen maanden is lang, en zeker op het eind is alles zwaar. Met een cadeau voor haar zelf laat je zien dat je aan haar denkt. Hieronder staan 20 ideeën in vijf soorten: van een dagboek voor de zwangerschap tot warme sloffen en iets voor als de baby er is.",
       delen: [
-        { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kies iets voor haar zelf, niet alleen voor de baby.", "Liever geen alcohol, en bij verzorging iets dat voor zwangere vrouwen gemaakt is, zoals de olie van Weleda.", "Op het eind van de zwangerschap is gemak alles: warme sloffen, een zachte hoodie, een slaapmasker.", "Weet je het niet zeker? Een dagboek om de zwangerschap te onthouden is altijd goed."] },
+        { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kies iets voor haar zelf, niet alleen voor de baby.", "Liever geen alcohol, en bij verzorging iets dat voor zwangere vrouwen gemaakt is, zoals de body butter van Weleda.", "Op het eind van de zwangerschap is gemak alles: warme sloffen, een zachte hoodie, een slaapmasker.", "Weet je het niet zeker? Een dagboek om de zwangerschap te onthouden is altijd goed."] },
         { kop: "Om te onthouden", tekst: "Een dagboek, een kalender of een afdruk van haar buik.", ids: ["sp-zwangerschapsdagboek", "bol-9300000182882794", "bw-relax-mama-kalender", "hm-gipsbuik-set"] },
-        { kop: "Om haar te verwennen", tekst: "Verzorging die voor zwangere vrouwen gemaakt is, en rust.", ids: ["joybuy-eab1c70854", "bol-9300000135987373", "cl-wolk-slaapmasker", "cg-magnetron-sloffen"] },
+        { kop: "Om haar te verwennen", tekst: "Verzorging die voor zwangere vrouwen gemaakt is, en rust.", ids: ["bol-9300000135987373", "cl-wolk-slaapmasker", "cg-magnetron-sloffen"] },
         { kop: "Met een knipoog", tekst: "Om mee te lachen, ook voor de aanstaande vader en de grote broer of zus.", ids: ["t2-boekenwereld-b0e9d04a02", "t2-boekenwereld-5ac1708068", "t2-boekenwereld-de461c7770", "bol-9300000247255531"] },
         { kop: "Lekker warm", tekst: "Voor de lange avonden op de bank.", ids: ["hema-efaa95f521", "coolgi-29be901732", "bt-49287145423187", "dvzn-e0769c29c2"] },
         { kop: "Alvast voor de baby", tekst: "Iets om te geven als de baby er bijna is.", ids: ["ptm-4", "bol-9300000196788950", "knufk-bambam-pakket", "bp-l196"] }
@@ -7630,7 +7630,7 @@
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Een whiskyglas of heupfles met een eigen tekst en het jaartal: dat onthoudt iedereen.", "Iets om te doen (een uitje, een bouwpakket) is vaak leuker dan nog een spullen-cadeau.", "Geef je met de hele familie of het werk? Kies dan een uitje of een goede fles.", "Iets persoonlijks zoals een fotoboek of een poster blijft het langst."] },
         { kop: "Voor het feest", tekst: "Iets geks voor op de verjaardag zelf.", ids: ["legoshop-f13ef33683", "legoshop-8e65b8eaee", "cg-1b56c4d8b5", "cg-57a56fb762"] },
         { kop: "Voor bij een goed glas", tekst: "Een whiskyset, een heupfles of glas met eigen tekst, of een rookmaker voor cocktails.", ids: ["cl-26772", "smartp-11ee960dc1", "smartp-48b3d1162c", "dvzn-208667"] },
-        { kop: "Iets om te bouwen", tekst: "LEGO en bouwpakketten voor volwassenen.", ids: ["lego-10348", "bol-9300000131876375", "legoshop-f91cb50b25", "cl-cb-midsummer"] },
+        { kop: "Iets om te bouwen", tekst: "LEGO en bouwpakketten voor volwassenen.", ids: ["lego-10348", "bol-9300000131876375", "lego-31214", "cl-cb-midsummer"] },
         { kop: "Een uitje", tekst: "Iets wat je nooit vergeet.", ids: ["dk-85478160d2", "dk-904317b4e5", "dk-cd1e8497b2", "dk-3336fea059"] },
         { kop: "Iets om te onthouden", tekst: "Een poster, een fotoboek of een tegeltje.", ids: ["ptm-9", "ptm-15546", "cl-pf-hardcover", "mmf-9ed87c2539"] },
         { kop: "Om te verwennen", tekst: "Een fijne geur, goede muziek of warme voeten.", ids: ["cl-xm5", "cg-magnetron-sloffen", "parfum-79e274528c", "parfum-ab22c2229e"] }
@@ -7960,10 +7960,8 @@
       delen: [
         { kop: 'Spellen voor het hele gezin', tekst: 'Snelle kaartspellen en spannende bordspellen voor aan tafel. Vogelvrij won ook de publieksprijs.',
           ids: ['bol-9300000256918140', 'bol-9300000246863962', 'bol-9300000277694649'] },
-        { kop: 'Leren met plezier', tekst: 'Rekenen, tekenen, stroom en je eigen lichaam: zo leren kinderen zonder dat het voelt als school.',
-          ids: ['bol-9300000257685097', 'bol-9300000229236515', 'bol-9300000240660521', 'bol-9300000272107345'] },
-        { kop: 'Bouwen en puzzelen', tekst: 'Van DUPLO voor peuters tot een denkspel met dino’s waar kinderen zelf mee puzzelen.',
-          ids: ['bol-9300000266727635', 'bol-9300000258403542'] },
+        { kop: 'Leren met plezier', tekst: 'Rekenen, tekenen, stroom, je eigen lichaam en een denkspel met dino’s: zo leren kinderen zonder dat het voelt als school.',
+          ids: ['bol-9300000257685097', 'bol-9300000229236515', 'bol-9300000240660521', 'bol-9300000272107345', 'bol-9300000258403542'] },
         { kop: 'Spelen en knuffelen', tekst: 'Een knuffel die terugpraat, een pop die uit een zaadje groeit, een babypop die echt drinkt en een zeemeermin die bellen blaast.',
           ids: ['bol-9300000261530245', 'bol-9300000269708157', 'bol-9300000267785127', 'bol-9300000244057642'] }
       ],
@@ -7987,7 +7985,7 @@
         { kop: 'Gezellig in huis', tekst: 'Lichtjes, een kandelaar of kerstbekers: cadeaus waar je de hele decembermaand wat aan hebt.',
           ids: ['bol-9300000229498501', 'dkam-13500706be', 'hema-10bdca1c6e', 'dvzn-291755'] },
         { kop: 'Samen aan tafel', tekst: 'Een puzzel of spel voor de dagen tussen Kerst en Oud en Nieuw.',
-          ids: ['bol-9300000172981367', 'bol-9300000133136276', 'bol-9300000375928006'] }
+          ids: ['bol-9300000172981367', 'bol-9300000133136276', 'bol-9300000227351956'] }
       ],
       slot: 'Meer goedkope cadeaus vind je bij <a href="/c/cadeaus/onder-15">Cadeaus onder €15</a>. Alle kerstcadeaus staan bij <a href="/c/cadeaus/kerst">Kerst</a>.' },
     /* 14-11-2026 (GO Marius, zoekwoorden 'kerstcadeau vrouw' 8.100 en 'kerstcadeau man' 6.600 per maand): 24 cadeaus in zes soorten, met de hand gekozen. */
@@ -8420,12 +8418,12 @@
         { kop: 'Tip: plan er iets bij', tekst: 'Mannen vinden een gezamenlijke activiteit vaak het leukste cadeau. Geef bij je cadeau een plan: samen uit eten, een avond cocktails maken of een dagje weg.' }
       ],
       slot: 'Meer ideeën staan bij <a href="/c/valentijn/voor-hem">Liefde & Valentijn voor hem</a>. Zoek je iets voor haar? Lees dan <a href="/gids/valentijnscadeau-voor-haar">Valentijnscadeau voor haar</a>.' },
-    { slug: 'cadeau-1-jaar-samen', beeld: 'ww-kaj73364965349', vakken: ['valentijn/samen', 'valentijn/romantische-avond', 'valentijn'],
+    { slug: 'cadeau-1-jaar-samen', beeld: 'bol-9300000074464628', vakken: ['valentijn/samen', 'valentijn/romantische-avond', 'valentijn'],
       titel: 'Cadeau voor 1 jaar samen: ideeën voor jullie eerste jubileum', kort: 'Iets van jullie twee, iets om samen te doen en kleine liefdevolle gebaren. Van 15 tot 109 euro.',
       intro: 'Een jaar samen! Dat is iets om te vieren. Het mooiste cadeau voor jullie eerste jubileum gaat over jullie twee: een sieraad dat jullie allebei dragen, een spel waarmee je elkaar nog beter leert kennen, of een avond met chocoladefondue. Geen dure cadeaus nodig, wel iets met aandacht. Ik zette de leukste ideeën op een rij.',
       delen: [
         { kop: 'Iets van jullie twee', tekst: 'Twee vogeltjes tegen elkaar aan of een kistje voor jullie herinneringen.',
-          ids: ['ww-kaj73364965349', 'bol-9300000181912357'] },
+          ids: ['bol-9300000074464628', 'bol-9300000181912357'] },
         { kop: 'Samen iets doen', tekst: 'Vragen die jullie nog nooit aan elkaar stelden, een puzzel voor een rustige avond of warme chocolade om fruit in te dippen.',
           ids: ['bol-9300000226609761', 'bol-9300000161370142', 'dvzn-801397', '999g-sch58877', 'bol-9300000227831932'] },
         { kop: 'Een klein gebaar', tekst: 'Een rood neonhart of een fonduepannetje voor twee. Klein, maar het zegt genoeg.',
@@ -8560,7 +8558,7 @@
       ['Is een geurkaars niet te standaard?', 'Niet als je een bijzondere geur kiest, zoals salted caramel. Met een grappig gedicht erbij wordt het meteen persoonlijk.'],
       ['Wat is een leuk sinterklaascadeau voor je moeder?', 'Iets wat alleen voor haar is: een verzorgingsset, marsepein of een koekjespakket voor bij de koffie. In deze gids staan vier ideeën speciaal voor je moeder.'],
       ['Wat geef je een volwassen vrouw voor Sinterklaas?', 'Iets om te verwennen of iets voor in huis, met een gedicht dat haar een beetje plaagt. Een klein cadeau met een goed gedicht valt vaak beter dan een duur cadeau zonder.']] },
-    'adventskalender-kiezen': { top: [['Onze topkeuze', 'bol-9300000186028245'], ['Net even anders', 'bol-9300000224606020'], ['Voor kinderen', 'amz-b0gr96fwxr']], faq: [
+    'adventskalender-kiezen': { top: [['Onze topkeuze', 'bol-9300000237632552'], ['Net even anders', 'bol-9300000224606020'], ['Voor kinderen', 'amz-b0gr96fwxr']], faq: [
       ['Wanneer begint een adventskalender?', 'Op 1 december. De meeste kalenders hebben 24 vakjes en lopen tot kerstavond. Sommige hebben er 25, tot en met eerste kerstdag.'],
       ['Wanneer moet ik een adventskalender bestellen?', 'Liefst vóór eind november. Dan heb je hem zeker op tijd, en de populairste kalenders zijn in december vaak uitverkocht.'],
       ['Is advent hetzelfde als de adventskalender?', 'Niet helemaal. Advent zijn de vier zondagen voor Kerst; daar hoort de adventskrans met vier kaarsen bij. De adventskalender telt de dagen af vanaf 1 december.']] },
@@ -8590,7 +8588,7 @@
     "cadeau-50-jaar": { top: [["Onze topkeuze", "massa-8de12f27af"], ["Om te onthouden", "ptm-9"], ["Samen erop uit", "dk-dd67a6f2bc"]], faq: [["Wat geef je iemand die 50 wordt?", "Iets met een knipoog naar Abraham of Sarah, mooie champagneglazen, een poster van de sterrenhemel op de dag van de geboorte, of een uitje zoals een helikoptervlucht of een nacht in een pod."], ["Wat geef je een man van 50 jaar?", "Een mok of T-shirt met Abraham, een whiskyset, LEGO voor volwassenen of een uitje zoals quad rijden."], ["Wat geef je een vrouw van 50 jaar?", "Een Sarah-cadeauset met plaid en mok, mooie champagneglazen, een verzorgingsset, een fotoboek of een nacht weg."], ["Wat betekent Abraham en Sarah zien?", "In Nederland zeg je dat een man die 50 wordt Abraham ziet, en een vrouw Sarah. Vaak zet de familie een grote pop van Abraham of Sarah in de tuin."]] },
     "black-friday-2026": { top: [["Veel gezocht", "cl-airpods5"], ["Voor de gamer", "bol-9300000223645302"], ["Klein cadeau", "lego-77243"]], faq: [["Wanneer is Black Friday 2026?", "Black Friday is op vrijdag 27 november 2026, de dag na Thanksgiving in Amerika. Veel winkels beginnen al eerder met aanbiedingen."], ["Wanneer is Cyber Monday 2026?", "Cyber Monday is op maandag 30 november 2026, de maandag na Black Friday. Dan gaan vooral online winkels en elektronica nog eens in de aanbieding."], ["Is de korting op Black Friday echt?", "Niet altijd. Een winkel moet als van-prijs de laagste prijs van de 30 dagen ervoor tonen (een Europese regel), maar vergelijk zelf ook even. Wij tonen alleen korting op een echte van-prijs, en bij elk cadeau staat wanneer wij de prijs hebben gecontroleerd."], ["Kan ik met Black Friday mijn Sinterklaas- en kerstcadeaus kopen?", "Ja. Black Friday valt ruim een week vóór pakjesavond en vier weken vóór kerst. Let wel op de levertijd als het cadeau vóór 5 december binnen moet zijn."]] },
     "cadeau-18-jaar": { top: [["Onze topkeuze", "bol-9300000303263562"], ["Onder de 10 euro", "dvzn-86c555b6d6"], ["Om de dag te vieren", "massa-9195e5bedc"]], faq: [["Wat geef je iemand die 18 wordt?", "Iets voor de nieuwe tijd die begint: iets voor het rijbewijs en de eerste auto, oordopjes of een Instax-camera, iets gezelligs voor op kamers, of een mok of shirt met 18 erop."], ["Wat geef je een jongen van 18?", "Een draadloze autolader, een JBL-speaker, Hitster, een powerbank of goede oordopjes."], ["Wat geef je een meisje van 18?", "Een Instax-camera, Sol de Janeiro, een neonlamp voor haar kamer, de teddy-hoodie van HEMA of AirPods."]] },
-    "cadeau-zwangere-vrouw": { top: [["Onze topkeuze", "sp-zwangerschapsdagboek"], ["Om te verwennen", "joybuy-eab1c70854"], ["Met een knipoog", "t2-boekenwereld-b0e9d04a02"]], faq: [["Wat geef je een zwangere vrouw?", "Iets voor haar zelf: een dagboek om de zwangerschap te onthouden, verzorging die voor zwangere vrouwen gemaakt is, warme sloffen, een zachte hoodie of een mok met een grap."], ["Wat is een leuk cadeau voor een zwangere vriendin?", "Een mok \"Mama loading\", een sweater \"Mommy to be\", een zwangerschapsdagboek met haar eigen foto op de kaft of de body butter van Weleda."], ["Wat kun je beter niet geven aan een zwangere vrouw?", "Alcohol, en verzorging met sterke geuren of oliën die niet voor zwangere vrouwen gemaakt zijn. Twijfel je? Kies dan iets dat niets met eten of verzorging te maken heeft, zoals een dagboek of iets warms."]] },
+    "cadeau-zwangere-vrouw": { top: [["Onze topkeuze", "sp-zwangerschapsdagboek"], ["Om te verwennen", "bol-9300000135987373"], ["Met een knipoog", "t2-boekenwereld-b0e9d04a02"]], faq: [["Wat geef je een zwangere vrouw?", "Iets voor haar zelf: een dagboek om de zwangerschap te onthouden, verzorging die voor zwangere vrouwen gemaakt is, warme sloffen, een zachte hoodie of een mok met een grap."], ["Wat is een leuk cadeau voor een zwangere vriendin?", "Een mok \"Mama loading\", een sweater \"Mommy to be\", een zwangerschapsdagboek met haar eigen foto op de kaft of de body butter van Weleda."], ["Wat kun je beter niet geven aan een zwangere vrouw?", "Alcohol, en verzorging met sterke geuren of oliën die niet voor zwangere vrouwen gemaakt zijn. Twijfel je? Kies dan iets dat niets met eten of verzorging te maken heeft, zoals een dagboek of iets warms."]] },
     "cadeau-13-jaar": { top: [["Onze topkeuze", "cl-minecraft"], ["Onder de 10 euro", "dvzn-dcc8e0b22d"], ["Met vrienden", "cl-hitster"]], faq: [["Wat geef je een kind van 13 jaar?", "Iets dat niet kinderachtig is: een game zoals Minecraft, een lampje of sterrenprojector voor de eigen kamer, een spel als Hitster, LEGO Speed Champions of manga."], ["Wat is een leuk cadeau voor een jongen van 13?", "Een game of controller, LEGO Speed Champions, Pokémonkaarten, het Minecraft-lampje of een opblaasbare stoel in de vorm van een controller."], ["Wat is een leuk cadeau voor een meisje van 13?", "Een Stitch-projectielamp, bubble tea badparels, een kralenset voor vriendschapsarmbandjes, een book nook of een neonlamp voor haar kamer."]] },
     "cadeau-14-jaar": { top: [["Onze topkeuze", "bol-9300000303263562"], ["Klein cadeau", "hema-1976c559e6"], ["Voor de kamer", "dvzn-515371"]], faq: [["Wat geef je een tiener van 14 jaar?", "Iets voor muziek of foto’s (oordopjes, een speaker of een Instax), een game, verzorging die tieners zelf gebruiken of een lamp voor de eigen kamer."], ["Wat is een leuk cadeau voor een jongen van 14?", "Een PS5-controller, een JBL-speaker, Tetris in een blikje, de Minecraft-zwaardlamp of goede oordopjes."], ["Wat is een leuk cadeau voor een meisje van 14?", "Een Instax-camera, Sol de Janeiro, Laneige, een sterrenhemel-projector of de teddy-hoodie van HEMA."]] },
     "cadeau-30-jaar": { top: [["Onze topkeuze", "dk-dd67a6f2bc"], ["Onder de 10 euro", "massa-9195e5bedc"], ["Een goed glas", "dvzn-332357"]], faq: [["Wat geef je iemand die 30 wordt?", "Iets voor het eigen huis, een uitje om samen te doen, een cocktailset of whiskykaraf, of iets grappigs met 30 erop."], ["Wat geef je een vriend of vriendin die 30 wordt?", "Een avond samen (een uitje of een spel als Hitster), een geurkaars met 30 erop, een Instax voor alle feestjes of een tegeltje met een grap."], ["Hoeveel geef je uit aan een cadeau voor iemand van 30?", "Dat bepaal je zelf. Voor een vriend of collega kiezen veel mensen iets van 15 tot 30 euro; geef je met een groep, dan kan het meer zijn."]] },
@@ -8634,15 +8632,15 @@
       ['Wat koop je voor een kind voor onder de 10 euro?', 'Kleine LEGO- en Playmobil-setjes, knutselsetjes, dierfiguren en sinterklaasboekjes. Alles in deze gids kost minder dan een tientje.'],
       ['Is 10 euro genoeg voor een sinterklaascadeau?', 'Voor in de schoen of als extra pakje zeker. Kinderen kijken meer naar het uitpakken dan naar de prijs.'],
       ['Waar let ik op bij goedkoop speelgoed?', 'Op veiligheid: kijk naar de leeftijd die op de verpakking staat en kies bekende merken. Alles in deze gids is van merken als LEGO, Playmobil, Schleich en SES.']] },
-    'speelgoed-van-het-jaar-2026': { top: [['Onze topkeuze', 'bol-9300000256918140'], ['Leren met plezier', 'bol-9300000257685097'], ['Voor de kleintjes', 'bol-9300000266727635']], faq: [
+    'speelgoed-van-het-jaar-2026': { top: [['Onze topkeuze', 'bol-9300000256918140'], ['Leren met plezier', 'bol-9300000257685097'], ['Om te knuffelen', 'bol-9300000261530245']], faq: [
       ['Wat is Speelgoed van het Jaar?', 'Een jaarlijkse verkiezing van het beste speelgoed in Nederland, per leeftijdsgroep. Naast de vakjury kan ook het publiek meestemmen.'],
-      ['Welke winnaar past bij welke leeftijd?', 'Op de productpagina zie je vanaf welke leeftijd iets geschikt is. Voor peuters kies je DUPLO, voor het hele gezin een van de spellen.'],
+      ['Welke winnaar past bij welke leeftijd?', 'Op de productpagina zie je vanaf welke leeftijd iets geschikt is. Voor jonge kinderen kies je een knuffel of pop, voor het hele gezin een van de spellen.'],
       ['Zijn de winnaars snel uitverkocht?', 'Populaire winnaars zijn rond Sinterklaas en Kerst vaak snel weg. Bestel dus liever op tijd.']] },
     'sinterklaas-voor-volwassenen': { top: [['Onze topkeuze', 'bol-9300000192994012'], ['Lekkerste', 'bol-9300000402714971'], ['Iets groters', 'bol-9200000016853146']], faq: [
       ['Wat is een goed lootjesbedrag voor volwassenen?', 'De meeste families en vriendengroepen houden 10 tot 25 euro aan. Spreek het bedrag van tevoren af, dan is het voor iedereen eerlijk.'],
       ['Wat geef je een volwassene voor Sinterklaas?', 'Een spel voor na het uitpakken, iets lekkers van de Sint of iets handigs dat lang meegaat. Met een goed gedicht erbij wordt elk cadeau leuk.'],
       ['Hoort er bij volwassenen ook een surprise bij?', 'Bij lootjes trekken vaak wel, maar het hoeft niet. Spreek het samen af. Tips vind je in onze gids Surprise maken.']] },
-    'kerstcadeau-onder-25': { top: [['Onze topkeuze', 'bol-9300000241393562'], ['Gezelligst', 'hema-10bdca1c6e'], ['Om samen te doen', 'bol-9300000375928006']], faq: [
+    'kerstcadeau-onder-25': { top: [['Onze topkeuze', 'bol-9300000241393562'], ['Gezelligst', 'hema-10bdca1c6e'], ['Om samen te doen', 'bol-9300000227351956']], faq: [
       ['Wat koop je voor onder de 25 euro voor Kerst?', 'Iets lekkers in een mooie verpakking, iets gezelligs voor in huis, of een puzzel of spel voor de kerstdagen. Alles in deze gids blijft onder de 25 euro.'],
       ['Wat geef je iemand die je niet goed kent?', 'Iets dat op gaat: koffie, thee of chocolade. Dat valt bijna altijd goed en past in elk huis.'],
       ['Wanneer moet ik kerstcadeaus bestellen?', 'Liefst begin december. Vlak voor Kerst is het druk bij de bezorgers en zijn populaire cadeaus soms uitverkocht.']] },
@@ -8716,7 +8714,7 @@
       ['Wat geef je je vriend voor Valentijn?', 'Iets wat hij elke dag gebruikt en dat toch iets van jou zegt: een horloge, een armband of iets met zijn naam erop.'],
       ['Is een romantisch cadeau voor een man niet te zoetsappig?', 'Niet als je iets kiest wat bij hem past. Laat de roze hartjes weg en kies voor leer, hout of iets om samen te doen.'],
       ['Wanneer moet ik een cadeau met naam bestellen?', 'Op tijd: sieraden met een gravure worden vaak speciaal gemaakt en hebben een paar dagen nodig. Kijk bij de winkel naar de levertijd.']] },
-    'cadeau-1-jaar-samen': { top: [['Onze topkeuze', 'ww-kaj73364965349'], ['Om samen te doen', 'bol-9300000226609761'], ['Klein gebaar', 'bol-9300000084984419']], faq: [
+    'cadeau-1-jaar-samen': { top: [['Onze topkeuze', 'bol-9300000074464628'], ['Om samen te doen', 'bol-9300000226609761'], ['Klein gebaar', 'bol-9300000084984419']], faq: [
       ['Wat geef je voor 1 jaar samen?', 'Iets over jullie twee: een sieraad dat jullie allebei dragen, een spel om elkaar nog beter te leren kennen of een avond samen.'],
       ['Moet een jubileumcadeau duur zijn?', 'Nee. Een persoonlijk cadeau met aandacht zegt meer dan een duur cadeau.'],
       ['Hoe vier je een jaar samen?', 'Ga terug naar de plek waar jullie elkaar ontmoetten, of doe nog eens wat jullie op jullie eerste date deden. Het cadeau maakt de dag compleet.']] },
