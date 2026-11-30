@@ -4486,7 +4486,7 @@
     var b = e.target.closest && e.target.closest('[data-thema]'); if (!b) return;
     try { localStorage.setItem('lkthema', b.getAttribute('data-thema')); } catch (x) {}
     /* cadeauboulevard (23-11-2026): 'Licht' geeft de oude lichte site, de andere keuzes de boulevard; wisselt dat, dan de pagina opnieuw laden */
-    try { var nAan = window.LK_NACHT === true || (window.LK_NACHT !== false && b.getAttribute('data-thema') !== 'licht'); /* 29-11-2026: boulevard weer standaard; alleen 'Licht' geeft de lichte site */
+    try { var nAan = window.LK_NACHT === true || (window.LK_NACHT !== false && b.getAttribute('data-thema') !== 'licht'); /* 30-11-2026: lichte site weer standaard; 'Donker' of 'Automatisch' geeft de boulevard */
       localStorage.setItem('lknacht', b.getAttribute('data-thema') === 'licht' ? '0' : '1');
       if (nAan !== document.documentElement.classList.contains('nacht')) { location.reload(); return; } } catch (x3) {}
     themaZetten(); try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'weergave/' + b.getAttribute('data-thema'), title: 'Weergave', event: true }); } catch (x2) {}
