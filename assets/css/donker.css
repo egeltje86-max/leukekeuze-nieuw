@@ -1366,6 +1366,32 @@ html.donker .alle-namen summary::after{color:#e7c893}
 html.donker .alle-namen li{border-top:1px solid rgba(217,168,72,0.3)}
 html.donker .alle-namen li a{color:#eee7da}
 html.donker .alle-namen li a:hover{color:#e7c893}
+html.donker .nw{background:#1d1621 radial-gradient(1200px 500px at 50% 0, #3a2531 0, transparent 70%) no-repeat;color:#fbf3e6}
+html.donker .nw .nw-kruimel{color:#bfa98f}
+html.donker .nw .nw-kruimel a{color:#e2b45a}
+@media (min-width: 901px){
+html.donker .nw .nw-banner{box-shadow:0 18px 50px rgba(0,0,0,.45)}
+}
+html.donker .nw .nw-oog{color:#d27aa5}
+html.donker .nw h1,html.donker .nw h2{color:#fbf3e6}
+html.donker .nw .nw-intro{color:#eadccb}
+html.donker .nw .nw-gecheckt{color:#bfa98f}
+html.donker .nw .nw-kaart{background:#fbf3e6;color:#2b1d17;border:1px solid rgba(226,180,90,.35);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+html.donker .nw .nw-foto{background:#3a2b2f}
+html.donker .nw .nw-label{background:rgba(29,22,33,.82);color:#e2b45a}
+html.donker .nw .nw-kaart h3 a{color:#2b1d17}
+html.donker .nw .nw-prijs{color:#2b1d17}
+html.donker .nw .nw-prijs small{color:#6d5a4e}
+html.donker .nw .nw-kaart a.nw-knop{background:linear-gradient(180deg, #f2a541, #e08a1e);color:#2b1606}
+html.donker .nw .nw-kaart a.nw-knop:focus-visible{outline:3px solid #e2b45a}
+html.donker .nw .nw-meer a,html.donker .nw .nw-verder a,html.donker .nw .nw-vragen a{color:#e2b45a}
+html.donker .nw .nw-hoe ol{color:#eadccb}
+html.donker .nw .nw-hoe strong{color:#fbf3e6}
+html.donker .nw .nw-vragen details{border-top:1px solid rgba(226,180,90,.3)}
+html.donker .nw .nw-vragen details:last-of-type{border-bottom:1px solid rgba(226,180,90,.3)}
+html.donker .nw .nw-vragen summary{color:#fbf3e6}
+html.donker .nw .nw-vragen details p{color:#eadccb}
+html.donker .nw .nw-verder{color:#bfa98f}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}

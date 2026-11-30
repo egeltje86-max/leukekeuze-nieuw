@@ -2624,6 +2624,7 @@
       kruimel: (ouder ? [{ tekst: ouder.naam, naar: '/c/' + ouder.slug }] : []).concat(v ? [{ tekst: c.naam, naar: '/c/' + c.slug }, { tekst: s.naam, naar: '/c/' + c.slug + '/' + s.slug }, { tekst: v.naam }] : s ? [{ tekst: c.naam, naar: '/c/' + c.slug }, { tekst: s.naam }] : [{ tekst: c.naam }])
     }) +
     '<div class="binnen">' +
+      (c.slug === 'belevenissen' ? nwBalk() : '') +
       (subs ? '<section class="sectie keuzes-sectie" aria-label="Keuzes">' + subs + '</section>' : '') +
       (horlogeVak ? merkZoeker(pad, q, basis, 'mode-sieraden/horloges/' + v.slug) : '') +
       werkbalk + gridMeer(lijst, horlogeVak && q.merk && !lijst.length ? '' : leeg) + filterPaneel(pad, q, sorteerOpties, knoppen, lijst.length) +
@@ -5915,6 +5916,74 @@
     if (wa) kwTel('kerstwensen/whatsapp/' + wa.getAttribute('data-kw-wa'));
   }, true);
 
+  /* ================== NACHTJE WEG (30-11-2026, GO Marius: 'ja'; 'dit kan een pagina zijn in LeukeKeuze, precies zo'): /nachtje-weg/ ==================
+     De avondsfeer van de voorbeeldsite (banner van Nova, warme nachtkleuren): 24 bijzondere overnachtingen en 8 uitjes, door Claude gekozen uit de
+     feeds van Vipio, Good4fun en Doenkado (Marius: 'ik heb er de kracht niet voor'). Het zijn gewone producten van de site: prijs en voorraad volgen
+     de ochtendrun en de prijswacht, en wat niet meer te koop is valt hier vanzelf weg. Liggende foto's in images/nachtje-weg/<id>.webp.
+     De knop is a.kaart-koop (telt als klik/<winkel>/<id>). CSS: blok 'NACHTJE WEG' onderaan licht.css (.nw staat in BEHOUD van scripts/donker/maak.js,
+     dus in de donkere versie gelijk). Links: menu (Meer) en bovenaan Belevenissen (nwBalk). Uit: window.LK_NACHTJE_WEG = false. */
+  var NW_NACHT = [['vipio-8734952f0a', 'Molen'], ['vipio-8d24b91ad7', 'Boomhut'], ['vipio-5276096ed9', 'Bubbeltent'], ['vipio-64fdd627bf', 'Treinwagon'],
+    ['vipio-2ea9d2e4a4', 'Pipowagen'], ['vipio-2f1b44ec47', 'Schip'], ['vipio-f1e257d53b', 'Watertoren'], ['vipio-9b454e9e9b', 'Dome'],
+    ['vipio-f512f45379', 'Boomhut'], ['goodfu-79baf32501', 'Hunebed'], ['vipio-c7017379cd', 'Reddingsboot'], ['vipio-5651a07260', 'Dome'],
+    ['vipio-218918cb29', 'Yurt'], ['vipio-cbdfe7312e', 'Dubbeldekker'], ['vipio-e426457b1a', 'Boomhut'], ['vipio-c715c9d836', 'Kasteelhoeve'],
+    ['vipio-b15d7b3d7b', 'Wijnvat'], ['vipio-97390e6ec2', 'Woonboot'], ['vipio-aabd6f5eb9', 'Spiegelhuisje'], ['vipio-0b05148bf9', 'Kerktoren'],
+    ['vipio-e67e43e282', 'Schoolbus'], ['vipio-5636f11942', 'Pipowagen'], ['vipio-66d4186dcd', 'Boomlodge'], ['goodfu-04b2468c83', 'Tipi']];
+  var NW_UIT = [['goodfu-e6045fefd8', 'Ballonvaart'], ['goodfu-d70c1a19e4', 'High tea'], ['dk-da9cc875e5', 'Kano'], ['dk-2cf3416932', 'Quad'],
+    ['dk-4b5ab2e7fc', 'Sterren kijken'], ['goodfu-cb2b49c3e6', 'Zeilen'], ['dk-f877316fbc', 'Picknick'], ['goodfu-b1ad8e7f99', 'Diner']];
+  function nwEuro(n) { n = +n; return '€ ' + (n % 1 ? n.toFixed(2).replace('.', ',') : String(n)); }
+  function nwTe(r) { var p = LK.vind(r[0]); return p && p.status === 'goedgekeurd' && +p.prijs > 0 ? p : null; }
+  function nwKaart(r) {
+    var p = nwTe(r); if (!p) return '';
+    var vipio = p.shop === 'Vipio';
+    return '<article class="nw-kaart"><a class="nw-foto" href="/p/' + p.id + '/" tabindex="-1" aria-hidden="true"><img src="images/nachtje-weg/' + p.id + '.webp" alt="" loading="lazy" decoding="async" width="900" height="600"><span class="nw-label">' + esc(r[1]) + '</span></a>' +
+      '<div class="nw-tekst"><h3><a href="/p/' + p.id + '/">' + esc(p.titel) + '</a></h3>' +
+      '<p class="nw-prijs">' + (vipio ? 'vanaf ' : '') + nwEuro(p.prijs) + ' <small>' + (vipio ? 'per nacht' : 'cadeaubon') + '</small></p>' +
+      '<a class="kaart-koop nw-knop" data-id="' + p.id + '" href="/p/' + p.id + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener">Bekijk bij ' + esc(p.shop) + '</a></div></article>';
+  }
+  /* Smalle balk bovenaan Belevenissen (zelfde stijl als de belevenissenbalk op de homepage) */
+  function nwBalk() {
+    if (window.LK_NACHTJE_WEG === false) return '';
+    var n = NW_NACHT.filter(nwTe).length; if (n < 8) return '';
+    return '<a class="bh-balk nw-balk" href="/nachtje-weg/" data-tel="nachtje-weg-balk"><img src="images/nachtje-weg/vipio-8734952f0a.webp" alt="" loading="lazy" decoding="async" width="900" height="600">' +
+      '<span class="bh-balk-tekst"><small>Nachtje weg</small><strong>Een nachtje weg als cadeau</strong><span>Molen, boomhut, treinwagon en meer</span></span><span class="bh-balk-pijl" aria-hidden="true">›</span></a>';
+  }
+  window.LK_NW_BALK = nwBalk;
+  function nachtjeWegPagina() {
+    var nl = NW_NACHT.filter(nwTe), ul = NW_UIT.filter(nwTe);
+    var nacht = nl.map(nwKaart).join(''), uit = ul.map(nwKaart).join('');
+    zetTitel('Een nachtje weg als cadeau: ' + nl.length + ' bijzondere overnachtingen');
+    var intro = 'Slapen in een molen, een boomhut, een oude treinwagon of onder de sterren. Bijzonder overnachten, te geven als cadeaubon.';
+    window.LK_SEO = 'Een nachtje weg als cadeau: ' + nl.length + ' bijzondere overnachtingen, van een poldermolen en een boomhut tot een treinwagon en een bubbeltent, en ' + ul.length + ' uitjes om samen te beleven. Te geven als cadeaubon.';
+    var pr = nl.filter(function (r) { return LK.vind(r[0]).shop === 'Vipio'; }).map(function (r) { return +LK.vind(r[0]).prijs; });
+    var faq = [
+      ['Hoe geef je een overnachting cadeau?', 'Met een cadeaubon. Bij Vipio koop je een Vipio-cadeaubon en kiest de ontvanger zelf wanneer hij of zij gaat. Bij Good4fun en Doenkado geef je een bon voor dat ene verblijf of uitje. Kijk bij de aanbieder hoe lang de bon geldig is.'],
+      ['Wat kost een nachtje weg?', (pr.length ? 'Op deze pagina van ' + nwEuro(Math.min.apply(null, pr)) + ' tot ' + nwEuro(Math.max.apply(null, pr)) + ' per nacht. ' : '') + 'Bij Vipio is dat een vanaf-prijs: de echte prijs hangt af van de datum en zie je als je een datum kiest bij de aanbieder.'],
+      ['Voor hoeveel personen is het?', 'De meeste plekken zijn voor twee personen. Een paar zijn groter, zoals de lodge met boomhut in Noord-Brabant (zes personen) en de boomlodge in de Ardennen (vier). Bij elk verblijf staat bij de aanbieder voor hoeveel mensen het is.'],
+      ['Waar kun je bijzonder overnachten in Nederland?', 'Bijvoorbeeld in een poldermolen of een oude treinwagon in Friesland, in de watertoren van Zwolle, in een kerktoren in Arnhem, op het ss Rotterdam of in een boomhut in Twente. Over de grens: een yurt in Wallonië, een boomlodge in de Ardennen of een wijnvat bij Rome.'],
+      ['Boek ik bij LeukeKeuze?', 'Nee. Wij zochten de plekken uit; je bestelt en boekt bij de aanbieder (Vipio, Good4fun of Doenkado). Prijs en beschikbaarheid zie je daar.']
+    ];
+    return '<div class="nw">' +
+      '<nav class="nw-kruimel binnen" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/c/belevenissen">Belevenissen</a> <span aria-hidden="true">›</span> <span>Nachtje weg</span></nav>' +
+      '<figure class="nw-banner"><picture><source media="(min-width: 901px)" srcset="images/nachtje-weg/banner.webp"><img src="images/nachtje-weg/banner-1200.webp" alt="De leukste cadeaus voor u uitgezocht: avond in de tuin met een vuurschaal, lantaarns, plaids en een molen in de verte" width="1200" height="400" fetchpriority="high"></picture></figure>' +
+      '<div class="nw-binnen">' +
+        '<section class="nw-sectie" aria-labelledby="nw-nacht"><span class="nw-oog">Nachtje weg</span><h1 id="nw-nacht">Een nachtje weg als cadeau</h1>' +
+          '<p class="nw-intro">' + intro + '</p>' + '<p class="nw-gecheckt">We kijken de prijzen elke dag na bij de aanbieder. De echte prijs zie je als je daar een datum kiest; je boekt ook daar.</p>' +
+          '<div class="nw-raster">' + nacht + '</div>' +
+          '<p class="nw-meer"><a href="/c/belevenissen/uitjes-natuur/overnachten/">Alle bijzondere overnachtingen ›</a></p></section>' +
+        (uit ? '<section class="nw-sectie" id="uitjes" aria-labelledby="nw-uit"><span class="nw-oog">Uitjes</span><h2 id="nw-uit">Samen eropuit</h2>' +
+          '<p class="nw-intro">Een ballonvaart, high tea in een boomstamrestaurant, kanoën door Giethoorn of ’s avonds sterren kijken. Een uitje om samen te beleven, te geven als cadeaubon.</p>' +
+          '<p class="nw-gecheckt">Prijzen elke dag nagekeken. Hoeveel personen erbij zitten, zie je bij de aanbieder.</p>' +
+          '<div class="nw-raster">' + uit + '</div><p class="nw-meer"><a href="/c/belevenissen/">Alle belevenissen ›</a></p></section>' : '') +
+        '<section class="nw-sectie nw-hoe"><h2>Zo geef je een nachtje weg</h2><ol>' +
+          '<li><strong>Kies een plek die bij de ontvanger past.</strong> Romantisch met een hottub, knus in een pipowagen of iets geks zoals een schoolbus.</li>' +
+          '<li><strong>Bestel de cadeaubon bij de aanbieder.</strong> Bij Vipio een Vipio-cadeaubon, bij Good4fun en Doenkado de bon van dat verblijf of uitje.</li>' +
+          '<li><strong>De ontvanger kiest zelf de datum.</strong> Kijk bij de aanbieder hoe lang de bon geldig is en of er plek is op de dag die je in gedachten hebt.</li>' +
+        '</ol></section>' +
+        '<section class="nw-sectie nw-vragen"><h2>Vragen over een nachtje weg als cadeau</h2>' + faq.map(kpVraag).join('') + kpLd(faq) + '</section>' +
+        '<p class="nw-verder">Meer ideeën: <a href="/gids/weekendje-weg-cadeau/">Weekendje weg cadeau</a> · <a href="/gids/belevenis-cadeau/">Belevenis cadeau</a> · <a href="/c/belevenissen/">Alle belevenissen</a> · <a href="/kerstwensen/">Kerstwensen</a></p>' +
+      '</div></div>';
+  }
+
   /* ---------- printen: alleen de kleurplaat (of je eigen ingekleurde versie) op A4 ---------- */
   function kpPrint(id, src) {
     var vak = document.getElementById('wzk-printvak');
@@ -9081,7 +9150,7 @@
       '<div class="lade-label">Gelegenheden</div><div class="lade-links">' + window.LK_GELEGENHEDEN_NU().map(function (g) { return link(g.naar || '/gelegenheid/' + g.slug, g.naam); }).join('') + '</div>' +
       '<div class="lade-label">Acties</div><div class="lade-links">' + collectiesVan('acties').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       '<div class="lade-label">Cadeau-ideeën</div><div class="lade-links">' + collectiesVan('ideeen').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
-      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'VONK cadeauzoeker') + link('/gids', 'Cadeaugidsen') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + link('/kerstwensen/', 'Kerstwensen') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
+      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'VONK cadeauzoeker') + link('/gids', 'Cadeaugidsen') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + link('/kerstwensen/', 'Kerstwensen') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
   }
   /* Collecties in twee groepen: acties (kortingen) en cadeau-ideeën. Verborgen collecties blijven bereikbaar via hun adres. */
   var COLLECTIE_ACTIES = ['black-friday', 'aanbiedingen', 'kortingscodes'];
@@ -9338,6 +9407,7 @@
     else if (d[0] === 'dobbelspel' && window.LK_DOBBELSPEL !== false) html = dobbelPagina();
     else if (d[0] === 'kleurplaten' && window.LK_KLEURPLATEN !== false) html = kleurplatenPagina(d[1]);
     else if (d[0] === 'kerstwensen' && window.LK_KERSTWENSEN !== false) html = kerstwensenPagina();
+    else if (d[0] === 'nachtje-weg' && window.LK_NACHTJE_WEG !== false) html = nachtjeWegPagina();
     else if (d[0] === 'favorieten') html = favorieten();
     else if (d[0] === 'lijst') html = gedeeldeLijst(a.q);
     else if (d[0] === 'info') html = info(d[1]);
