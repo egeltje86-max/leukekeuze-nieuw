@@ -1397,6 +1397,8 @@ html.donker .zoek-tips .zt-chips{background:#1c263c}
 html.donker .zoek-tips .zt-chips a{background:#1c263c;border:1px solid rgba(217,168,72,0.3);color:#eee7da}
 html.donker .zoek-tips .zt-chips a svg{color:#e7c893}
 html.donker .zoek-tips .zt-chips a:hover,html.donker .zoek-tips .zt-chips a:focus-visible{border-color:#b8862e;background:#141c2f}
+html.donker .echt-tekst{color:#b2e5c9}
+html.donker.donker .echt-tekst{color:#6fcd96}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}
@@ -1646,6 +1648,8 @@ html.donker .sh .ult-geld>span{color:#e7c893}
 html.donker .sh .ult-geld a{background:#1c263c;border:1px solid rgba(217,168,72,0.3);color:#eee7da}
 html.donker .sh .ult-geld a.aan{background:#223259;border-color:#2e406b;color:#ffffff}
 html.donker .sh .kies h1{color:#eee7da}
+html.donker .sh .pk-echt{color:#b2e5c9}
+html.donker.donker .sh .pk-echt{color:#6fcd96}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}
