@@ -3410,3 +3410,15 @@ html.kp-open, html.kp-open body { overflow: hidden; }
 /* ECHT LAGER NAAST DE PRIJS (30-11-2026): zie straat.css */
 .echt-tekst{font-weight:800;font-size:.8em;color:#1F5B3A;white-space:nowrap}
 html.donker .echt-tekst{color:#7FD3A2}
+
+/* NETJES (30-11-2026, Marius: 'verbeter overlappende rondjes en teksten en knoppen, lijn alles mooi uit')
+   1. Seizoenskaarten op de telefoon onder elkaar: de kleine kaart (Kerstcadeaus) was zo smal dat de titel midden in het woord brak
+      en de knop over de rand van de kaart liep. 2. De prijs in de plakbalk van een productpagina blijft op één regel ('€' viel los). */
+@media (max-width: 559px) {
+  .seizoen-raster.twee { grid-template-columns: minmax(0, 1fr); }
+  .seizoen-raster.twee .seizoen-kaart.klein { min-height: 112px; }
+  .seizoen-raster.twee .seizoen-kaart.klein h3 { overflow-wrap: normal; hyphens: manual; }
+  .seizoen-raster.twee .seizoen-kaart.klein .knop { white-space: nowrap; }
+}
+.product-plak .prijs { white-space: nowrap; flex: none; }
+@media (max-width: 379px) { .product-plak .prijs { font-size: 18px; } .product-plak .knop { padding-inline: 12px; } }
