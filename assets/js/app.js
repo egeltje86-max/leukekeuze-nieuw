@@ -2716,7 +2716,7 @@
         var vw = q.voor ? VOOR_WIE.filter(function (x) { return x[0] === q.voor; })[0] : null;
         return (vw && vw[0] ? ' voor ' + vw[1].toLowerCase().replace('&', 'en') : '') + (q.prijs && q.prijs !== 'alle' ? ' ' + prijsFilter(q.prijs).label.toLowerCase() : '');
       })() : ''),
-      tekst: v ? (v.tekst || T.tekst || 'Met de hand gekozen: ' + v.naam.toLowerCase() + '.') : s ? (s.tekst || T.tekst || (s.vakjes ? 'Met de hand gekozen: ' + (function (n, meer) { return meer ? n.join(', ') + ' en meer' : n.length > 1 ? n.slice(0, -1).join(', ') + ' en ' + n[n.length - 1] : n[0]; })(s.vakjes.slice(0, 4).map(function (x, i) { return i ? x.naam.replace(/^[A-Z](?![A-Z])/, function (l) { return l.toLowerCase(); }) : x.naam; }), s.vakjes.length > 4) + '.' : 'Met de hand gekozen ' + s.naam.toLowerCase() + ' uit ' + c.naam.toLowerCase() + '.')) : (c.tekst || T.tekst),
+      tekst: v ? (v.tekst || T.tekst || 'Uitgezocht om te geven: ' + v.naam.toLowerCase() + '.') : s ? (s.tekst || T.tekst || (s.vakjes ? 'Uitgezocht om te geven: ' + (function (n, meer) { return meer ? n.join(', ') + ' en meer' : n.length > 1 ? n.slice(0, -1).join(', ') + ' en ' + n[n.length - 1] : n[0]; })(s.vakjes.slice(0, 4).map(function (x, i) { return i ? x.naam.replace(/^[A-Z](?![A-Z])/, function (l) { return l.toLowerCase(); }) : x.naam; }), s.vakjes.length > 4) + '.' : 'Uitgezocht om te geven: ' + s.naam.toLowerCase() + ' uit ' + c.naam.toLowerCase() + '.')) : (c.tekst || T.tekst),
       banner: c.banner, vaag: !c.banner ? c.tegel : '',
       /* STRAK: op de telefoon alleen een terugknop naar het niveau erboven in plaats van het hele kruimelpad (dat liep over twee regels). */
       terug: STRAK && s ? (v ? { tekst: s.naam, naar: '/c/' + c.slug + '/' + s.slug } : { tekst: c.naam, naar: '/c/' + c.slug }) : null,
@@ -2973,7 +2973,7 @@
 
     return paginakop({
       titel: s ? s.naam + ' voor ' + naam : pe.naam,
-      tekst: s ? (s.tekst || 'Met de hand gekozen ' + s.naam.toLowerCase() + ' voor ' + naam + '.') : pe.tekst,
+      tekst: s ? (s.tekst || 'Uitgezocht om te geven: ' + s.naam.toLowerCase() + ' voor ' + naam + '.') : pe.tekst,
       vaag: pe.vaag || pe.beeld,
       kruimel: [{ tekst: 'Voor wie?', naar: '/voor' }].concat(s ? [{ tekst: pe.naam, naar: '/voor/' + pe.slug }, { tekst: s.naam }] : [{ tekst: pe.naam }])
     }) +
@@ -3288,7 +3288,7 @@
     var andere = window.LK_GELEGENHEDEN_NU().filter(function (x) { return x.slug !== g.slug; });
     return paginakop({
       titel: pv ? (g.kop || g.naam) + ' voor ' + voorNaam : (g.kop || g.naam),
-      tekst: pv ? (pad.indexOf('/collectie/') === 0 ? (g.kop || g.naam) + ' voor ' + voorNaam + ', met de hand gekozen. ' + (g.tekst || '') : 'Met de hand gekozen cadeaus voor ' + voorNaam + ', ' + (GEL_MOMENT[g.slug] || 'voor ' + g.naam.toLowerCase()) + '.') : g.tekst, vaag: g.beeld,
+      tekst: pv ? (pad.indexOf('/collectie/') === 0 ? (g.kop || g.naam) + ' voor ' + voorNaam + ', uitgezocht om te geven. ' + (g.tekst || '') : 'Cadeaus uitgezocht voor ' + voorNaam + ', ' + (GEL_MOMENT[g.slug] || 'voor ' + g.naam.toLowerCase()) + '.') : g.tekst, vaag: g.beeld,
       kruimel: [{ tekst: kruimelKop.tekst, naar: kruimelKop.naar }].concat(pv ? [{ tekst: g.naam, naar: hoofdPad }, { tekst: pv.kort }] : [{ tekst: g.naam }])
     }) +
     '<div class="binnen">' +
