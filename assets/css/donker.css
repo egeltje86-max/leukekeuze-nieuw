@@ -1399,6 +1399,8 @@ html.donker .zoek-tips .zt-chips a svg{color:#e7c893}
 html.donker .zoek-tips .zt-chips a:hover,html.donker .zoek-tips .zt-chips a:focus-visible{border-color:#b8862e;background:#141c2f}
 html.donker .echt-tekst{color:#b2e5c9}
 html.donker.donker .echt-tekst{color:#6fcd96}
+html.donker.nova7 body .footer-yara .binnen{color:#f2cb74}
+html.donker .eigen-tekst .kicker{color:#e7c893}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}
