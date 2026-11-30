@@ -4144,7 +4144,7 @@
     return paginakop({ titel: titel, kruimel: [{ tekst: 'Zoeken' }] }) +
       '<div class="binnen">' +
         '<div style="margin-top:18px">' + zoekForm(q.q) + '</div>' +
-        (catTips.length ? '<div class="bedoel-je"><h2>Bedoel je…</h2><div class="bedoel-knoppen">' + catTips.map(function (t) { return '<a class="bedoel' + (t.soort === 'persoon' ? ' persoon' : '') + '" href="' + t.naar + '">' + ic('rechts') + '<span>' + t.naam + '</span></a>'; }).join('') + '</div></div>' : '') +
+        (catTips.length ? '<div class="bedoel-je' + (ULT ? ' ult-bedoel' : '') + '"><h2>Bedoel je…</h2><div class="bedoel-knoppen">' + catTips.map(function (t) { return '<a class="bedoel' + (t.soort === 'persoon' ? ' persoon' : '') + '" href="' + t.naar + '">' + ic('rechts') + '<span>' + t.naam + '</span></a>'; }).join('') + '</div></div>' : '') +
         (zb.max ? '<p class="zoek-ruim">Alles tot €' + zb.max + (zb.tekst ? ' voor “' + esc(zb.tekst) + '”' : '') + '.</p>' : '') +
         (lft !== null ? '<p class="zoek-ruim">Voor ' + lft + ' jaar.</p>' : '') +
         (vanPagina ? '<p class="zoek-ruim">Dit zijn onze cadeaus voor “<b>' + esc(vanPagina) + '</b>”.</p>' : '') +

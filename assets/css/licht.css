@@ -3397,3 +3397,12 @@ html.kp-open, html.kp-open body { overflow: hidden; }
 .zoek-tips .zt-chips a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: #FFFCF7; border: 1px solid #E5D7BE; color: #141A2A; text-decoration: none; font: 700 14px/1.1 var(--f-ui, 'Manrope', sans-serif); }
 .zoek-tips .zt-chips a svg { width: 15px; height: 15px; color: #8F6620; flex: none; }
 .zoek-tips .zt-chips a:hover, .zoek-tips .zt-chips a:focus-visible { border-color: #B8862E; background: #FFF6E6; }
+
+/* ULTIEM (30-11-2026): op de telefoon staat 'Bedoel je…' op één rij om opzij te vegen, zodat de zoekresultaten eerder in beeld staan */
+@media (max-width: 759px) {
+  .bedoel-je.ult-bedoel { margin: 12px 0 4px; }
+  .bedoel-je.ult-bedoel h2 { font-size: 17px; margin-bottom: 6px; }
+  .bedoel-je.ult-bedoel .bedoel-knoppen { display: flex; overflow-x: auto; scrollbar-width: none; gap: 8px; padding: 2px 2px 6px; margin: -2px; overscroll-behavior-x: contain; }
+  .bedoel-je.ult-bedoel .bedoel-knoppen::-webkit-scrollbar { display: none; }
+  .bedoel-je.ult-bedoel .bedoel { flex: none; max-width: 78%; min-height: 44px; padding: 8px 12px; }
+}
