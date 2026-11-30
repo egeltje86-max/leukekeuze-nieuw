@@ -194,3 +194,6 @@ html.nacht.nacht-kerst .srij-item:nth-child(3n+1){--rc:#E0393E}
 html.nacht.nacht-kerst .srij-item:nth-child(3n+2){--rc:#F2C14E}
 html.nacht.nacht-kerst .srij-item:nth-child(3n){--rc:#3FBF7F}
 html.nacht .srij .srij-rond,html.nacht .srij-raster .srij-rond{box-shadow:0 0 0 3px var(--rc,#F2C14E),0 0 20px -2px var(--rc,#F2C14E)!important}
+
+/* 30-11-2026 (ULTIEM): de zoekrij krijgt in de nachtversie een eigen laag boven de pagina, anders vielen de zoektips achter de winkelkop (het backdrop-filter hierboven maakt een eigen laag). Onder de kop (40) en het menu (60). */
+html.nacht .zoekrij{position:relative;z-index:39}
