@@ -554,8 +554,8 @@
     return d.length ? naar + (naar.indexOf('?') === -1 ? '?' : '&') + d.join('&') : naar;
   }
 
-  function kiezer(st) {
-    var h = '<section class="kies" aria-label="Voor wie en hoeveel"><h2>Voor wie zoek je?</h2><div class="kies-wie">' +
+  function kiezer(st, h1) {
+    var h = '<section class="kies" aria-label="Voor wie en hoeveel">' + (h1 ? '<h1>Voor wie zoek je een cadeau?</h1>' : '<h2>Voor wie zoek je?</h2>') + '<div class="kies-wie">' +
       PERS.map(function (x) {
         var aan = x.wie === st.pr.wie;
         return '<a href="' + adres('', x.wie, st.max) + '" data-sh-kies class="' + (aan ? 'sh-aan' : '') + '"' + (aan ? ' aria-current="true"' : '') + '>' +
@@ -697,11 +697,19 @@
     var kop = '<section class="straat-kop" id="straat-kop"><' + kh + '>' + esc(st.pr.wie ? naam : 'Alle winkels') + (st.max ? ' <span>' + esc(tekstBedrag(st.max)) + '</span>' : '') + '</' + kh + '>' +
       '<p class="stand"><b>' + st.open.length + ' winkels open</b>' + (st.totaal > 150 ? '' : ' · ' + getal(st.totaal) + ' cadeaus') +
       (keuze ? ' · <button type="button" class="link" data-sh-naar-kies>andere keuze</button> · <a href="#straat" data-sh-kies>alles weer tonen</a>' : '') + '</p></section>';
-    var h = opt.voor ? '<a class="terug" href="/">‹ Naar de hele Cadeaustraat</a>' + kop :
-      boven + '<section class="welkom nova"><div class="sh-hero"><picture><source media="(min-width:700px)" srcset="' + NB + (nacht() ? 'straat-nacht-computer' : 'straat-hero-computer') + '.webp?v=2411">' +
-      '<img src="' + NB + (nacht() ? 'straat-nacht-telefoon' : 'straat-hero-telefoon') + '.webp?v=2411" alt="" fetchpriority="high"></picture>' +
-      '<h1 class="straatbord"><small>Welkom in de</small>Cadeaustraat</h1></div><div class="lampjes" aria-hidden="true"></div>' +
-      '<p>Kies voor wie je zoekt. De straat zet dan alleen de winkels en cadeaus voor die persoon klaar.</p></section>' + kiezer(st) + naKies + kop;
+    /* ULTIEM (30-11-2026): op /voor/haar staan de bedragen meteen onder de kop (eerst alleen onderaan, en die gingen naar de homepage) */
+    var geld = opt.voor && opt.slug && window.LK_ULT_AAN ? '<nav class="ult-geld" aria-label="Bedrag"><span>Bedrag</span><div>' + BEDRAG.map(function (b) {
+      var aan = b[0] === st.max;
+      return '<a href="/voor/' + opt.slug + '/' + (b[0] ? '?prijs=' + prijsPar(b[0]) : '') + '"' + (aan ? ' class="aan" aria-current="true"' : '') + '>' + (b[0] ? 'Tot € ' + b[0] : 'Alles') + '</a>';
+    }).join('') + '</div></nav>' : '';
+    var ult = !!window.LK_ULT_AAN;
+    var welkom = '<section class="welkom nova' + (ult ? ' ult-welkom' : '') + '"><div class="sh-hero"><picture><source media="(min-width:700px)" srcset="' + NB + (nacht() ? 'straat-nacht-computer' : 'straat-hero-computer') + '.webp?v=2411">' +
+      '<img src="' + NB + (nacht() ? 'straat-nacht-telefoon' : 'straat-hero-telefoon') + '.webp?v=2411" alt=""' + (ult ? ' loading="lazy"' : ' fetchpriority="high"') + '></picture>' +
+      '<' + (ult ? 'h2' : 'h1') + ' class="straatbord"><small>Welkom in de</small>Cadeaustraat</' + (ult ? 'h2' : 'h1') + '></div><div class="lampjes" aria-hidden="true"></div>' +
+      '<p>' + (ult ? 'Loop een winkel binnen: elke winkel heeft zijn eigen soort cadeaus, met de mooiste vooraan.' : 'Kies voor wie je zoekt. De straat zet dan alleen de winkels en cadeaus voor die persoon klaar.') + '</p></section>';
+    /* ULTIEM (30-11-2026): op de homepage eerst de categorieën, dan meteen de vraag voor wie en hoeveel, dan pas het welkomstbord van de straat */
+    var h = opt.voor ? '<a class="terug" href="/">‹ Naar de hele Cadeaustraat</a>' + kop + geld :
+      ult ? boven + kiezer(st, true) + naKies + welkom + kop : boven + welkom + kiezer(st) + naKies + kop;
     if (st.etalage.length) {
       h += '<section class="gang top-etalage"><div class="gang-kop"><img src="' + novaRond(st.pr.ic) + '" alt="" loading="lazy">' +
         '<div><small>De etalage</small><h2>' + esc(st.pr.wie ? 'Onze beste cadeaus ' + st.pr.tekst : 'Onze beste cadeaus van dit moment') + (st.max ? ' ' + esc(tekstBedrag(st.max)) : '') + '</h2></div></div>' +
@@ -964,10 +972,11 @@
   function winkelWeergave(o) {
     var w = winkelVan(o.sleutels || []);
     var lijst = o.lijst || [];
-    if (!lijst.length) return '';
+    if (!lijst.length) return o.balk ? ultLeeg(o, w) : '';
     var van = lijst.reduce(function (m, p) { return Math.min(m, p.prijs || 1e9); }, 1e9);
     var gangen = [];
-    if (o.eenLijst) gangen.push({ naam: o.h1, lijst: lijst, ic: o.ic || '', een: true });
+    /* ULTIEM (30-11-2026): met een gekozen volgorde (?sort=) één lijst in die volgorde, zonder etalage en soorten */
+    if (o.eenLijst || o.plat) gangen.push({ naam: o.eenLijst ? o.h1 : 'Alle cadeaus in deze volgorde', lijst: lijst, ic: o.ic || o.rond || '', een: true });
     else {
       if (o.etalage !== false && lijst.length >= 12) gangen.push({ naam: 'Onze beste keuzes', lijst: lijst.slice(0, MAX_IN_GANG), ic: o.rond || '', top: true });
       (o.delen || []).forEach(function (d) { if (d.lijst && d.lijst.length >= (d.min || 3)) gangen.push(d); });
@@ -982,6 +991,7 @@
         });
       }
     }
+    if (o.balk && (!gangen.length || (gangen.length === 1 && gangen[0].top))) gangen = [{ naam: 'Alle cadeaus', lijst: lijst, ic: o.rond || '', een: true }]; /* ULTIEM: weinig cadeaus over met een keuze: één lijst */
     if (!gangen.length || (gangen.length === 1 && gangen[0].top)) return '';
     var nvW = window.LK && window.LK.nova && window.LK.nova.aan() ? window.LK.nova : null, nvC = nvW && nvW.ctx(location.pathname + location.search);
     if (nvC && (nvC.soort === 'breed' || nvC.soort === 'onderwerp')) gangen = gangen.map(function (x) { return x.top || x.een ? x : Object.assign({}, x, { lijst: nvW.varieer(x.lijst, PER_KEER) }); }); /* DARK NOVA (proef); 29-11: eerste 8 verschillend (was 4) */
@@ -989,15 +999,16 @@
     if (ETW && ETW.aan()) gangen = gangen.map(function (x) { return x.top || x.een ? x : Object.assign({}, x, { lijst: ETW.rij(x.lijst, location.pathname, MAX_IN_GANG) }); });
     huidig = { afd: gangen };
     var h = (o.terug ? '<a class="terug" href="' + o.terug[0] + '">‹ ' + esc(o.terug[1]) + '</a>' : '') + '<div class="lampjes" aria-hidden="true"></div>' +
-      winkelKop({ label: o.label, h1: o.h1, tekst: o.tekst, rond: o.rond, kleur: o.kleur, totaal: o.totaal || lijst.length, van: van, extra: o.extra }, w);
+      winkelKop({ label: o.label, h1: o.h1 + (o.h1Erbij || ''), tekst: o.tekst, rond: o.rond, kleur: o.kleur, totaal: o.totaal || lijst.length, van: van, extra: o.extra }, w);
+    if (o.balk) h += o.balk; /* ULTIEM (30-11-2026): Voor wie, Bedrag en Volgorde, blijft staan als je scrolt (app.js ultBalk) */
     if (o.boven) h += '<div class="ws-boven">' + o.boven + '</div>';
-    if (o.voor && o.voor.length) h += wegwijzer('Voor wie', o.voor.map(function (x) { return '<a href="' + x.naar + '"' + (x.aan ? ' aria-current="page" class="ws-aan"' : '') + '>' + esc(x.naam) + '</a>'; }));
+    if (o.voor && o.voor.length && !o.balk) h += wegwijzer('Voor wie', o.voor.map(function (x) { return '<a href="' + x.naar + '"' + (x.aan ? ' aria-current="page" class="ws-aan"' : '') + '>' + esc(x.naam) + '</a>'; }));
     if (o.buren && o.buren.length) h += wegwijzer(o.kopDelen || 'Soorten', o.buren.map(function (x) { return '<a href="' + x.naar + '"' + (x.aan ? ' aria-current="page" class="ws-aan"' : '') + '>' + esc(x.naam) + (x.n ? ' <small>' + x.n + '</small>' : '') + '</a>'; }));
     else {
       var gs = gangen.map(function (x, n) { return x.top ? '' : '<a href="' + (x.naar || '#') + '" data-sh-gang="' + n + '">' + esc(x.naam) + ' <small>' + x.lijst.length + '</small></a>'; }).filter(Boolean);
       if (gs.length > 1) h += wegwijzer(o.kopDelen || 'Soorten', gs);
     }
-    var max = o.eenLijst ? 1e9 : MAX_IN_GANG, perKeer = o.eenLijst ? 12 : PER_KEER, nr = 0;
+    var max = o.eenLijst || o.plat ? 1e9 : MAX_IN_GANG, perKeer = o.eenLijst || o.plat ? 12 : PER_KEER, nr = 0;
     gangen.forEach(function (x, n) {
       if (!x.top && !x.een) nr++;
       var klein = x.top ? 'De etalage' : x.een ? '' : (o.kopDelen === 'Afdelingen' ? 'Afdeling ' : 'Soort ') + nr;
@@ -1011,10 +1022,16 @@
     if (o.onder) h += '<div class="ws-extra ws-onder">' + o.onder + '</div>';
     if (o.alles) h += '<p class="alles-lijst"><a href="' + o.alles + '">Alle ' + getal(o.totaal || lijst.length) + ' cadeaus in één lijst, met sorteren en filteren ›</a></p>';
     h += '<a class="terug" href="/">‹ Terug naar de Cadeaustraat</a>';
-    return '<div class="sh ws"><div class="sh-binnen" style="--k:' + (w ? w.k : (o.kleur || WS_KLEUR)) + '">' + h + '</div></div>';
+    return '<div class="sh ws' + (o.balk ? ' ult' : '') + '"><div class="sh-binnen" style="--k:' + (w ? w.k : (o.kleur || WS_KLEUR)) + '">' + h + '</div></div>';
+  }
+  /* ULTIEM: met deze keuze geen cadeaus op deze pagina. De balk blijft staan, met de kruisjes om een keuze weg te halen. */
+  function ultLeeg(o, w) {
+    return '<div class="sh ws ult"><div class="sh-binnen" style="--k:' + (w ? w.k : (o.kleur || WS_KLEUR)) + '">' + (o.terug ? '<a class="terug" href="' + o.terug[0] + '">‹ ' + esc(o.terug[1]) + '</a>' : '') +
+      winkelKop({ label: o.label, h1: o.h1 + (o.h1Erbij || ''), tekst: '', rond: o.rond, kleur: o.kleur, totaal: 0, van: 1e9, extra: false }, w) + o.balk +
+      '<p class="sh-leeg ult-leeg">Met deze keuze hebben we hier geen cadeaus. Haal een keuze weg met het kruisje, of kies een ander bedrag.</p></div></div>';
   }
   /* Afdeling, groep of soort van de site (/c/…) */
-  function afdPagina(c, s, v, lijst, pad) {
+  function afdPagina(c, s, v, lijst, pad, extra) {
     pad = String(pad).replace(/\/?$/, '/');
     var hz = window.LK && window.LK.hoortBij;
     var o = { lijst: lijst, h1: (v || s || c).naam, alles: pad + '?alles=1' };
@@ -1039,6 +1056,7 @@
     /* ALLE NAMEN (28-11-2026): onderaan een soort of groep de namen van alle cadeaus op een rij, ingeklapt (zie alleNamenVoor in app.js) */
     if (window.LK_ALLE_NAMEN_VOOR) o.onder = (o.onder || '') + window.LK_ALLE_NAMEN_VOOR(c, s, v, lijst);
     var w = winkelVan(sleutels); if (w && !o.label) o.label = w.naam; else if (w && !v && s) o.label = w.naam + ' · ' + c.naam;
+    if (extra) { o.balk = extra.balk || ''; o.plat = !!extra.plat; o.h1Erbij = extra.h1Erbij || ''; if (extra.gefilterd) o.onder = ''; } /* ULTIEM: met een keuze geen lange namenlijst onderaan */
     return winkelWeergave(o);
   }
   /* Onderwerp van Voor wie (/voor/haar/wonen-sfeer), gelegenheid, collectie (ook per persoon) */
@@ -1070,9 +1088,9 @@
     if (over0 > 0) km.textContent = 'Laat er nog ' + Math.min(STAP, over0) + ' zien'; else km.parentNode.remove();
   }
   /* WINKELSTIJL voor de Voor wie-pagina's (voorbeeld): /voor/haar is de straat voor haar. De links naar de winkels gaan naar de straat op de homepage. */
-  function voorPagina(wie) {
-    var st = staat(wie, 0); huidig = { st: st };
-    return '<div class="sh">' + straat(st, { voor: true }).replace(/href="#/g, 'href="/#') + '</div>';
+  function voorPagina(wie, max, slug) {
+    var st = staat(wie, max || 0); huidig = { st: st };
+    return '<div class="sh">' + straat(st, { voor: true, slug: slug }).replace(/href="#/g, 'href="/#') + '</div>';
   }
   return { render: render, meer: meer, kmeer: kmeer, adres: leesAdres, afd: afdPagina, voor: voorPagina, lijst: lijstPagina, kaart: kaart };
   }
@@ -1151,18 +1169,18 @@
   function zorgS() { var deel = !!window.LK_DEEL; if (!S || S._deel !== deel) { S = maak(); S._deel = deel; } return S; }
   var VOOR_WIE = { haar: 'haar', hem: 'hem', kinderen: 'kind', tieners: 'tiener', 'opa-oma': 'opa-oma', collega: 'collega', baby: 'baby' };
   window.LK_STRAAT_VOOR = {
-    html: function (slug) {
+    html: function (slug, max) {
       if (!winkelstijl() || !VOOR_WIE[slug] || !window.LK_PRODUCTEN) return '';
       if (!window.LK_VOORWIE && !navigator.webdriver) { laadVoorwie(function () { if (window.LK && window.LK.ga) window.LK.ga(location.pathname + location.search, true); }); }
       zorgS();
-      return S.voor(VOOR_WIE[slug]);
+      return S.voor(VOOR_WIE[slug], max || 0, slug);
     }
   };
   window.LK_STRAAT_AFD = {
     html: function (c, s, v, lijst, pad) {
       if (!winkelstijl() || !window.LK_PRODUCTEN) return '';
       zorgS();
-      return S.afd(c, s, v, lijst, pad);
+      return S.afd(c, s, v, lijst, pad, arguments[5]);
     }
   };
   window.LK_STRAAT_LIJST = {

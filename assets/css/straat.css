@@ -448,3 +448,79 @@ html.combi .sh .cb-cat p{margin:0 0 12px;color:#5F667A;font-size:15px}
   html:not(.breed-uit) .sh .wegwijzer{flex-wrap:nowrap;overflow-x:auto}
   html:not(.breed-uit) .sh .sh-binnen .plattegrond h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }
+/* ===== ULTIEM (30-11-2026, Marius: 'de beste website van 2027 qua navigatie en zoeken'). Op elke pagina met cadeaus een balk met Voor wie,
+   Bedrag en Volgorde die onder de kop blijft staan; een keuze opent een blad met aantallen (telefoon: van onderen, computer: onder de knop).
+   Op de telefoon is de winkelkop lager, zodat het eerste cadeau op het eerste scherm staat. Uit: window.LK_ULT = false (app.js). ===== */
+.sh.ult .lampjes{display:none}
+.sh.ult>.sh-binnen>.terug{min-height:40px;font-size:14.5px}
+@media (max-width:699px){
+  .sh.ult .binnen-kop.nova .luifel{height:20px}
+  .sh.ult .binnen-kop.nova .ik picture img{aspect-ratio:3.3/1;object-position:50% 70%}
+  .sh.ult .binnen-kop.nova .embleem{width:54px;height:54px;bottom:-23px}
+  .sh.ult .binnen-kop.nova .ik-leeg{height:30px}
+  .sh.ult .binnen-kop.nova .pui{padding:28px 12px 12px;gap:4px}
+  .sh.ult .binnen-kop.nova h1{font-size:clamp(23px,6.2vw,30px)}
+  .sh.ult .binnen-kop p{font-size:14px;line-height:1.35}
+  .sh.ult .binnen-kop .pui>p:not(.in-winkel):not(.tel):not(.let){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sh.ult .binnen-kop .sh-extra{display:none}
+}
+.ult-balk{position:sticky;top:var(--header-h,58px);z-index:30;margin:12px calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:#F7F3EC;border-bottom:1px solid #E5D7BE}
+.ult-balk.open,.ult-balk:has(.ult-keus[open]){z-index:70}
+.ult-rij{display:flex;gap:8px}
+.ult-keus{position:relative;flex:1 1 0;min-width:0}
+.ult-keus>summary{list-style:none;display:flex;flex-direction:column;justify-content:center;min-height:50px;padding:5px 22px 5px 10px;border-radius:14px;background:#FFFCF7;border:1px solid #E5D7BE;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;user-select:none}
+.ult-keus>summary::-webkit-details-marker{display:none}
+.ult-keus>summary small{font:800 10.5px/1.2 Manrope,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8F6620}
+.ult-keus>summary b{font:800 13.5px/1.3 Manrope,system-ui,sans-serif;color:#141A2A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ult-keus>summary svg{position:absolute;right:8px;top:50%;width:15px;height:15px;margin-top:-7.5px;color:#8F6620;transition:transform .15s ease}
+.ult-keus[open]>summary{border-color:#1F2B48;box-shadow:0 0 0 1px #1F2B48}
+.ult-keus[open]>summary svg{transform:rotate(180deg)}
+.ult-keus>summary:focus-visible{outline:3px solid #B8862E;outline-offset:2px}
+.ult-keus[open]>summary::before{content:"";position:fixed;inset:0;z-index:64;background:rgba(10,16,32,.45);cursor:default}
+.ult-blad{position:fixed;left:0;right:0;bottom:0;z-index:65;max-height:80vh;overflow:auto;overscroll-behavior:contain;background:#FFFCF7;border-radius:20px 20px 0 0;padding:6px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -10px 30px rgba(10,16,32,.28)}
+.ult-blad::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#E5D7BE;margin:4px auto 8px}
+.ult-blad-kop{margin:0 0 6px;font:700 20px/1.2 "Playfair Display",Georgia,serif;color:#141A2A;text-align:center}
+.ult-opties{display:grid;gap:6px}
+.ult-opties a{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid #E5D7BE;background:#FFFFFF;text-decoration:none;font:700 15.5px/1.2 Manrope,system-ui,sans-serif;color:#141A2A}
+.ult-opties a span{flex:1 1 auto;min-width:0}
+.ult-opties a small{font:600 13px/1.2 Manrope,system-ui,sans-serif;color:#5F667A;white-space:nowrap}
+.ult-opties a svg{width:18px;height:18px;flex:none}
+.ult-opties a.aan{background:#1F2B48;border-color:#1F2B48;color:#FFFFFF}
+.ult-opties a.aan small{color:#F2CB74}
+.ult-wis{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0}
+.ult-wis .ult-n{font:700 14px/1.2 Manrope,system-ui,sans-serif;color:#5F667A;margin-right:4px}
+.ult-wis a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;background:#1F2B48;color:#FFFFFF;text-decoration:none;font:700 13.5px/1 Manrope,system-ui,sans-serif}
+.ult-wis a svg{width:14px;height:14px}
+.ult-wis a.ult-alles{background:transparent;color:#8F6620;text-decoration:underline;padding:0 6px}
+.sh .ult-leeg{margin:18px 0;padding:18px;border-radius:16px;background:#FFFCF7;border:1px solid #E5D7BE;text-align:center}
+.sh.ult .gang:first-of-type{scroll-margin-top:calc(var(--header-h,58px) + 76px)}
+.sh.ult .gang{scroll-margin-top:calc(var(--header-h,58px) + 76px)}
+@media (max-width:359px){
+  .ult-rij{gap:6px}
+  .ult-keus>summary{padding:5px 18px 5px 8px}
+  .ult-keus>summary b{font-size:13px}
+  .ult-keus>summary svg{right:4px;width:12px;height:12px;margin-top:-6px}
+}
+@media (min-width:700px){
+  .ult-balk{padding-top:10px;padding-bottom:10px}
+  .ult-rij{max-width:760px}
+  .ult-keus[open]>summary::before{background:transparent}
+  .ult-blad{position:absolute;left:0;right:auto;bottom:auto;top:calc(100% + 6px);width:max(100%,300px);max-height:min(70vh,560px);border-radius:16px;border:1px solid #E5D7BE;box-shadow:0 18px 40px rgba(10,16,32,.22);padding:8px}
+  .ult-blad::before,.ult-blad-kop{display:none}
+  .ult-opties a{min-height:44px;font-size:15px}
+}
+/* De straat voor één persoon (/voor/haar): de bedragen meteen onder de kop */
+.sh .ult-geld{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.sh .ult-geld>span{flex:none;font:800 11.5px/1.2 Manrope,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8F6620}
+.sh .ult-geld>div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px}
+.sh .ult-geld>div::-webkit-scrollbar{display:none}
+.sh .ult-geld a{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:999px;background:#FFFCF7;border:1px solid #E5D7BE;text-decoration:none;font:800 14px/1 Manrope,system-ui,sans-serif;color:#141A2A;white-space:nowrap}
+.sh .ult-geld a.aan{background:#1F2B48;border-color:#1F2B48;color:#FFFFFF}
+/* ULTIEM homepage: de vraag voor wie staat bovenaan (h1), het welkomstbord daarna en lager op de telefoon */
+.sh .kies h1{font:700 21px/1.2 "Playfair Display",Georgia,serif;margin:0 0 10px;color:#0A1020;text-align:center;text-wrap:balance}
+.sh .kies h1+div+h2{margin-top:16px}
+.sh .welkom.ult-welkom{margin-top:18px}
+@media (max-width:699px){.sh .welkom.ult-welkom .sh-hero img{aspect-ratio:1080/640}}
+/* ULTIEM: de balk boven de zoekresultaten (staat in .binnen, niet in .sh) */
+.ult-zoek .ult-balk{margin-top:14px}
+.ult-zoek+.werkbalk{margin-top:8px}

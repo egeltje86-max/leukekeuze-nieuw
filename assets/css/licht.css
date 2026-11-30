@@ -3390,3 +3390,10 @@ html.kp-open, html.kp-open body { overflow: hidden; }
 .nw .nw-vragen details p { margin: 8px 0 0; color: #eadccb; line-height: 1.55; }
 .nw .nw-verder { margin: 26px 0 0; color: #bfa98f; font-size: 14px; line-height: 1.8; }
 @media (max-width: 360px) { .nw .nw-kaart h3 { font-size: 14px; } .nw .nw-kaart a.nw-knop { font-size: 13px; } }
+/* ===== ULTIEM ZOEKEN (30-11-2026): een leeg zoekvak toont 'Laatst gezocht' en 'Veel gekozen' als knopjes ===== */
+.zoek-tips .zt-kop-rij { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.zoek-tips .zt-wis { border: 0; background: none; padding: 4px 2px; font: 700 12.5px/1 var(--f-ui, 'Manrope', sans-serif); letter-spacing: 0; text-transform: none; color: #8F6620; text-decoration: underline; cursor: pointer; }
+.zoek-tips .zt-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 14px 14px; background: #fff; }
+.zoek-tips .zt-chips a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #FFFCF7; border: 1px solid #E5D7BE; color: #141A2A; text-decoration: none; font: 700 14px/1.1 var(--f-ui, 'Manrope', sans-serif); }
+.zoek-tips .zt-chips a svg { width: 15px; height: 15px; color: #8F6620; flex: none; }
+.zoek-tips .zt-chips a:hover, .zoek-tips .zt-chips a:focus-visible { border-color: #B8862E; background: #FFF6E6; }

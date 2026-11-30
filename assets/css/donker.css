@@ -1392,6 +1392,11 @@ html.donker .nw .nw-vragen details:last-of-type{border-bottom:1px solid rgba(226
 html.donker .nw .nw-vragen summary{color:#fbf3e6}
 html.donker .nw .nw-vragen details p{color:#eadccb}
 html.donker .nw .nw-verder{color:#bfa98f}
+html.donker .zoek-tips .zt-wis{color:#e7c893}
+html.donker .zoek-tips .zt-chips{background:#1c263c}
+html.donker .zoek-tips .zt-chips a{background:#1c263c;border:1px solid rgba(217,168,72,0.3);color:#eee7da}
+html.donker .zoek-tips .zt-chips a svg{color:#e7c893}
+html.donker .zoek-tips .zt-chips a:hover,html.donker .zoek-tips .zt-chips a:focus-visible{border-color:#b8862e;background:#141c2f}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}
@@ -1615,6 +1620,32 @@ html.donker .sh .bfb-kop a{color:#e7c893}
 html.donker .sh .bfb-alles{background:#08080C;color:#F2CB74;border:2px solid #B8862E}
 html.donker.combi .sh .cb-cat h2{color:#eee7da}
 html.donker.combi .sh .cb-cat p{color:#a3aaba}
+html.donker .ult-balk{background:#141c2f;border-bottom:1px solid rgba(217,168,72,0.3)}
+html.donker .ult-keus>summary{background:#1c263c;border:1px solid rgba(217,168,72,0.3)}
+html.donker .ult-keus>summary small{color:#e7c893}
+html.donker .ult-keus>summary b{color:#eee7da}
+html.donker .ult-keus>summary svg{color:#e7c893}
+html.donker .ult-keus[open]>summary{border-color:#2e406b;box-shadow:0 0 0 1px rgba(0,0,0,0.6)}
+html.donker .ult-keus>summary:focus-visible{outline:3px solid #b8862e}
+html.donker .ult-keus[open]>summary::before{background:rgba(255,255,255,0.14)}
+html.donker .ult-blad{background:#1c263c;box-shadow:0 -10px 30px rgba(0,0,0,0.554)}
+html.donker .ult-blad::before{background:#382f1e}
+html.donker .ult-blad-kop{color:#eee7da}
+html.donker .ult-opties a{border:1px solid rgba(217,168,72,0.3);background:#1c263c;color:#eee7da}
+html.donker .ult-opties a small{color:#a3aaba}
+html.donker .ult-opties a.aan{background:#223259;border-color:#2e406b;color:#ffffff}
+html.donker .ult-opties a.aan small{color:#f2cb74}
+html.donker .ult-wis .ult-n{color:#a3aaba}
+html.donker .ult-wis a{background:#223259;color:#ffffff}
+html.donker .ult-wis a.ult-alles{color:#e7c893}
+html.donker .sh .ult-leeg{background:#1c263c;border:1px solid rgba(217,168,72,0.3)}
+@media (min-width:700px){
+html.donker .ult-blad{border:1px solid rgba(217,168,72,0.3);box-shadow:0 18px 40px rgba(0,0,0,0.446)}
+}
+html.donker .sh .ult-geld>span{color:#e7c893}
+html.donker .sh .ult-geld a{background:#1c263c;border:1px solid rgba(217,168,72,0.3);color:#eee7da}
+html.donker .sh .ult-geld a.aan{background:#223259;border-color:#2e406b;color:#ffffff}
+html.donker .sh .kies h1{color:#eee7da}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}

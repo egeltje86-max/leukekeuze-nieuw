@@ -2484,6 +2484,99 @@
   /* ---------- Categorie & subcategorie ---------- */
   /* Een pagina zonder filter, sortering of andere keuze in het adres (alleen ?proef= mag) */
   function kaalAdres(q) { return !Object.keys(q || {}).some(function (k) { return q[k] && k !== 'proef'; }); }
+  /* ===== ULTIEM (30-11-2026, Marius: 'de beste website van 2027 qua navigatie en zoeken'; 'iedere knop op de juiste plek, geen onnodige klikken').
+     Op elke pagina met cadeaus (de winkelweergave) staat onder de winkelkop een balk die blijft staan als je scrolt: Voor wie, Bedrag en Volgorde.
+     Een keuze is een gewone link (?voor=, ?prijs=, ?sort= of het adres van de persoon), dus de terugknop werkt en je blijft in dezelfde winkel
+     (eerst ging je met een filter naar de lange lijst met de werkbalk). Bij elke keuze staat vooraf hoeveel cadeaus er zijn; een keuze met 0 staat er niet.
+     Wat je koos staat eronder als knopje met een kruisje. Zoekmachines krijgen de pagina's zoals ze waren (de balk is alleen voor bezoekers).
+     Uit: window.LK_ULT = false; zelf vergelijken: ?proef=ultiem-uit (onthouden op dit apparaat; weer aan: ?proef=ultiem). */
+  var ULT = (function () {
+    if (window.LK_ULT === false) return false;
+    try {
+      if (/[?&]proef=ultiem-uit\b/.test(location.search)) localStorage.setItem('lkult', '0');
+      else if (/[?&]proef=ultiem\b(?!-)/.test(location.search)) localStorage.removeItem('lkult');
+      if (localStorage.getItem('lkult') === '0') return false;
+    } catch (e) {}
+    return true;
+  })();
+  window.LK_ULT_AAN = ULT;
+  /* Mag deze pagina de winkelweergave houden? Zonder ULTIEM alleen op het kale adres; met ULTIEM ook met voor wie, bedrag of volgorde. */
+  function ultOk(q, geenVoor) {
+    if (!ULT) return kaalAdres(q);
+    return !Object.keys(q || {}).some(function (k) { return q[k] && k !== 'proef' && k !== 'prijs' && k !== 'sort' && (geenVoor || k !== 'voor'); });
+  }
+  var ULT_PRIJS = [['', 'Elk bedrag', 'Alles'], ['tot10', 'Tot € 10', 'Tot € 10'], ['r0-15', 'Tot € 15', 'Tot € 15'], ['tot25', 'Tot € 25', 'Tot € 25'],
+    ['r0-50', 'Tot € 50', 'Tot € 50'], ['50-100', '€ 50 tot € 100', '€ 50-100'], ['boven100', 'Vanaf € 100', '€ 100+']];
+  var ULT_SORT = [['', 'Aanbevolen', 'Aanbevolen'], ['prijs-op', 'Prijs: laag naar hoog', 'Laag-hoog'], ['prijs-af', 'Prijs: hoog naar laag', 'Hoog-laag'], ['nieuw', 'Nieuwste eerst', 'Nieuwste']];
+  function ultNaam(lijst, waarde, i) { var x = lijst.filter(function (y) { return y[0] === (waarde || ''); })[0]; return x ? x[i || 2] : (lijst === ULT_PRIJS ? 'Eigen bedrag' : 'Aanbevolen'); }
+  /* o: { pad (zonder / aan het eind), q, tel: function (nq) -> aantal, aantal,
+          voor: true (?voor= op een afdeling, groep of soort) of [{ naam, naar, aan }] (gelegenheid of collectie: eigen adres per persoon; de eerste is Iedereen) } */
+  function ultBalk(o) {
+    var q = o.q || {}, pad = o.pad, h = '', wis = [];
+    var link = function (nq) { var a = Object.assign({}, o.vast || {}); ['voor', 'prijs', 'sort'].forEach(function (k) { if (nq[k]) a[k] = nq[k]; }); return maakAdres(pad, a); };
+    var qs = function (nq) { var a = []; if (nq.prijs) a.push('prijs=' + encodeURIComponent(nq.prijs)); if (nq.sort) a.push('sort=' + encodeURIComponent(nq.sort)); return a.length ? '?' + a.join('&') : ''; };
+    var tel = function (nq) { try { return o.tel ? o.tel(nq) : null; } catch (e) { return null; } };
+    var optie = function (soort, waarde, href, tekst, aan, n) {
+      return '<a href="' + esc(href) + '" data-ult-kies="' + soort + '/' + esc(waarde || 'alles') + '"' + (aan ? ' class="aan" aria-current="true"' : '') + '><span>' + esc(tekst) + '</span>' +
+        (n != null ? '<small>' + getal(n) + (n === 1 ? ' cadeau' : ' cadeaus') + '</small>' : '') + (aan ? ic('vink') : '') + '</a>';
+    };
+    var keus = function (soort, kop, vraag, waarde, inhoud) {
+      return '<details class="ult-keus" data-ult="' + soort + '"><summary><small>' + esc(kop) + '</small><b>' + esc(waarde) + '</b>' + ic('omlaag') + '</summary>' +
+        '<div class="ult-blad" role="dialog" aria-label="' + esc(kop) + '"><p class="ult-blad-kop">' + esc(vraag) + '</p><div class="ult-opties">' + inhoud + '</div></div></details>';
+    };
+    /* Voor wie */
+    var voorWaarde = 'Iedereen', voorHtml = '';
+    if (o.voor === true) {
+      var pers = ['hem', 'haar', 'kinderen', 'tieners', 'opa-oma', 'collega', 'baby'].map(function (s) {
+        var p = window.LK_PERSOON && window.LK_PERSOON(s), n = p ? String(p.kort || p.naam).replace(/^Voor /, '') : ''; return p ? { slug: s, naam: n.charAt(0).toUpperCase() + n.slice(1) } : null;
+      }).filter(Boolean);
+      voorHtml = optie('voor', '', link({ prijs: q.prijs, sort: q.sort }), 'Iedereen', !q.voor, tel({ prijs: q.prijs })) + pers.map(function (x) {
+        var n = tel({ voor: x.slug, prijs: q.prijs }), aan = x.slug === q.voor;
+        if (aan) voorWaarde = x.naam;
+        return n === 0 && !aan ? '' : optie('voor', x.slug, link({ voor: x.slug, prijs: q.prijs, sort: q.sort }), x.naam, aan, n);
+      }).join('');
+      if (q.voor) wis.push([link({ prijs: q.prijs, sort: q.sort }), voorWaarde]);
+    } else if (o.voor && o.voor.length > 1) {
+      voorHtml = o.voor.map(function (x, i) {
+        if (x.aan) voorWaarde = x.naam;
+        if (x.aan && i > 0) wis.push([o.voor[0].naar + qs(q), x.naam]);
+        return optie('voor', i ? x.naam : '', x.naar + qs(q), x.naam, x.aan, null);
+      }).join('');
+    }
+    if (voorHtml) h += keus('voor', 'Voor wie', 'Voor wie zoek je?', voorWaarde, voorHtml);
+    /* Bedrag */
+    var voorNu = o.voor === true ? q.voor : '';
+    h += keus('prijs', 'Bedrag', 'Hoeveel mag het kosten?', ultNaam(ULT_PRIJS, q.prijs), ULT_PRIJS.map(function (x) {
+      var aan = x[0] === (q.prijs || ''), n = tel({ voor: voorNu, prijs: x[0] });
+      return n === 0 && !aan ? '' : optie('prijs', x[0], link({ voor: q.voor, prijs: x[0], sort: q.sort }), x[1], aan, n);
+    }).join(''));
+    if (q.prijs) wis.push([link({ voor: q.voor, sort: q.sort }), ultNaam(ULT_PRIJS, q.prijs, 1)]);
+    /* Volgorde */
+    h += keus('sort', 'Volgorde', 'In welke volgorde?', ultNaam(ULT_SORT, q.sort), ULT_SORT.map(function (x) {
+      return optie('sort', x[0], link({ voor: q.voor, prijs: q.prijs, sort: x[0] }), x[1], x[0] === (q.sort || ''), null);
+    }).join(''));
+    if (q.sort) wis.push([link({ voor: q.voor, prijs: q.prijs }), ultNaam(ULT_SORT, q.sort, 1)]);
+    var uit = '<div class="ult-balk" role="group" aria-label="Kies voor wie, het bedrag en de volgorde"><div class="ult-rij">' + h + '</div></div>';
+    if (wis.length) uit += '<div class="ult-wis">' + (o.aantal != null ? '<span class="ult-n">' + getal(o.aantal) + (o.aantal === 1 ? ' cadeau' : ' cadeaus') + '</span>' : '') +
+      wis.map(function (x) { return '<a href="' + esc(x[0]) + '" aria-label="' + esc(x[1]) + ' weghalen">' + esc(x[1]) + ic('sluit') + '</a>'; }).join('') +
+      (wis.length > 1 ? '<a class="ult-alles" href="' + esc(o.voor && o.voor.length > 1 ? o.voor[0].naar : link({})) + '">Wis alles</a>' : '') + '</div>';
+    return uit;
+  }
+  /* Een keuze in het blad sluit het blad; Escape ook. Zolang er een blad open is, staat de balk boven de kop en de onderbalk. */
+  document.addEventListener('toggle', function (e) {
+    var d = e.target; if (!d || !d.classList || !d.classList.contains('ult-keus')) return;
+    var b = d.closest('.ult-balk'); if (b) b.classList.toggle('open', !!document.querySelector('.ult-keus[open]'));
+    if (d.open) { [].forEach.call(document.querySelectorAll('.ult-keus[open]'), function (x) { if (x !== d) x.open = false; });
+      try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'ult/open/' + d.getAttribute('data-ult'), title: 'Balk: ' + d.getAttribute('data-ult'), event: true }); } catch (er) {} }
+  }, true);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.ult-blad a, .ult-wis a');
+    if (!a) return;
+    var d = a.closest('details'); if (d) d.open = false;
+    var k = a.getAttribute('data-ult-kies');
+    try { if (k && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'ult/kies/' + k, title: 'Balk: keuze', event: true }); } catch (er) {}
+  });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; var d = document.querySelector('.ult-keus[open]'); if (d) { d.open = false; var s = d.querySelector('summary'); if (s) s.focus(); } });
   /* ALLE NAMEN (28-11-2026, GO Marius 'go allebei'): onderaan een soort (vakje) een gewone lijst met de namen van alle cadeaus in die soort,
      ingeklapt. Op 961 productpagina's linkte geen enkele pagina van de site (de lijst toont er eerst 24, de rest pas na 'Laat er nog … zien'),
      dus Google vond ze moeilijk. Geen nieuwe adressen. Op een groep met soorten alleen de cadeaus die in geen enkele soort van die groep staan
@@ -2538,7 +2631,13 @@
     lijst = sorteer(lijst, q.sort, topPad);
     /* WINKELSTIJL (21-11-2026, Marius: 'elke categorie moet een winkel worden'): voor bezoekers is deze pagina een winkel in de Cadeaustraat,
        met dezelfde cadeaus in dezelfde volgorde. Alleen op het kale adres; met een filter, sortering of ?alles=1 de lijst zoals hij was. Zie straat.js. */
-    if (WIJZER === 'b' && window.LK_STRAAT_AFD && kaalAdres(q)) { var winkelHtml = window.LK_STRAAT_AFD.html(c, s, v, LK.cz.pagina(lijst, pad), pad); if (winkelHtml) return winkelHtml; } /* CADEAUZIEL (24-11-2026): de opening van Nova */
+    if (WIJZER === 'b' && window.LK_STRAAT_AFD && ultOk(q)) { /* CADEAUZIEL (24-11-2026): de opening van Nova. ULTIEM (30-11-2026): ook met voor wie, bedrag of volgorde, met de balk */
+      var czPad = q.voor ? pad + '?voor=' + q.voor : pad;
+      var winkelHtml = window.LK_STRAAT_AFD.html(c, s, v, q.sort ? lijst : LK.cz.pagina(lijst, czPad), pad,
+        ULT ? { balk: ultBalk({ pad: pad, q: q, tel: TEL, voor: true, aantal: lijst.length }), plat: !!q.sort, gefilterd: !!(q.voor || q.prijs || q.sort),
+          h1Erbij: q.voor && window.LK_PERSOON && window.LK_PERSOON(q.voor) ? ' voor ' + String(window.LK_PERSOON(q.voor).kort || '').replace(/^Voor /, '').toLowerCase() : '' } : null);
+      if (winkelHtml) return winkelHtml;
+    }
     /* CADEAUZIEL (24-11-2026): 'Kerst voor hem' (/c/cadeaus/kerst?voor=hem) zonder andere keuze: de opening van Nova bovenaan de lijst */
     if (WIJZER === 'b' && q.voor && !Object.keys(q).some(function (k) { return q[k] && k !== 'proef' && k !== 'voor'; })) lijst = LK.cz.pagina(lijst, pad + '?voor=' + q.voor);
     /* 3.0: 'Aanbevolen' regelt mix() zelf (beste eerst, gemixt) */
@@ -2682,8 +2781,9 @@
     if (subSlug && !s) return nietGevonden();
     zetTitel(s ? (s.seoTitel || s.naam + ' voor ' + pe.naam.replace(/^Voor /, '')) : pe.seoTitel || pe.naam);
     /* WINKELSTIJL (21-11-2026): /voor/haar is voor bezoekers 'de straat voor haar' (zelfde cadeaus als de straat met Haar gekozen). Alleen op het kale adres. Zie straat.js. */
-    if (WIJZER === 'b' && !s && window.LK_STRAAT_VOOR && kaalAdres(q)) {
-      var straatVoor = window.LK_STRAAT_VOOR.html(slug); if (straatVoor) return straatVoor;
+    var ultMax = ULT && !s && !q.sort && ultOk(q, true) ? ({ tot10: 10, 'r0-10': 10, tot15: 15, 'r0-15': 15, tot25: 25, 'r0-25': 25, 'r0-50': 50 })[q.prijs] || 0 : 0;
+    if (WIJZER === 'b' && !s && window.LK_STRAAT_VOOR && (kaalAdres(q) || ultMax)) { /* ULTIEM (30-11-2026): ook met een bedrag (?prijs=tot25) */
+      var straatVoor = window.LK_STRAAT_VOOR.html(slug, ultMax); if (straatVoor) return straatVoor;
     }
     /* Teksten en tips van de oude pagina (/c/cadeaus/voor-hem …) gaan mee naar de nieuwe. */
     var oudSub = null;
@@ -2702,10 +2802,11 @@
     TEL = function (nq) { return telNa(alles.filter(function (p) { return binnenPrijs(p, nq.prijs) && knopFilter(p, nq, knoppen) && extraFilter(p, nq); }), pad).length; };
     var lijst = sorteer(alles.filter(function (p) { return binnenPrijs(p, q.prijs) && knopFilter(p, q, knoppen) && extraFilter(p, q); }), q.sort, pad);
     /* WINKELSTIJL: een onderwerp (/voor/haar/wonen-sfeer) is voor bezoekers een winkel in de straat voor haar, per soort cadeau. */
-    if (WIJZER === 'b' && s && window.LK_STRAAT_LIJST && kaalAdres(q)) {
+    if (WIJZER === 'b' && s && window.LK_STRAAT_LIJST && ultOk(q, true)) {
       var pkort = pe.kort.charAt(0).toLowerCase() + pe.kort.slice(1);
-      var wsOnd = window.LK_STRAAT_LIJST.html({ lijst: LK.cz.pagina(lijst, pad), h1: s.naam + ' voor ' + naam, tekst: s.tekst || '', label: 'De straat ' + pkort,
-        rond: s.beeld ? '/' + rondjeVan(s.beeld) : '', terug: ['/voor/' + pe.slug + '/', 'Terug naar de straat ' + pkort], alles: pad + '/?alles=1' });
+      var wsOnd = window.LK_STRAAT_LIJST.html({ lijst: q.sort ? lijst : LK.cz.pagina(lijst, pad), h1: s.naam + ' voor ' + naam, tekst: s.tekst || '', label: 'De straat ' + pkort,
+        rond: s.beeld ? '/' + rondjeVan(s.beeld) : '', terug: ['/voor/' + pe.slug + '/', 'Terug naar de straat ' + pkort], alles: pad + '/?alles=1',
+        balk: ULT ? ultBalk({ pad: pad, q: q, tel: TEL, aantal: lijst.length }) : '', plat: ULT && !!q.sort });
       if (wsOnd) return wsOnd;
     }
     /* 3.0: 'Aanbevolen' regelt mix() zelf (beste eerst, gemixt) */
@@ -3088,7 +3189,7 @@
     return isGel ? 'Alle cadeaus voor ' + n : 'Alle ' + n;
   }
   function verzameling(g, pad, kruimelKop, q, voorSlug) {
-    var wsKaal = kaalAdres(q); /* WINKELSTIJL: vóór Black Friday hieronder zelf een sortering kiest */
+    var wsKaal = ultOk(q, true), ultSort = q.sort || ''; /* WINKELSTIJL: vóór Black Friday hieronder zelf een sortering kiest. ULTIEM: ook met bedrag of volgorde */
     var knoppen = g.knoppen || [];
     var basisAlles = verzamelLijst(g);
     var nietOpG = (window.LK_NIETOP && window.LK_NIETOP[pad + (voorSlug ? '/' + voorSlug : '')]) || []; /* 7-11-2026: past niet op deze pagina (nagekeken) */
@@ -3145,7 +3246,8 @@
         (g.korting && window.LK_CODE_OP_PRODUCT !== false ? codesNu().filter(function (c) { var v = new Date().toISOString().slice(0, 10); return c.opProduct && c.code && (!c.vanaf || c.vanaf <= v); }).map(function (c) {
           return '<p class="eerlijk-regel code-regel">' + ic('cadeau') + '<span>Extra bij ' + esc(c.winkel) + ': ' + esc(c.opProduct.replace(/^Black Week: /, '')) + '. <a href="/collectie/kortingscodes">Alle codes en voorwaarden</a></span></p>';
         }).join('') : '');
-      var wsVerz = window.LK_STRAAT_LIJST.html({ lijst: g.korting ? lijst : LK.cz.pagina(lijst, pad), h1: pv ? g.naam + ' voor ' + voorNaam : g.naam, tekst: g.tekst || '', voor: wsVoor, boven: wsBoven, naEtalage: pv ? '' : mandjesBlok(g) + (g.slug === 'black-friday' ? bfWinkelsBlok('ws') : ''), kleur: g.kleur,
+      var wsVerz = window.LK_STRAAT_LIJST.html({ lijst: g.korting || ultSort ? lijst : LK.cz.pagina(lijst, pad),
+        balk: ULT ? ultBalk({ pad: pad, q: { prijs: q.prijs, sort: ultSort }, tel: TEL, voor: wsVoor, aantal: lijst.length }) : '', plat: ULT && !!ultSort, h1: pv ? g.naam + ' voor ' + voorNaam : g.naam, tekst: g.tekst || '', voor: wsVoor, boven: wsBoven, naEtalage: pv ? '' : mandjesBlok(g) + (g.slug === 'black-friday' ? bfWinkelsBlok('ws') : ''), kleur: g.kleur,
         label: pv ? g.naam : (isGel ? 'Gelegenheid' : 'Collectie'), sleutels: [hoofdPad.slice(1)], rondNaam: (isGel ? 'gel-' : 'col-') + g.slug,
         terug: pv ? [hoofdPad + '/', 'Terug naar ' + g.naam] : ['/', 'Naar de Cadeaustraat'], alles: pad + '/?alles=1' });
       if (wsVerz) return wsVerz;
@@ -3962,6 +4064,20 @@
     else { var gk = t.match(/\b(goedkoop|goedkope|betaalbaar|betaalbare|niet\s+te\s+duur)\b/i); if (gk) { max = 15; t = t.replace(gk[0], ' '); } }
     return { tekst: t.replace(/[,]+/g, ' ').replace(/\s+/g, ' ').trim(), max: max > 0 ? max : null };
   }
+  /* ULTIEM (30-11-2026): dezelfde balk (Voor wie, Bedrag, Volgorde) ook boven de zoekresultaten; het zoekwoord blijft in elke keuze staan.
+     De aantallen komen uit dezelfde zoekopdracht zonder bedrag (pas uitgerekend als de balk getekend wordt). */
+  function zoekUltBalk(q, woorden, zb, lft, aantal, basis) {
+    if (!ULT || !q.q) return '';
+    var tel = function (nq) {
+      if (!basis) {
+        basis = zoekLijst(woorden, '').slice();
+        if (zb.max) basis = basis.filter(function (p) { return p.prijs > 0 && p.prijs <= zb.max; });
+        if (lft !== null) basis = basis.filter(function (p) { return !p.leeftijd || (p.leeftijd[0] <= lft && lft <= p.leeftijd[1]); });
+      }
+      return basis.filter(function (p) { return binnenPrijs(p, nq.prijs) && (!nq.voor || voorFilter(p, nq.voor)); }).length;
+    };
+    return '<div class="ult-zoek">' + ultBalk({ pad: '/zoek', q: { voor: q.voor, prijs: q.prijs, sort: q.sort }, vast: { q: q.q }, tel: tel, voor: true, aantal: aantal }) + '</div>';
+  }
   function zoeken(q) {
     if (!q.q && q.winkel) return winkelPagina(q); /* WINKELTOP: alles van één winkel */
     var zb = zoekBudget(q.q || '');
@@ -3974,6 +4090,8 @@
     var neem = function (naar, van) { naar.ruim = van.ruim; naar.staart = van.staart; naar.woorden = van.woorden; naar.bedoeld = van.bedoeld; naar.samen = van.samen; return naar; };
     if (zb.max) lijst = neem(lijst.filter(function (p) { return p.prijs > 0 && p.prijs <= zb.max; }), lijst);
     if (lft !== null) lijst = neem(lijst.filter(function (p) { return !p.leeftijd || (p.leeftijd[0] <= lft && lft <= p.leeftijd[1]); }), lijst);
+    var woorden0 = woorden, zBasis = !q.prijs || q.prijs === 'alle' ? lijst.slice() : null; /* zonder bedrag is dit al de basis voor de aantallen in de balk */
+    if (ULT && q.voor) lijst = neem(lijst.filter(function (p) { return voorFilter(p, q.voor); }), lijst); /* ULTIEM: Voor wie in de balk */
     if (lijst.woorden) { woorden = lijst.woorden; tipWoorden = lijst.woorden; }
     if (lijst.staart) woorden = [lijst.staart];
     var bedoeld = lijst.bedoeld, samen = lijst.samen;
@@ -4018,7 +4136,8 @@
         (vanPagina ? '<p class="zoek-ruim">Dit zijn onze cadeaus voor “<b>' + esc(vanPagina) + '</b>”.</p>' : '') +
         (bedoeld && !ruim ? '<p class="zoek-ruim zoek-bedoeld">We zochten op “<b>' + esc(bedoeld) + '</b>”.</p>' : '') +
         (ruim ? '<p class="zoek-ruim">We vonden niets precies voor “' + esc(q.q) + '”. Dit lijkt erop' + (lijst.staart ? ' (' + esc(lijst.staart) + ')' : '') + ':</p>' : '') +
-        '<div class="werkbalk">' + prijsChips('/zoek', q) + '<span class="aantal">' + getal(lijst.length) + (lijst.length === 1 ? ' product' : ' producten') + '</span></div>' +
+        zoekUltBalk(q, woorden0, zb, lft, lijst.length, zBasis) +
+        (ULT && q.q && (q.voor || q.prijs || q.sort) ? '' : '<div class="werkbalk">' + (ULT && q.q ? '' : prijsChips('/zoek', q)) + '<span class="aantal">' + getal(lijst.length) + (lijst.length === 1 ? ' product' : ' producten') + '</span></div>') +
         filterPaneel('/zoek', q) +
         (q.q ? '<div class="sectie-kop" style="margin-top:6px"><div><h2>★ Door ons gekozen</h2></div></div>' : '') +
         gridMeer(lijst, leegBlok(q.q ? 'Nog niets uitgekozen voor dit woord' : 'Niets gevonden', q.q ? 'Kijk hieronder in het aanbod van onze winkels, of laat VONK zoeken.' : 'Probeer een ander woord, een ander budget, of laat VONK zoeken.',
@@ -4462,7 +4581,7 @@
     var opHome = function (f) { return function () { return location.pathname === '/' || location.pathname === '' ? f() : ''; }; };
     /* 27-11-2026 (keuze Marius: 'Categorieën weer bovenaan'): de 15 categorieën staan weer bovenaan de homepage, de straat eronder.
        Cijfers 13-19 nov tegen 22-26 nov: bezoeken aan categoriepagina's van 29 naar 17 per dag, kliks vanaf de homepage van 0,7 naar 0 per dag. */
-    window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'; });
+    window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
     window.LK_STRAAT_NA_KIES = opHome(function () { var r = rijmBlok('home'); return (r ? '<div class="cb-rijm">' + r + '</div>' : '') + '<div class="cb-blok cb-seizoen">' + seizoenBlok(bfBordAan()) + '</div>'; });
     /* Wat met de straat van de homepage was verdwenen en goed werkte (Marius 22-11-2026: 'blijven opletten dat er geen dingen verloren gaan die goed zijn'):
        het blok Belevenissen met de Lamborghini-race (best verdienende cadeau), de topwinkels, de eigen kleurboeken en 'zo werkt het'. */
@@ -9904,6 +10023,7 @@
   function toonTips(f) {
     if (window.LK_DEEL) { if (window.LK_LAAD_VOL) window.LK_LAAD_VOL(); return; } /* SNEL (PAK): zoektips pas als de hele lijst er is (die laden we nu meteen) */
     var inp = f.querySelector('input'), q = inp.value.trim();
+    if (!q.length && ULT) { toonLeeg(f); return; } /* ULTIEM: leeg zoekvak = laatst gezocht en veel gekozen */
     if (q.length < 2) { sluitTips(f); return; }
     var woorden = zoekWoorden(zoekBudget(q).tekst), lijst = zoekLijst(woorden, ''), samen = lijst.samen;
     if (lijst.woorden) woorden = lijst.woorden;
@@ -9956,13 +10076,46 @@
     i = e.key === 'ArrowDown' ? Math.min(items.length - 1, i + 1) : i - 1;
     if (i < 0) f.querySelector('input').focus(); else items[i].focus();
   });
+  /* ===== ULTIEM ZOEKEN (30-11-2026): tik je in een leeg zoekvak, dan meteen 'Laatst gezocht' (alleen op dit apparaat) en 'Veel gekozen'.
+     Zo hoef je vaak niet eens te typen. Laatst gezocht staat in localStorage (lk-recent), nergens anders; 'Wissen' haalt het weg. */
+  var ZOEK_POP = [['/c/cadeaus/kerst/', 'Kerstcadeaus', ''], ['/c/cadeaus/sinterklaas/', 'Sinterklaas', '12-05'], ['/lootjes-trekken/', 'Lootjes trekken', ''],
+    ['/c/cadeaus/onder-15/', 'Onder € 15', ''], ['/collectie/grappige-cadeaus/', 'Grappig', ''], ['/voor/haar/', 'Voor haar', ''], ['/voor/hem/', 'Voor hem', ''],
+    ['/voor/kinderen/', 'Kinderen', ''], ['/voor/tieners/', 'Tieners', ''], ['/zoek?q=lego', 'LEGO', ''], ['/zoek?q=pokemon', 'Pokémon', ''], ['/zoek?q=knuffel', 'Knuffels', ''],
+    ['/collectie/persoonlijke-cadeaus/', 'Met naam', ''], ['/nachtje-weg/', 'Nachtje weg', '']];
+  function recentLees() { try { var r = JSON.parse(localStorage.getItem('lk-recent') || '[]'); return Array.isArray(r) ? r.filter(function (x) { return typeof x === 'string' && x.length > 1 && x.length <= 60; }).slice(0, 6) : []; } catch (e) { return []; } }
+  function recentBewaar(q) {
+    q = String(q || '').trim().replace(/\s+/g, ' '); if (q.length < 2 || q.length > 60) return;
+    try { var r = recentLees().filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); }); r.unshift(q); localStorage.setItem('lk-recent', JSON.stringify(r.slice(0, 6))); } catch (e) {}
+  }
+  function toonLeeg(f) {
+    var r = recentLees(), nu = new Date().toISOString().slice(5, 10), html = '';
+    if (r.length) html += '<div class="zt-kop zt-kop-rij">Laatst gezocht <button type="button" class="zt-wis" data-zt-wis>Wissen</button></div><div class="zt-chips">' +
+      r.map(function (x) { return '<a href="' + esc(maakAdres('/zoek', { q: x })) + '" data-zt-recent>' + ic('klok') + esc(x) + '</a>'; }).join('') + '</div>';
+    html += '<div class="zt-kop">Veel gekozen</div><div class="zt-chips">' + ZOEK_POP.filter(function (x) { return !x[2] || nu <= x[2]; })
+      .map(function (x) { return '<a href="' + x[0] + '">' + esc(x[1]) + '</a>'; }).join('') + '</div>';
+    var t = f.querySelector('.zoek-tips');
+    if (!t) { t = document.createElement('div'); t.className = 'zoek-tips'; t.setAttribute('role', 'listbox'); f.appendChild(t); }
+    t.innerHTML = html;
+  }
+  document.addEventListener('focusin', function (e) {
+    if (!ULT || !e.target || e.target.tagName !== 'INPUT') return;
+    var f = e.target.closest && e.target.closest('[data-zoek]');
+    if (f && !e.target.value.trim()) toonLeeg(f);
+  });
+  document.addEventListener('click', function (e) {
+    var w = e.target.closest && e.target.closest('[data-zt-wis]');
+    if (!w) return;
+    e.preventDefault();
+    try { localStorage.removeItem('lk-recent'); } catch (er) {}
+    var f = w.closest('[data-zoek]'); if (f) { toonLeeg(f); var i = f.querySelector('input'); if (i) i.focus(); }
+  });
   document.addEventListener('focusout', function (e) {
     var f = e.target.closest && e.target.closest('[data-zoek]');
     if (f) setTimeout(function () { if (!f.contains(document.activeElement)) sluitTips(f); }, 150);
   });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('.zoek-tips a');
-    if (a) { var f = a.closest('[data-zoek]'); setTimeout(function () { sluitTips(f); if (f) f.querySelector('input').blur(); }, 0); }
+    if (a) { var f = a.closest('[data-zoek]'); if (f && ULT) recentBewaar(f.querySelector('input').value); setTimeout(function () { sluitTips(f); if (f) f.querySelector('input').blur(); }, 0); }
   });
 
   /* ===== Zoekbalk 2.0 (15-11-2026, Marius typte 'schoencadeautjes' en kreeg willekeurige cadeaus van VONK:
@@ -10082,6 +10235,7 @@
     if (!f) return;
     e.preventDefault();
     var q = f.querySelector('input').value.trim();
+    if (ULT) recentBewaar(q);
     /* Eén slimme zoekbalk (01-11-2026): noemt de zin een persoon, budget, leeftijd of moment ('collega', 'oma max €25'),
        dan kiest VONK. Een los woord ('lego', 'kaars') gaat naar de gewone zoekresultaten. */
     var dt = q ? zoekDirect(q) : null;
