@@ -530,6 +530,7 @@
   }
 
   /* Kaartjes zoals in de testversie (21-11-2026, Marius: 'ik wil dat het is zoals op de testversie'): foto, naam, prijs in de kleur van de winkel, 'bij …'.
+     30-11-2026 (Marius: 'die 30 procent is dwars door der hoofd'): op de foto alleen een klein '-30%' in de hoek; 'Echt lager' staat naast de oude prijs.
      Tik = het warme venster met foto, uitleg en de knop naar de winkel (die telt als klik, zie blad hieronder). */
   function kaart(p) {
     /* Korting alleen zoals de rest van de site hem toont: oudePrijs staat alleen in de lijst als hij klopt (vers, echte van-prijs of eigen prijsgeschiedenis) */
@@ -538,9 +539,9 @@
     return '<a class="pk" href="/p/' + esc(p.id) + '/" data-sh-blad="' + esc(p.id) + '">' + /* een link: werkt ook al voordat de site helemaal geladen is */
       /* 26-11-2026: tussen de onderdelen een spatie (in de flexkaart onzichtbaar) en de foto met de naam als alt, zodat programma's die de pagina
          uitlezen naam, prijs en winkel niet aan elkaar plakken; de oude prijs heet voor hen 'was', zodat hij niet als losse prijs telt. */
-      '<span class="pk-foto"><img loading="lazy" src="' + K.klein(p) + '" alt="' + esc(p.titel) + '">' + (kort >= 5 ? '<span class="pk-korting' + (echt ? ' echt' : '') + '">' + (echt ? 'Echt lager ' : '') + '-' + kort + '%</span>' : '') + '</span> ' +
+      '<span class="pk-foto"><img loading="lazy" src="' + K.klein(p) + '" alt="' + esc(p.titel) + '">' + (kort >= 5 ? '<span class="pk-korting' + (echt ? ' echt' : '') + '">-' + kort + '%</span>' : '') + '</span> ' +
       '<span class="pk-t">' + esc(p.titel) + '</span> ' +
-      '<span class="pk-p">' + euro(p.prijs) + '</span> ' + (kort ? '<s class="pk-oud"><span class="sr-only">was </span>' + euro(p.oudePrijs) + '</s> ' : '') +
+      '<span class="pk-p">' + euro(p.prijs) + '</span> ' + (kort ? '<span class="pk-oudrij"><s class="pk-oud"><span class="sr-only">was </span>' + euro(p.oudePrijs) + '</s>' + (echt ? ' <span class="pk-echt">Echt lager</span>' : '') + '</span> ' : '') +
       '<span class="pk-w">bij ' + esc(p.shop || '') + (p.mnd ? ' · vanaf ' + p.mnd + ' mnd' : '') + '</span></a>';
   }
 

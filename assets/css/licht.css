@@ -3406,3 +3406,7 @@ html.kp-open, html.kp-open body { overflow: hidden; }
   .bedoel-je.ult-bedoel .bedoel-knoppen::-webkit-scrollbar { display: none; }
   .bedoel-je.ult-bedoel .bedoel { flex: none; max-width: 78%; min-height: 44px; padding: 8px 12px; }
 }
+
+/* ECHT LAGER NAAST DE PRIJS (30-11-2026): zie straat.css */
+.echt-tekst{font-weight:800;font-size:.8em;color:#1F5B3A;white-space:nowrap}
+html.donker .echt-tekst{color:#7FD3A2}

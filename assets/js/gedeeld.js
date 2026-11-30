@@ -258,7 +258,7 @@
     /* 18-11-2026 (GO Marius, onderzoek koopgedrag: 68% wantrouwt Black Friday-kortingen): een deal uit onze eigen prijsgeschiedenis (laag30 = lager dan de
        laagste prijs die wij zelf in de 30 dagen ervoor zagen) krijgt het label 'Echt lager'. Uit: window.LK_ECHT_LAGER = false. */
     var echtLager = window.LK_ECHT_LAGER !== false && p.laag30 && p.oudePrijs > p.prijs && !p.voorbeeld;
-    var label = echtLager ? '<span class="label vol echt-lager">Echt lager -' + Math.round((1 - p.prijs / p.oudePrijs) * 100) + '%</span>' : p.voorbeeld ? '<span class="label">Voorbeeld</span>' : p.eigen ? '<span class="label vol favo">★ Zelf gemaakt</span>' : (p.favoriet ? '<span class="label vol favo">★ Onze favoriet</span>' : ((p.oudePrijs > p.prijs && p.prijs / p.oudePrijs <= 0.8) ? '<span class="label vol">-' + Math.round((1 - p.prijs / p.oudePrijs) * 100) + '%</span>' : (isNieuw(p) ? '<span class="label vol nieuw">Nieuw</span>' : '')));
+    var label = echtLager ? '<span class="label vol echt-lager">-' + Math.round((1 - p.prijs / p.oudePrijs) * 100) + '%</span>' : p.voorbeeld ? '<span class="label">Voorbeeld</span>' : p.eigen ? '<span class="label vol favo">★ Zelf gemaakt</span>' : (p.favoriet ? '<span class="label vol favo">★ Onze favoriet</span>' : ((p.oudePrijs > p.prijs && p.prijs / p.oudePrijs <= 0.8) ? '<span class="label vol">-' + Math.round((1 - p.prijs / p.oudePrijs) * 100) + '%</span>' : (isNieuw(p) ? '<span class="label vol nieuw">Nieuw</span>' : '')));
     return '<article class="prodkaart">' +
       '<div class="beeld' + (p.voorbeeld || !p.beeld ? '' : ' echt') + (p.sfeer ? ' sfeer' : '') + '">' + productBeeld(p) + label + '</div>' +
       '<button class="hartje" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Haal van je verlanglijstje' : 'Zet op je verlanglijstje') + '">' + icoon('hart') + '</button>' +
@@ -267,7 +267,7 @@
            zodat een programma winkel, naam en prijzen niet aan elkaar plakt of de oude prijs als losse prijs leest. Zichtbaar verandert er niets. */
         '<span class="shop">' + esc(p.shop) + (p.mnd ? ' · vanaf ' + p.mnd + ' mnd' : '') + '</span> ' +
         '<h3><a href="/p/' + esc(p.id) + '">' + esc(zachtAf(p.titel)) + '</a></h3>' +
-        '<div class="prijs">' + euro(p.prijs) + (p.oudePrijs > p.prijs ? ' <s class="oud"><span class="sr-only">was </span>' + euro(p.oudePrijs) + '</s>' : '') + '</div>' +
+        '<div class="prijs">' + euro(p.prijs) + (p.oudePrijs > p.prijs ? ' <s class="oud"><span class="sr-only">was </span>' + euro(p.oudePrijs) + '</s>' + (echtLager ? ' <span class="echt-tekst">Echt lager</span>' : '') : '') + '</div>' +
         ruilRegel(p) +
         (p.kleuren > 1 ? '<span class="kleuren"><i></i><i></i><i></i>' + p.kleuren + ' ' + (p.keuzeMeervoud || 'kleuren') + '</span>' : '') +
         /* 2.0: alleen bij onze favorieten één korte, echte reden (de eerste zin van 'waarom wij dit kozen'). */
