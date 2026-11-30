@@ -123,6 +123,9 @@ html.nacht .sh .sh-binnen .pk-p::before,html.nacht .sh .top-etalage .pk-p::befor
 /* 'Naar binnen bij ...': een duidelijke knop over de hele breedte in plaats van een losse gekleurde regel */
 html.nacht .sh .kraam .naar,html.nacht .sh .sh-binnen .naar,html.nacht .sh .top-etalage .naar{display:flex;justify-content:center;width:100%;min-height:48px;margin-top:6px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(242,203,116,.75);color:#FFDF9A!important;font-size:16px;text-decoration:none;background:rgba(242,203,116,.07)}
 html.nacht .sh .kraam .naar:hover,html.nacht .sh .sh-binnen .naar:hover,html.nacht .sh .top-etalage .naar:hover{background:rgba(242,203,116,.16);text-decoration:none}
+/* 30-11-2026 (Marius: 'deze balkjes moeten ook lichter goudkleurig'): 'Alle n uit …' en 'Naar binnen bij …' licht goud gevuld met donkere letters, net als de prijskaartjes */
+html.nacht .sh .kraam .naar,html.nacht .sh .sh-binnen .naar,html.nacht .sh .top-etalage .naar{background:linear-gradient(180deg,#FFE3A0,#E2AE45);border-color:#F2CB74;color:#1A1405!important;box-shadow:0 0 16px -6px rgba(242,203,116,.6)}
+html.nacht .sh .kraam .naar:hover,html.nacht .sh .sh-binnen .naar:hover,html.nacht .sh .top-etalage .naar:hover{background:linear-gradient(180deg,#FFEBB8,#EDBE5C)}
 html.nacht .sh .kraam .gang-voet{flex-direction:column;align-items:stretch;gap:8px}
 /* Afdelingen in een winkel: lichte tekst en een gouden stip */
 html.nacht .sh .wegwijzer a{color:#fff;border-color:rgba(242,203,116,.35)!important;background:rgba(19,33,66,.85)}
