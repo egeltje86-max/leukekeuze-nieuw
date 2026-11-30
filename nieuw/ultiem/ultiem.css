@@ -56,6 +56,7 @@ h1, h2, h3 { font-family: Playfair, Georgia, serif; font-weight: 600; letter-spa
 .aftel .sint b { color: var(--rood); } .aftel .kerst b { color: var(--groen); }
 .aftel a::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .25; }
 .aftel .sint::before { background: var(--rood); opacity: 1; } .aftel .kerst::before { background: var(--groen); opacity: 1; }
+@media (max-width: 420px) { .aftel a { padding: 0 8px; gap: 5px; font-size: 11.5px; } .aftel a::before { width: 7px; height: 7px; } }
 
 /* ---------- Onderbalk (telefoon) ---------- */
 .onderbalk { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: rgba(255,255,255,.97); backdrop-filter: blur(10px); border-top: 1px solid var(--rand); display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px max(6px, env(safe-area-inset-left, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-right, 0px)); }
@@ -87,8 +88,8 @@ main { padding-bottom: 96px; min-height: 70vh; }
 .raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
 .kaart { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--kaart); border: 1px solid var(--rand); border-radius: var(--r); overflow: hidden; box-shadow: var(--schaduw); transition: transform .18s ease, box-shadow .18s ease; }
 @media (hover: hover) { .kaart:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(31,43,72,.06), 0 16px 34px -16px rgba(31,43,72,.3); } }
-.k-foto { display: block; aspect-ratio: 1; background: #fff; padding: 6%; border-bottom: 1px solid #F3ECDF; cursor: zoom-in; }
-.k-foto img { width: 100%; height: 100%; object-fit: contain; }
+.k-foto { display: block; aspect-ratio: 1; min-height: 0; overflow: hidden; background: #fff; padding: 6%; border-bottom: 1px solid #F3ECDF; cursor: zoom-in; }
+.k-foto img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .k-label { position: absolute; left: 8px; top: 8px; z-index: 2; padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .2px; background: var(--navy); color: #fff; }
 .k-label.goud { background: var(--goud-l); color: #3D2B05; }
 .k-label.rood { background: var(--rood); }
@@ -162,7 +163,7 @@ main { padding-bottom: 96px; min-height: 70vh; }
 .tegel small { display: block; font-size: 12.5px; color: var(--zacht); line-height: 1.3; margin-top: 2px; }
 .gidsen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .gids { display: flex; flex-direction: column; text-decoration: none; background: #fff; border: 1px solid var(--rand); border-radius: var(--r); overflow: hidden; box-shadow: var(--schaduw); }
-.gids .gf { aspect-ratio: 4/3; background: #fff; padding: 8%; }
+.gids .gf { min-height: 0; overflow: hidden; aspect-ratio: 4/3; background: #fff; padding: 8%; }
 .gids .gf img { width: 100%; height: 100%; object-fit: contain; }
 .gids b { padding: 10px 12px 12px; font-family: Playfair, Georgia, serif; font-weight: 600; font-size: 16px; line-height: 1.25; color: var(--navy); }
 .vertrouwen { display: grid; gap: 10px; margin-top: 34px; padding: 18px 16px; border-radius: 22px; background: var(--creme); }
@@ -210,8 +211,8 @@ main { padding-bottom: 96px; min-height: 70vh; }
 .doos h2 { font-size: 24px; line-height: 1.2; margin: 4px 50px 14px 0; }
 .ps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; clear: both; }
 .ps > * { min-width: 0; }
-.ps-foto { background: #fff; border-radius: 22px; border: 1px solid var(--rand); aspect-ratio: 1; padding: 7%; position: relative; }
-.ps-foto img { width: 100%; height: 100%; object-fit: contain; }
+.ps-foto { background: #fff; border-radius: 22px; border: 1px solid var(--rand); aspect-ratio: 1; min-height: 0; overflow: hidden; padding: 7%; position: relative; }
+.ps-foto img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .ps-info h2 { margin: 0; font-size: 24px; }
 .ps-prijs { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; }
 .ps-prijs b { font: 800 28px/1 Manrope, sans-serif; color: var(--navy); letter-spacing: -.5px; }

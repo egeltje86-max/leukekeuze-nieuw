@@ -342,7 +342,7 @@
     var tot = kies(st).length, voor = x && x.titel ? x.titel : '';
     var h = '<div class="binnen">' + aftellers() +
       '<section class="vraag" aria-labelledby="vraag-kop"><h1 id="vraag-kop">Voor wie zoek je een cadeau?</h1>' +
-      '<p class="onder">Kies iemand en een bedrag: de hele pagina past zich meteen aan. Elk cadeau is met de hand uitgekozen.</p>' +
+      '<p class="onder">Kies iemand en een bedrag: de hele pagina past zich meteen aan. Alleen cadeaus, geen gewone winkelspullen.</p>' +
       wieKnoppen(st.wie || '', 'data-kies-wie') +
       '<div class="bedrag-kop">Hoeveel mag het kosten?</div>' + bedragPillen(st.max, 'data-kies-max') +
       '<div class="vraag-knoppen"><a class="knop navy" href="' + adres(st, st.wie || st.max ? {} : { thema: 'toppers' }) + '"><span>' + (st.wie || st.max ? 'Toon alle ' + aantal(tot) + ' cadeaus' + (voor ? ' ' + esc(voor) : '') : 'Bekijk de toppers van nu') + '</span>' + ic('pijl') + '</a>' +
@@ -350,7 +350,7 @@
     h += '<section class="sectie" id="categorieen"><div class="sectie-kop"><div><h2>Kies een categorie</h2><p>' + (voor || st.max ? 'Het getal is wat er past' + (voor ? ' ' + esc(voor) : '') + (st.max ? ' ' + bedragTekst(st.max) : '') : 'Alles op één plek, in één tik') + '</p></div></div>' + catRondjes(st) + '</section>';
     /* toppers voor deze keuze */
     var topL = st.wie ? kies(st) : kies(Object.assign({}, st, { thema: 'toppers' }));
-    h += '<section class="sectie"><div class="sectie-kop"><div><h2>' + (st.wie ? 'Onze favorieten ' + esc(voor) : 'Onze favorieten') + '</h2><p>' + (st.max ? esc(BEDRAG.filter(function (b) { return b.v === Number(st.max); })[0].t) + ' · ' : '') + 'Met de hand uitgekozen, de mooiste eerst</p></div>' +
+    h += '<section class="sectie"><div class="sectie-kop"><div><h2>' + (st.wie ? 'Onze favorieten ' + esc(voor) : 'Onze favorieten') + '</h2><p>' + (st.max ? esc(BEDRAG.filter(function (b) { return b.v === Number(st.max); })[0].t) + ' · ' : '') + 'Uit onze eigen toplijst, de mooiste eerst</p></div>' +
       '<a class="alle" href="' + adres(st, st.wie ? {} : { thema: 'toppers' }) + '">Alle ' + ic('rechts') + '</a></div>' + raster(topL.slice(0, 8)) + '</section>';
     h += seizoenBlok(st);
     /* blokken van vier, zoals de kraampjes */
@@ -394,7 +394,7 @@
   }
   function vertrouwen() {
     return '<section class="vertrouwen" aria-label="Zo werkt LeukeKeuze">' +
-      '<div>' + ic('vink') + '<span><b>Met de hand gekozen</b>Geen eindeloze lijsten: alleen cadeaus die we zelf leuk vinden.</span></div>' +
+      '<div>' + ic('vink') + '<span><b>Zelf uitgezocht</b>We kiezen uit de winkels die we kennen en kijken alles zelf na. Geen gewone winkelspullen.</span></div>' +
       '<div>' + ic('klok') + '<span><b>Prijs elke dag nagekeken</b>Korting alleen als de prijs echt lager is dan de afgelopen 30 dagen.</span></div>' +
       '<div>' + ic('winkel') + '<span><b>Je koopt bij de winkel zelf</b>Bij bol, HEMA, Ditverzinjeniet en ruim 100 andere winkels. Jij betaalt niets extra.</span></div></section>';
   }
