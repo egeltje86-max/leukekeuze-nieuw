@@ -2503,7 +2503,7 @@
   /* Mag deze pagina de winkelweergave houden? Zonder ULTIEM alleen op het kale adres; met ULTIEM ook met voor wie, bedrag of volgorde. */
   function ultOk(q, geenVoor) {
     if (!ULT) return kaalAdres(q);
-    return !Object.keys(q || {}).some(function (k) { return q[k] && k !== 'proef' && k !== 'prijs' && k !== 'sort' && (geenVoor || k !== 'voor'); });
+    return !Object.keys(q || {}).some(function (k) { return q[k] && k !== 'proef' && k !== 'thema' && k !== 'prijs' && k !== 'sort' && (geenVoor || k !== 'voor'); });
   }
   var ULT_PRIJS = [['', 'Elk bedrag', 'Alles'], ['tot10', 'Tot € 10', 'Tot € 10'], ['r0-15', 'Tot € 15', 'Tot € 15'], ['tot25', 'Tot € 25', 'Tot € 25'],
     ['r0-50', 'Tot € 50', 'Tot € 50'], ['50-100', '€ 50 tot € 100', '€ 50-100'], ['boven100', 'Vanaf € 100', '€ 100+']];
@@ -3589,11 +3589,25 @@
   function onthoudBekeken(id) {
     try { var l = JSON.parse(localStorage.getItem('lk-bekeken') || '[]').filter(function (x) { return x !== id; }); l.unshift(id); localStorage.setItem('lk-bekeken', JSON.stringify(l.slice(0, 12))); } catch (e) {}
   }
+  /* ULTIEM (30-11-2026): een productpagina die je rechtstreeks opent (via Google of een link) telt ook als bekeken; de app tekent die pagina pas
+     bij tikken of scrollen, dus product() liep dan niet. Het venster in de straat onthoudt het zelf (straat.js, openBlad). */
+  (function () { var m = location.pathname.match(/^\/p\/([^\/?#]+)\/?$/); if (m) { try { onthoudBekeken(decodeURIComponent(m[1])); } catch (e) {} } })();
   function laatstBekeken() {
     var ids = []; try { ids = JSON.parse(localStorage.getItem('lk-bekeken') || '[]'); } catch (e) {}
     var l = ids.map(function (id) { return LK.vind(id); }).filter(function (p) { return p && p.status === 'goedgekeurd'; });
     if (l.length < 2) return '';
     return '<section class="sectie"><div class="sectie-kop"><div><h2>Laatst bekeken</h2></div></div>' + rij(l.slice(0, 10)) + '</section>';
+  }
+  /* ULTIEM (30-11-2026): 'Laatst bekeken' ook op de homepage in de straat (eerst alleen op de oude homepage), met dezelfde kaartjes als de straat:
+     wie terugkomt, ziet meteen weer de cadeaus waar hij naar keek. Alleen op dit apparaat (localStorage lk-bekeken), niets wordt verstuurd. */
+  function laatstBekekenStraat() {
+    if (!ULT) return '';
+    var ids = []; try { ids = JSON.parse(localStorage.getItem('lk-bekeken') || '[]'); } catch (e) {}
+    var K = window.LK_STRAAT_HOME && window.LK_STRAAT_HOME.kaart;
+    var l = (Array.isArray(ids) ? ids : []).map(function (id) { return LK.vind(id); }).filter(function (p) { return p && p.status === 'goedgekeurd'; });
+    if (!K || l.length < 2) return '';
+    return '<section class="gang ult-bekeken" aria-label="Laatst bekeken"><div class="gang-kop"><div><small>Verder waar je was</small><h2>Laatst bekeken</h2></div></div>' +
+      '<div class="sh-schap bfb-rij">' + l.slice(0, 10).map(K).join('') + '</div></section>';
   }
   /* 2.0: 'Verras me': een willekeurige favoriet uit de afdeling waar je nu bent. */
   var verrasIds = [];
@@ -4582,7 +4596,7 @@
     /* 27-11-2026 (keuze Marius: 'Categorieën weer bovenaan'): de 15 categorieën staan weer bovenaan de homepage, de straat eronder.
        Cijfers 13-19 nov tegen 22-26 nov: bezoeken aan categoriepagina's van 29 naar 17 per dag, kliks vanaf de homepage van 0,7 naar 0 per dag. */
     window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
-    window.LK_STRAAT_NA_KIES = opHome(function () { var r = rijmBlok('home'); return (r ? '<div class="cb-rijm">' + r + '</div>' : '') + '<div class="cb-blok cb-seizoen">' + seizoenBlok(bfBordAan()) + '</div>'; });
+    window.LK_STRAAT_NA_KIES = opHome(function () { var r = rijmBlok('home'); return laatstBekekenStraat() + (r ? '<div class="cb-rijm">' + r + '</div>' : '') + '<div class="cb-blok cb-seizoen">' + seizoenBlok(bfBordAan()) + '</div>'; });
     /* Wat met de straat van de homepage was verdwenen en goed werkte (Marius 22-11-2026: 'blijven opletten dat er geen dingen verloren gaan die goed zijn'):
        het blok Belevenissen met de Lamborghini-race (best verdienende cadeau), de topwinkels, de eigen kleurboeken en 'zo werkt het'. */
     window.LK_STRAAT_NA_ETALAGE = opHome(function () { return '<div class="cb-blok">' + belevenisBalk() + '</div>'; });
@@ -9258,17 +9272,20 @@
         volleSubs(c).map(function (s) { return '<a href="' + subAdres(c, s) + '">' + esc(s.naam) + '</a>'; }).join('') + '</div></li>';
     };
     var link = function (naar, naam) { return '<a href="' + naar + '">' + esc(naam) + '</a>'; };
+    /* 17-11-2026 (Marius): op elke pagina via het menu bij de cadeaus uit de filmpjes en de lijsten op Amazon.
+       ULTIEM (30-11-2026): dit staat nu onder de categorieën en gelegenheden, zodat het menu begint met voor wie en de categorieën. */
+    var filmLade = '<div class="lade-label">Uit onze filmpjes</div><div class="lade-links">' + link('/tiktok/', 'Gezien op TikTok') +
+        '<a href="' + AMZ_SHOP + '" target="_blank" rel="sponsored noopener">Onze lijsten op Amazon</a></div>';
     $('[data-lade]').innerHTML =
       '<div class="lade-label">Voor wie?</div><div class="lade-personen">' + window.LK_PERSONEN.map(function (x) {
         return '<a href="' + (x.subs ? '/voor/' + x.slug : x.naar) + '"><img src="' + esc(kleinBeeld(x.beeld)) + '" alt="" loading="lazy"><span>' + esc(x.kort) + '</span></a>';
       }).join('') + '</div>' +
-      /* 17-11-2026 (Marius): op elke pagina via het menu bij de cadeaus uit de filmpjes en de lijsten op Amazon. */
-      '<div class="lade-label">Uit onze filmpjes</div><div class="lade-links">' + link('/tiktok/', 'Gezien op TikTok') +
-        '<a href="' + AMZ_SHOP + '" target="_blank" rel="sponsored noopener">Onze lijsten op Amazon</a></div>' +
+      (ULT ? '' : filmLade) +
       '<div class="lade-label">Categorieën</div><ul>' + cats.map(ladeRij).join('') + '</ul>' +
       '<div class="lade-label">Gelegenheden</div><div class="lade-links">' + window.LK_GELEGENHEDEN_NU().map(function (g) { return link(g.naar || '/gelegenheid/' + g.slug, g.naam); }).join('') + '</div>' +
       '<div class="lade-label">Acties</div><div class="lade-links">' + collectiesVan('acties').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       '<div class="lade-label">Cadeau-ideeën</div><div class="lade-links">' + collectiesVan('ideeen').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
+      (ULT ? filmLade : '') +
       '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'VONK cadeauzoeker') + link('/gids', 'Cadeaugidsen') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + link('/kerstwensen/', 'Kerstwensen') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
   }
   /* Collecties in twee groepen: acties (kortingen) en cadeau-ideeën. Verborgen collecties blijven bereikbaar via hun adres. */

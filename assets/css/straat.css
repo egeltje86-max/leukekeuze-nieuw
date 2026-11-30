@@ -489,7 +489,7 @@ html.combi .sh .cb-cat p{margin:0 0 12px;color:#5F667A;font-size:15px}
 .ult-opties a.aan small{color:#F2CB74}
 .ult-wis{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0}
 .ult-wis .ult-n{font:700 14px/1.2 Manrope,system-ui,sans-serif;color:#5F667A;margin-right:4px}
-.ult-wis a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;background:#1F2B48;color:#FFFFFF;text-decoration:none;font:700 13.5px/1 Manrope,system-ui,sans-serif}
+.ult-wis a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;background:#1F2B48;color:#FFFFFF;text-decoration:none;font:700 13.5px/1 Manrope,system-ui,sans-serif}
 .ult-wis a svg{width:14px;height:14px}
 .ult-wis a.ult-alles{background:transparent;color:#8F6620;text-decoration:underline;padding:0 6px}
 .sh .ult-leeg{margin:18px 0;padding:18px;border-radius:16px;background:#FFFCF7;border:1px solid #E5D7BE;text-align:center}
@@ -514,7 +514,7 @@ html.combi .sh .cb-cat p{margin:0 0 12px;color:#5F667A;font-size:15px}
 .sh .ult-geld>span{flex:none;font:800 11.5px/1.2 Manrope,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8F6620}
 .sh .ult-geld>div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px}
 .sh .ult-geld>div::-webkit-scrollbar{display:none}
-.sh .ult-geld a{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:999px;background:#FFFCF7;border:1px solid #E5D7BE;text-decoration:none;font:800 14px/1 Manrope,system-ui,sans-serif;color:#141A2A;white-space:nowrap}
+.sh .ult-geld a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#FFFCF7;border:1px solid #E5D7BE;text-decoration:none;font:800 14px/1 Manrope,system-ui,sans-serif;color:#141A2A;white-space:nowrap}
 .sh .ult-geld a.aan{background:#1F2B48;border-color:#1F2B48;color:#FFFFFF}
 /* ULTIEM homepage: de vraag voor wie staat bovenaan (h1), het welkomstbord daarna en lager op de telefoon */
 .sh .kies h1{font:700 21px/1.2 "Playfair Display",Georgia,serif;margin:0 0 10px;color:#0A1020;text-align:center;text-wrap:balance}

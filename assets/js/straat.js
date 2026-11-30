@@ -1255,6 +1255,8 @@
     /* eigen stap in de geschiedenis: de terugknop van de telefoon sluit eerst het venster */
     if (!bladStap) { try { history.pushState({ kblad: 1 }, '', location.href); bladStap = true; } catch (e) {} }
     tel('straat/venster/' + (p.shop || 'winkel') + '/' + p.id, 'Cadeaustraat: venster');
+    /* ULTIEM (30-11-2026): wat je in het venster bekijkt, komt bij 'Laatst bekeken' op de homepage (alleen op dit apparaat) */
+    try { var lb = JSON.parse(localStorage.getItem('lk-bekeken') || '[]'); lb = (Array.isArray(lb) ? lb : []).filter(function (x) { return x !== p.id; }); lb.unshift(p.id); localStorage.setItem('lk-bekeken', JSON.stringify(lb.slice(0, 12))); } catch (e) {}
   }
   function verbergBlad() { if (!blad) return; blad.hidden = true; blad.innerHTML = ''; document.body.style.overflow = ''; }
   function sluitBlad() { verbergBlad(); if (bladStap) { bladStap = false; history.back(); } }
