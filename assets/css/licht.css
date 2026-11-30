@@ -3422,3 +3422,7 @@ html.donker .echt-tekst{color:#7FD3A2}
 }
 .product-plak .prijs { white-space: nowrap; flex: none; }
 @media (max-width: 379px) { .product-plak .prijs { font-size: 18px; } .product-plak .knop { padding-inline: 12px; } }
+/* NETJES (30-11-2026): de voettekst is marineblauw (NOVA-007), dus 'Voor Yara' in licht goud (het donkere goud van 27-11 was voor een crème voettekst en
+   was op marine slecht leesbaar, contrast 2,8); het kopje 'Van de maker van LeukeKeuze' donkerder goud (was 3,0 op ivoor). */
+html.nova7 body .footer-yara .binnen { color: #F2CB74; }
+.eigen-tekst .kicker { color: #8F6620; }
