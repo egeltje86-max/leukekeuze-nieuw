@@ -14,8 +14,21 @@ jobs:
         with:
           node-version: '20'
       - run: node scripts/pins-feed.js --vrijgeven
-      - run: |
+      # 30-11-2026: 'git pull --rebase' duurde in deze ondiepe kloon 19 minuten; in die tijd pushte de piloot of de laptop,
+      # en dan mislukte de push (25, 26, 27 en 29-11). Nu: alleen de nieuwste stand van main ophalen (snel), de map pins/
+      # van deze run erop zetten en pushen; hooguit 5 keer. Alleen deze taak schrijft in pins/.
+      - name: Pins vastleggen en pushen
+        run: |
           git config user.name "LeukeKeuze pins"
           git config user.email "pins@leukekeuze.nl"
-          git add pins
-          git diff --cached --quiet || (git commit -m "Pins: nieuwe pins vrijgegeven voor Pinterest" && git pull --rebase -q && git push)
+          cp -r pins "$RUNNER_TEMP/pins-nieuw"
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main && git reset -q --hard origin/main || { sleep 15; continue; }
+            rm -rf pins && cp -r "$RUNNER_TEMP/pins-nieuw" pins
+            git add pins
+            if git diff --cached --quiet; then echo "Niets nieuws."; exit 0; fi
+            git commit -q -m "Pins: nieuwe pins vrijgegeven voor Pinterest"
+            if git push -q origin HEAD:main; then echo "Gepusht (poging $i)."; exit 0; fi
+            sleep 15
+          done
+          echo "::error title=Pins::Pushen lukte niet na 5 pogingen."; exit 1

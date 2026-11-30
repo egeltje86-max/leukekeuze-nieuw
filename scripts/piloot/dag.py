@@ -45,6 +45,20 @@ if c != 0:
     c, t = run(['git', 'merge', 'origin/main', '--no-edit', '-q']); stap('main erin mergen', c == 0, t)
     if c != 0: klaar(2, 'Kon origin/main niet mergen (conflict). Niets veranderd, niets live gezet. Marius hoeft niets te doen; de volgende run probeert het opnieuw, maar als dit blijft: melden.')
 
+# 1b. herstel.json (30-11-2026, opdracht Marius: Nova moet zonder Claude kleine dingen kunnen rechtzetten). Wat in
+# scripts/boom/herstel.json staat (uitverkocht, weg, terug, prijs, titel, tekst) gaat in correcties.json; daarna is het bestand leeg.
+# Klopt het bestand niet (geen geldige JSON): melden en doorgaan, behalve als de run voor een reparatietak is (LK_HERSTEL_STRENG=1).
+if not arg('--inhaal'):
+    c, t = run([sys.executable, 'scripts/boom/herstel.py']); stap('herstel.json', c == 0, t)
+    try: rap['herstel'] = json.loads(t[t.index('{'):t.rindex('}') + 1])
+    except Exception: rap['herstel'] = {'ruw': t[-300:]}
+    if c != 0:
+        if os.environ.get('LK_HERSTEL_STRENG') == '1': klaar(2, 'herstel.json klopt niet: %s. Niets live gezet.' % rap['herstel'].get('fout', 'onbekende fout'))
+        rap['melden'].append('herstel.json niet toegepast: %s' % rap['herstel'].get('fout', 'onbekende fout'))
+    else:
+        if rap['herstel'].get('onbekend'): rap['melden'].append('herstel.json: deze ids bestaan niet: %s' % ', '.join(rap['herstel']['onbekend'][:10]))
+        if rap['herstel'].get('fouten'): rap['melden'].append('herstel.json: ' + '; '.join(rap['herstel']['fouten'][:5]))
+
 # 2. nazorg (prijzen en voorraad)
 wacht = arg('--wacht') or os.path.join(ROOT, 'keurkamer', 'nazorg', 'wacht-laatste.json')  # standaard: het ochtendrapport dat de laptop in de repo zet
 vers = False; stempel = ''
@@ -121,10 +135,14 @@ if c != 0:
 
 # 4. vastleggen en live zetten
 c, t = run(['git', 'status', '--porcelain']); veranderd = bool(t.strip())
-if not veranderd: klaar(0, 'Niets veranderd vandaag; controle schoon.')
+c3, t3 = run(['git', 'rev-list', '--count', 'origin/main..HEAD'])  # 30-11-2026: een samengevoegde reparatietak telt ook als verandering
+voor = c3 == 0 and t3.strip() not in ('', '0')
+if not veranderd and not voor: klaar(0, 'Niets veranderd vandaag; controle schoon.')
 nz = rap['nazorg'] or {}
 pw = rap.get('prijswacht') or {}
 zin = 'Piloot %s: %s prijzen bijgewerkt, %s uitverkocht van de lijsten, %s bij bol niet meer te koop, %s weer te koop, prijswacht %s prijzen en %s weg; controle schoon' % (vandaag, nz.get('prijs', 0), nz.get('uitverkocht', 0), nz.get('bolWeg', 0), nz.get('terug', 0), pw.get('prijs', 0), pw.get('uitverkocht', 0))
+if (rap.get('herstel') or {}).get('toegepast'): zin = zin.replace('; controle schoon', ', herstel.json %d reparaties (%s); controle schoon' % (rap['herstel']['toegepast'], '; '.join(rap['herstel'].get('wat', []))[:200]))
+if os.environ.get('LK_TAK'): zin = zin.replace('Piloot %s:' % vandaag, 'Piloot %s (met tak %s):' % (vandaag, os.environ['LK_TAK']))
 if arg('--niet-pushen'): klaar(0, zin + ' (niet gepusht, op verzoek).')
 # logboekregel vóór het vastleggen, zodat hij in dezelfde commit zit (controle Opus 8-11-2026)
 try:
@@ -132,7 +150,7 @@ try:
     rap['logGeschreven'] = True
 except Exception: pass
 run(['git', 'add', '-A'])
-c, t = run(['git', 'commit', '-q', '-m', zin + '\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>']); stap('vastleggen', c == 0, t)
+c, t = run(['git', 'commit', '-q', '-m', zin + '\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>']); stap('vastleggen', c == 0 or not veranderd, t)
 # 28-11-2026: de prijswacht op de laptop en de pins pushen ook naar main. Is main intussen verder, dan eerst
 # samenvoegen (alleen hun gegevensbestanden, geen gebouwde pagina's) en opnieuw proberen, hooguit 3 keer.
 for poging in range(3):

@@ -15,6 +15,18 @@ on:
         description: 'Alleen een inhaalbeurt (doet alleen iets bij een nieuw ochtendrapport)'
         type: boolean
         default: false
+      tak:
+        description: 'Reparatie: naam van een tak (bijv. fix-prijs-lamp) die eerst in de site wordt gezet. Leeg = gewone piloot.'
+        type: string
+        default: ''
+      seo_go:
+        description: 'GO van Marius: meer dan 500 adressen erbij of eraf mag (seowacht). Alleen aanvinken als Marius het zegt.'
+        type: boolean
+        default: false
+      alleen_testen:
+        description: 'Alleen testen: wel bouwen en controleren, niets live zetten.'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -45,6 +57,28 @@ jobs:
         run: |
           git config user.name "LeukeKeuze piloot"
           git config user.email "piloot@leukekeuze.nl"
+      # 30-11-2026: reparatie zonder Claude. Iemand zet een verandering op een aparte tak (bijv. scripts/boom/herstel.json op de
+      # website van GitHub, 'Create a new branch'), en start deze taak met die tak. De tak gaat eerst in main, daarna bouwen en
+      # alle controles; alleen als alles schoon is gaat het live. Niet schoon? Dan verandert er niets aan de site.
+      - name: Reparatietak erin zetten
+        if: github.event_name == 'workflow_dispatch' && inputs.tak != ''
+        env:
+          TAK: ${{ inputs.tak }}
+        run: |
+          if ! [[ "$TAK" =~ ^[A-Za-z0-9._/-]+$ ]] || [ "$TAK" = "main" ] || [ "$TAK" = "verbouwing-boom" ]; then
+            echo "::error title=Reparatie::Ongeldige taknaam: gebruik een eigen tak (bijv. fix-prijs-lamp), niet main."; exit 1
+          fi
+          git fetch -q --depth=60 origin "+refs/heads/$TAK:refs/remotes/origin/$TAK" || { echo "::error title=Reparatie::Tak $TAK bestaat niet op GitHub."; exit 1; }
+          if ! git merge --no-edit -q "origin/$TAK"; then
+            git merge --abort 2>/dev/null; git fetch -q --deepen=60 origin main
+            git merge --no-edit -q "origin/$TAK" || { echo "::error title=Reparatie::Tak $TAK kon niet worden samengevoegd met main. Maak de tak opnieuw vanaf de nieuwste main."; exit 1; }
+          fi
+          echo "LK_TAK=$TAK" >> "$GITHUB_ENV"
+          echo "LK_HERSTEL_STRENG=1" >> "$GITHUB_ENV"
+          git log --oneline -3
+      - name: GO van Marius voor de seowacht
+        if: github.event_name == 'workflow_dispatch' && inputs.seo_go
+        run: echo "LK_SEO_GO=1" >> "$GITHUB_ENV"
       - name: Piloot draaien
         id: dag
         env:
@@ -56,13 +90,17 @@ jobs:
         run: |
           UUR=$(TZ=Europe/Amsterdam date +%H)
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            if [ "${{ inputs.inhaal }}" = "true" ]; then EXTRA=--inhaal; else EXTRA=; fi
+            if [ "${{ inputs.inhaal }}" = "true" ] && [ -z "$LK_TAK" ]; then EXTRA=--inhaal; else EXTRA=; fi
+            if [ "${{ inputs.alleen_testen }}" = "true" ]; then EXTRA="$EXTRA --niet-pushen"; fi
           elif [ "$UUR" -ge 12 ]; then EXTRA=--inhaal; else EXTRA=; fi
           set +e
           python3 scripts/piloot/dag.py $EXTRA | tee "$RUNNER_TEMP/piloot-uit.txt"
           CODE=${PIPESTATUS[0]}
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
           grep '^PILOOT:' "$RUNNER_TEMP/piloot-uit.txt" | tail -1 >> "$GITHUB_STEP_SUMMARY"
+          # 30-11-2026: de uitkomst ook als melding bij de run, zodat het gezondheidsrapport op de laptop hem kan lezen (GitHub-API).
+          REGEL=$(grep '^PILOOT:' "$RUNNER_TEMP/piloot-uit.txt" | tail -1 | cut -c1-900 | sed 's/%/%25/g')
+          if [ "$CODE" = "0" ]; then echo "::notice title=Piloot::$REGEL"; else echo "::error title=Piloot::$REGEL"; fi
           if grep -q '^PILOOT:.*live gezet' "$RUNNER_TEMP/piloot-uit.txt"; then echo "live=1" >> "$GITHUB_OUTPUT"; fi
           exit $CODE
       - name: Website uploaden starten
