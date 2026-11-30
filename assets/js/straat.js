@@ -1212,7 +1212,15 @@
   function openBlad(id, kleur) {
     var p = window.LK && window.LK.vind ? window.LK.vind(id) : null; if (!p) return;
     if (!blad) { blad = document.createElement('div'); blad.className = 'k-blad'; blad.hidden = true; document.body.appendChild(blad);
-      blad.addEventListener('click', function (e) { if (e.target === blad || e.target.closest('[data-sluit-blad]')) sluitBlad(); }); }
+      blad.addEventListener('click', function (e) {
+        if (e.target === blad || e.target.closest('[data-sluit-blad]')) { sluitBlad(); return; }
+        /* 30-11-2026 (Marius: 'als je op Bekijk dit cadeau drukt blijft het schermpje ervoor staan en als je die wegklikt gaat alles weg'):
+           een link in het venster naar een pagina van de site (Bekijk dit cadeau, Alles over dit cadeau) gaat via de router van app.js,
+           dus het venster (dat aan <body> hangt) bleef over de productpagina staan, en sluiten deed history.back() = terug naar de lijst.
+           Nu gaat het venster eerst dicht, zonder terug te gaan; de link opent daarna gewoon de productpagina. */
+        var a = e.target.closest('a[href]');
+        if (a && a.getAttribute('target') !== '_blank') { verbergBlad(); bladStap = false; }
+      }); }
     var e2 = window.LK.esc, fav = window.LK.isFavoriet(p.id), pp = '/p/' + e2(p.id) + '/';
     var geenKnop = /elektrische-steps|elektrische-fietsen|op-brandstof/.test((p.vak || '') + ' ' + (p.sub || ''));
     var knop = geenKnop ? '<a class="k-knop" href="' + pp + '">Bekijk dit cadeau ' + icn('pijl') + '</a>'
