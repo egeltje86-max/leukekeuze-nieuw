@@ -1,0 +1,14 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Meting breedte</title>
+<style>body{margin:0;font:15px/1.4 system-ui,sans-serif;background:#fff;color:#111}#uit{padding:12px;white-space:pre-wrap;word-break:break-all}iframe{width:100%;height:700px;border:0;display:block}</style></head>
+<body><div id="uit">Bezig met meten… even wachten (10 seconden).</div><iframe id="f" src="/"></iframe>
+<script>
+/* 1-12-2026: meet op de telefoon van Marius welk onderdeel van de homepage breder is dan het scherm (hij kan zijwaarts vegen, wij kunnen het niet nadoen) */
+var f=document.getElementById('f'),uit=document.getElementById('uit');
+function meet(){try{var d=f.contentDocument,w=f.contentWindow,vw=d.documentElement.clientWidth,r=[];
+r.push('Scherm '+innerWidth+' x '+innerHeight+', iframe '+vw+', scrollWidth '+d.documentElement.scrollWidth+'/'+d.body.scrollWidth+', zoom '+(window.visualViewport?visualViewport.scale:'?')+', lettergrootte '+getComputedStyle(d.body).fontSize);
+r.push(navigator.userAgent);
+var n=0;d.querySelectorAll('body *').forEach(function(e){var rc=e.getBoundingClientRect();if(rc.width>0&&(rc.right>vw+2||rc.left<-2)){var s='';for(var x=e.parentElement;x&&x!==d.body;x=x.parentElement){var o=w.getComputedStyle(x).overflowX;if(o!=='visible'){s=' [binnen '+(x.className||x.tagName)+' '+o+']';break}}
+if(n<40&&!s){r.push((e.parentElement&&e.parentElement.className?String(e.parentElement.className).slice(0,25)+' > ':'')+e.tagName+'.'+String(e.className||'').slice(0,40)+'  links '+Math.round(rc.left)+' rechts '+Math.round(rc.right)+' breed '+Math.round(rc.width)+'  "'+(e.textContent||'').trim().slice(0,25)+'"');n++}}});
+if(!n)r.push('Niets te breed gevonden.');uit.textContent=r.join('\n');}catch(e){uit.textContent='Fout: '+e.message}}
+f.addEventListener('load',function(){setTimeout(meet,8000)});
+</script></body></html>
