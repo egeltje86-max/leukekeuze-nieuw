@@ -6061,13 +6061,13 @@
      de ochtendrun en de prijswacht, en wat niet meer te koop is valt hier vanzelf weg. Liggende foto's in images/nachtje-weg/<id>.webp.
      De knop is a.kaart-koop (telt als klik/<winkel>/<id>). CSS: blok 'NACHTJE WEG' onderaan licht.css (.nw staat in BEHOUD van scripts/donker/maak.js,
      dus in de donkere versie gelijk). Links: menu (Meer) en bovenaan Belevenissen (nwBalk). Uit: window.LK_NACHTJE_WEG = false. */
-  var NW_NACHT = [['vipio-8734952f0a', 'Molen'], ['vipio-8d24b91ad7', 'Boomhut'], ['vipio-5276096ed9', 'Bubbeltent'], ['vipio-64fdd627bf', 'Treinwagon'],
+  var NW_NACHT = [['slagh-9bbb898580', 'Wigwam'], ['vipio-8734952f0a', 'Molen'], ['slagh-c6fa7e2771', 'Cowboy Cottage'], ['vipio-8d24b91ad7', 'Boomhut'], ['vipio-5276096ed9', 'Bubbeltent'], ['vipio-64fdd627bf', 'Treinwagon'],
     ['vipio-2ea9d2e4a4', 'Pipowagen'], ['vipio-2f1b44ec47', 'Schip'], ['vipio-f1e257d53b', 'Watertoren'], ['vipio-9b454e9e9b', 'Dome'],
     ['vipio-f512f45379', 'Boomhut'], ['goodfu-79baf32501', 'Hunebed'], ['vipio-c7017379cd', 'Reddingsboot'], ['vipio-5651a07260', 'Dome'],
     ['vipio-218918cb29', 'Yurt'], ['vipio-cbdfe7312e', 'Dubbeldekker'], ['vipio-e426457b1a', 'Boomhut'], ['vipio-c715c9d836', 'Kasteelhoeve'],
     ['vipio-b15d7b3d7b', 'Wijnvat'], ['vipio-97390e6ec2', 'Woonboot'], ['vipio-aabd6f5eb9', 'Spiegelhuisje'], ['vipio-0b05148bf9', 'Kerktoren'],
     ['vipio-e67e43e282', 'Schoolbus'], ['vipio-5636f11942', 'Pipowagen'], ['vipio-66d4186dcd', 'Boomlodge'], ['goodfu-04b2468c83', 'Tipi']];
-  var NW_UIT = [['goodfu-e6045fefd8', 'Ballonvaart'], ['goodfu-d70c1a19e4', 'High tea'], ['dk-da9cc875e5', 'Kano'], ['dk-2cf3416932', 'Quad'],
+  var NW_UIT = [['slagh-16bff16500', 'Pretpark'], ['goodfu-e6045fefd8', 'Ballonvaart'], ['goodfu-d70c1a19e4', 'High tea'], ['dk-da9cc875e5', 'Kano'], ['dk-2cf3416932', 'Quad'],
     ['dk-4b5ab2e7fc', 'Sterren kijken'], ['goodfu-cb2b49c3e6', 'Zeilen'], ['dk-f877316fbc', 'Picknick'], ['goodfu-b1ad8e7f99', 'Diner']];
   function nwEuro(n) { n = +n; return '€ ' + (n % 1 ? n.toFixed(2).replace('.', ',') : String(n)); }
   function nwTe(r) { var p = LK.vind(r[0]); return p && p.status === 'goedgekeurd' && +p.prijs > 0 ? p : null; }

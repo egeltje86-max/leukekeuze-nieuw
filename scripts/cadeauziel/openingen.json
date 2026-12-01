@@ -164,6 +164,7 @@
 "dk-9393c6d57b",
 "lego-27b82426d9",
 "amz-b0gpf4v494",
+"slagh-604514d7ad",
 "bol-9300000250399375",
 "nedg-16f017d611",
 "bol-9300000131876375",
@@ -215,6 +216,7 @@
 "nedg-a3cd45cffc",
 "dvzn-2a6f553405",
 "cl-sq-stitch20",
+"slagh-16bff16500",
 "amz-b0fcsxm3vp",
 "superz-c50480fac5",
 "dvzn-750607",
@@ -458,7 +460,9 @@
 ],
 "/c/belevenissen": [
 "dk-9393c6d57b",
+"slagh-16bff16500",
 "dk-04e115fae5",
+"slagh-9bbb898580",
 "dk-1a1d8d2d06",
 "dk-c4e8d984dc",
 "vipio-6308ec3c92",
@@ -1358,6 +1362,7 @@
 "cl-hp-lantaarn",
 "cl-dlh-kaaspakket",
 "badjas-ebb7520aca",
+"slagh-2debebe853",
 "dg-311a752fd8",
 "knufp-c313c91c91",
 "cl-17724",
@@ -1606,8 +1611,11 @@
 "dk-d8f37a3161"
 ],
 "/c/belevenissen/uitjes-natuur": [
+"slagh-16bff16500",
 "dk-78c5a18049",
+"slagh-9bbb898580",
 "dk-4b5ab2e7fc",
+"slagh-604514d7ad",
 "dk-f09931c85d",
 "dk-ec8a16abac",
 "dk-0567f29dcf",
@@ -6857,6 +6865,9 @@
 "cl-vx-camper"
 ],
 "/voor/kinderen/belevenissen": [
+"slagh-16bff16500",
+"slagh-9bbb898580",
+"slagh-604514d7ad",
 "dk-ec71cdac84",
 "dk-f09931c85d",
 "dk-0567f29dcf",
@@ -8042,7 +8053,11 @@
 "dk-64c1397f36"
 ],
 "/c/belevenissen/uitjes-natuur/dagjes-uit": [
+"slagh-16bff16500",
+"slagh-604514d7ad",
+"slagh-bd814f8535",
 "dk-4b5ab2e7fc",
+"slagh-8d5f6a035b",
 "dk-4316c76a9b",
 "dk-a22775cf77",
 "dk-f27fb8a30e",
@@ -8090,8 +8105,11 @@
 "dk-32cac91383"
 ],
 "/c/belevenissen/uitjes-natuur/overnachten": [
+"slagh-9bbb898580",
 "vipio-6308ec3c92",
+"slagh-c6fa7e2771",
 "dk-dd67a6f2bc",
+"slagh-2debebe853",
 "dk-807fd37b46",
 "vipio-bdee48a6e3",
 "dk-9f07e0dcc9",
@@ -15502,7 +15520,9 @@
 "dk-106dfb2cf5"
 ],
 "Uitjes & natuur": [
+"slagh-16bff16500",
 "dk-78c5a18049",
+"slagh-9bbb898580",
 "dk-4b5ab2e7fc",
 "dk-f09931c85d",
 "dk-ec8a16abac",
