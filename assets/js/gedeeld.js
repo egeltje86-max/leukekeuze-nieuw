@@ -245,6 +245,15 @@
     'Bax Music': '30 dagen niet goed, geld terug' }; /* Bax: nagekeken 22-11-2026 */
   var RUIL_AAN = (function () { if (window.LK_RUIL === false) return false; try { if (/[?&]proef=ruil-uit(&|$)/.test(location.search)) localStorage.setItem('lkruil', '0'); else if (/[?&]proef=ruil(&|$)/.test(location.search)) localStorage.removeItem('lkruil'); return localStorage.getItem('lkruil') !== '0'; } catch (e) { return true; } })();
   var EIGEN_NAAM = /met (je |eigen )?(naam|foto|tekst)|gegraveerd|graveren|gepersonaliseerd|personaliseer|eigen foto|initiaal|naamketting|naambord/i;
+  /* STERREN (1-12-2026, GO Marius: 'sterren', alleen echte): beoordeling van kopers die de winkel zelf op zijn productpagina zet
+     (p.st = [waarde van 5, aantal], uit scripts/boom/sterren.json, vanaf 3 beoordelingen). Nooit verzonnen, nooit in de gegevens voor Google.
+     Uit: window.LK_STERREN = false. */
+  function sterHtml(p, groot) {
+    if (window.LK_STERREN === false || !p || !p.st || !(p.st[1] >= 3)) return '';
+    var w = Number(p.st[0]).toFixed(1).replace('.', ','), n = Number(p.st[1]).toLocaleString('nl-NL');
+    if (!groot) return '<span class="ster" title="Beoordeling van kopers bij ' + esc(p.shop) + '"><span aria-hidden="true">★ ' + w + ' (' + n + ')</span><span class="sr-only">' + w + ' van 5 sterren uit ' + n + ' beoordelingen bij ' + esc(p.shop) + '</span></span>';
+    return '<p class="ster-groot"><span class="ster-rij" style="--v:' + Math.round(p.st[0] / 5 * 100) + '%" aria-hidden="true">★★★★★</span> <b>' + w + '</b> van 5 · ' + n + ' beoordelingen bij ' + esc(p.shop) + '</p>';
+  }
   function ruilRegel(p) {
     var t = RUIL_AAN && !p.voorbeeld && RUIL[p.shop];
     if (!t || EIGEN_NAAM.test(p.titel || '') || p.afd === 'eten-drinken' || p.drank) return ''; /* eten en drinken kun je meestal niet terugsturen */
@@ -268,6 +277,7 @@
         '<span class="shop">' + esc(p.shop) + (p.mnd ? ' · vanaf ' + p.mnd + ' mnd' : '') + '</span> ' +
         '<h3><a href="/p/' + esc(p.id) + '">' + esc(zachtAf(p.titel)) + '</a></h3>' +
         '<div class="prijs">' + euro(p.prijs) + (p.oudePrijs > p.prijs ? ' <s class="oud"><span class="sr-only">was </span>' + euro(p.oudePrijs) + '</s>' + (echtLager ? ' <span class="echt-tekst">Echt lager</span>' : '') : '') + '</div>' +
+        (sterHtml(p) ? '<div class="kaart-ster">' + sterHtml(p) + '</div>' : '') +
         ruilRegel(p) +
         (p.kleuren > 1 ? '<span class="kleuren"><i></i><i></i><i></i>' + p.kleuren + ' ' + (p.keuzeMeervoud || 'kleuren') + '</span>' : '') +
         /* 2.0: alleen bij onze favorieten één korte, echte reden (de eerste zin van 'waarom wij dit kozen'). */
@@ -632,7 +642,7 @@
     leesKeuringen: leesKeuringen, bewaarKeuringen: bewaarKeuringen, vergeetCache: vergeetCache,
     producten: producten, zichtbaar: zichtbaar, vind: vind, hoortBij: hoortBij, isNieuw: isNieuw,
     favorieten: favorieten, isFavoriet: isFavoriet, wisselFavoriet: wisselFavoriet,
-    esc: esc, euro: euro, icoon: icoon, productBeeld: productBeeld, productKaart: productKaart, zachtAf: zachtAf, nova: NOVA, cz: CZ, lampErin: lampErin, fanLamp: fanLamp, nieuwErin: nieuwErin, etalage: ET
+    esc: esc, euro: euro, icoon: icoon, productBeeld: productBeeld, productKaart: productKaart, sterHtml: sterHtml, zachtAf: zachtAf, nova: NOVA, cz: CZ, lampErin: lampErin, fanLamp: fanLamp, nieuwErin: nieuwErin, etalage: ET
   };
 })();
 

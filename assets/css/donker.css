@@ -1401,6 +1401,10 @@ html.donker .echt-tekst{color:#b2e5c9}
 html.donker.donker .echt-tekst{color:#6fcd96}
 html.donker.nova7 body .footer-yara .binnen{color:#f2cb74}
 html.donker .eigen-tekst .kicker{color:#e7c893}
+html.donker .ster{color:#e7c893}
+html.donker .ster-groot b,html.donker .winkelster b{color:#e7c893}
+html.donker .winkelster{color:#a3aaba}
+html.donker .ster-rij{background:linear-gradient(90deg, #E0A526 var(--v, 100%), #D8D2C6 var(--v, 100%))}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}

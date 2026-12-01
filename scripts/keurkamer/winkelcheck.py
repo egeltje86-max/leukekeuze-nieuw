@@ -107,6 +107,39 @@ def aanbod(n, pr, av):
         if isinstance(v, dict): aanbod(v, pr, av)
 
 
+BRONNEN = (('trustpilot', 'Trustpilot'), ('kiyoh', 'Kiyoh'), ('feedbackcompany', 'Feedback Company'), ('webwinkelkeur', 'WebwinkelKeur'),
+           ('trustedshops', 'Trusted Shops'), ('klantenvertellen', 'Klantenvertellen'), ('judge.me', 'Judge.me'), ('yotpo', 'Yotpo'))
+
+
+def ster_van(b, ldall):
+    """1-12-2026 (GO Marius: sterren, maar alleen echte): de eerste aggregateRating die de winkel zelf in zijn productgegevens zet,
+    als [waarde, aantal, schaal, bron]. Geen beoordeling = None. Of het om het product of om de hele winkel gaat beslist sterren.py."""
+    r = []
+    def zoek(n):
+        if isinstance(n, list):
+            for x in n: zoek(x)
+        elif isinstance(n, dict):
+            a = n.get('aggregateRating')
+            if isinstance(a, dict) and a.get('ratingValue') is not None: r.append(a)
+            for v in n.values():
+                if isinstance(v, (list, dict)): zoek(v)
+    zoek(ldall)
+    w = n = best = None
+    if r:
+        a = r[0]; w = getal(a.get('ratingValue')); n = a.get('reviewCount') or a.get('ratingCount'); best = getal(a.get('bestRating'))
+    else:
+        m = re.search(r'itemprop=["\']ratingValue["\'][^>]*content=["\']([0-9.,]+)', b)
+        if m:
+            w = getal(m.group(1)); mc = re.search(r'itemprop=["\'](?:reviewCount|ratingCount)["\'][^>]*content=["\']([0-9]+)', b); n = mc.group(1) if mc else None
+            mb = re.search(r'itemprop=["\']bestRating["\'][^>]*content=["\']([0-9.,]+)', b); best = getal(mb.group(1)) if mb else None
+    try: n = int(str(n).replace('.', '')) if n is not None else 0
+    except Exception: n = 0
+    if not w or n < 1: return None
+    if not best: best = 10.0 if w > 5 else 5.0
+    lb = b.lower(); bron = next((nm for k, nm in BRONNEN if k in lb), '')
+    return [w, n, best, bron]
+
+
 def haal_alles(todo, uit, stand):
     sloten = {}; slot = threading.Lock(); schrijf = threading.Lock(); teller = [0]; geblokt = {}
 
@@ -130,10 +163,12 @@ def haal_alles(todo, uit, stand):
                     d.pop('netfout', None); d['status'] = r.status; d['eind'] = r.geturl(); geblokt[h] = 0
                     mt = re.search(r'<title[^>]*>(.*?)</title>', b, re.S | re.I); d['titel'] = tekst(mt.group(1))[:140] if mt else ''
                     mh = re.search(r'<h1[^>]*>(.*?)</h1>', b, re.S | re.I); d['h1'] = tekst(mh.group(1))[:140] if mh else ''
-                    prod = []
+                    prod = []; ldall = []
                     for blok in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', b, re.S | re.I):
-                        try: loop(json.loads(blok.strip().replace('<!--', '').replace('-->', ''), strict=False), prod)
+                        try: j = json.loads(blok.strip().replace('<!--', '').replace('-->', ''), strict=False); loop(j, prod); ldall.append(j)
                         except Exception: pass
+                    try: d['ster'] = ster_van(b, ldall)  # 1-12-2026: echte beoordelingen van de winkel zelf (scripts/keurkamer/sterren.py)
+                    except Exception: pass
                     pr = []; av = []
                     for n in prod: aanbod(n, pr, av)
                     d['ld'] = len(prod); d['prijzen'] = sorted(set(pr))[:12]; d['voorraad'] = sorted(set(av))[:5]

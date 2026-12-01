@@ -542,7 +542,7 @@
       '<span class="pk-foto"><img loading="lazy" src="' + K.klein(p) + '" alt="' + esc(p.titel) + '">' + (kort >= 5 ? '<span class="pk-korting' + (echt ? ' echt' : '') + '">-' + kort + '%</span>' : '') + '</span> ' +
       '<span class="pk-t">' + esc(p.titel) + '</span> ' +
       '<span class="pk-p">' + euro(p.prijs) + '</span> ' + (kort ? '<span class="pk-oudrij"><s class="pk-oud"><span class="sr-only">was </span>' + euro(p.oudePrijs) + '</s>' + (echt ? ' <span class="pk-echt">Echt lager</span>' : '') + '</span> ' : '') +
-      '<span class="pk-w">bij ' + esc(p.shop || '') + (p.mnd ? ' · vanaf ' + p.mnd + ' mnd' : '') + '</span></a>';
+      '<span class="pk-w">bij ' + esc(p.shop || '') + (p.mnd ? ' · vanaf ' + p.mnd + ' mnd' : '') + '</span>' + (window.LK && LK.sterHtml && LK.sterHtml(p) ? ' <span class="pk-ster">' + LK.sterHtml(p) + '</span>' : '') + '</a>';
   }
 
   var PER_KEER = 8, MAX_IN_GANG = 16, STAP = 8; /* 29-11-2026 (Marius: 'er worden nog steeds 4 cadeaus getoond, ik wilde er meer, ik zei 12 maar 8 is ook goed'): meteen 8, daarna nog 8 (tot 16). Was: 4, daarna 12. */
@@ -1248,7 +1248,7 @@
     blad.style.setProperty('--k', kleur || '#8F6620'); blad.style.setProperty('--kd', 'color-mix(in srgb,' + (kleur || '#8F6620') + ' 72%,#000)');
     blad.innerHTML = '<div class="k-doos" role="dialog" aria-modal="true" aria-label="' + e2(p.titel) + '"><div class="k-greep"></div>' +
       '<button class="k-sluit" type="button" data-sluit-blad aria-label="Sluiten">' + icn('sluit') + '</button>' +
-      '<div class="k-foto"><img src="/' + e2(p.beeld) + '.webp" alt="' + e2(p.titel) + '"></div><h3>' + e2(p.titel) + '</h3>' + (p.waarom ? '<p>' + e2(p.waarom) + '</p>' : '') +
+      '<div class="k-foto"><img src="/' + e2(p.beeld) + '.webp" alt="' + e2(p.titel) + '"></div><h3>' + e2(p.titel) + '</h3>' + (window.LK.sterHtml ? window.LK.sterHtml(p, true) : '') + (p.waarom ? '<p>' + e2(p.waarom) + '</p>' : '') +
       '<div class="k-onder"><span class="k-prijs">' + window.LK.euro(p.prijs) + '</span>' +
       '<button class="hartje k-hart" type="button" data-fav="' + e2(p.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Haal van je verlanglijstje' : 'Zet op je verlanglijstje') + '">' + icn('hart') + '</button>' + knop + '</div>' +
       '<p class="k-klein">De prijs kan bij de winkel net anders zijn. <a href="' + pp + '">Alles over dit cadeau</a></p></div>';

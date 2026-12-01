@@ -27,6 +27,7 @@ import os, sys, json, re, subprocess, datetime, hashlib, collections, time
 HIER = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HIER))
 sys.path.insert(0, HIER)
 import winkelcheck as WC  # noqa: E402  (eigen bestand ernaast: gewoon_adres, haal_alles, oordeel)
+import sterren as SR  # noqa: E402  (1-12-2026: echte beoordelingen van de winkel bijhouden)
 
 NU_PAD = os.path.join(ROOT, 'assets', 'data', 'prijzen-nu.json')
 RAP_PAD = os.path.join(ROOT, 'keurkamer', 'nazorg', 'prijswacht-laatste.json')
@@ -141,6 +142,8 @@ def main():
            'weg': len(weg), 'groteSprong': len(groot), 'twijfel': twijfel, 'opSite': len(nieuw), 'seconden': round(time.time() - t0)}
     print(json.dumps(sam, ensure_ascii=False))
     if droog: return
+    try: print('sterren: %d producten, %d winkels' % SR.bijwerken(uit, {k: P[k].get('shop') or '' for k in uit}, vandaag))
+    except Exception as e: print('sterren: fout', e)
     os.makedirs(os.path.dirname(NU_PAD), exist_ok=True); os.makedirs(os.path.dirname(RAP_PAD), exist_ok=True)
     json.dump(NU, open(NU_PAD, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(RAP, open(RAP_PAD, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -149,7 +152,7 @@ def main():
     LOG = (LOG + [sam])[-60:]
     json.dump(LOG, open(LOG_PAD, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     if geen_push: return
-    git('add', 'assets/data/prijzen-nu.json', 'keurkamer/nazorg/prijswacht-laatste.json', 'keurkamer/nazorg/prijswacht-log.json')
+    git('add', 'assets/data/prijzen-nu.json', 'keurkamer/nazorg/prijswacht-laatste.json', 'keurkamer/nazorg/prijswacht-log.json', 'scripts/boom/sterren.json')
     c, t = git('diff', '--cached', '--quiet')
     if c == 0: print('PRIJSWACHT: niets veranderd'); return
     git('commit', '-q', '-m', 'Prijswacht %s: %d prijzen anders, %d niet meer te koop (%d nagekeken)' % (sam['tijd'], len(prijs), len(weg), len(O)))

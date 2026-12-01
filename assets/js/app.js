@@ -369,6 +369,11 @@
     var body = rij('Voor wie', esc(a.voor || '')) + rij('Liever niet als', esc(a.niet || '')) + rij('Ook goed', alt) + rij('Meer ideeën', meer);
     return body ? '<div class="specs advies"><h2>' + ic('cadeau') + 'Ons cadeau-advies</h2><dl>' + body + '</dl></div>' : '';
   }
+  /* STERREN (1-12-2026): beoordeling van de hele winkel (Trustpilot, Kiyoh ...), zoals de winkel hem zelf toont. Gaat over de winkel, niet over dit product. */
+  function winkelSter(p) {
+    var w = window.LK_STERREN !== false && window.LK_WINKELSTER && window.LK_WINKELSTER[p.shop]; if (!w) return '';
+    return '<p class="winkelster"><span class="ster-rij" style="--v:' + Math.round(w[0] / 5 * 100) + '%" aria-hidden="true">★★★★★</span> ' + esc(p.shop) + ' is beoordeeld met <b>' + Number(w[0]).toFixed(1).replace('.', ',') + '</b> van 5' + (w[2] ? ' op ' + esc(w[2]) : '') + ' (' + Number(w[1]).toLocaleString('nl-NL') + ' beoordelingen). Dit gaat over de winkel, niet over dit cadeau.</p>';
+  }
   function bezorgBlok(p) {
     var w = WINKELHULP && BEZORG_INFO[p.shop]; if (!w) return '';
     var r = [];
@@ -3535,7 +3540,7 @@
         productFotos(p) +
         '<div class="product-info">' +
           '<span class="shop">' + esc(p.shop) + '</span>' +
-          '<h1>' + esc(p.titel) + '</h1>' +
+          '<h1>' + esc(p.titel) + '</h1>' + LK.sterHtml(p, true) +
           '<div class="prijs">' + (prijsOud(p) ? '<span class="circa" title="prijs kan veranderd zijn">ca.</span> ' : '') + '<span data-variant-prijs>' + LK.euro(p.prijs) + '</span>' + (p.oudePrijs > p.prijs && !prijsOud(p) ? ' <s class="oud">' + LK.euro(p.oudePrijs) + '</s>' : '') + '</div>' +
           /* 17-11-2026 (GO Marius): korting uit onze eigen prijsgeschiedenis; we zeggen eerlijk waar de doorgestreepte prijs vandaan komt. */
           (p.laag30 && p.oudePrijs > p.prijs && !prijsOud(p) ? '<p class="laag30"><b>Echt lager.</b> Doorgestreept: de laagste prijs die wij in de 30 dagen vóór deze prijsdaling zagen.</p>' : '') +
@@ -3549,7 +3554,7 @@
           /* Mobiel: als de knop uit beeld is gescrold, blijft onderin een smalle balk met prijs en knop staan. */
           (p.url && !p.voorbeeld ? '<div class="product-plak" data-plak aria-hidden="true"><div class="binnen"><span class="prijs" data-variant-prijs>' + LK.euro(p.prijs) + '</span>' +
             '<a class="knop knop-goud" data-winkel href="' + esc(winkelLink(p)) + '" target="_blank" rel="sponsored nofollow noopener" tabindex="-1">Bekijk bij ' + esc(p.shop) + ' ' + ic('pijl') + '</a></div></div>' : '') +
-          bezorgBlok(p) + /* WINKELHULP 18-11-2026 */
+          winkelSter(p) + bezorgBlok(p) + /* WINKELHULP 18-11-2026 */
           gedichtKnop(p) + /* KOOPGEDRAG 18-11-2026 */
           (p.waarom ? '<div class="waarom"><h2>' + ic('ster') + 'Waarom wij dit kozen</h2><p>' + esc(p.waarom) + '</p></div>' : '') +
           adviesBlok(p) + /* GOOGLE-HERSTEL 19-11-2026: eigen cadeau-advies (correcties.json -> advies), in de bestaande stijl van 'Specificaties' */

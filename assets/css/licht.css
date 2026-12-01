@@ -3440,3 +3440,13 @@ html, body { max-width: 100%; }
 .eigen-tekst, .eigen-tekst * { min-width: 0; overflow-wrap: anywhere; }
 .sectie-kop { flex-wrap: wrap; row-gap: 4px; }
 .sh .gv-wat { overflow-wrap: anywhere; }
+
+/* STERREN (1-12-2026): echte beoordelingen van de winkel (zie sterHtml in gedeeld.js). Goud, klein, relative zodat het verborgen stukje nooit uit een schuifrij ontsnapt. */
+.ster { position: relative; color: #8F6620; font-weight: 700; white-space: nowrap; }
+.ster-groot, .winkelster { position: relative; margin: 6px 0 10px; font-size: 15px; line-height: 1.4; color: inherit; }
+.ster-groot b, .winkelster b { color: #8F6620; }
+.winkelster { font-size: 14px; color: #5F667A; }
+.ster-rij { display: inline-block; letter-spacing: 1px; font-size: 17px; background: linear-gradient(90deg, #E0A526 var(--v, 100%), #D8D2C6 var(--v, 100%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.k-doos .ster-groot { margin: 2px 0 8px; font-size: 14px; }
+.sh .pk-ster, .kaart-ster { display: block; font-size: 12.5px; line-height: 1.3; margin-top: 2px; }
+.sh .pk-ster .ster, .kaart-ster .ster { white-space: nowrap; }

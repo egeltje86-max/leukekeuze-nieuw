@@ -92,6 +92,7 @@ function splits() {
   let nVanOud = 0;
   /* 17-11-2026 (GO Marius): prijsgeschiedenis. Elke verse prijs van vandaag wordt genoteerd (scripts/prijs/historie.json);
      is de prijs nu lager dan de laagste prijs van de 30 dagen ervoor, dan tonen we die laagste prijs als van-prijs (eerlijke deal, Omnibus). Zie scripts/prijs/historie.js. */
+  let STERREN = { producten: {}, winkels: {} }; try { STERREN = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/boom/sterren.json'), 'utf8')); } catch (e) {}
   const HIST = require('./prijs/historie.js'); let H30 = null, nLaag30 = 0;
   if (HIST.AAN) { const nNot = HIST.noteer(alle); H30 = HIST.lees(); console.log('prijsgeschiedenis: ' + nNot + ' verse prijzen genoteerd'); }
   for (const p of alle) {
@@ -110,6 +111,9 @@ function splits() {
     if (p.varianten && p.varianten.length > 1) l.kleuren = p.varianten.length; // kaartje: 'x kleuren'
     /* 17-11-2026: zelf gekozen in de Superkeurkamer (herkomst staat in details); klein vlaggetje voor de proef AFWISSELING in app.js (MIX). */
     if (p.herkomst === 'superkeurkamer') l.zk = 1;
+    /* STERREN (1-12-2026, GO Marius): echte beoordelingen die de winkel zelf op zijn productpagina zet (scripts/boom/sterren.json, bijgewerkt door de
+       prijswacht). Alleen vanaf 3 beoordelingen en hooguit 21 dagen na het nakijken; omgerekend naar 5 sterren. Veld st = [waarde, aantal]. */
+    { const x = STERREN.producten[p.id]; if (x && x[1] >= 3 && x[2] > 0 && x[6] !== 1 && (x[4] || p.shop) === p.shop && (Date.now() - Date.parse(x[3])) < 21 * 864e5) l.st = [Math.round(x[0] / x[2] * 50) / 10, x[1]]; }
     /* 29-11-2026: nieuw uit de Superkeurkamer (keuzes van Nova, Claude en Marius, herkomst markt-*): vaste plekken in de eerste 24 tot en met 20 december (nieuwErin in gedeeld.js). */
     /* 29-11-2026 avond: alleen met een nette naam (scripts/keurkamer/markt/nettetitel.js); rommelige winkelnamen pas vooraan als ze zijn rechtgezet. */
     if (/^markt-/.test(p.herkomst || '') && Date.now() < Date.parse('2026-12-21T00:00:00+01:00') && NETTE_TITEL.netjes(p)) l.nk = 1;
@@ -187,6 +191,7 @@ function splits() {
      producten-site.js: dezelfde lijst zonder de afgekeurde producten (ongeveer 4.900). Die laadt de site. Nergens op de site wordt een afgekeurd
      product getoond of gebruikt (overal geldt status 'goedgekeurd'), en hun oude adressen sturen al door vanuit de gebouwde pagina's.
      Uitverkochte producten (pagina 'lijkt hierop') en samengevoegde (doorsturen naar het product dat blijft) blijven erin. */
+  const winkelSter = () => { const o = {}; for (const [w, x] of Object.entries(STERREN.winkels || {})) if (x[1] >= 10 && x[2] > 0 && (Date.now() - Date.parse(x[4])) < 30 * 864e5) o[w] = [Math.round(x[0] / x[2] * 50) / 10, x[1], x[3] || '']; return o; };
   const schrijfLijst = (bestand, lijst) => { const json = '[' + lijst.map(p => JSON.stringify(p)).join(',') + ']';
   const letterlijk = ontsnap(json);
   fs.writeFileSync(path.join(ROOT, 'assets/js/' + bestand), '/* Gemaakt door scripts/splits-producten.js uit producten.js – niet met de hand bewerken. */\nwindow.LK_PRODUCTEN = JSON.parse(' + letterlijk + ');\n' +
@@ -195,6 +200,8 @@ function splits() {
     '  for (j = 0; j < V.length; j++) { k = V[j]; if (typeof p[k] === "number") { v = T[p[k]]; p[k] = Array.isArray(v) ? v.slice() : (v && typeof v === "object" ? JSON.parse(JSON.stringify(v)) : v); } }\n' +
     '  if (p.beeld === undefined) p.beeld = "images/producten/" + p.id; if (!p.status) p.status = "goedgekeurd"; if (p.nieuw === undefined) p.nieuw = true; else if (p.nieuw === false) delete p.nieuw; if (!p.ookIn) p.ookIn = []; if (!p.shop) p.shop = "bol"; if (!p.moment) p.moment = ["kerst", "sinterklaas", "verjaardag"]; } })(window.LK_PRODUCTEN, JSON.parse(' + ontsnap(JSON.stringify(TAB)) + '), ' + JSON.stringify(VELD) + ');\n' +
     'window.LK_AFBREEK = "' + afbreek + '";\n' +
+    /* STERREN (1-12-2026): beoordeling van de hele winkel (Trustpilot, Kiyoh ...), alleen onder de winkelknop op de productpagina, nooit als productsterren. */
+    'window.LK_WINKELSTER = ' + JSON.stringify(winkelSter()) + ';\n' +
     /* 18-11-2026: welke vakjes een eigen bestand 'Meer in onze winkels' hebben (assets/zoek/w/). Zonder bestand vroeg de app het toch op (404). */
     'window.LK_ZOEKW = "' + zoekW() + '";\n' +
     /* Snelheid (31-10-2026): dit bestand laadt nu 'async' (zie sjabloon.html); de site wacht op dit seintje. */
