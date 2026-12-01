@@ -1,6 +1,6 @@
 {
  "uitleg": "Producten die de dagelijkse controle zelf op uitverkocht zette (bol had geen aanbod meer, of de feed zei niet op voorraad). Staan ze weer leverbaar in een feed, dan zet de controle ze vanzelf terug op de site. Wat met de hand op uitverkocht of afgekeurd staat, komt hier nooit in.",
- "bijgewerkt": "2026-11-30",
+ "bijgewerkt": "2026-12-01",
  "producten": {
   "bol-9200000091616642": {
    "datum": "2026-11-21",
@@ -7646,6 +7646,357 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fbluey-popsing-karaoke-set-junior-bluetooth-speaker-draadloze-microfoon-met-led-verlichting%2F9300000226764063%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/bluey-popsing-karaoke-set-junior-bluetooth-speaker-draadloze-microfoon-met-led-verlichting/9300000226764063/",
    "titel": "Bluey karaokeset met draadloze microfoon"
+  },
+  "cl-myka-heren": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "MYKA",
+   "url": "https://bdt9.net/c/?si=18346&li=1803379&wi=433339&pid=76d3a9788aca792920fbeb388ccba4c3&dl=nl%2Fproducts%2Fheren-gegraveerde-armband-in-roestvrij-staal&ws=",
+   "winkelUrl": "https://www.myka.com/nl/products/heren-gegraveerde-armband-in-roestvrij-staal",
+   "titel": "Gegraveerde herenarmband (Myka)"
+  },
+  "dgsw-4af34c3018": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: niet op voorraad",
+   "shop": "De Grote Speelgoedwinkel",
+   "url": "https://www.degrotespeelgoedwinkel.nl/tradetracker/?tt=3055_2434431_516846_&r=https%3A%2F%2Fwww.degrotespeelgoedwinkel.nl%2Fbouwspeelgoed%2Fslime%2Fsquishy-factory-diy-canal-toys%2F%3Futm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3Dtradetracker",
+   "winkelUrl": "https://www.degrotespeelgoedwinkel.nl/tradetracker/?tt=3055_2434431_516846_&r=https%3A%2F%2Fwww.degrotespeelgoedwinkel.nl%2Fbouwspeelgoed%2Fslime%2Fsquishy-factory-diy-canal-toys%2F%3Futm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3Dtradetracker",
+   "titel": "Squishy Factory: maak je eigen squishy's"
+  },
+  "dgsw-5a9447f540": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: niet op voorraad",
+   "shop": "De Grote Speelgoedwinkel",
+   "url": "https://www.degrotespeelgoedwinkel.nl/tradetracker/?tt=3055_2434431_516846_&r=https%3A%2F%2Fwww.degrotespeelgoedwinkel.nl%2Fmeisjes%2Fdiversen%2Fclickeez-hello-kitty-en-friends-7pack%2F%3Futm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3Dtradetracker",
+   "winkelUrl": "https://www.degrotespeelgoedwinkel.nl/meisjes/diversen/clickeez-hello-kitty-en-friends-7pack/",
+   "titel": "Clickeez Hello Kitty and Friends, 7 figuurtjes"
+  },
+  "dgsw-9c85c22f02": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: niet op voorraad",
+   "shop": "De Grote Speelgoedwinkel",
+   "url": "https://www.degrotespeelgoedwinkel.nl/tradetracker/?tt=3055_2434431_516846_&r=https%3A%2F%2Fwww.degrotespeelgoedwinkel.nl%2Fbuitenspeelgoed%2Fballen%2Fspeed-ball-voetbal-met-snelheidsmeter%2F%3Futm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3Dtradetracker",
+   "winkelUrl": "https://www.degrotespeelgoedwinkel.nl/buitenspeelgoed/ballen/speed-ball-voetbal-met-snelheidsmeter/",
+   "titel": "Speed Ball: voetbal met snelheidsmeter"
+  },
+  "dvzn-565641": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fdiy-raceautos%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/diy-raceautos",
+   "titel": "Zelf raceauto’s bouwen"
+  },
+  "dvzn-783693": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fmini-diy-muurtuintje%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/mini-diy-muurtuintje",
+   "titel": "Mini muurtuintje om zelf te maken"
+  },
+  "dvzn-882928": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Ffortnite-battle-bus-koptelefoonhouder-en-lamp%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/fortnite-battle-bus-koptelefoonhouder-en-lamp",
+   "titel": "Fortnite Battle Bus koptelefoonhouder met licht"
+  },
+  "dvzn-e5fff51a3a": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fhuckleberry-diy-pootafdruk-van-gips%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/huckleberry-diy-pootafdruk-van-gips",
+   "titel": "Huckleberry Cast-a-Track: pootafdrukken van gips maken"
+  },
+  "eufr-e624d8bb76": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "eu.fragrance.com",
+   "url": "https://tc.tradetracker.net/?c=39204&m=2433689&a=516846&r=&u=https%3A%2F%2Feu.fragrance.com%2Fnl-nl%2Fproducts%2Fnuxe-men-beard-oil-30-ml-9710%3Futm_campaign%3D%257BaffiliateSiteName%257D%26utm_content%3D%26utm_source%3Dtradetracker_nl%26utm_medium%3Daffiliate%26utm_term%3D%26variant%3D56334547976577",
+   "winkelUrl": "https://tc.tradetracker.net/?c=39204&m=2433689&a=516846&r=&u=https%3A%2F%2Feu.fragrance.com%2Fnl-nl%2Fproducts%2Fnuxe-men-beard-oil-30-ml-9710%3Futm_campaign%3D%257BaffiliateSiteName%257D%26utm_content%3D%26utm_source%3Dtradetracker_nl%26utm_medium%3Daffiliate%26utm_term%3D%26variant%3D56334547976577",
+   "titel": "Nuxe Men baardolie (30 ml)"
+  },
+  "fashio-17620f8e2e": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Fashionize",
+   "url": "https://partner.fashionize.nl/c?c=29428&m=2416400&a=516846&r=&u=https%3A%2F%2Fwww.fashionize.nl%2Foorbellen-olive-chique-f576943%3Futm_source%3DTradetracker%26utm_medium%3DFeed",
+   "winkelUrl": "https://www.fashionize.nl/oorbellen-olive-chique-f576943?utm_source=Tradetracker&utm_medium=Feed",
+   "titel": "Olijfgroene oorbellen met goudkleurige schelp"
+  },
+  "joybuy-ee72a898f6": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Joybuy",
+   "url": "https://glp8.net/c/?si=20823&li=1893166&wi=433339&pid=7509a2856115a55298a32b44b51a3a93&dl=c%2F1418078%2F3874152%2F32330%3Fprodsku%3D100017730559139%26u%3Dhttps%253A%252F%252Fwww.joybuy.nl%252FlandingPage%252Fdp%252Faardbeivormige-kaars-rood-kleine-maat-set%252F100017730559139%253FsiteCode%253DNL-Site%26intsrc%3DCATF_33029%26subId1%3D%25DCI%25%26SharedId%3D%25MEDIA_ID%25&ws=",
+   "winkelUrl": "https://www.joybuy.nl/landingPage/dp/aardbeivormige-kaars-rood-kleine-maat-set/100017730559139",
+   "titel": "Kaarsjes in de vorm van aardbeien (6 stuks)"
+  },
+  "t2-cadeau-nl-f884dc1401": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Cadeau.nl",
+   "url": "https://www.cadeau.nl/kado/?tt=28442_1744030_516846_&r=https%3A%2F%2Fwww.cadeau.nl%2Fteckel-kruik%2F%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.cadeau.nl/kado/?tt=28442_1744030_516846_&r=https%3A%2F%2Fwww.cadeau.nl%2Fteckel-kruik%2F%3Futm_campaign%3Dtt_feed_all",
+   "titel": "Bitten kruik teckel"
+  },
+  "dealdo-34b11b1e52": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: SoldOut",
+   "shop": "Dealdonkey",
+   "url": "https://tc.tradetracker.net/?c=13767&m=1045073&a=516846&r=&u=https%3A%2F%2Fwww.dealdonkey.com%2Fsenza-teddy-voetenwarmer-wit-25010",
+   "winkelUrl": "https://www.dealdonkey.com/senza-teddy-voetenwarmer-wit-25010",
+   "titel": "Senza teddy-voetenwarmer (wit)"
+  },
+  "dvzn-204a5ba668": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fkampvuurverhaal-dobbelstenen%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/kampvuurverhaal-dobbelstenen?utm_campaign=tt_feed_all",
+   "titel": "Kampvuurverhaal dobbelstenen"
+  },
+  "dvzn-91ce93cec9": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fdisney-stitch-bewegingssensor-en-nachtlamp%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/disney-stitch-bewegingssensor-en-nachtlamp",
+   "titel": "Disney Stitch nachtlampje met bewegingssensor"
+  },
+  "dvzn-b100994180": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Flavalamp-wolken-met-blauwe-lava%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/lavalamp-wolken-met-blauwe-lava?utm_campaign=tt_feed_all",
+   "titel": "Lava lamp tower clouds"
+  },
+  "dvzn-bcf306e8b9": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fdc-comics-batman-3d-masker-lamp%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fdc-comics-batman-3d-masker-lamp%3Futm_campaign%3Dtt_feed_all",
+   "titel": "Batman 3D-maskerlamp"
+  },
+  "dvzn-bdd5dae271": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fplaystation-iconen-lavalamp%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/playstation-iconen-lavalamp?utm_campaign=tt_feed_all",
+   "titel": "PlayStation Iconen lavalamp"
+  },
+  "dvzn-dee21d41e0": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fteckel-fotolijstje%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/teckel-fotolijstje?utm_campaign=tt_feed_all",
+   "titel": "Teckel fotolijstje"
+  },
+  "eufr-06bbbf2666": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "eu.fragrance.com",
+   "url": "https://tc.tradetracker.net/?c=39204&m=2433689&a=516846&r=&u=https%3A%2F%2Feu.fragrance.com%2Fnl-nl%2Fproducts%2Fariana-grande-mod-blush-edp-spray-100-ml-3451%3Futm_campaign%3D%257BaffiliateSiteName%257D%26utm_content%3D%26utm_source%3Dtradetracker_nl%26utm_medium%3Daffiliate%26utm_term%3D%26variant%3D56334713979265",
+   "winkelUrl": "https://eu.fragrance.com/nl-nl/products/ariana-grande-mod-blush-edp-spray-100-ml-3451?variant=56334713979265",
+   "titel": "Ariana Grande Mod Blush eau de parfum (100 ml)"
+  },
+  "fietsw-34df968837": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Fietsweb",
+   "url": "https://tc.tradetracker.net/?c=36006&m=2065533&a=516846&r=&u=https%3A%2F%2Ffietsweb.nl%2Fproducts%2Flexibook-paw-patrol-nachtlampje-voor-kinderkamer-zacht-licht-werkt-op-batterijen-nlj20pa",
+   "winkelUrl": "https://fietsweb.nl/products/lexibook-paw-patrol-nachtlampje-voor-kinderkamer-zacht-licht-werkt-op-batterijen-nlj20pa",
+   "titel": "Lexibook Paw Patrol-nachtlampje voor wand en tafel"
+  },
+  "grotek-f3f2b3e944": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Grote Kadoshop",
+   "url": "https://grotekadoshop.nl/kado?tt=34778_1932305_516846_&r=https%3A%2F%2Fwww.grotekadoshop.nl%2Fwhirlpool-opblaasbaar-zwart-rond-4-personen-20-42-c-winterbestendig",
+   "winkelUrl": "https://www.grotekadoshop.nl/whirlpool-opblaasbaar-zwart-rond-4-personen-20-42-c-winterbestendig",
+   "titel": "Opblaasbare jacuzzi van Casaria – kies 4 of 6 personen"
+  },
+  "hema-a936f20572": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: komt uit op https://www.hema.nl/dames/nachtmode/pyjama",
+   "shop": "HEMA",
+   "url": "https://partner.hema.nl/c?c=25436&m=1096437&a=516846&r=&u=https%3A%2F%2Fwww.hema.nl%2Fdames%2Fnachtmode%2Fpyjama%2Ftakkie-onesie-volwassenen-fleece-cadeaus-gebroken-wit-23403370OFFWHITE.html",
+   "winkelUrl": "https://www.hema.nl/dames/nachtmode/pyjama/takkie-onesie-volwassenen-fleece-cadeaus-gebroken-wit-23403370OFFWHITE.html",
+   "titel": "HEMA Takkie onesie volwassenen fleece cadeaus gebroken wit"
+  },
+  "invul-1bf9214744": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "invulboekjes.nl",
+   "url": "https://rkn3.net/c/?si=14523&li=1625288&wi=433339&pid=72214e0f9180c40f56cf865e524d4793&dl=p%2Fverjaardagskalender-psv%2F&ws=",
+   "winkelUrl": "https://rkn3.net/c/?si=14523&li=1625288&wi=433339&pid=72214e0f9180c40f56cf865e524d4793&dl=p%2Fverjaardagskalender-psv%2F&ws=",
+   "titel": "Verjaardagskalender PSV"
+  },
+  "invul-98e900db69": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "invulboekjes.nl",
+   "url": "https://rkn3.net/c/?si=14523&li=1625288&wi=433339&pid=c9fa51ca8294e38d3f9891e9b7d3e880&dl=p%2Fmagisch-waterkleurboek-dinos%2F&ws=",
+   "winkelUrl": "https://rkn3.net/c/?si=14523&li=1625288&wi=433339&pid=c9fa51ca8294e38d3f9891e9b7d3e880&dl=p%2Fmagisch-waterkleurboek-dinos%2F&ws=",
+   "titel": "Magisch waterkleurboek Dino’s"
+  },
+  "invul-c0623a48ce": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "invulboekjes.nl",
+   "url": "https://rkn3.net/c/?si=14523&li=1625288&wi=433339&pid=9432029b802d7b4d8b832a6c7799dd25&dl=p%2Freisjournal%2F&ws=",
+   "winkelUrl": "https://rkn3.net/c/?si=14523&li=1625288&wi=433339&pid=9432029b802d7b4d8b832a6c7799dd25&dl=p%2Freisjournal%2F&ws=",
+   "titel": "Reisjournal"
+  },
+  "invul-e1cd7fe3e1": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "invulboekjes.nl",
+   "url": "https://rkn3.net/c/?si=14523&li=1625288&wi=433339&pid=f790a185d66a4e08095fe5289f912234&dl=p%2Fwelterusten-nijntje-slaaprituelen-muziekblikje%2F&ws=",
+   "winkelUrl": "https://rkn3.net/c/?si=14523&li=1625288&wi=433339&pid=f790a185d66a4e08095fe5289f912234&dl=p%2Fwelterusten-nijntje-slaaprituelen-muziekblikje%2F&ws=",
+   "titel": "Welterusten Nijntje Slaaprituelen Muziekblikje"
+  },
+  "knufp-8e08cdb50b": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Knuffelparadijs",
+   "url": "https://partner.knuffelparadijs.nl/c?c=419&m=254011&a=516846&r=&u=https%3A%2F%2Fknuffelparadijs.nl%2Fproducts%2Fwild-republic-pluche-knuffel-mako-haai-haaien-vissen-40-cm",
+   "winkelUrl": "https://knuffelparadijs.nl/products/wild-republic-pluche-knuffel-mako-haai-haaien-vissen-40-cm",
+   "titel": "Mako haai knuffel van Wild Republic (40 cm)"
+  },
+  "topdri-9a7ff06b4f": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Topdrinks",
+   "url": "https://www.topdrinks.nl/drinks/?tt=35131_1979469_516846_&r=https%3A%2F%2Fwww.topdrinks.nl%2Fpanda-gin-organic-black-series-limited-edition-gb-0-70-liter-l0155100%3Fchannable%3D0327f269640031323635331c",
+   "winkelUrl": "https://www.topdrinks.nl/panda-gin-organic-black-series-limited-edition-gb-0-70-liter-l0155100?channable=0327f269640031323635331c",
+   "titel": "Panda Gin Black Series in geschenkdoos (70 cl)"
+  },
+  "toprc-c6cb557313": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: komt uit op https://www.toprc.nl/bouwdozen/",
+   "shop": "TopRC",
+   "url": "https://tc.tradetracker.net/?c=3937&m=1694484&a=516846&r=&u=https%3A%2F%2Fwww.toprc.nl%2Fairfix-bristol-beaufighter-mkx-late.html%3Futm_source%3Dtradetracker%26utm_campaign%3Dtradetracker",
+   "winkelUrl": "https://www.toprc.nl/airfix-bristol-beaufighter-mkx-late.html?utm_source=tradetracker&utm_campaign=tradetracker",
+   "titel": "Airfix 1/72 Bristol Beaufighter Mk.X (Late)"
+  },
+  "ww-271d696a20": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Westwing",
+   "url": "https://jdt8.net/c/?si=17294&li=1749537&wi=433339&pid=568f5db48cc30a2ab99bd34140339438&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1982171.4904914545163175184057296%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.westwing.nl%252Fdecoratieve-led-krans-ben-89733.html%253Fsimple%253DDEQ18KAE51564-111696&ws=",
+   "winkelUrl": "https://www.westwing.nl/decoratieve-led-krans-ben-89733.html?simple=DEQ18KAE51564-111696",
+   "titel": "Westwing ledkerstkrans Ben (Ø 40 cm)"
+  },
+  "dvzn-d16eec6ed0": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fplaystation-ps5-wekker%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fplaystation-ps5-wekker%3Futm_campaign%3Dtt_feed_all",
+   "titel": "PlayStation PS5-wekker"
+  },
+  "watchd-f7eeb8890d": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Watch2day",
+   "url": "https://tc.tradetracker.net/?c=30410&m=2291962&a=516846&r=&u=https%3A%2F%2Fwatch2day.nl%2Fproducts%2Fmichael-kors-dameshorloge-mk3205",
+   "winkelUrl": "https://watch2day.nl/products/michael-kors-dameshorloge-mk3205",
+   "titel": "Michael Kors dameshorloge (MK3205)"
+  },
+  "dvzn-35d91b12fb": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fplaystation-wekker-met-controller%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fplaystation-wekker-met-controller%3Futm_campaign%3Dtt_feed_all",
+   "titel": "PlayStation-wekker met controller"
+  },
+  "dvzn-39ecdcdb0f": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fregenboog-kruik%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/regenboog-kruik",
+   "titel": "Regenboog-kruik"
+  },
+  "grotek-98125b4b05": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Grote Kadoshop",
+   "url": "https://grotekadoshop.nl/kado?tt=34778_1932305_516846_&r=https%3A%2F%2Fwww.grotekadoshop.nl%2Fcatalog%2Fproduct%2Fview%2Fid%2F7594624%2Fs%2Fxi-s34941840%2F",
+   "winkelUrl": "https://www.grotekadoshop.nl/catalog/product/view/id/7594624/s/xi-s34941840/",
+   "titel": "Speelgoedkassa net Geluid En Accessoires"
+  },
+  "invul-6af635bc58": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "invulboekjes.nl",
+   "url": "https://rkn3.net/c/?si=14523&li=1625288&wi=433339&pid=e2fc93fd36f627f3127732c46a47e50f&dl=p%2Ftetris-puzzelboek%2F&ws=",
+   "winkelUrl": "https://rkn3.net/c/?si=14523&li=1625288&wi=433339&pid=e2fc93fd36f627f3127732c46a47e50f&dl=p%2Ftetris-puzzelboek%2F&ws=",
+   "titel": "Tetris puzzelboek"
+  },
+  "sif-60d830b37a": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Sif Jakobs",
+   "url": "https://glp8.net/c/?si=21808&li=1919317&wi=433339&pid=2cafa750f8ce0c72a734250f2c6b2276&dl=products%2Fearrings-alvera-lungo-piccolo-18k-gold-plated-with-a-polished-surface%3Fvariant%3D55855572058455&ws=",
+   "winkelUrl": "https://sifjakobs.com/products/earrings-alvera-lungo-piccolo-18k-gold-plated-with-a-polished-surface?variant=55855572058455",
+   "titel": "Sif Jakobs oorbellen Alverá Lungo Piccolo (zilver)"
+  },
+  "topdri-28b6aa4872": {
+   "datum": "2026-12-01",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Topdrinks",
+   "url": "https://www.topdrinks.nl/drinks/?tt=35131_1979469_516846_&r=https%3A%2F%2Fwww.topdrinks.nl%2Fpatron-silver-tequila-70cl%3Fchannable%3D0327f2696400313232333219",
+   "winkelUrl": "https://www.topdrinks.nl/patron-silver-tequila-70cl?channable=0327f2696400313232333219",
+   "titel": "Patrón Silver tequila (70 cl)"
   }
  }
 }
