@@ -370,7 +370,7 @@ function maakPagina(info, lade, mega, aftel, zoekrij) {
     if (r.nietGevonden) { console.log('overgeslagen (niet gevonden):', pad); continue; }
     let oms = r.seo || '';
     if (!oms && pad.indexOf('/c/') === 0 && r.aantal) {
-      oms = r.h1 + ': ' + r.aantal + ' met de hand gekozen ' + (r.aantal === 1 ? 'product' : 'producten') + ', zoals ' +
+      oms = r.h1 + ': ' + r.aantal + ' uitgezochte ' + (r.aantal === 1 ? 'product' : 'producten') + ', zoals ' +
         r.namen.slice(0, -1).join(', ') + (r.namen.length > 1 ? ' en ' : '') + r.namen[r.namen.length - 1] + '. Je koopt bij bekende winkels.';
     }
     /* 27-11-2026 (onderzoek OpenSEO): 75 pagina's (gelegenheid x persoon, collecties) hadden dezelfde nietszeggende omschrijving
@@ -378,7 +378,7 @@ function maakPagina(info, lade, mega, aftel, zoekrij) {
        Nu: het aantal en de eerste cadeaus van de pagina zelf, zodat elke pagina een eigen omschrijving heeft. */
     if (!oms && /^\/(gelegenheid|collectie|voor)\//.test(pad) && r.aantal > 2 && r.namen.length) {
       const t0 = String(r.tekst || '');
-      if (t0.length < 90 || /^Met de hand gekozen cadeaus voor /.test(t0)) {
+      if (t0.length < 90 || /^(Met de hand gekozen cadeaus|Cadeaus uitgezocht) voor /.test(t0)) {
         const kort = n => n.length > 45 ? n.slice(0, 45).replace(/\s+\S*$/, '') : n;
         let zo = [];
         for (const n of r.namen.map(kort)) { if ((r.h1 + zo.join(', ') + n).length > 105) break; zo.push(n); }
@@ -387,10 +387,10 @@ function maakPagina(info, lade, mega, aftel, zoekrij) {
     }
     oms = oms || r.tekst || 'Uitgezochte cadeaus en producten van bekende winkels. Kies op moment, persoon of budget en koop bij bekende winkels.';
     /* Nakijkbeurt 6-11-2026: korte producttekst? Vul de omschrijving voor Google aan met prijs en winkel. */
-    if (r.prod && r.prod.prijs && oms.length < 90 && oms.indexOf('€') === -1) oms = oms.replace(/\s+$/, '') + ' Nu €' + Number(r.prod.prijs).toFixed(2).replace('.', ',') + ' bij ' + r.prod.winkel + '. Met de hand gekozen door LeukeKeuze.';
+    if (r.prod && r.prod.prijs && oms.length < 90 && oms.indexOf('€') === -1) oms = oms.replace(/\s+$/, '') + ' Nu €' + Number(r.prod.prijs).toFixed(2).replace('.', ',') + ' bij ' + r.prod.winkel + '. Uitgezocht door LeukeKeuze.';
     /* Nakijkbeurt 8-11-2026: te korte of afgebroken omschrijvingen (bijv. 'beheerd door:') netjes aanvullen. */
-    if (/:$/.test(oms)) oms = r.h1 + ' van LeukeKeuze: met de hand gekozen cadeaus, je koopt bij bekende winkels.';
-    else if (oms.length < 70) oms = oms.replace(/\s+$/, '') + (r.prod ? ' Met de hand gekozen door LeukeKeuze.' : ' Met de hand gekozen cadeaus, je koopt bij bekende winkels.');
+    if (/:$/.test(oms)) oms = r.h1 + ' van LeukeKeuze: uitgezochte cadeaus, je koopt bij bekende winkels.';
+    else if (oms.length < 70) oms = oms.replace(/\s+$/, '') + (r.prod ? ' Uitgezocht door LeukeKeuze.' : ' Uitgezochte cadeaus, je koopt bij bekende winkels.');
     if (oms.length > 160) oms = oms.slice(0, 157).replace(/\s+\S*$/, '') + '…';
     paginas.push({ pad, titel: r.titel, h1: r.h1, gidsItems: r.gidsItems || null, lijstItems: r.lijstItems || null, inhoud: r.inhoud, inhoudB: r.inhoudB || '', omschrijving: oms, gidsGetal: r.gidsGetal || null, kruimel: r.kruimel, prod: r.prod ? Object.assign({}, r.prod, { merk: merkVoor(r.prod.id, (LEAN_MERK[r.prod.id] || '')) }) : r.prod, deel: r.deel, datum: r.datum,
       beeld: pad.indexOf('/p/') === 0 ? r.beeld : deelBeeld(pad), beeldMaat: pad.indexOf('/p/') !== 0 && !!deelBeeld(pad), geenIndex: GEEN_INDEX.test(pad) || r.leeg || DUN(pad, r.aantal) || !!(GOOGLE && r.prod && r.prod.status === 'goedgekeurd' && !GOOGLE.has(r.prod.id)) });
