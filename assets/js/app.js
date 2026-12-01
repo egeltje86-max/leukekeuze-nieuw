@@ -5521,7 +5521,8 @@
             '<li><b>Pepernoten zoeken.</b> Verstop een zak pepernoten in de kamer. Wie de meeste vindt, mag als eerste gooien bij het dobbelspel.</li>' +
             '<li><b>Woordzoeker-race.</b> Print voor iedereen dezelfde <a href="/woordzoeker/">woordzoeker</a>. Wie het eerst alle woorden heeft, wint.</li>' +
           '</ul></section>' +
-        '<section class="sectie dbs-ook"><h2>Nog meer voor pakjesavond en kerst</h2><p class="wzk-verder"><a href="/lootjes-trekken/">Lootjes trekken via WhatsApp</a> · <a href="/sint-rijmmachine/">Sinterklaasgedicht maken</a> · <a href="/woordzoeker/">Woordzoeker printen</a> · <a href="/kleurplaten/">Kleurplaten printen</a> · <a href="/gids/secret-santa">Secret Santa</a></p></section>' +
+        /* 1-12-2026: na pakjesavond geen Sint-gedicht meer, wel kerstwensen. */
+        '<section class="sectie dbs-ook"><h2>' + (rijmSeizoen() ? 'Nog meer voor pakjesavond en kerst' : 'Nog meer voor de feestdagen') + '</h2><p class="wzk-verder"><a href="/lootjes-trekken/">Lootjes trekken via WhatsApp</a> · ' + (rijmSeizoen() ? '<a href="/sint-rijmmachine/">Sinterklaasgedicht maken</a>' : '<a href="/kerstwensen/">Kerstwensen</a>') + ' · <a href="/woordzoeker/">Woordzoeker printen</a> · <a href="/kleurplaten/">Kleurplaten printen</a> · <a href="/gids/secret-santa">Secret Santa</a></p></section>' +
         '<section class="sectie wzk-vragen dbs-vragen"><h2>Vragen over het dobbelspel</h2>' +
           faq.map(function (f) { return '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join('') +
           '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>' +
@@ -5748,7 +5749,7 @@
     return '<div class="kp-filter" role="group" aria-label="Voor welke leeftijd?"><span class="kp-filter-kop">Voor wie?</span>' + k.filter(function (x) { return x[2]; }).map(function (x) {
       return '<button type="button" class="chip" data-kp-niveau="' + x[0] + '" aria-pressed="' + (x[0] ? 'false' : 'true') + '">' + x[1] + ' <small>' + x[2] + '</small></button>'; }).join('') + '</div>';
   }
-  var KP_OOK = '<section class="sectie kp-ook"><h2>Nog meer voor pakjesavond en kerst</h2><p class="wzk-verder"><a href="/woordzoeker/">Woordzoeker printen</a> · <a href="/dobbelspel/">Dobbelspel met cadeautjes</a> · <a href="/sint-rijmmachine/">Sinterklaasgedicht maken</a> · <a href="/lootjes-trekken/">Lootjes trekken</a> · <a href="/kerstwensen/">Kerstwensen</a></p></section>';
+  var KP_OOK = '<section class="sectie kp-ook"><h2>' + (rijmSeizoen() ? 'Nog meer voor pakjesavond en kerst' : 'Nog meer voor de feestdagen') + '</h2><p class="wzk-verder"><a href="/woordzoeker/">Woordzoeker printen</a> · <a href="/dobbelspel/">Dobbelspel met cadeautjes</a> · ' + (rijmSeizoen() ? '<a href="/sint-rijmmachine/">Sinterklaasgedicht maken</a> · ' : '') + '<a href="/lootjes-trekken/">Lootjes trekken</a> · <a href="/kerstwensen/">Kerstwensen</a></p></section>';
   function kleurplatenPagina(slug) {
     var hk = (location.hash || '').slice(1);
     if (hk && kpVind(hk)) setTimeout(function () { var el = document.getElementById(hk); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); }, 80);
