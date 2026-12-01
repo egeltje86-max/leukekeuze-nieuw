@@ -3426,3 +3426,15 @@ html.donker .echt-tekst{color:#7FD3A2}
    was op marine slecht leesbaar, contrast 2,8); het kopje 'Van de maker van LeukeKeuze' donkerder goud (was 3,0 op ivoor). */
 html.nova7 body .footer-yara .binnen { color: #F2CB74; }
 .eigen-tekst .kicker { color: #8F6620; }
+
+/* NIET ZIJWAARTS (1-12-2026, Marius: 'ik kan op de mobiele versie helemaal naar rechts swipen'; ook al op 14-11). 'overflow-x: clip' op html
+   houdt in Chrome op Android het zijwaarts vegen niet altijd tegen, vooral niet als de telefoon grotere letters gebruikt en er iets net
+   buiten het scherm steekt. Daarom ook 'hidden' op html (dat gaat naar het venster zelf, de plakkende kop blijft werken; body houdt 'clip').
+   En wat bij grote letters te breed werd: de kaart met de kleurboeken en de namen onder de gevels. */
+html { overflow-x: hidden !important; }
+html, body { max-width: 100%; }
+.eigen-link { grid-template-columns: 96px minmax(0, 1fr); }
+@media (min-width: 760px) { .eigen-link { grid-template-columns: 120px minmax(0, 1fr) auto; } }
+.eigen-tekst, .eigen-tekst * { min-width: 0; overflow-wrap: anywhere; }
+.sectie-kop { flex-wrap: wrap; row-gap: 4px; }
+.sh .gv-wat { overflow-wrap: anywhere; }
