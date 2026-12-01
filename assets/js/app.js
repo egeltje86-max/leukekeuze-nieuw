@@ -1688,8 +1688,8 @@
     var van = alle.reduce(function (m, p) { return Math.min(m, p.prijs); }, 1e9);
     var eu = '€' + (van % 1 ? van.toFixed(2).replace('.', ',') : String(van));
     return '<a class="bh-balk" href="/c/belevenissen" data-tel="belevenissen-balk">' +
-      '<img src="images/producten/dk-9393c6d57b-klein.webp" alt="" loading="lazy" decoding="async" width="400" height="400">' +
-      '<span class="bh-balk-tekst"><small>Belevenissen</small><strong>Geef een belevenis</strong><span>Racen, vliegen, duiken · vanaf ' + eu + '</span></span>' +
+      '<img src="images/producten/dk-9393c6d57b-klein.webp" alt="" decoding="async" width="400" height="400">' +
+      '<span class="bh-balk-tekst"><small>Belevenissen voor Kerst</small><strong>Geef een belevenis</strong><span>Racen, vliegen, duiken · vanaf ' + eu + ' · de bon komt per mail</span></span>' +
       '<span class="bh-balk-pijl" aria-hidden="true">›</span></a>';
   }
   /* ===== WINKELTJE (live 17-11-2026, GO Marius na de test /nieuw/winkel/: 'Go') =====
@@ -4595,11 +4595,11 @@
     var opHome = function (f) { return function () { return location.pathname === '/' || location.pathname === '' ? f() : ''; }; };
     /* 27-11-2026 (keuze Marius: 'Categorieën weer bovenaan'): de 15 categorieën staan weer bovenaan de homepage, de straat eronder.
        Cijfers 13-19 nov tegen 22-26 nov: bezoeken aan categoriepagina's van 29 naar 17 per dag, kliks vanaf de homepage van 0,7 naar 0 per dag. */
-    window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
+    window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + '<div class="cb-blok cb-beleef-top">' + belevenisBalk() + '</div>' + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
     window.LK_STRAAT_NA_KIES = opHome(function () { var r = rijmBlok('home'); return laatstBekekenStraat() + (r ? '<div class="cb-rijm">' + r + '</div>' : '') + '<div class="cb-blok cb-seizoen">' + seizoenBlok(bfBordAan()) + '</div>'; });
     /* Wat met de straat van de homepage was verdwenen en goed werkte (Marius 22-11-2026: 'blijven opletten dat er geen dingen verloren gaan die goed zijn'):
        het blok Belevenissen met de Lamborghini-race (best verdienende cadeau), de topwinkels, de eigen kleurboeken en 'zo werkt het'. */
-    window.LK_STRAAT_NA_ETALAGE = opHome(function () { return '<div class="cb-blok">' + belevenisBalk() + '</div>'; });
+    window.LK_STRAAT_NA_ETALAGE = function () { return ''; }; /* 1-12-2026 (Marius: 'haal die belevenissen naar voren, zet die banner boven de website'): de balk staat nu bovenaan de homepage */
     window.LK_STRAAT_ONDER = opHome(function () { return '<div class="cb-blok">' + winkelTopBlok() + eigenKaart() + zoWerktBlok() + '</div>'; });
   }
   function themaKeuze() { var d = document.documentElement.classList.contains('nacht') ? 'donker' : 'licht'; try { return localStorage.getItem('lkthema') || d; } catch (e) { return d; } } /* 26-11-2026: standaard licht; 29-11-2026: in de boulevard standaard donker */
