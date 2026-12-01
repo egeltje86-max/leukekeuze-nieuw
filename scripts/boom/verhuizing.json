@@ -48,7 +48,7 @@
      { "slug": "smartwatches", "naam": "Smartwatches", "uit": ["elektronica/smartwatches"] },
      { "slug": "foto-video", "naam": "Foto & video", "weg": ["actioncam-s"], "uit": ["elektronica/foto-video"] },
      { "slug": "gadgets", "naam": "Gadgets", "uit": ["elektronica/gadgets"] },
-     { "slug": "tablets-tv-slim-wonen", "naam": "Tablets, tv & slim wonen", "beeld": "images/sub/iconen/icoon-elektronica-tablets-tv-slim-wonen.webp", "weg": ["televisies", "soundbars", "beamers", "e-readers"], "uit": ["elektronica/tablets-e-readers", "elektronica/tv-beeld", "elektronica/slim-wonen"],
+     { "slug": "tablets-tv-slim-wonen", "naam": "Tablets, tv & slim wonen", "beeld": "images/sub/iconen/icoon-elektronica-tablets-tv-slim-wonen.webp", "weg": ["televisies", "soundbars", "beamers", "e-readers", "powerbanks-opladers", "telefoonaccessoires"], "uit": ["elektronica/tablets-e-readers", "elektronica/tv-beeld", "elektronica/slim-wonen"],
        "tekst": "Tablets en e-readers, opladers en powerbanks, soundbars en beamers, en slimme lampen, speakers en robotstofzuigers.", "seoTitel": "Tablets, e-readers, tv en slim wonen" }
     ] },
   { "slug": "mode-sieraden", "naam": "Mode & sieraden", "kort": "Mode & sieraden",
@@ -66,7 +66,7 @@
      { "slug": "giftsets", "naam": "Giftsets", "uit": ["beauty-verzorging/giftsets"] },
      { "slug": "bad-huid-spa", "naam": "Bad, huid & spa", "beeld": "images/sub/iconen/icoon-beauty-verzorging-bad-huid-spa.webp", "weg": ["elektrische-tandenborstels", "monddouches-flossers"], "uit": ["beauty-verzorging/bad-douche", "beauty-verzorging/huid-gezicht", "beauty-verzorging/wellness", "beauty-verzorging/mond-tanden"],
        "tekst": "Alles om goed voor jezelf te zorgen: bad en douche, verzorging voor gezicht en lichaam, massage en een thuis-spa.", "seoTitel": "Bad, huid en spa – verzorging en ontspanning" },
-     { "slug": "make-up-haar", "naam": "Make-up & haar", "beeld": "images/sub/iconen/icoon-beauty-verzorging-make-up-haar.webp", "uit": ["beauty-verzorging/make-up-nagels", "beauty-verzorging/haar"],
+     { "slug": "make-up-haar", "naam": "Make-up & haar", "beeld": "images/sub/iconen/icoon-beauty-verzorging-make-up-haar.webp", "weg": ["fohns-stijltangen"], "uit": ["beauty-verzorging/make-up-nagels", "beauty-verzorging/haar"],
        "tekst": "Make-up en nagels, haarverzorging en föhns en stijltangen.", "seoTitel": "Make-up, nagels en haar" },
      { "slug": "scheren-baard", "naam": "Scheren & baard", "uit": ["beauty-verzorging/scheren-baard"] }
     ] },
@@ -76,7 +76,7 @@
      { "slug": "woondecoratie", "naam": "Woondecoratie", "weg": ["spiegels", "opbergen-dienbladen"], "uit": ["wonen/woondecoratie"] },
      { "slug": "kaarsen-geur", "naam": "Kaarsen & geur", "uit": ["wonen/kaarsen-geur"] },
      { "slug": "verlichting", "naam": "Verlichting", "uit": ["wonen/verlichting"] },
-     { "slug": "woontextiel", "naam": "Woontextiel", "uit": ["wonen/woontextiel"] },
+     { "slug": "woontextiel", "naam": "Woontextiel", "weg": ["vloerkleden"], "uit": ["wonen/woontextiel"] },
      { "slug": "foto-persoonlijk", "naam": "Foto & persoonlijk", "uit": ["wonen/foto-persoonlijk"] },
      { "slug": "kerstdecoratie", "naam": "Kerst", "uit": ["wonen/kerstdecoratie"] }
     ] },
@@ -85,8 +85,8 @@
     "tekst": "Voor de keuken en de gedekte tafel: pannen en bakspullen, koffie en thee zetten, mokken en glazen, servies en borrelplanken.",
     "seoTitel": "Koken en tafelen – pannen, koffie en thee, mokken, glazen en servies",
     "groepen": [
-     { "slug": "koken-bakken", "naam": "Koken & bakken", "beeld": "images/sub/iconen/icoon-koken-tafelen-koken-bakken.webp", "uit": ["wonen/koken-bakken"] },
-     { "slug": "koffie-thee-zetten", "naam": "Koffie & thee zetten", "beeld": "images/sub/iconen/icoon-koken-tafelen-koffie-thee-zetten.webp", "uit": ["wonen/koffie-thee-zetten/koffiemachines", "wonen/koffie-thee-zetten/theepotten"], "erf": "wonen/koffie-thee-zetten" },
+     { "slug": "koken-bakken", "naam": "Koken & bakken", "beeld": "images/sub/iconen/icoon-koken-tafelen-koken-bakken.webp", "weg": ["opbergen-voorraadpotten"], "uit": ["wonen/koken-bakken"] },
+     { "slug": "koffie-thee-zetten", "naam": "Koffie & thee zetten", "beeld": "images/sub/iconen/icoon-koken-tafelen-koffie-thee-zetten.webp", "weg": ["koffiemachines"], "uit": ["wonen/koffie-thee-zetten/koffiemachines", "wonen/koffie-thee-zetten/theepotten"], "erf": "wonen/koffie-thee-zetten" },
      { "slug": "mokken-glazen", "naam": "Mokken & glazen", "beeld": "images/sub/iconen/icoon-koken-tafelen-mokken-glazen.webp", "uit": ["wonen/koffie-thee-zetten/mokken-theeglazen", "wonen/tafelen/glazen"],
        "tekst": "Mokken en theeglazen voor elke dag, en glazen voor aan tafel.", "seoTitel": "Mokken, theeglazen en glazen" },
      { "slug": "tafelen-borrel", "naam": "Tafelen & borrel", "beeld": "images/sub/iconen/icoon-koken-tafelen-tafelen-borrel.webp", "uit": ["wonen/tafelen/servies", "wonen/tafelen/borrelplanken-serveren"], "erf": "wonen/tafelen",
@@ -117,21 +117,19 @@
     ] },
   { "slug": "sport-outdoor", "naam": "Sport & outdoor", "kort": "Sport & outdoor",
     "groepen": [
-     { "slug": "darts", "naam": "Darts", "weg": ["verlichting-surrounds"], "uit": ["sport-outdoor/darts"] },
+     { "slug": "darts", "naam": "Darts", "weg": ["verlichting-surrounds", "dartmatten-oches"], "uit": ["sport-outdoor/darts"] },
      { "slug": "fitness-yoga", "naam": "Fitness & yoga", "weg": ["yoga-pilates"], "uit": ["sport-outdoor/fitness-yoga", "sport-outdoor/wandelen-hardlopen/hardlopen"] },
      { "slug": "outdoor-avontuur", "naam": "Outdoor & avontuur", "beeld": "images/sub/iconen/icoon-sport-outdoor-outdoor-avontuur.webp", "weg": ["klimmen-boulderen", "metaaldetectors", "pinpointers-uitrusting", "magneetvissen", "munten-vondsten"], "uit": ["sport-outdoor/kamperen-outdoor", "sport-outdoor/wandelen-hardlopen/wandelen", "sport-outdoor/metaaldetectie", { "van": "sport-outdoor/noodpakket-survival", "alsVak": { "slug": "noodpakket-survival", "naam": "Noodpakket & survival" } }],
        "erf": "sport-outdoor/kamperen-outdoor",
        "tekst": "Voor wie graag buiten is: kamperen, wandelen, vissen, messen en multitools, verrekijkers en zaklampen, en een noodpakket voor als het tegenzit.", "seoTitel": "Outdoor en avontuur – kamperen, wandelen en survival" },
-     { "slug": "fietsen-steps", "naam": "Fietsen & steps", "uit": ["sport-outdoor/fietsen-steps"] },
+     { "slug": "fietsen-steps", "naam": "Fietsen & steps", "weg": ["fietsaccessoires"], "uit": ["sport-outdoor/fietsen-steps"] },
      { "slug": "balsport-spel", "naam": "Balsport & spel", "uit": ["sport-outdoor/balsport-spel"] },
      { "slug": "water-wintersport", "naam": "Water & winter", "uit": ["sport-outdoor/water-wintersport"] }
     ] },
-  { "slug": "tuin-klussen", "naam": "Tuin & klussen", "kort": "Tuin & klussen",
+  { "slug": "tuin-klussen", "naam": "Tuin & buiten", "kort": "Tuin & buiten", "tekst": "Voor de tuin en buiten: planten, vogelhuisjes, barbecue en sfeer.", "seoTitel": "Tuin en buiten cadeaus – planten, vogelhuisjes en BBQ",
     "groepen": [
-     { "slug": "tuin-planten", "naam": "Tuin & planten", "uit": ["tuin-klussen/tuin-planten"] },
-     { "slug": "buiten-leven", "naam": "Buiten leven", "weg": ["tuinmeubelen"], "uit": ["tuin-klussen/buiten-leven"] },
-     { "slug": "klussen", "naam": "Klussen", "weg": ["gereedschapssets"], "uit": ["tuin-klussen/klussen"] },
-     { "slug": "tuingereedschap", "naam": "Tuingereedschap", "weg": ["handgereedschap-tuin"], "uit": ["tuin-klussen/tuingereedschap"] }
+     { "slug": "tuin-planten", "naam": "Tuin & planten", "weg": ["regentonnen-compost"], "uit": ["tuin-klussen/tuin-planten"] },
+     { "slug": "buiten-leven", "naam": "Buiten leven", "weg": ["tuinmeubelen", "buitenverlichting", "vuurkorven-terrasverwarmers", "gereedschapssets", "elektrisch-gereedschap", "handgereedschap", "handgereedschap-tuin", "tuinmachines"], "uit": ["tuin-klussen/buiten-leven", "tuin-klussen/klussen", "tuin-klussen/tuingereedschap"] }
     ] },
   { "slug": "boeken-media", "naam": "Boeken & muziek", "kort": "Boeken & muziek",
     "groepen": [
@@ -142,10 +140,8 @@
     ] },
   { "slug": "dieren", "naam": "Dieren", "kort": "Dieren",
     "groepen": [
-     { "slug": "hond", "naam": "Hond", "weg": ["riemen-halsbanden"], "uit": ["dieren/hond"] },
-     { "slug": "kat", "naam": "Kat", "uit": ["dieren/kat"] },
-     { "slug": "andere-dieren", "naam": "Andere dieren", "beeld": "images/sub/iconen/icoon-dieren-andere-dieren.webp", "weg": ["reptielen-terrarium", "aquarium", "kippen", "vogels"], "wegNaar": {"vogels": "/c/tuin-klussen/tuin-planten/vogelhuisjes-insectenhotels"}, "uit": ["dieren/klein-dier", "dieren/paard", "dieren/vogels-vissen"],
-       "tekst": "Voor konijnen en knaagdieren, kippen, reptielen, vogels en vissen, en voor wie paardrijdt.", "seoTitel": "Andere dieren – konijn, kippen, reptielen, vogels, vissen en paard" }
+     { "slug": "hond", "naam": "Hond", "weg": ["riemen-halsbanden", "manden-kussens", "reptielen-terrarium", "aquarium", "kippen", "vogels", "konijn-knaagdier", "paardrijden"], "wegNaar": {"vogels": "/c/tuin-klussen/tuin-planten/vogelhuisjes-insectenhotels"}, "uit": ["dieren/hond", "dieren/klein-dier", "dieren/paard", "dieren/vogels-vissen"] },
+     { "slug": "kat", "naam": "Kat", "weg": ["krabpalen-manden"], "uit": ["dieren/kat"] }
     ] },
   { "slug": "belevenissen", "naam": "Belevenissen", "kort": "Belevenissen",
     "groepen": [

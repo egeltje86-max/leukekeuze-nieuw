@@ -481,6 +481,31 @@
    "outdoor-avontuur",
    "noodpakket-survival"
   ],
+  "tuin-klussen/klussen/handgereedschap": [
+   "tuin-klussen",
+   "buiten-leven",
+   "handgereedschap"
+  ],
+  "tuin-klussen/klussen/elektrisch-gereedschap": [
+   "tuin-klussen",
+   "buiten-leven",
+   "elektrisch-gereedschap"
+  ],
+  "tuin-klussen/klussen/gereedschapssets": [
+   "tuin-klussen",
+   "buiten-leven",
+   "gereedschapssets"
+  ],
+  "tuin-klussen/tuingereedschap/tuinmachines": [
+   "tuin-klussen",
+   "buiten-leven",
+   "tuinmachines"
+  ],
+  "tuin-klussen/tuingereedschap/handgereedschap-tuin": [
+   "tuin-klussen",
+   "buiten-leven",
+   "handgereedschap-tuin"
+  ],
   "boeken-media/muziek/vinyl": [
    "boeken-media",
    "muziek-films",
@@ -498,32 +523,32 @@
   ],
   "dieren/klein-dier/konijn-knaagdier": [
    "dieren",
-   "andere-dieren",
+   "hond",
    "konijn-knaagdier"
   ],
   "dieren/klein-dier/reptielen-terrarium": [
    "dieren",
-   "andere-dieren",
+   "hond",
    "reptielen-terrarium"
   ],
   "dieren/klein-dier/kippen": [
    "dieren",
-   "andere-dieren",
+   "hond",
    "kippen"
   ],
   "dieren/paard/paardrijden": [
    "dieren",
-   "andere-dieren",
+   "hond",
    "paardrijden"
   ],
   "dieren/vogels-vissen/aquarium": [
    "dieren",
-   "andere-dieren",
+   "hond",
    "aquarium"
   ],
   "dieren/vogels-vissen/vogels": [
    "dieren",
-   "andere-dieren",
+   "hond",
    "vogels"
   ],
   "belevenissen/snelheid-avontuur/droomauto-rijden": [
@@ -748,6 +773,14 @@
    "sport-outdoor",
    "outdoor-avontuur"
   ],
+  "tuin-klussen/klussen": [
+   "tuin-klussen",
+   "buiten-leven"
+  ],
+  "tuin-klussen/tuingereedschap": [
+   "tuin-klussen",
+   "buiten-leven"
+  ],
   "boeken-media/muziek": [
    "boeken-media",
    "muziek-films"
@@ -758,15 +791,15 @@
   ],
   "dieren/klein-dier": [
    "dieren",
-   "andere-dieren"
+   "hond"
   ],
   "dieren/paard": [
    "dieren",
-   "andere-dieren"
+   "hond"
   ],
   "dieren/vogels-vissen": [
    "dieren",
-   "andere-dieren"
+   "hond"
   ],
   "belevenissen/snelheid-avontuur": [
    "belevenissen",
@@ -861,6 +894,7 @@
   "beauty-verzorging/make-up-haar/fohns-stijltangen": "beauty-verzorging/haar/fohns-stijltangen",
   "wonen/woondecoratie/spiegels": "wonen/woondecoratie/spiegels",
   "wonen/woondecoratie/opbergen-dienbladen": "wonen/woondecoratie/opbergen-dienbladen",
+  "wonen/woontextiel/vloerkleden": "wonen/woontextiel/vloerkleden",
   "koken-tafelen/koken-bakken/pannen-messen": "wonen/koken-bakken/pannen-messen",
   "koken-tafelen/koken-bakken/opbergen-voorraadpotten": "wonen/koken-bakken/opbergen-voorraadpotten",
   "koken-tafelen/koken-bakken/airfryers": "wonen/koken-bakken/airfryers",
@@ -895,6 +929,7 @@
   "eten-drinken/bier-sterke-drank/likeur": "eten-drinken/sterke-drank/likeur",
   "eten-drinken/bier-sterke-drank/speciaalbier": "eten-drinken/bier/speciaalbier",
   "eten-drinken/bier-sterke-drank/bierpakketten": "eten-drinken/bier/bierpakketten",
+  "sport-outdoor/darts/dartmatten-oches": "sport-outdoor/darts/dartmatten-oches",
   "sport-outdoor/darts/verlichting-surrounds": "sport-outdoor/darts/verlichting-surrounds",
   "sport-outdoor/fitness-yoga/yoga-pilates": "sport-outdoor/fitness-yoga/yoga-pilates",
   "sport-outdoor/outdoor-avontuur/wandelen": "sport-outdoor/wandelen-hardlopen/wandelen",
@@ -910,19 +945,28 @@
   "sport-outdoor/outdoor-avontuur/pinpointers-uitrusting": "sport-outdoor/metaaldetectie/pinpointers-uitrusting",
   "sport-outdoor/outdoor-avontuur/metaaldetectors": "sport-outdoor/metaaldetectie/metaaldetectors",
   "sport-outdoor/outdoor-avontuur/noodpakket-survival": "sport-outdoor/noodpakket-survival/noodradio-s",
+  "sport-outdoor/fietsen-steps/fietsaccessoires": "sport-outdoor/fietsen-steps/fietsaccessoires",
+  "tuin-klussen/tuin-planten/regentonnen-compost": "tuin-klussen/tuin-planten/regentonnen-compost",
   "tuin-klussen/buiten-leven/tuinmeubelen": "tuin-klussen/buiten-leven/tuinmeubelen",
-  "tuin-klussen/klussen/gereedschapssets": "tuin-klussen/klussen/gereedschapssets",
-  "tuin-klussen/tuingereedschap/handgereedschap-tuin": "tuin-klussen/tuingereedschap/handgereedschap-tuin",
+  "tuin-klussen/buiten-leven/buitenverlichting": "tuin-klussen/buiten-leven/buitenverlichting",
+  "tuin-klussen/buiten-leven/vuurkorven-terrasverwarmers": "tuin-klussen/buiten-leven/vuurkorven-terrasverwarmers",
+  "tuin-klussen/buiten-leven/handgereedschap": "tuin-klussen/klussen/handgereedschap",
+  "tuin-klussen/buiten-leven/elektrisch-gereedschap": "tuin-klussen/klussen/elektrisch-gereedschap",
+  "tuin-klussen/buiten-leven/gereedschapssets": "tuin-klussen/klussen/gereedschapssets",
+  "tuin-klussen/buiten-leven/tuinmachines": "tuin-klussen/tuingereedschap/tuinmachines",
+  "tuin-klussen/buiten-leven/handgereedschap-tuin": "tuin-klussen/tuingereedschap/handgereedschap-tuin",
   "boeken-media/muziek-films/vinyl": "boeken-media/muziek/vinyl",
   "boeken-media/muziek-films/cd-s": "boeken-media/muziek/cd-s",
   "boeken-media/muziek-films/dvd-blu-ray": "boeken-media/films-series/dvd-blu-ray",
+  "dieren/hond/manden-kussens": "dieren/hond/manden-kussens",
   "dieren/hond/riemen-halsbanden": "dieren/hond/riemen-halsbanden",
-  "dieren/andere-dieren/konijn-knaagdier": "dieren/klein-dier/konijn-knaagdier",
-  "dieren/andere-dieren/reptielen-terrarium": "dieren/klein-dier/reptielen-terrarium",
-  "dieren/andere-dieren/kippen": "dieren/klein-dier/kippen",
-  "dieren/andere-dieren/paardrijden": "dieren/paard/paardrijden",
-  "dieren/andere-dieren/aquarium": "dieren/vogels-vissen/aquarium",
-  "dieren/andere-dieren/vogels": "dieren/vogels-vissen/vogels",
+  "dieren/hond/konijn-knaagdier": "dieren/klein-dier/konijn-knaagdier",
+  "dieren/hond/reptielen-terrarium": "dieren/klein-dier/reptielen-terrarium",
+  "dieren/hond/kippen": "dieren/klein-dier/kippen",
+  "dieren/hond/paardrijden": "dieren/paard/paardrijden",
+  "dieren/hond/aquarium": "dieren/vogels-vissen/aquarium",
+  "dieren/hond/vogels": "dieren/vogels-vissen/vogels",
+  "dieren/kat/krabpalen-manden": "dieren/kat/krabpalen-manden",
   "belevenissen/avontuur-snelheid/droomauto-rijden": "belevenissen/snelheid-avontuur/droomauto-rijden",
   "belevenissen/avontuur-snelheid/4x4-quad-motor": "belevenissen/snelheid-avontuur/4x4-quad-motor",
   "belevenissen/avontuur-snelheid/slipcursus": "belevenissen/snelheid-avontuur/slipcursus",
