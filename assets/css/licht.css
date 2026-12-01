@@ -431,6 +431,8 @@ main, .footer-licht { --goud: #8F6620; --goud-licht: #8F6620; }
 }
 @media (max-width: 759px) { .vonk-kaart.vonk-groot.vonk-home .knop { grid-column: auto; } .vonk-home-icoon { width: 52px; height: 52px; } }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* 1-12-2026: het verborgen 'was' in een oude prijs mag nooit uit een schuifrij ontsnappen (maakte de pagina op Android 1107 px breed) */
+s.oud, s.pk-oud, .pk-oudrij { position: relative; }
 @media (max-width: 480px) { .vonk-typ input { padding: 0 12px; } .vonk-typ input::placeholder { font-size: 14px; } }
 /* VONK-uitslag compact (01-11-2026): smalle balk met keuzes, 'Aanpassen'-paneel, cadeaus direct eronder */
 .vonk-pagina-uitslag { padding-top: 0; }
