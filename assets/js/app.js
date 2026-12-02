@@ -351,7 +351,9 @@
     'Boekenwereld.com': { datum: '20 november 2026', gratis: 19.95, morgen: true, snel: 'Op werkdagen voor 22:00 besteld, volgende werkdag in huis', kosten: 'Verzenden € 2,95, gratis vanaf € 19,95' },
     'Grote Kadoshop': { datum: '20 november 2026', retour: '14 dagen bedenktijd, terugsturen op eigen kosten' },
     'Parfumania': { datum: '20 november 2026', morgen: true, snel: 'Vandaag besteld, morgen in huis (voorwaarden bij Parfumania)', retour: '30 dagen retour' },
-    'Countrylifestyle': { datum: '20 november 2026', retour: '14 dagen retour' }
+    'Countrylifestyle': { datum: '20 november 2026', retour: '14 dagen retour' },
+    /* 2-12-2026: van makemefamous.nl (productpagina). 'actie' = regel met einddatum; verdwijnt vanzelf. Kerstdatum 16/18 december kwam van Make Me Famous zelf (bericht via TradeTracker, 2-12). */
+    'Make Me Famous': { datum: '2 december 2026', gratis: 45, snel: 'Op bestelling gemaakt in Nederland, levertijd 2 tot 4 werkdagen', kosten: 'Verzenden € 4,50, gratis vanaf € 45', retour: 'Gepersonaliseerde tegeltjes kun je niet retourneren; komt het beschadigd aan, dan krijg je gratis een nieuw', actie: [['Op tijd onder de kerstboom: bestel uiterlijk 16 december, met spoed tot 18 december (zegt Make Me Famous zelf)', '2026-12-18'], ['Cadeauverpakking gratis tot en met 16 december (je pakt zelf in)', '2026-12-16']] }
   };
   function euroKort(n) { return '€ ' + (Math.round(n * 100) % 100 ? Number(n).toFixed(2).replace('.', ',') : String(Math.round(n))); }
   /* GOOGLE-HERSTEL (19-11-2026, GO Marius): eigen cadeau-advies op productpagina's die Google eerder goed liet zien.
@@ -383,6 +385,7 @@
       var vandaagC = new Date().toISOString().slice(0, 10);
       (window.LK_CODES || []).forEach(function (c) { if (c.opProduct && c.code && c.winkel === p.shop && (!c.vanaf || c.vanaf <= vandaagC) && (!c.tot || c.tot >= vandaagC)) r.push(['cadeau', c.opProduct]); });
     }
+    if (w.actie) { var vandaagA = new Date().toISOString().slice(0, 10); w.actie.forEach(function (x) { if (x[1] >= vandaagA) r.push(['cadeau', x[0]]); }); }
     if (w.snel) r.push(['klok', w.snel]);
     if (w.kosten) r.push(['cadeau', w.kosten]);
     if (w.retour) r.push(['vorige', w.retour + (w.naamNiet && PERSOONLIJK.test(p.titel || '') ? '. ' + w.naamNiet : '')]);
