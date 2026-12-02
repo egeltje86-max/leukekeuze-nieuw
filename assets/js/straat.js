@@ -389,7 +389,8 @@
        zonder gekozen persoon staan in de etalage alleen de biercheques en het Delfts blauwe fototegeltje van Make Me Famous (Sinterklaas-cheque tot en met 5 december).
        Ze zijn met de hand gekozen, dus de drankregel van de etalage geldt hier niet. Terug naar de oude etalage: window.LK_HOME_ETALAGE_HAND = false. */
     if (!pr.slug && window.LK_HOME_ETALAGE_HAND !== false) {
-      var hand = (inSeizoen(['10-15', '12-05']) ? ['bierch-0325fb0395'] : []).concat(['mmf-63b16f5c97', 'bierch-39dea6c2d9', 'bierch-64e888b69d']);
+      /* 22:10 (Marius: 'doe gouden snaai en auto erbij'): ook de Gouden Snaai-lamp en de Lamborghini-race, allebei verkocht */
+      var hand = (inSeizoen(['10-15', '12-05']) ? ['bierch-0325fb0395'] : []).concat(['dvzn-995816', 'mmf-63b16f5c97', 'dk-9393c6d57b', 'bierch-39dea6c2d9', 'bierch-64e888b69d']);
       et = hand.map(function (id) { return K.PER[id]; }).filter(function (p) { return p && (!max || p.prijs <= max); });
     }
     var uit = { pr: pr, max: max, open: open, dicht: dicht, totaal: Object.keys(alleUit).length, etalage: et };
