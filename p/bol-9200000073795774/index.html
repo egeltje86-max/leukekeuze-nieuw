@@ -27,11 +27,11 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-600-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-500-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="preload" as="script" href="assets/js/app.js?v=6604608581003" fetchpriority="high">
-  <link rel="preload" as="script" href="assets/js/data.js?v=166981759435067" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/stijl.css?v=262573359707277">
-  <link rel="stylesheet" href="assets/css/licht.css?v=231837079686426">
-  <link rel="stylesheet" href="assets/css/straat.css?v=15605643346576">
+  <link rel="preload" as="script" href="assets/js/app.js?v=203003810532094" fetchpriority="high">
+  <link rel="preload" as="script" href="assets/js/data.js?v=253616925676479" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/stijl.css?v=182094462006151">
+  <link rel="stylesheet" href="assets/css/licht.css?v=241391895212859">
+  <link rel="stylesheet" href="assets/css/straat.css?v=218074000563739">
   <!-- Snelheid (31-10-2026): de grote productlijst laadt los van de pagina (async, lage prioriteit): de tekst en foto's staan al in de HTML.
        app.js start pas als de lijst er is (seintje 'lk-producten' aan het eind van het bestand). -->
   <!-- Snelheid (12-11-2026, GO Marius): dit stukje staat nu in de kop. Onderaan de pagina begon de lijst pas te laden als data.js en teksten.js
@@ -63,7 +63,7 @@
       if (!d || !d.p) return; N = d.p; var laat = alles();
       if (laat && window.LK_HERTEKEN) window.LK_HERTEKEN();
       if (document.readyState === 'loading') addEventListener('DOMContentLoaded', scherm); else scherm(); }).catch(function () {}); } catch (x) {} })();</script>
-  <script>(function () { var s = "assets/js/producten-site.js?v=216589191221972", t = "assets/js/topkeuze.js?v=179533679042605";
+  <script>(function () { var s = "assets/js/producten-site.js?v=193058040034064", t = "assets/js/topkeuze.js?v=215017408147278";
     function zet(src, prio, klaar, mis) { var e = document.createElement('script'); e.src = src; e.async = true; if (prio) e.setAttribute('fetchpriority', prio); if (klaar) e.onload = klaar; if (mis) e.onerror = mis; document.head.appendChild(e); }
     function laad() { if (laad.k) return; laad.k = 1; zet(s, 'low'); zet(t, 'low', function () { try { window.dispatchEvent(new Event('lk-top')); } catch (x) {} }); }
     window.LK_LAAD_VOL = laad;
@@ -95,7 +95,7 @@
        Eerst alleen met ?proef=combi, nu voor iedereen (zie hieronder): de kop zoals hij was (aftellen, menu, logo, hartje, onderbalk) met de winkels eronder,
        en een donkere versie die de instelling van de telefoon of computer volgt (keuze in het menu: Automatisch, Licht of Donker; ook ?thema=donker|licht|auto).
        Het donkere bestand laadt alleen als de donkere versie aan staat. -->
-  <meta name="lk-donker" content="assets/css/donker.css?v=181794906823284">
+  <meta name="lk-donker" content="assets/css/donker.css?v=131301659613958">
   <!-- LIVE voor iedereen sinds 22-11-2026 09:18 (Marius: 'Dit is fantastisch go'). Zelf de lichte kop van 21-11 zien: ?proef=combi-uit (blijft onthouden; weer aan: ?proef=combi).
        Helemaal uit: window.LK_COMBI = false. -->
   <!-- IEDEREEN LICHT (30-11-2026, Marius: 'ik wil weer de lichte versie op de site'; 'ik vind dat toch mooier'): de lichte site is weer de standaard.
@@ -286,14 +286,14 @@
   <div class="toast" data-toast role="status" aria-live="polite"></div>
 
   <script>window.LK_DETAILS_DEEL={"bol-9200000073795774":{"url":"https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fnintendo-minecraft-switch-edition-nintendo-switch-multiplayer-modus-10-jaar-en-ouder%2F9200000073795774%2F","winkelUrl":"https://www.bol.com/nl/nl/p/nintendo-minecraft-switch-edition-nintendo-switch-multiplayer-modus-10-jaar-en-ouder/9200000073795774/","subVast":true,"gecontroleerd":"2026-12-02","herkomst":"markt-nova","advies":{"voor":"Kinderen en tieners met een Switch.","niet":"Je iets zoekt voor een andere spelcomputer."},"waarom":"Minecraft voor de Nintendo Switch, het spel waarin je eigen verbeelding de baas is: blokken breken, bouwen en overleven als het nacht wordt. Een cadeau dat kinderen en tieners eindeloos laten spelen."}};</script>
-  <script src="assets/js/data.js?v=166981759435067"></script>
+  <script src="assets/js/data.js?v=253616925676479"></script>
   <script src="assets/js/teksten.js?v=75701365470467"></script>
-  <script src="assets/js/gedeeld.js?v=217192411501445"></script>
+  <script src="assets/js/gedeeld.js?v=102126595643653"></script>
   <script src="assets/js/etalage.js?v=20355498314063"></script><!-- ETALAGEKEURMEESTER (29-11-2026): Nova's keuze per pagina, zie gedeeld.js -->
   <script>/* CADEAUZIEL (24-11-2026, Dark Nova): de openingen per pagina, alleen waar de winkelweergave of de straat staat (niet op productpagina's, gidsen en zoeken). */
-    (function () { var s = "assets/js/cadeauziel.js?v=37883239220469"; if (!/^\/(p|gids|zoek|lootjes-trekken|sint-rijmmachine|woordzoeker|dobbelspel|vonk|favorieten|tiktok)\//.test(location.pathname)) document.write('<script src="' + s + '"><\/script>'); })();</script>
+    (function () { var s = "assets/js/cadeauziel.js?v=142980077303875"; if (!/^\/(p|gids|zoek|lootjes-trekken|sint-rijmmachine|woordzoeker|dobbelspel|vonk|favorieten|tiktok)\//.test(location.pathname)) document.write('<script src="' + s + '"><\/script>'); })();</script>
   <script src="assets/js/straat.js?v=279719703090076"></script>
-  <script src="assets/js/app.js?v=6604608581003"></script>
+  <script src="assets/js/app.js?v=203003810532094"></script>
   <!-- Bezoekersteller: GoatCounter (Nederlands, gratis, zonder cookies, bewaart geen persoonsgegevens).
        Telt de eerste pagina zelf; elke volgende pagina binnen de site telt app.js via 'lk-route'. -->
   <script data-goatcounter="https://leukekeuze.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

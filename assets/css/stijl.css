@@ -457,7 +457,7 @@ body.lade-open .lade-bg { opacity: 1; pointer-events: auto; }
   font: 700 15px/1.25 var(--f-ui); text-align: center; transition: border-color .2s, box-shadow .2s;
 }
 .keuze:hover { border-color: var(--lijn-sterk); background: var(--knop-bg-hover); }
-.keuze[aria-pressed="true"] { border-color: var(--goud); box-shadow: var(--gloed); color: var(--goud-licht); }
+.keuze:is([aria-pressed="true"],[aria-current="true"]) { border-color: var(--goud); box-shadow: var(--gloed); color: var(--goud-licht); }
 .vonk-terug { margin-top: 18px; font: 600 14px/1 var(--f-ui); color: var(--tekst-2); display: inline-flex; align-items: center; gap: 6px; }
 .vonk-terug svg { width: 15px; height: 15px; }
 .vonk-samenvatting { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }

@@ -664,8 +664,10 @@
   var thema, n, tekst, link;
   /* COMBI (22-11-2026, voorbeeld; Marius: 'ik mis ook nog zoveel dagen tot Black Friday, Sinterklaas en kerst'): drie aftellers naast elkaar,
      elk in zijn eigen donkere kleur en elk een link. Een feest dat voorbij is valt weg. */
+  /* 2-12-2026 (keuring): Black Friday is de vierde vrijdag van november (2026: 27-11, 2027: 26-11, 2028: 24-11), niet altijd de 27e. */
+  var bfDag = Date.UTC(jaar, 10, 1 + ((5 - new Date(Date.UTC(jaar, 10, 1)).getUTCDay() + 7) % 7) + 21);
   if (/(^| )combi( |$)/.test(document.documentElement.className)) {
-    var feesten = [[Date.UTC(jaar, 10, 27), 'bf', 'Black Friday', '/collectie/black-friday', Date.UTC(jaar, 10, 20)],
+    var feesten = [[bfDag, 'bf', 'Black Friday', '/collectie/black-friday', bfDag - 7 * dag],
       [sint, 'sint', 'Pakjesavond', '/c/cadeaus/sinterklaas', start], [kerst, 'kerst', 'Kerst', '/c/cadeaus/kerst', start]].filter(function (f) { return nu >= f[4] && nu <= f[0] && (f[1] !== 'bf' || window.LK_BF_TONEN === true); }); /* 27-11-2026: Black Friday weg (Marius) */
     if (!feesten.length) { weg(); return; }
     var a3 = document.createElement('div'); a3.className = 'aftel aftel3'; a3.setAttribute('data-aftel', ''); a3.setAttribute('role', 'navigation'); a3.setAttribute('aria-label', 'Aftellen');
@@ -681,7 +683,7 @@
   /* Sinds COMBI voor iedereen staan de drie aftellers al in de gebouwde pagina (een div). Wie COMBI uit heeft gezet krijgt hier weer de ene balk (een link). */
   if (el.tagName !== 'A') { var a1 = document.createElement('a'); a1.setAttribute('data-aftel', ''); a1.hidden = true; el.parentNode.replaceChild(a1, el); el = a1; }
   /* Stap 1 indeling (6-11-2026, GO Marius): van 20 t/m 27 november is Black Friday de boodschap (27-11-2026). Daarna weer Sinterklaas, vanaf 6 december Kerst. */
-  var bf = Date.UTC(jaar, 10, 27), bfStart = Date.UTC(jaar, 10, 20);
+  var bf = bfDag, bfStart = bfDag - 7 * dag;
   if (window.LK_BF_TONEN === true && nu >= bfStart && nu <= bf) {
     thema = 'bf'; n = Math.round((bf - nu) / dag); link = '/collectie/black-friday';
     tekst = n === 0 ? '<span class="aftel-zin">Vandaag is het <b>Black Friday!</b></span>'

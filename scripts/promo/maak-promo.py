@@ -694,7 +694,7 @@ WANNEER: tussen 19:00 en 21:00.
 HOE (reel):
 1. instagram.com > Maken (+) > Bericht > kies {reelzin}. Instagram maakt er vanzelf een reel van.
 2. Kies bij bijsnijden 'Origineel' of 9:16, zodat er niets afvalt.
-3. Plak de tekst hieronder. Laat 'Delen via Facebook (Marius Kestens)' UIT staan.
+3. Plak de tekst hieronder. Laat 'Delen via Facebook (je eigen profiel)' UIT staan.
 Liever een carrousel? Gebruik dan de foto's 01 t/m {len(ps) + 2:02d} (4:5) in volgorde.
 
 {plak(T['instagram'])}

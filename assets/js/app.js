@@ -3786,7 +3786,7 @@
     wine: 'wijn', beer: 'bier', chocolate: 'chocola|chocolade', coffee: 'koffie', cookbook: 'kookboek', apron: 'schort', phone: 'telefoon', charger: 'oplader', kitchen: 'keuken', garden: 'tuin', dog: 'hond', cat: 'kat|poes',
     ebike: 'ebike|elektrische fiets', fatbike: 'fatbike|elektrische fiets', estep: 'estep|elektrische step', escooter: 'escooter|elektrische step', kpop: 'kpop|k pop', zaklantaarn: 'zaklamp|zaklantaarn|lantaarn', pingpong: 'tafeltennis|ping pong|pingpong', barbecue: 'barbecue|bbq', barbeque: 'bbq|barbecue', bbq: 'bbq|barbecue',
     makeup: 'make up|makeup|lipgloss|mascara|oogschaduw|blush|lippenstift', pepernoten: 'pepernoten|kruidnoten|strooigoed', pepernoot: 'pepernoten|kruidnoten|strooigoed', kruidnoten: 'kruidnoten|pepernoten|strooigoed', ballonvaart: 'ballonvaart|ballonvlucht|luchtballon', owala: 'quencher|drinkbeker|drinkfles|thermosfles|waterfles', quencher: 'drinkbeker|drinkfles|thermosfles|waterfles|thermosbeker', /* 29-11-2026: de Stanley Quencher staat niet meer op de site; wel deze bekers en flessen */ /* 18-11-2026: Owala hebben de partners niet; wel deze bekers en flessen */ cadeaubon: 'cadeaubon|cadeaukaart|giftcard|tegoedbon', cadeaukaart: 'cadeaukaart|cadeaubon|giftcard',
-    scheikunde: 'scheikunde|chemie|experiment', scheikundedoos: 'scheikunde|chemie|experiment', chemie: 'chemie|scheikunde', goochelen: 'goochel', goochel: 'goochel', goocheldoos: 'goochel', goochelset: 'goochel', goocheltruc: 'goochel', fidget: 'fidget|stressbal|pop it|popit', knus: 'plaid|kruik|warmtekussen|sloffen|pantoffel|huissokken|snuggle|hoodie-deken|deken', knusse: 'plaid|kruik|warmtekussen|sloffen|pantoffel|huissokken|snuggle|hoodie-deken|deken', fidgets: 'fidget|stressbal|pop it|popit',
+    scheikunde: 'scheikunde|chemie|experiment', scheikundedoos: 'scheikunde|chemie|experiment', chemie: 'chemie|scheikunde', goochelen: 'goochel', goochel: 'goochel', goocheldoos: 'goochel', goochelset: 'goochel', goocheltruc: 'goochel', fidget: 'fidget|stressbal|pop it|popit', bear: 'beer|teddy|knuffelbeer', teddybear: 'teddy|knuffelbeer|teddybeer', /* 2-12-2026: 'teddy bear' vond 1 */ knus: 'plaid|kruik|warmtekussen|sloffen|pantoffel|huissokken|snuggle|hoodie-deken|deken', knusse: 'plaid|kruik|warmtekussen|sloffen|pantoffel|huissokken|snuggle|hoodie-deken|deken', fidgets: 'fidget|stressbal|pop it|popit',
     beker: 'beker|mok', mok: 'mok|beker', kado: 'cadeau', gift: 'cadeau', sieradenmaken: 'sieraden-maken', kralen: 'kralen|sieraden-maken', lego: 'lego', jbl: 'jbl', airpod: 'airpods|oordopjes' };
   function zoekWoorden(tekst) {
     var v = vouw(tekst);
@@ -6852,7 +6852,7 @@
       if (VONKF) return vfVraag(titel, opties, sleutel);
       return '<div class="vonk-vraag"><h2>' + titel + '</h2><div class="keuzes">' + opties.map(function (o) {
         var nq = Object.assign({}, q); nq[sleutel] = o.id; delete nq.mix;
-        return '<a class="keuze" href="' + maakAdres('/vonk', nq) + '" aria-pressed="' + (q[sleutel] === o.id) + '">' + esc(o.label) + '</a>';
+        return '<a class="keuze" href="' + maakAdres('/vonk', nq) + '"' + (q[sleutel] === o.id ? ' aria-current="true"' : '') + '>' + esc(o.label) + '</a>'; /* 2-12-2026: een link krijgt aria-current, geen aria-pressed (toegankelijkheid) */
       }).join('') + '</div></div>';
     }
     /* VONK FEEST: keuzes met een rond plaatje van Nova (persoon, moment) of een gekleurd rondje (leeftijd, bedrag). */
@@ -6878,7 +6878,7 @@
         var VF_NAAM = { '0-2': 'Baby en dreumes', '3-5': 'Peuter en kleuter', '6-8': 'Groep 3 tot 5', '9-12': 'Groep 6 tot 8',
           tot10: 'Kleinigheidje', tot25: 'Leuk cadeau', '25-50': 'Mooi cadeau', '50-100': 'Groot cadeau', boven100: 'Echt uitpakken' };
         if ((sleutel === 'leeftijd' || sleutel === 'budget') && VF_NAAM[o.id]) { naam = VF_NAAM[o.id]; onder = ''; }
-        return '<a class="vf-keuze' + (los ? ' vf-los' : '') + '" href="' + maakAdres('/vonk', nq) + '" aria-pressed="' + (q[sleutel] === o.id) + '">' + vfRond(sleutel, o) +
+        return '<a class="vf-keuze' + (los ? ' vf-los' : '') + '" href="' + maakAdres('/vonk', nq) + '"' + (q[sleutel] === o.id ? ' aria-current="true"' : '') + '>' + vfRond(sleutel, o) +
           '<span class="vf-tekst"><span class="vf-naam">' + esc(naam) + '</span>' + (onder ? '<span class="vf-onder">' + esc(onder) + '</span>' : '') + '</span></a>';
       }).join('') + '</div></div>';
     }
@@ -7251,11 +7251,12 @@
       '<p>' +
       'Privacy Policy: <a href="/info/privacy">leukekeuze.nl/info/privacy</a>. General Terms and Conditions: <a href="/info/voorwaarden">leukekeuze.nl/info/voorwaarden</a>.</p></div>'],
     'privacy': ['Privacyverklaring (Privacy Policy)',
-      '<p>Laatst bijgewerkt: 8 november 2026.</p>' +
+      '<p>Laatst bijgewerkt: 2 december 2026.</p>' +
       '<p>LeukeKeuze (Marius, zie het <a href="/info/colofon">colofon</a>) is verantwoordelijk voor deze website. Hier lees je in gewone taal welke gegevens er gebruikt worden als je de site bezoekt.</p>' +
       '<h2>Geen account nodig</h2><p>Je hoeft je nergens aan te melden. Gewoon rondkijken, zoeken en doorklikken naar een winkel kan zonder dat je iets over jezelf invult.</p>' +
       '<h2>Wat blijft er op je eigen apparaat?</h2><p>Bewaar je een product met het hartje, dan staat dat alleen in je eigen browser (lokale opslag). Dat geldt ook voor de laatst bekeken producten en de naam die je invult bij je verlanglijstje. Wij kunnen dat niet zien; wis je je browsergegevens, dan is het weg. Deze site plaatst zelf geen tracking- of advertentiecookies.</p>' +
-      '<h2>Je verlanglijstje delen</h2><p>Deel je je lijstje, dan staan je voornaam (als je die invult) en de gekozen producten in de deellink. Alleen wie die link krijgt, ziet dat. Wij bewaren niets op een server.</p>' +
+      '<h2>Je verlanglijstje delen</h2><p>Deel je je lijstje, dan staan je voornaam (als je die invult) en de gekozen producten in de deellink. Alleen wie die link krijgt, ziet dat. Het lijstje zelf bewaren wij niet op een server.</p>' +
+      '<h2>Lootjes trekken</h2><p>Bij lootjes trekken bewaren we wel iets, anders kan iedereen zijn eigen lootje niet openen. In een database bij Supabase (servers in de Europese Unie, Frankfurt) staan dan: de groepsnaam, het feest en het budget, de voornamen die je invult, wie wie getrokken heeft, welke stellen elkaar niet mogen trekken, en als iemand dat zelf invult zijn verlanglijstje (cadeaus van onze site en een korte eigen wens). Wie wie heeft, ziet alleen degene die het lootje opent; de organisator ziet alleen wie al heeft gekeken. Vul daarom alleen voornamen in, geen achternamen of andere gegevens. Alles van een groep wordt na 60 dagen automatisch gewist. Wil je dat het eerder weg is, mail ons dan met de naam van de groep.</p>' +
       '<h2>De Sint-rijmmachine</h2><p>Bij de rijmmachine vul je een voornaam en een paar woorden over iemand in. Die gegevens sturen we naar onze eigen rekenfunctie bij Supabase en van daaruit naar OpenAI, die het gedicht schrijft. Wij slaan je invoer en het gedicht nergens op. OpenAI gebruikt deze gegevens niet om zijn modellen te trainen en bewaart ze volgens zijn eigen beleid tijdelijk voor controle op misbruik (op dit moment maximaal 30 dagen). Vul daarom alleen in wat je ook in een gedicht zou zetten: geen adres, telefoonnummer, gezondheid of andere gevoelige dingen. Om misbruik tegen te gaan telt onze rekenfunctie kort hoeveel gedichten er per internetadres worden gemaakt; dat wordt niet bewaard.</p>' +
       '<h2>VONK en zoeken</h2><p>De cadeauhulp VONK en de zoekfunctie werken helemaal in je eigen browser. Wat je daar intypt, wordt niet naar ons of naar anderen gestuurd.</p>' +
       '<h2>Hosting</h2><p>De website staat bij GitHub Pages (GitHub, Inc.). Bij elk bezoek ziet de server technische gegevens, zoals je IP-adres. GitHub gebruikt die om de site veilig en werkend te houden. Wij krijgen deze gegevens niet.</p>' +
@@ -7263,11 +7264,11 @@
       '<h2>Lettertypes</h2><p>De lettertypes staan op onze eigen site. Er wordt dus niets bij Google Fonts opgehaald.</p>' +
       '<h2>Partnerlinks en cookies van winkels</h2><p>Klik je op “Bekijk bij …”, dan ga je naar de winkel. Vaak loopt die link via een partnernetwerk, zoals Daisycon, TradeTracker, Awin, het bol partnerprogramma of het partnerprogramma van Amazon. Zij plaatsen dan een cookie om te zien dat je via LeukeKeuze kwam. Zo kan de winkel ons een kleine vergoeding geven als je iets koopt. Wij zien niet wie je bent of wat je koopt; alleen hoeveel er via onze links is verkocht. Op de site van de winkel gelden hun eigen privacyverklaring en cookies.</p>' +
       '<h2 lang="en">Privacy Policy (English summary)</h2><p lang="en">Controller: Marius (LeukeKeuze), Kromhout 108, 3311 RH Dordrecht, The Netherlands, leukekeuze.nl@gmail.com. ' +
-      'No accounts and no own tracking or advertising cookies. Favourites, recently viewed items and the name for your wish list are stored only in your own browser; a shared wish list puts the first name and product ids in the link. ' +
+      'No accounts and no own tracking or advertising cookies. Favourites, recently viewed items and the name for your wish list are stored only in your own browser; a shared wish list puts the first name and product ids in the link. Drawing lots (lootjes trekken) stores the group name, the first names entered, who drew whom, couples who may not draw each other and optional wishes in a Supabase database in the EU (Frankfurt); everything of a group is deleted automatically after 60 days. ' +
       'The Sinterklaas poem generator sends the first name and description you enter to our own Supabase function and on to OpenAI, which writes the poem; we store nothing, OpenAI does not train on this data and keeps it temporarily for abuse monitoring under its own policy. The gift helper VONK and the search work entirely in your browser. ' +
       'The site is hosted on GitHub Pages; fonts are served from our own site. Visitor statistics are collected with GoatCounter, without cookies and without storing personal data. Links to shops may run through affiliate networks (Daisycon, TradeTracker, Awin, bol.com, Amazon), which set their own cookies to register sales. ' +
       'Questions or requests about your data: e-mail us. You can also file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>' +
-      '<h2>Je rechten</h2><p>Wij bewaren zelf geen persoonsgegevens van je, dus er is meestal niets om in te zien of te wissen. Heb je toch een vraag over privacy? Mail naar <a href="mailto:leukekeuze.nl@gmail.com">leukekeuze.nl@gmail.com</a>. Je mag ook een klacht indienen bij de Autoriteit Persoonsgegevens.</p>'],
+      '<h2>Je rechten</h2><p>Behalve bij lootjes trekken (zie hierboven, na 60 dagen gewist) bewaren wij zelf geen persoonsgegevens van je. Wil je iets inzien of eerder laten wissen, of heb je een andere vraag over privacy? Mail naar <a href="mailto:leukekeuze.nl@gmail.com">leukekeuze.nl@gmail.com</a>. Je mag ook een klacht indienen bij de Autoriteit Persoonsgegevens.</p>'],
     'voorwaarden': ['Algemene voorwaarden (Terms and Conditions)',
       '<p>Laatst bijgewerkt: 23 oktober 2026.</p>' +
       '<p>Deze voorwaarden gelden voor het gebruik van leukekeuze.nl, een website van LeukeKeuze (Marius, zie het <a href="/info/colofon">colofon</a>).</p>' +
@@ -10229,7 +10230,7 @@
     ['/gelegenheid/geslaagd', 'geslaagd|diploma|rijbewijs|examen|geslaagd cadeau'],
     ['/gelegenheid/beterschap', 'beterschap|ziek|sterkte|ziekenhuis|opkikkertje|herstel'],
     ['/gelegenheid/afscheid-pensioen', 'pensioen|met pensioen|afscheid|afscheidscadeau|vut'],
-    ['/gelegenheid/juf-meester', 'juf|meester|juf en meester|juffrouw|leerkracht|docent|bedankje juf'],
+    ['/gelegenheid/juf-meester', 'juf|meester|juf en meester|juffrouw|leerkracht|docent|bedankje juf|leraar|lerares|leraren|cadeau leraar|cadeau lerares|cadeau juf|cadeau meester|cadeau docent'], /* 2-12-2026: 'cadeau leraar' vond niets */
     ['/gelegenheid/bedankt', 'bedankt|bedankje|bedankjes|dankjewel|dank je wel|bedank cadeau'],
     ['/gelegenheid/jubileum', 'jubileum|trouwen|bruiloft|huwelijk|getrouwd|trouwdag|huwelijkscadeau'],
     ['/gelegenheid/moederdag', 'moederdag'], ['/gelegenheid/vaderdag', 'vaderdag'],

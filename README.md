@@ -1,3 +1,5 @@
+> **Let op (2-12-2026):** dit bestand is grotendeels een logboek van oktober 2026. De actuele werkafspraken staan in `CLAUDE.md`; de site staat op GitHub Pages, niet op Netlify.
+
 # LeukeKeuze – nieuwe site (testversie)
 
 Volledig nieuwe LeukeKeuze in stijl **Luxe & Premium** (donker + goud), op basis van Nova's ontwerp.
@@ -261,7 +263,7 @@ Tot een plaatje er is, toont de site een gouden icoon. Plaatje toevoegen = besta
 - Geen noindex meer; robots.txt staat alles toe; sitemap.xml; canonical = https://leukekeuze.nl/
 - Voorbeeldproducten en voorbeeldfoto's verwijderd. Alleen echte, goedgekeurde producten.
 - Keurkamer van de site verwijderd. Het keurprogramma heet nu de Productstudio en staat los op het bureaublad van Marius (map "Productstudio LeukeKeuze (nieuw)").
-- Netlify: `netlify.toml` (geen build, publish = .), `_redirects` voor oude adressen, `404.html` stuurt naar home.
+- ~~Netlify: `netlify.toml`, `_redirects`~~ (verouderd). **Sinds november 2026 staat de site op GitHub Pages** (workflow `.github/workflows/pages.yml` 'Website uploaden', domein bij TransIP). Oude adressen sturen door met een eigen doorstuurpagina (`correcties.json` → `adressen`), `404.html` stuurt naar home. De actuele werkwijze staat in CLAUDE.md.
 - Contact: leukekeuze.nl@gmail.com. Nog te doen door Marius: privacy- en disclaimertekst nalezen.
 - Ronde 132 (27-10-2026): eerste TradeTracker-ronde (site-ID 516846). 38 live: IJzersterke geschenken (14 metalen beroepsbeeldjes), Place the Moment (4 posters), CoolGift (8 met naam/foto), Gadgets en trends (6), Wijny (6). Weg: CoolGift-mok met huisdier (feedfoto hoort bij ander product), Repeat-sjaal (zwart op zwart, niet te zien); 5 Repeat afgekeurd. Cadeau.nl = zelfde assortiment als Ditverzinjeniet (overslaan), Yesgifts/Kado-versturen = goedkope relatiegeschenken (overslaan). Ditverzinjeniet (339) loopt nu via TradeTracker. LET OP bij feeds: foto's in TradeTracker-feeds kloppen niet altijd (CoolGift PERS-producten); elke foto naast de titel controleren.
 - Ronde 133 (27-10-2026): 19 mooie merken via TradeTracker (Wrendale, Riviera Maison, Bunzlau Castle via Countrylifestyle; Lucide via Lamponline; 5 LEGO via De Grote Speelgoedwinkel). Afgekeurd: Riviera Maison karaf Vino Aqua. Foto's vooraf met de hand bekeken.

@@ -8,3 +8,6 @@ html.donker .sh .sh-binnen .gang-kop small,html.donker .sh .top-etalage .gang-ko
 html.donker .sh .gids-k .gk-l,html.donker .sh .binnen-kop .in-winkel{color:color-mix(in srgb,var(--k) 45%,#fff)}
 /* Keuze licht/donker in het menu: wat aan staat krijgt een gouden rand */
 html.donker .lade-thema button[aria-pressed="true"]{border-color:#D9A848;box-shadow:0 0 0 1px #D9A848 inset}
+
+/* 2-12-2026 (keuring): "Lees meer" in de kop blijft licht goud in de donkere versie */
+html.donker .paginakop .intro-meer{color:#F2CB74}

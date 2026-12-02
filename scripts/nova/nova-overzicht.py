@@ -79,24 +79,51 @@ titel = {p['id']: p['titel'] for p in P}
 # 3. verdiensten
 AWNAAM = {str(x.get('id')): x.get('naam') for x in (AW.get('programmas') or [])}
 def soort(t):
-    s = str(t.get('status', '')).lower()
+    # 2-12-2026 (keuring): verdiensten.py schrijft 'af' voor afgekeurd; die telden eerst als voorlopig mee.
+    s = str(t.get('status', '')).lower().strip()
+    if s in ('af', 'afgekeurd', 'afgewezen', 'rejected', 'declined', 'geweigerd', 'cancelled', 'canceled', 'void'): return 'afgekeurd'
     if t.get('uitbetaald'): return 'uitbetaald'
     if s in ('goed', 'goedgekeurd', 'approved', 'accepted'): return 'goedgekeurd'
-    if s in ('afgekeurd', 'rejected', 'declined', 'geweigerd'): return 'afgekeurd'
     return 'voorlopig'
+
+# 2-12-2026 (keuring): winkelnamen van de netwerken gelijk aan de namen op de site (Ditverzinjeniet.nl = Ditverzinjeniet).
+import re as _re
+def _wsleutel(x): return _re.sub(r'[^a-z0-9]', '', str(x or '').lower().replace('.nl', '').replace('(nl)', ''))
+SITEWINKEL = {}
+for _p in P:
+    if _p.get('winkel'): SITEWINKEL.setdefault(_wsleutel(_p['winkel']), _p['winkel'])
+def winkelnaam(wk):
+    k = _wsleutel(wk)
+    if k in SITEWINKEL: return SITEWINKEL[k]
+    if k.endswith('nl') and k[:-2] in SITEWINKEL: return SITEWINKEL[k[:-2]]
+    return wk
+
+def bestelling(n, t):
+    # bol geeft geen bestelnummer: alles van dezelfde dag via dezelfde klik (ref) is één mandje. Andere netwerken: elke regel is een bestelling.
+    if n == 'bol': return 'bol|%s|%s' % (t.get('datum'), t.get('ref'))
+    return '%s|%s|%s|%s|%s' % (n, t.get('datum'), t.get('ref'), t.get('omzet'), t.get('bedrag'))
 net, verkopen = {}, []
 for n, v in (V.get('netwerken') or {}).items():
     if v.get('stand') == 'rapport' and not v.get('transacties'):
         continue
-    som = collections.defaultdict(float); aant = collections.Counter()
+    som = collections.defaultdict(float); aant = collections.Counter(); best = set(); best_af = set()
     for t in v.get('transacties') or []:
         k = soort(t); som[k] += t.get('bedrag') or 0; aant[k] += 1
         wk = t.get('winkel') or ''
         if wk.startswith('Awin-winkel '): wk = AWNAAM.get(wk.split()[-1], wk)
-        verkopen.append({'datum': t.get('datum'), 'netwerk': n, 'winkel': wk, 'product_id': t.get('ref') or 'onbekend',
-                         'product': t.get('titel') or titel.get(t.get('ref') or '', 'onbekend'), 'bestelwaarde_eur': t.get('omzet'),
-                         'commissie_eur': round(t.get('bedrag') or 0, 2), 'status': k})
-    net[n] = {'stand_ophalen': v.get('stand'), 'verkopen': sum(aant.values()), 'voorlopig_eur': round(som['voorlopig'], 2), 'goedgekeurd_eur': round(som['goedgekeurd'], 2),
+        wk = winkelnaam(wk)
+        b = bestelling(n, t)
+        (best_af if k == 'afgekeurd' else best).add(b)
+        ref = t.get('ref') or 'onbekend'
+        verkopen.append({'datum': t.get('datum'), 'netwerk': n, 'winkel': wk, 'bestelling': b,
+                         'product_gekocht': t.get('titel') or titel.get(ref, 'onbekend'),
+                         'via_klik_op_product_id': ref, 'via_klik_op_product': titel.get(ref, 'onbekend') if ref != 'onbekend' else 'onbekend',
+                         'product_id': ref, 'product': t.get('titel') or titel.get(ref, 'onbekend'),
+                         'bestelwaarde_eur': t.get('omzet'), 'commissie_eur': round(t.get('bedrag') or 0, 2), 'status': k})
+    net[n] = {'stand_ophalen': v.get('stand'),
+              'bestellingen': len(best), 'artikelen': sum(aant.values()) - aant['afgekeurd'], 'afgekeurde_regels': aant['afgekeurd'],
+              'verkopen': len(best),
+              'voorlopig_eur': round(som['voorlopig'], 2), 'goedgekeurd_eur': round(som['goedgekeurd'], 2),
               'uitbetaald_eur': round(som['uitbetaald'], 2), 'afgekeurd_eur': round(som['afgekeurd'], 2),
               'totaal_zonder_afgekeurd_eur': round(som['voorlopig'] + som['goedgekeurd'] + som['uitbetaald'], 2)}
 am = X.get('amazon') or {}
@@ -108,7 +135,8 @@ tot_zonder_am = round(sum(v.get('totaal_zonder_afgekeurd_eur', 0) for k, v in ne
 VERD = {'bron': 'verdiensten.py (TradeTracker, Awin, bol, Daisycon via hun eigen koppelingen) + Amazon met de hand uit extra.json',
         'opgehaald_op': V.get('gemaakt', 'onbekend'), 'dit_bestand_gemaakt': STEMPEL,
         'uitleg': {'voorlopig': 'gemeld, de winkel kan hem nog afkeuren (bijv. retour)', 'goedgekeurd': 'bevestigd, komt bij de volgende uitbetaling',
-                   'uitbetaald': 'al overgemaakt', 'afgekeurd': 'telt niet mee'},
+                   'uitbetaald': 'al overgemaakt', 'afgekeurd': 'telt niet mee',
+                   'bestelling': 'Bij bol is één klik vaak een mandje met meer artikelen: product_gekocht is wat er gekocht is, via_klik_op_product is de cadeau-pagina waar de klant op klikte. bestellingen telt mandjes, artikelen telt regels.'},
         'totaal_commissie_zonder_afgekeurd_zonder_amazon_eur': tot_zonder_am,
         'per_netwerk': net, 'verkopen_vandaag': [x for x in verkopen if x.get('datum') == vandaag],
         'verkopen_laatste_7_dagen': [x for x in verkopen if (x.get('datum') or '') >= (nu.date() - datetime.timedelta(days=6)).isoformat()],
@@ -140,7 +168,7 @@ schrijf('NOVA-BEZOEKERS.json', BEZ)
 # 5. partners
 opsite = collections.Counter(p['winkel'] for p in LIVE)
 pnet = collections.Counter((p['netwerk'], p['winkel']) for p in LIVE)
-verkocht = collections.Counter(x['winkel'] for x in verkopen if x['status'] != 'afgekeurd')
+verkocht = collections.Counter(w for w, _b in {(x['winkel'], x['bestelling']) for x in verkopen if x['status'] != 'afgekeurd'})
 comm = COM.get('partners') or {}
 partners = []
 for c in CAT:
@@ -179,7 +207,9 @@ WEB = {'bron': 'productlijst van de site (kloon Documents\\LeukeKeuze-Zoekindex,
        'prijs_ouder_dan_7_dagen': {'aantal': len(oud), 'per_winkel': dict(collections.Counter(p['winkel'] for p in oud).most_common(20)),
                                    'uitleg': 'De site toont dan ca. bij de prijs. Amazon is niet automatisch na te kijken.'},
        'nieuw_laatste_14_dagen': sum(1 for p in LIVE if p['sinds'] >= (nu.date() - datetime.timedelta(days=14)).isoformat()),
-       'best_verkochte_producten': [{'product_id': k, 'product': titel.get(k, 'onbekend'), 'verkopen': n} for k, n in collections.Counter(x['product_id'] for x in verkopen if x['status'] != 'afgekeurd' and x['product_id'] != 'onbekend').most_common(20)],
+       'best_verkochte_producten': [{'product_id': k, 'product': titel.get(k, 'onbekend'), 'bestellingen_via_deze_klik': n,
+                                     'uitleg': 'aantal bestellingen (mandjes) na een klik op dit cadeau; wat er in het mandje zat staat in NOVA-VERDIENSTEN.json'}
+                                    for k, n in collections.Counter(ref for ref, _b in {(x['via_klik_op_product_id'], x['bestelling']) for x in verkopen if x['status'] != 'afgekeurd' and x['via_klik_op_product_id'] != 'onbekend'}).most_common(20)],
        'categorieen_en_collecties': 'Zie de menu-indeling op leukekeuze.nl/categorieen; 15 hoofdcategorieën (indeling 4.0).',
        'vonk': 'VONK is de kieshulp (leukekeuze.nl/vonk): 3 vragen (voor wie, leeftijd/bedrag, gelegenheid) en dan een lijst. Draait in de browser van de bezoeker, er is niets aan te onderhouden.'}
 schrijf('NOVA-WEBSITE.json', WEB)
@@ -189,7 +219,9 @@ bez30 = BEZ['som_30_dagen']
 BEDR = {'dit_bestand_gemaakt': STEMPEL,
         'antwoorden': {
             'hoeveel_verdiend_zonder_amazon_eur': tot_zonder_am, 'amazon': net['Amazon'],
-            'vandaag_verkocht': len(VERD['verkopen_vandaag']), 'laatste_7_dagen_verkocht': len(VERD['verkopen_laatste_7_dagen']),
+            'vandaag_verkocht': len({x['bestelling'] for x in VERD['verkopen_vandaag'] if x['status'] != 'afgekeurd'}),
+            'laatste_7_dagen_verkocht': len({x['bestelling'] for x in VERD['verkopen_laatste_7_dagen'] if x['status'] != 'afgekeurd'}),
+            'telwijze_verkopen': 'bestellingen (een bol-mandje telt als 1), afgekeurde niet',
             'bezoekers_laatste_30_dagen': bez30.get('bezoekers'), 'via_chatgpt_30': bez30.get('chatgpt'), 'via_google_30': bez30.get('google'),
             'kliks_naar_winkels_30': GC.get('kliks_naar_winkel_totaal', 'onbekend'),
             'cadeaus_te_koop': len(LIVE),
@@ -203,7 +235,7 @@ hp = os.path.join(DOEL, 'NOVA-HISTORIE.json')
 H = lees(hp) or {'uitleg': 'Eén regel per dag met de kerncijfers, voor trends. Wordt elke dag aangevuld door nova-overzicht.py.', 'dagen': []}
 H['dagen'] = [d for d in H.get('dagen', []) if d.get('dag') != vandaag]
 gisteren = (nu.date() - datetime.timedelta(days=1)).isoformat()
-H['dagen'].append({'dag': vandaag, 'commissie_totaal_zonder_amazon_eur': tot_zonder_am, 'aantal_verkopen_ooit': len([x for x in verkopen if x['status'] != 'afgekeurd']),
+H['dagen'].append({'dag': vandaag, 'commissie_totaal_zonder_amazon_eur': tot_zonder_am, 'aantal_verkopen_ooit': len({x['bestelling'] for x in verkopen if x['status'] != 'afgekeurd'}), 'aantal_artikelen_ooit': len([x for x in verkopen if x['status'] != 'afgekeurd']),
                    'bezoekers_gisteren': next((d.get('bezoekers') for d in (GC.get('per_dag_90') or []) if d.get('dag') == gisteren), 'onbekend'),
                    'bezoekers_30_dagen': bez30.get('bezoekers'), 'chatgpt_30_dagen': bez30.get('chatgpt'), 'google_30_dagen': bez30.get('google'),
                    'kliks_naar_winkels_30_dagen': GC.get('kliks_naar_winkel_totaal', 'onbekend'), 'cadeaus_te_koop': len(LIVE), 'prijs_ouder_dan_7_dagen': len(oud)})

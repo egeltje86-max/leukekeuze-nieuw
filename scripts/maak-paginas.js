@@ -302,7 +302,7 @@ function maakPagina(info, lade, mega, aftel, zoekrij) {
       window.LK.ga(pad, true);
       const app = document.querySelector('#app').cloneNode(true);
       const links = Array.from(document.querySelectorAll('a[href^="/"]')).map(a => a.getAttribute('href'))
-        .filter(h => h.indexOf('//') !== 0 && h.indexOf('?') === -1);
+        .filter(h => h.indexOf('//') !== 0 && h.indexOf('?') === -1 && h.indexOf('#') === -1); /* 2-12-2026 (keuring): geen '#'-adressen als losse pagina (kerstwensen/#kort/ stond in de sitemap) */
       /* Stap 3 indeling: alleen de eerste 24 kaarten staan in de pagina; het echte aantal staat in het filterblok ('1409 producten'). */
       const aantalEl = app.querySelector('.werkbalk .aantal');
       const aantal = aantalEl ? (parseInt(aantalEl.textContent.replace(/\D/g, ''), 10) || 0) : app.querySelectorAll('.prodkaart').length;
