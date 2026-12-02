@@ -1384,6 +1384,7 @@ html.donker .nw .nw-prijs{color:#2b1d17}
 html.donker .nw .nw-prijs small{color:#6d5a4e}
 html.donker .nw .nw-kaart a.nw-knop{background:linear-gradient(180deg, #f2a541, #e08a1e);color:#2b1606}
 html.donker .nw .nw-kaart a.nw-knop:focus-visible{outline:3px solid #e2b45a}
+html.donker .nw .nw-kaart .nw-bij{color:#6d5a4e}
 html.donker .nw .nw-meer a,html.donker .nw .nw-verder a,html.donker .nw .nw-vragen a{color:#e2b45a}
 html.donker .nw .nw-hoe ol{color:#eadccb}
 html.donker .nw .nw-hoe strong{color:#fbf3e6}
@@ -1658,6 +1659,17 @@ html.donker .sh .ult-geld a.aan{background:#223259;border-color:#2e406b;color:#f
 html.donker .sh .kies h1{color:#eee7da}
 html.donker .sh .pk-echt{color:#b2e5c9}
 html.donker.donker .sh .pk-echt{color:#6fcd96}
+html.donker .k-blad .k5 .k-winkel{color:#e7c893}
+html.donker .k-blad .k5 .k-ster{color:#a3aaba}
+html.donker .k-blad .k5 .k-prijs{color:#eee7da}
+html.donker .k-blad .k5 .k-uitleg{color:#eee7da}
+html.donker .k-blad .k5 .k-uitleg[data-k-laadt]{color:#a3aaba}
+html.donker .k-blad .k5 .k-voorwie{color:#eee7da;background:#141c2f;border:1px solid rgba(217,168,72,0.3)}
+html.donker .k-blad .k5 .k-voorwie b{color:#e7c893}
+html.donker .k-blad .k5 .k-knop{background:linear-gradient(180deg,#F2CB74,#D9A845);color:#141A2A;box-shadow:0 3px 0 rgba(0,0,0,0.6)}
+html.donker .k-blad .k5 .k-h{color:#eee7da}
+html.donker .k-blad .k5 .k-ander{color:#eee7da}
+html.donker .k-blad .k5 .k-ander img{background:#1c263c;border:1px solid rgba(217,168,72,0.3)}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}

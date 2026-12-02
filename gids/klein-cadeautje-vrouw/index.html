@@ -5,6 +5,11 @@
   <meta name="p:domain_verify" content="62160e1e88cc9ed807f134e87aacb15d"/>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>/* NAAR DE WINKEL (2-12-2026, Marius: 'als je erop klikt wordt het 2 keer geladen'): kom je via 'Koop nu' (?naar=winkel), dan zie je onze productpagina
+     niet eerst even, maar alleen 'Je gaat naar de winkel…' tot de winkel er is. Lukt doorsturen niet, dan komt de pagina na 4 seconden gewoon tevoorschijn. */
+  (function () { if (!/[?&]naar=winkel(&|$)/.test(location.search)) return; var h = document.documentElement; h.className += ' naar-winkel';
+    var st = document.createElement('style'); st.textContent = 'html.naar-winkel body{visibility:hidden}html.naar-winkel body::after{content:"Je gaat naar de winkel…";visibility:visible;position:fixed;inset:0;display:grid;place-items:center;background:#F7F3EC;color:#141A2A;font:700 18px Manrope,system-ui,sans-serif}';
+    document.head.appendChild(st); setTimeout(function () { h.className = h.className.replace(/ ?naar-winkel/, ''); }, 4000); })();</script>
   <title>Klein cadeautje voor een vrouw: 24 ideeën tot €15</title>
   <meta name="description" content="Klein cadeautje voor een vrouw, vriendin of collega tot 15 euro: iets om te verwennen, warm en knus, lampjes, iets met een knipoog en spelletjes. Met de prijs erbij.">
   <link rel="canonical" href="https://leukekeuze.nl/gids/klein-cadeautje-vrouw/">
@@ -29,11 +34,11 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-600-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-500-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="preload" as="script" href="assets/js/app.js?v=88912661576548" fetchpriority="high">
+  <link rel="preload" as="script" href="assets/js/app.js?v=225306619247353" fetchpriority="high">
   <link rel="preload" as="script" href="assets/js/data.js?v=253616925676479" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/stijl.css?v=182094462006151">
-  <link rel="stylesheet" href="assets/css/licht.css?v=241391895212859">
-  <link rel="stylesheet" href="assets/css/straat.css?v=218074000563739">
+  <link rel="stylesheet" href="assets/css/licht.css?v=62962675958881">
+  <link rel="stylesheet" href="assets/css/straat.css?v=267842278949716">
   <!-- Snelheid (31-10-2026): de grote productlijst laadt los van de pagina (async, lage prioriteit): de tekst en foto's staan al in de HTML.
        app.js start pas als de lijst er is (seintje 'lk-producten' aan het eind van het bestand). -->
   <!-- Snelheid (12-11-2026, GO Marius): dit stukje staat nu in de kop. Onderaan de pagina begon de lijst pas te laden als data.js en teksten.js
@@ -65,7 +70,7 @@
       if (!d || !d.p) return; N = d.p; var laat = alles();
       if (laat && window.LK_HERTEKEN) window.LK_HERTEKEN();
       if (document.readyState === 'loading') addEventListener('DOMContentLoaded', scherm); else scherm(); }).catch(function () {}); } catch (x) {} })();</script>
-  <script>(function () { var s = "assets/js/producten-site.js?v=14763394609551", t = "assets/js/topkeuze.js?v=215017408147278";
+  <script>(function () { var s = "assets/js/producten-site.js?v=5269784698865", t = "assets/js/topkeuze.js?v=215017408147278";
     function zet(src, prio, klaar, mis) { var e = document.createElement('script'); e.src = src; e.async = true; if (prio) e.setAttribute('fetchpriority', prio); if (klaar) e.onload = klaar; if (mis) e.onerror = mis; document.head.appendChild(e); }
     function laad() { if (laad.k) return; laad.k = 1; zet(s, 'low'); zet(t, 'low', function () { try { window.dispatchEvent(new Event('lk-top')); } catch (x) {} }); }
     window.LK_LAAD_VOL = laad;
@@ -97,7 +102,7 @@
        Eerst alleen met ?proef=combi, nu voor iedereen (zie hieronder): de kop zoals hij was (aftellen, menu, logo, hartje, onderbalk) met de winkels eronder,
        en een donkere versie die de instelling van de telefoon of computer volgt (keuze in het menu: Automatisch, Licht of Donker; ook ?thema=donker|licht|auto).
        Het donkere bestand laadt alleen als de donkere versie aan staat. -->
-  <meta name="lk-donker" content="assets/css/donker.css?v=131301659613958">
+  <meta name="lk-donker" content="assets/css/donker.css?v=122447258298174">
   <!-- LIVE voor iedereen sinds 22-11-2026 09:18 (Marius: 'Dit is fantastisch go'). Zelf de lichte kop van 21-11 zien: ?proef=combi-uit (blijft onthouden; weer aan: ?proef=combi).
        Helemaal uit: window.LK_COMBI = false. -->
   <!-- IEDEREEN LICHT (30-11-2026, Marius: 'ik wil weer de lichte versie op de site'; 'ik vind dat toch mooier'): de lichte site is weer de standaard.
@@ -212,8 +217,8 @@
     q = location.search.replace(/^\?/, '').split('&');
     for (i = 0; i < q.length; i++) if (q[i] && !/^(utm_[a-z_]+|gclid|fbclid|msclkid|srsltid|gad_source|gbraid|wbraid|proef)=/i.test(q[i])) return;
     document.getElementById('app').innerHTML = t.innerHTML; h.className += ' wz-klaar'; } catch (e) {} })();</script>
-  <script>/* KOOPKNOP (12-11-2026): kwam je via 'Bekijk bij …' op een productkaart (?naar=winkel), dan meteen door naar de winkel, met de partnerlink van deze pagina. */
-  (function () { if (!/[?&]naar=winkel(&|$)/.test(location.search)) return; var a = document.querySelector('#app a[data-winkel][href^="http"]'); if (a) location.replace(a.href); })();</script>
+  <script>/* KOOPKNOP (12-11-2026): kwam je via 'Koop nu' (eerst 'Bekijk bij …') op een productkaart (?naar=winkel), dan meteen door naar de winkel, met de partnerlink van deze pagina. */
+  (function () { if (!/[?&]naar=winkel(&|$)/.test(location.search)) return; var a = document.querySelector('#app a[data-winkel][href^="http"]'); if (a) location.replace(a.href); else { var h = document.documentElement; h.className = h.className.replace(/ ?naar-winkel/, ''); } })();</script>
 
   <footer class="footer">
     <div class="binnen">
@@ -290,12 +295,12 @@
 
   <script src="assets/js/data.js?v=253616925676479"></script>
   <script src="assets/js/teksten.js?v=75701365470467"></script>
-  <script src="assets/js/gedeeld.js?v=102126595643653"></script>
+  <script src="assets/js/gedeeld.js?v=243428479286714"></script>
   <script src="assets/js/etalage.js?v=20355498314063"></script><!-- ETALAGEKEURMEESTER (29-11-2026): Nova's keuze per pagina, zie gedeeld.js -->
   <script>/* CADEAUZIEL (24-11-2026, Dark Nova): de openingen per pagina, alleen waar de winkelweergave of de straat staat (niet op productpagina's, gidsen en zoeken). */
     (function () { var s = "assets/js/cadeauziel.js?v=142980077303875"; if (!/^\/(p|gids|zoek|lootjes-trekken|sint-rijmmachine|woordzoeker|dobbelspel|vonk|favorieten|tiktok)\//.test(location.pathname)) document.write('<script src="' + s + '"><\/script>'); })();</script>
-  <script src="assets/js/straat.js?v=279719703090076"></script>
-  <script src="assets/js/app.js?v=88912661576548"></script>
+  <script src="assets/js/straat.js?v=55483846515346"></script>
+  <script src="assets/js/app.js?v=225306619247353"></script>
   <!-- Bezoekersteller: GoatCounter (Nederlands, gratis, zonder cookies, bewaart geen persoonsgegevens).
        Telt de eerste pagina zelf; elke volgende pagina binnen de site telt app.js via 'lk-route'. -->
   <script data-goatcounter="https://leukekeuze.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
