@@ -2,13 +2,18 @@
 # en zonder Claude-abonnement. Doet hetzelfde als de piloot die eerst in de cloud van Claude draaide:
 # scripts/piloot/dag.py = het ochtendrapport van de laptop toepassen (prijzen, uitverkocht), bouwen, alle controles,
 # en alleen bij een schone controle live zetten. Niet schoon? Dan faalt deze taak en stuurt GitHub Marius een mail.
-# Tijden: 10:47 en (inhaalbeurt) 13:47 Nederlandse wintertijd = 09:47 en 12:47 UTC (een half uur na de oude cloud-piloot, zodat ze elkaar niet in de weg zitten).
+# Tijden: 10:47 en (inhaalbeurten) 13:47, 16:17, 19:17 en 22:17 Nederlandse wintertijd = 09:47 en 12:47 UTC (een half uur na de oude cloud-piloot, zodat ze elkaar niet in de weg zitten).
 name: Piloot dagelijks
 
 on:
   schedule:
     - cron: '47 9 * * *'
     - cron: '47 12 * * *'
+    # 2-12-2026: extra inhaalbeurten (GitHub slaat geplande beurten soms over, zoals op 1-12). Doen alleen iets bij een
+    # rapport dat nog niet is toegepast.
+    - cron: '17 15 * * *'
+    - cron: '17 18 * * *'
+    - cron: '17 21 * * *'
   workflow_dispatch:
     inputs:
       inhaal:

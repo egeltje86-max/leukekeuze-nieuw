@@ -71,8 +71,18 @@ if wacht and os.path.exists(wacht):
         vers = (datetime.date.today() - datetime.date.fromisoformat(stempel[:10])).days <= 1
     except Exception: vers = False
     if not vers: stap('nazorg', True, 'ochtendrapport is ouder dan 1 dag, niet toegepast (laptop stond uit?)'); rap['melden'].append('Geen vers ochtendrapport van de laptop (prijzen niet bijgewerkt).')
-if arg('--inhaal') and not (vers and stempel and stempel != al and stempel[:10] == vandaag):
-    print('PILOOT: inhaalrun: geen nieuw ochtendrapport van vandaag om toe te passen, niets gedaan.'); sys.exit(0)
+# 2-12-2026: GitHub sloeg op 1-12 beide geplande beurten over, waardoor het ochtendrapport en de prijswacht niet werden toegepast.
+# Daarom draait de piloot nu vaker, en doet een inhaalbeurt iets zodra er een rapport (ochtendrapport of prijswacht) is dat nog
+# niet is toegepast, ook als het van gisteren is.
+def _pw_nieuw():
+    try:
+        tg = json.load(open(TOEGEPAST, encoding='utf-8')) if os.path.exists(TOEGEPAST) else {}
+        pwf = os.path.join(ROOT, 'keurkamer', 'nazorg', 'prijswacht-laatste.json')
+        st = json.load(open(pwf, encoding='utf-8')).get('gemaakt', '') if os.path.exists(pwf) else ''
+        return bool(st) and st != tg.get('prijswacht') and (datetime.date.today() - datetime.date.fromisoformat(st[:10])).days <= 2
+    except Exception: return False
+if arg('--inhaal') and not ((vers and stempel and stempel != al) or _pw_nieuw()):
+    print('PILOOT: inhaalrun: geen nieuw rapport om toe te passen, niets gedaan.'); sys.exit(0)
 if vers and stempel and stempel == al:
     stap('nazorg', True, 'ochtendrapport %s is al toegepast' % stempel); vers = False
 if wacht and os.path.exists(wacht) and vers:
