@@ -586,6 +586,9 @@
   function toonCats(id) {
     staat.pid = null;
     var oudZoek = $('#cZoek'), y = window.scrollY;
+    // 2-12-2026 (Marius): de linkerbalk niet terug naar boven laten springen na een klik
+    var oudZij = $('#cBoom') && $('.zij'), zijY = oudZij ? oudZij.scrollTop : null;
+    if (zijY == null) { try { var bz = sessionStorage.getItem('skk-zijY'); if (bz != null) zijY = +bz; } catch (e) {} }
     Promise.all([get('/api/cats'), get('/api/lijst?hulp=1')]).then(function (res) {
       staat.cats = res[0].cats;
       if (!id && staat.actief && catVan(staat.actief)) { location.replace('#/cat/' + staat.actief); return; }
@@ -603,7 +606,16 @@
         '<div class="pkop-rechts"><button class="knop goud" id="cNieuw">+ Nieuwe categorie</button></div></div></section>' +
         '<div class="binnen raam"><aside class="zij"><h4>Mijn indeling</h4><nav class="boom" id="cBoom"></nav></aside><section id="cHoofd"></section></div>';
       $('#cNieuw').addEventListener('click', function () { nieuweCat(null); });
-      tekenCatBoom(); tekenCat(oudZoek, res[1], y);
+      tekenCatBoom();
+      // 2-12-2026: zelfde plek in de linkerbalk; staat het gekozen onderwerp buiten beeld, dan schuift hij er alleen naartoe
+      var zij = $('.zij');
+      if (zij) {
+        if (zijY != null) zij.scrollTop = zijY;
+        var aan = $('#cBoom .aan');
+        if (aan && (aan.offsetTop < zij.scrollTop || aan.offsetTop > zij.scrollTop + zij.clientHeight - 40)) zij.scrollTop = aan.offsetTop - 120;
+        zij.addEventListener('scroll', function () { try { sessionStorage.setItem('skk-zijY', String(zij.scrollTop)); } catch (e) {} }, { passive: true });
+      }
+      tekenCat(oudZoek, res[1], y);
     });
   }
   function tekenCatBoom() {
