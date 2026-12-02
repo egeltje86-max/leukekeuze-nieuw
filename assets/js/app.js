@@ -575,7 +575,18 @@
      cocktailsets (Drankaccessoires) zijn geen drank en blijven overal. Uit: window.LK_DRANK_OVERAL = true. */
   var DRANK_GROEP = { 'wijn-bubbels': 1, 'bier-sterke-drank': 1, 'alcoholvrij': 1 };
   var DRANK_WOORD = /^(drank\w*|alcohol\w*|wijn\w*|wine|ros[eé]|bubbel\w*|champagn\w*|prosecco|cava|cr[eé]mant|porto?|sherry|whisk\w*|bourbon|gin|rum|wodka|vodka|likeur\w*|cognac|brandy|armagnac|calvados|jenever|tequila|mezcal|sake|bier\w*|ipa|cider|amaretto|baileys|limoncello|aperol|martini|vermout\w*|borrel\w*|decantalo|wijnkring|svinando|wijny)$/i;
-  function geenDrank(l) { return window.LK_DRANK_OVERAL === true ? l : l.filter(function (p) { return !p.drank; }); }
+  /* 2-12-2026 (Marius: 'kerstpakketten is anders, en hier en daar een verdwaalde whiskyfles is goed, of andere sterke drank'): een vast klein
+     deel van de sterke drank (whisky, cognac, rum, gin, likeur, tequila, wodka: ongeveer 1 op de 4, gekozen op het id zodat het elke dag
+     dezelfde flessen zijn) mag weer op gewone lijsten staan, nooit voor kinderen, tieners of baby's. Wijn, bier en bubbels blijven op hun eigen plek.
+     Uit: window.LK_DRANK_VERDWAALD = false. */
+  var DRANK_STERK = { whisky: 1, cognac: 1, rum: 1, gin: 1, likeur: 1, tequila: 1, wodka: 1 };
+  function drankVerdwaald(p) {
+    if (window.LK_DRANK_VERDWAALD === false || !p || !p.drank || !DRANK_STERK[p.vak]) return false;
+    if ((p.voor || []).some(function (v) { return /kind|tiener|baby/.test(v); })) return false;
+    var h = 0, id = String(p.id); for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 1000003;
+    return h % 4 === 0;
+  }
+  function geenDrank(l) { return window.LK_DRANK_OVERAL === true ? l : l.filter(function (p) { return !p.drank || drankVerdwaald(p); }); }
   /* Vraagt de bezoeker zelf om drank? Elk los woord (ook de varianten 'wijn|wijnen' van het zoeken) wordt nagekeken. */
   function drankGevraagd(t) { return String(t || '').toLowerCase().split(/[^a-z0-9éèëïöüç]+/).some(function (w) { return w && DRANK_WOORD.test(w); }); }
   /* CADEAUKEURMEESTER (19-11-2026, opdracht Nova via Marius; GO Marius 'jij fixed alles'). Een vakje of label alleen is niet genoeg:
@@ -2624,7 +2635,7 @@
     var basis = LK.zichtbaar().filter(function (p) { return LK.hoortBij(p, c.slug, s && s.slug, v && v.slug); });
     /* 15-11-2026: drank alleen op de drankplek (zie geenDrank). Op de eigen groepen van drank en in het eigen vakje van een product blijft hij staan. */
     var drankPlek = c.slug === 'dranken' || (c.slug === 'eten-drinken' && s && DRANK_GROEP[s.slug]);
-    if (!drankPlek && window.LK_DRANK_OVERAL !== true) basis = basis.filter(function (p) { return !p.drank || (v && p.afd === c.slug && p.groep === s.slug && p.vak === v.slug); });
+    if (!drankPlek && window.LK_DRANK_OVERAL !== true) basis = basis.filter(function (p) { return !p.drank || drankVerdwaald(p) || (v && p.afd === c.slug && p.groep === s.slug && p.vak === v.slug); });
     BASIS = basis;
     /* 26-11-2026: de knop 'Toon N cadeaus' telt ook wat de keurmeester van deze pagina haalt, zodat het aantal klopt met de lijst. */
     TEL = function (nq) { var l = kmUit(basis.filter(function (p) { return binnenPrijs(p, nq.prijs) && voorFilter(p, nq.voor) && knopFilter(p, nq, knoppen) && extraFilter(p, nq); }), pad + (nq.voor ? '?voor=' + nq.voor : ''));
@@ -3003,7 +3014,7 @@
   function verzamelLijst(g) {
     return LK.zichtbaar().filter(function (p) {
       if (p.cat === 'christelijk' || p.los) return false;
-      if (p.drank && !g.drank && window.LK_DRANK_OVERAL !== true) return false; /* 15-11-2026: drank alleen op de drankplek (geenDrank) */
+      if (p.drank && !g.drank && window.LK_DRANK_OVERAL !== true && !(drankVerdwaald(p) && !g.kind)) return false; /* 15-11-2026: drank alleen op de drankplek (geenDrank); 2-12-2026: een verdwaalde sterke fles mag (drankVerdwaald) */
       if (p.smal && SMAL_PAG[p.smal] && !SMAL_PAG[p.smal][1].test(g.slug || '')) return false; /* pensioen-, opa/oma-, mama-cadeaus e.d. alleen op een passende gelegenheid */ /* p.los: losse onderdelen niet op cadeaupagina's (paginaregels, 10-11-2026) */
       if (g.labels && !(p.voor || []).some(function (v) { return g.labels.indexOf(v) !== -1; })) return false;
       if (g.kind && !kindCadeau(p)) return false; /* 11-11-2026: een collectie met alleen kindercadeaus (Schoencadeautjes) */
@@ -5023,6 +5034,7 @@
   /* 17-11-2026: de Amazon Storefront (ideeënlijsten), met partnercode. Gebruikt op /tiktok, in het menu en op de homepage. */
   var AMZ_SHOP = 'https://www.amazon.nl/shop/leukekeuze?tag=leukekeuze-21';
   var TIKTOK_REELS = [
+    { vanaf: '2026-12-02', datum: '2 december', kop: 'Potter-fan op je lootje?', tekst: 'Zes magische cadeaus onder € 25: kaars met toverstaf, glas van Zweinstein, Harry Potter UNO, Gouden Snaai, toverdrank-lichtsnoer, LEGO Sorteerceremonie.', ids: ['superz-623865c396', 'dvzn-31dec2c07a', 'wizard-9112760a29', 'grotek-3a242be334', 'wizard-ec087bda28', 'dgsw-1d513aa898'], naar: '/zoek?q=harry%20potter', naarTekst: 'Meer voor Potter-fans' },
     // 2-12-2026: kerstreels voor 6 t/m 20 december, klaargezet in de Drive van Marius. Ze staan pas vanaf hun dag op /tiktok/.
     { vanaf: '2026-12-20', datum: '20 december', kop: 'Kerst-pronkstukken', tekst: 'Zes kerstcadeaus: Kamado-barbecue, Smeg broodrooster, Marshall Milton, Teufel MYND, LEGO minifigurenautomaat, Ferrari en Lamborghini.', ids: ['butchery-a4a0ef51b1', 'expert-a7f712f26d', 'coolbl-ac34ab6501', 'tf-107002008', 'legoshop-4eb3e495a4', 'goodfu-d6a402fd5b'], naar: '/c/cadeaus/kerst', naarTekst: 'Meer kerstcadeaus' },
     { vanaf: '2026-12-19', datum: '19 december', kop: 'Spellen voor de kerstdagen', tekst: 'Zes kerstcadeaus: Ticket to Ride Europa, Azul, Escape Room voor 2, The Mind, Wavelength, Stapelspel met katten.', ids: ['cl-ttr-europe', 'cl-azul', 'cl-escape2', 'cl-the-mind', 'cl-wavelength', 'dvzn-493447'], naar: '/c/spellen-puzzels/', naarTekst: 'Meer spellen' },
@@ -7901,8 +7913,8 @@
         { kop: "Met de (klein)kinderen", tekst: "Een cadeau met jullie foto of namen erop.", ids: ["mmf-63b16f5c97", "cg-37e1269b65", "cl-pf-hardcover", "bol-9300000123980541"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/gids/kerstcadeau-moeder\">Kerstcadeau voor je moeder</a>, <a href=\"/gids/kerstcadeau-vader\">Kerstcadeau voor je vader</a>, <a href=\"/gids/cadeau-voor-schoonouders\">Cadeau voor je schoonouders</a> en <a href=\"/c/cadeaus/kerst\">alle kerstcadeaus</a>." },
-    { slug: "kerstpakket-ideeen", beeld: "butchery-80f271721c", vakken: ['cadeaus/kerst', 'eten-drinken'],
-      titel: "Kerstpakket ideeën: 28 pakketten en cadeausets om te geven", kort: "Voor familie, vrienden, collega's of je personeel: zoet, een borrel, een echt kerstpakket, verwennen of samen een film.",
+    { slug: "kerstpakket-ideeen", beeld: "butchery-80f271721c", vakken: ['cadeaus/kerst', 'eten-drinken'], drank: true,
+      titel: "Kerstpakket ideeën: 30 pakketten en cadeausets om te geven", kort: "Voor familie, vrienden, collega's of je personeel: zoet, een borrel, een echt kerstpakket, verwennen of samen een film.",
       intro: "Wat stop je in een kerstpakket? Iets waar de ontvanger samen met anderen van kan genieten. In plaats van zelf een pakket samen te stellen, kun je ook een kant-en-klaar pakket of een cadeauset geven: chocolade, een borrelpakket, iets voor bij de thee, een goede fles of een filmavond. Hieronder staan 28 ideeën in zeven soorten, van een blik stroopwafels tot een luxe cadeauset, met ook een rij voor je personeel of klanten.",
       delen: [
         { kop: "Zo kies je het goede kerstpakket", tekst: "Vier dingen die helpen:", lijst: ["Een pakket voor collega's? Kies iets dat iedereen kan gebruiken; niet iedereen drinkt alcohol.", "Iets om samen te doen, zoals een filmavond of een borrel, maakt er een gezellige avond van.", "Een brievenbuspakket hoeft niet thuis afgehaald te worden: het past door de brievenbus.", "Bestel op tijd: rond Kerst is het druk bij de bezorgers."] },
@@ -7911,6 +7923,7 @@
         { kop: "Borrelpakketten", tekst: "Voor bij de borrel, de barbecue of een pastadiner: hapjes, sauzen en truffel.", ids: ["butchery-80f271721c", "bp-l229", "cl-jackdaniels-bbq", "bol-9300000250399375"] },
         { kop: "Echte kerstpakketten", tekst: "Kant-en-klaar in een mooie doos: voor collega's, familie of vrienden.", ids: ["bol-9300000444859249", "bol-9300000245107849", "bol-9300000057001441", "bol-9300000442610569"] },
         { kop: "Voor je personeel of klanten", tekst: "Iets wat iedereen lust, zonder alcohol en onder de 25 euro, zodat je er makkelijk tien of twintig van bestelt. De brievenbuspakketten worden thuis bezorgd, ook bij wie thuiswerkt. Bestel ruim op tijd: bij grote aantallen kijk je bij de winkel of er genoeg op voorraad is.", ids: ["bol-9300000183768479", "bol-9300000240085621", "bol-9300000257112864", "bp-l303"] },
+        { kop: "Voor de bierliefhebber", tekst: "Een bierbon van Biercheque: de ontvanger kiest zelf speciaalbier, een bierpakket of een proeverij. Je kiest zelf het bedrag, van 10 tot 150 euro. De kerstbon verstuur je meteen per mail, ook zakelijk voor je personeel. Alleen voor wie 18 jaar of ouder is.", ids: ["bierch-39dea6c2d9", "bierch-64e888b69d"] },
         { kop: "Bij de thee en koffie", tekst: "Thee, koekjes of iets om zelf te bakken.", ids: ["bol-9300000274596871", "dkam-b1412ff2b5", "dk-00043581", "hema-8eff9a5ada"] },
         { kop: "Samen thuis", tekst: "Een filmavond, iets voor de Formule 1-fan of een fondue.", ids: ["bol-9300000340258889", "cl-filmpakket", "lego-77243", "dvzn-801397"] }
       ],
