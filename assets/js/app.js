@@ -359,6 +359,15 @@
   /* GOOGLE-HERSTEL (19-11-2026, GO Marius): eigen cadeau-advies op productpagina's die Google eerder goed liet zien.
      Velden (correcties.json -> advies[id]): voor, niet, alt (product-ids of een pad), meer ([naam, pad]). Alleen feiten uit de feed of de winkel.
      Gebruikt de bestaande opmaak van 'Specificaties', dus het uiterlijk van de site verandert niet. Uit: window.LK_ADVIES = false. */
+  /* ZELF BESTELD (2-12-2026, Marius: 'de foto op de productpagina en bij Over LeukeKeuze'): onze eigen foto van een product dat we zelf lieten maken. */
+  var ZELF_FOTO = {
+    'mmf-63b16f5c97': { beeld: '/images/leukekeuze-tegeltje.webp', alt: 'Delfts blauw tegeltje met LeukeKeuze.nl, een hartje en cadeautjes', tekst: 'Dit tegeltje lieten we zelf maken bij Make Me Famous, met ons eigen ontwerp erop. Zo ziet het er in het echt uit: onze eigen foto, geen plaatje van de winkel.' }
+  };
+  function zelfBesteld(p) {
+    var z = window.LK_ZELF_FOTO !== false && ZELF_FOTO[p.id]; if (!z) return '';
+    return '<div class="waarom zelf-foto"><h2>' + ic('hart') + 'Zelf besteld</h2><p>' + esc(z.tekst) + '</p>' +
+      '<img src="' + z.beeld + '" alt="' + esc(z.alt) + '" width="900" height="900" loading="lazy" decoding="async"></div>';
+  }
   function adviesBlok(p) {
     var a = p.advies; if (!a || window.LK_ADVIES === false) return '';
     var rij = function (k, v) { return v ? '<div><dt>' + esc(k) + '</dt><dd>' + v + '</dd></div>' : ''; };
@@ -3571,6 +3580,7 @@
           winkelSter(p) + bezorgBlok(p) + /* WINKELHULP 18-11-2026 */
           gedichtKnop(p) + /* KOOPGEDRAG 18-11-2026 */
           (p.waarom ? '<div class="waarom"><h2>' + ic('ster') + 'Waarom wij dit kozen</h2><p>' + esc(p.waarom) + '</p></div>' : '') +
+          zelfBesteld(p) +
           adviesBlok(p) + /* GOOGLE-HERSTEL 19-11-2026: eigen cadeau-advies (correcties.json -> advies), in de bestaande stijl van 'Specificaties' */
           (p.specs && p.specs.length ? '<div class="specs"><h2>' + ic('info') + 'Specificaties</h2><dl>' +
             p.specs.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') +
@@ -5039,6 +5049,8 @@
   var TIKTOK_REELS = [
     { vanaf: '2026-12-02', datum: '2 december', kop: 'Potter-fan op je lootje?', tekst: 'Zes magische cadeaus onder € 25: kaars met toverstaf, glas van Zweinstein, Harry Potter UNO, Gouden Snaai, toverdrank-lichtsnoer, LEGO Sorteerceremonie.', ids: ['superz-623865c396', 'dvzn-31dec2c07a', 'wizard-9112760a29', 'grotek-3a242be334', 'wizard-ec087bda28', 'dgsw-1d513aa898'], naar: '/zoek?q=harry%20potter', naarTekst: 'Meer voor Potter-fans' },
     // 2-12-2026: kerstreels voor 6 t/m 20 december, klaargezet in de Drive van Marius. Ze staan pas vanaf hun dag op /tiktok/.
+    { vanaf: '2026-12-22', datum: '22 december', kop: 'Wat doet dít nou? 6 cadeaus onder € 20', tekst: 'Een oplader in de vorm van een slapende kat, een hondje dat in je fietswiel rent, een mini-boomhut voor in een plantenpot, een fietsbel met een specht, een telefoonhouder voor onder de douche en een boekenwurm die leeslampje en boekenlegger is.', ids: ['dvzn-998859', 'dvzn-653282', 'dvzn-428654', 'dvzn-374901', 'dvzn-783555', 'dvzn-582187'], naar: '/c/elektronica/gadgets/', naarTekst: 'Meer leuke snufjes' },
+    { vanaf: '2026-12-21', datum: '21 december', kop: 'Gamer onder de kerstboom? 6 cadeaus onder € 30', tekst: 'Een Astro Bot-lamp in de vorm van een PlayStation-controller, een retro spelcomputer met 200 spelletjes, een Mario-spaarpot met doolhof, Tetris aan je sleutelbos, een Yoshi-ei lampje en een Minecraft-tekenset met lichtbord.', ids: ['dvzn-403290', 'hema-866ecf650d', 'supz-601c903233', 'dvzn-a5f974b471', 'superz-20e81fdb0d', 'dvzn-114084'], naar: '/voor/tieners/gaming-gadgets/', naarTekst: 'Meer voor gamers' },
     { vanaf: '2026-12-20', datum: '20 december', kop: 'Kerst-pronkstukken', tekst: 'Zes kerstcadeaus: Kamado-barbecue, Smeg broodrooster, Marshall Milton, Teufel MYND, LEGO minifigurenautomaat, Ferrari en Lamborghini.', ids: ['butchery-a4a0ef51b1', 'expert-a7f712f26d', 'coolbl-ac34ab6501', 'tf-107002008', 'legoshop-4eb3e495a4', 'goodfu-d6a402fd5b'], naar: '/c/cadeaus/kerst', naarTekst: 'Meer kerstcadeaus' },
     { vanaf: '2026-12-19', datum: '19 december', kop: 'Spellen voor de kerstdagen', tekst: 'Zes kerstcadeaus: Ticket to Ride Europa, Azul, Escape Room voor 2, The Mind, Wavelength, Stapelspel met katten.', ids: ['cl-ttr-europe', 'cl-azul', 'cl-escape2', 'cl-the-mind', 'cl-wavelength', 'dvzn-493447'], naar: '/c/spellen-puzzels/', naarTekst: 'Meer spellen' },
     { vanaf: '2026-12-18', datum: '18 december', kop: 'Even verwennen met kerst', tekst: 'Zes kerstcadeaus: Chanel handcrème, Elemis badolie, Molton Brown douchegel, Dior Lip Glow duo, Mühle scheerset, Clarins kerstset.', ids: ['bol-9200000103861041', 'eufr-7c526ec005', 'bol-9300000156729476', 'bol-9300000252637281', 'bol-9300000165813734', 'bol-9300000241675022'], naar: '/c/beauty-verzorging/', naarTekst: 'Meer verwennen' },
@@ -7207,6 +7219,8 @@
       '<h2>Wat verdienen wij eraan?</h2><p>Koop je iets via onze link, dan krijgen wij soms een kleine vergoeding van de winkel. Jij betaalt daardoor niets extra.</p>'],
     'over-ons': ['Over LeukeKeuze',
       '<p>Hoi, ik ben Marius uit Dordrecht. Ik maak LeukeKeuze naast mijn werk in de keuken. Het idee is simpel: een cadeau zoeken kost vaak veel tijd. Je klikt door honderden webwinkels en weet aan het eind nog steeds niet wat je moet kiezen. LeukeKeuze moet dat makkelijker maken.</p>' +
+      /* 2-12-2026: eigen tegeltje (Marius liet het maken bij Make Me Famous). */
+      '<figure class="zelf-foto"><img src="/images/leukekeuze-tegeltje.webp" alt="Delfts blauw tegeltje met LeukeKeuze.nl, een hartje en cadeautjes" width="900" height="900" loading="lazy" decoding="async"><figcaption>Ons eigen tegeltje. Ik liet het maken bij Make Me Famous; <a href="/p/mmf-63b16f5c97/">zo bestel je er zelf een met je eigen foto</a>.</figcaption></figure>' +
       '<h2>Wat je hier vindt</h2><p>Op LeukeKeuze staan cadeaus en producten van bekende winkels, uitgezocht om te geven. Ze zijn geordend op <a href="/c/cadeaus">voor wie</a>, op <a href="/c/cadeaus/onder-15">budget</a> en op onderwerp, van <a href="/c/christelijk">christelijke cadeaus</a> tot <a href="/c/hobby/rc-auto-s">bestuurbare auto\'s</a>. In de <a href="/gids">cadeaugidsen</a> zet ik per gelegenheid de beste ideeën op een rij, en met <a href="/vonk">VONK</a> vind je in een paar klikken iets passends.</p>' +
       /* 26-11-2026 (Operatie AI-vindbaarheid 001, GO Marius): eerlijk over hoe de cadeaus op de site komen; niet meer 'elk product bekijk ik zelf'. */
       '<h2>Hoe de cadeaus op de site komen</h2><ul>' +

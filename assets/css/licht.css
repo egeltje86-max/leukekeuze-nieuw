@@ -3450,3 +3450,8 @@ html, body { max-width: 100%; }
 .k-doos .ster-groot { margin: 2px 0 8px; font-size: 14px; }
 .sh .pk-ster, .kaart-ster { display: block; font-size: 12.5px; line-height: 1.3; margin-top: 2px; }
 .sh .pk-ster .ster, .kaart-ster .ster { white-space: nowrap; }
+
+/* ZELF BESTELD (2-12-2026): onze eigen foto van een product. */
+.zelf-foto img{display:block;width:100%;max-width:420px;height:auto;margin:12px 0 0;border-radius:14px;border:1px solid #E5D7BE}
+figure.zelf-foto{margin:18px 0}
+figure.zelf-foto figcaption{margin-top:8px;font-size:15px;color:#4A5160}

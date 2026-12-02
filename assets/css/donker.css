@@ -1405,6 +1405,8 @@ html.donker .ster{color:#e7c893}
 html.donker .ster-groot b,html.donker .winkelster b{color:#e7c893}
 html.donker .winkelster{color:#a3aaba}
 html.donker .ster-rij{background:linear-gradient(90deg, #E0A526 var(--v, 100%), #D8D2C6 var(--v, 100%))}
+html.donker .zelf-foto img{border:1px solid rgba(217,168,72,0.3)}
+html.donker figure.zelf-foto figcaption{color:#c3c8d4}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}
