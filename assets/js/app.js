@@ -894,7 +894,7 @@
     var lijst = psFilter(m.vol, x); if (RUST) lijst = lijst.slice(0, 96);
     var n = Math.min(24, lijst.length), k = -1;
     var kop = uit.querySelector('.wz-uit');
-    var kopHtml = !lijst.length ? '' : '<h2>' + (n === 1 ? 'Onze beste keuze' : 'Onze ' + n + ' beste keuzes') + '</h2>' +
+    var kopHtml = !lijst.length ? '' : '<h2>' + (n === 1 ? 'Onze tip' : 'Onze ' + n + ' tips') /* 2-12-2026 (Marius: 'we bieden geen beste aan') */ + '</h2>' +
       (lijst.length > 12 ? '<p>Gekozen uit ' + getal(lijst.length) + ' cadeaus voor ' + esc(m.naam) + m.lft + (x ? ', tot €&nbsp;' + x : '') + (m.sub ? ', bij ' + esc(m.sub) : '') + '. Wij hebben al voor je gekozen.</p>' : '');
     if (kop && kopHtml) kop.innerHTML = kopHtml;
     else if (kop) kop.remove();
@@ -2951,7 +2951,7 @@
         wzSubs += '<button class="chip rh-nogmeer" type="button" data-rh-meer>Meer onderwerpen ' + ic('omlaag') + '</button>';
       }
       var wzN = Math.min(24, wzLijst.length); /* 13-11-2026: 24 meteen in beeld (was 12) */
-      var wzKop = !wzLijst.length ? '' : '<div class="wz-uit"><h2>' + (wzN === 1 ? 'Onze beste keuze' : 'Onze ' + wzN + ' beste keuzes') + '</h2>' +
+      var wzKop = !wzLijst.length ? '' : '<div class="wz-uit"><h2>' + (wzN === 1 ? 'Onze tip' : 'Onze ' + wzN + ' tips') + '</h2>' +
         (RUST ? '<p>Met de hand gekozen voor ' + esc(wzNaam) + (s ? ', bij ' + esc(s.naam.toLowerCase()) : '') + '.</p>' : wzLijst.length > 12 ? '<p>Gekozen uit ' + getal(wzLijst.length) + ' cadeaus voor ' + esc(wzNaam) + (q.leeftijd && wzLft ? ' van ' + esc(q.leeftijd.replace('-', ' tot ')) + ' jaar' : '') + (psAan ? (psX ? ', tot €&nbsp;' + psX : '') : wzPrijs ? ' ' + esc(wzPrijs.label.toLowerCase()) : '') + (s ? ', bij ' + esc(s.naam.toLowerCase()) : '') + '. Wij hebben al voor je gekozen.</p>' : '') + '</div>';
       /* RIJTJES (voorbeeld, zie bovenaan): eerst vier favorieten, dan per onderwerp (zelfde volgorde als de rondjes) de eerste vier van dat onderwerp,
          precies zoals de pagina van dat onderwerp ze zelf toont. Geen cadeau twee keer; een onderwerp met minder dan twee cadeaus (bijv. door het
@@ -3535,8 +3535,8 @@
     zetTitel(pTitel);
     var fav = LK.isFavoriet(p.id);
     var knop = (p.url && !p.voorbeeld)
-      ? '<a class="knop knop-goud" data-winkel href="' + esc(winkelLink(p)) + '" target="_blank" rel="sponsored nofollow noopener">Bekijk bij ' + esc(p.shop) + ' ' + ic('pijl') + '</a>'
-      : (!heeftDetails(p) && !p.voorbeeld ? '<span class="knop knop-goud uit" aria-disabled="true">Bekijk bij ' + esc(p.shop) + '…</span>'
+      ? '<a class="knop knop-goud" data-winkel href="' + esc(winkelLink(p)) + '" target="_blank" rel="sponsored nofollow noopener" aria-label="Koop nu bij ' + esc(p.shop) + '">Koop nu ' + ic('pijl') + '</a>' /* 2-12-2026 (Marius): 'Koop nu', was 'Bekijk bij <winkel>' */
+      : (!heeftDetails(p) && !p.voorbeeld ? '<span class="knop knop-goud uit" aria-disabled="true">Koop nu…</span>'
       : '<span class="knop knop-goud uit" aria-disabled="true">Voorbeeld – nog geen winkellink</span>');
 
     var ookIn = (p.ookIn || []).map(function (x) {
@@ -3576,7 +3576,7 @@
           '<p class="prijsnoot' + (prijsOud(p) ? ' oud' : '') + '">' + (prijsOud(p) ? ((p.gecontroleerd || p.sinds) ? 'Prijs van ' + datumNL(p.gecontroleerd || p.sinds) + ', kan' : 'De prijs kan') + ' inmiddels veranderd zijn. <strong>Bekijk de actuele prijs bij ' + esc(p.shop) + '.</strong>' : 'Prijs gecontroleerd op ' + datumNL(p.gecontroleerd || p.sinds) + '. De actuele prijs zie je bij de winkel.') + '</p>' +
           /* Mobiel: als de knop uit beeld is gescrold, blijft onderin een smalle balk met prijs en knop staan. */
           (p.url && !p.voorbeeld ? '<div class="product-plak" data-plak aria-hidden="true"><div class="binnen"><span class="prijs" data-variant-prijs>' + LK.euro(p.prijs) + '</span>' +
-            '<a class="knop knop-goud" data-winkel href="' + esc(winkelLink(p)) + '" target="_blank" rel="sponsored nofollow noopener" tabindex="-1">Bekijk bij ' + esc(p.shop) + ' ' + ic('pijl') + '</a></div></div>' : '') +
+            '<a class="knop knop-goud" data-winkel href="' + esc(winkelLink(p)) + '" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-label="Koop nu bij ' + esc(p.shop) + '">Koop nu ' + ic('pijl') + '</a></div></div>' : '') +
           winkelSter(p) + bezorgBlok(p) + /* WINKELHULP 18-11-2026 */
           gedichtKnop(p) + /* KOOPGEDRAG 18-11-2026 */
           (p.waarom ? '<div class="waarom"><h2>' + ic('ster') + 'Waarom wij dit kozen</h2><p>' + esc(p.waarom) + '</p></div>' : '') +
@@ -6124,7 +6124,7 @@
     return '<article class="nw-kaart"><a class="nw-foto" href="/p/' + p.id + '/" tabindex="-1" aria-hidden="true"><img src="images/nachtje-weg/' + p.id + '.webp" alt="" loading="lazy" decoding="async" width="900" height="600"><span class="nw-label">' + esc(r[1]) + '</span></a>' +
       '<div class="nw-tekst"><h3><a href="/p/' + p.id + '/">' + esc(p.titel) + '</a></h3>' +
       '<p class="nw-prijs">' + (vipio ? 'vanaf ' : '') + nwEuro(p.prijs) + ' <small>' + (vipio ? 'per nacht' : 'cadeaubon') + '</small></p>' +
-      '<a class="kaart-koop nw-knop" data-id="' + p.id + '" href="/p/' + p.id + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener">Bekijk bij ' + esc(p.shop) + '</a></div></article>';
+      '<a class="kaart-koop nw-knop" data-id="' + p.id + '" href="/p/' + p.id + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="Koop nu bij ' + esc(p.shop) + '">Koop nu</a><span class="nw-bij">bij ' + esc(p.shop) + '</span></div></article>';
   }
   /* Smalle balk bovenaan Belevenissen (zelfde stijl als de belevenissenbalk op de homepage) */
   function nwBalk() {
@@ -7216,7 +7216,7 @@
       '<p>LeukeKeuze is geen webwinkel. Wij zoeken mooie cadeaus en producten uit bij bekende winkels en zetten ze overzichtelijk bij elkaar.</p>' +
       '<h2>1. Wij zoeken uit</h2><p>Een groot deel van de cadeaus kiest Marius zelf uit lijsten met foto en prijs. Een ander deel vindt een automatische hulp met vaste regels, en Marius keurt het daarna. We testen de producten niet zelf; de uitleg komt van de winkel en de fabrikant. <a href="/info/over-ons">Meer over hoe we kiezen</a>.</p>' +
       '<h2>2. Jij zoekt op jouw manier</h2><p>Per categorie, per budget, met de zoekbalk of met VONK. Met het hartje bewaar je wat je leuk vindt.</p>' +
-      '<h2>3. Je koopt bij de winkel</h2><p>Met de knop “Bekijk bij …” ga je naar de winkel. Daar bestel en betaal je. Bezorging, garantie en retour regel je met die winkel.</p>' +
+      '<h2>3. Je koopt bij de winkel</h2><p>Met de knop “Koop nu” ga je naar de winkel. Daar bestel en betaal je. Bezorging, garantie en retour regel je met die winkel.</p>' +
       '<h2>Wat verdienen wij eraan?</h2><p>Koop je iets via onze link, dan krijgen wij soms een kleine vergoeding van de winkel. Jij betaalt daardoor niets extra.</p>'],
     'over-ons': ['Over LeukeKeuze',
       '<p>Hoi, ik ben Marius uit Dordrecht. Ik maak LeukeKeuze naast mijn werk in de keuken. Het idee is simpel: een cadeau zoeken kost vaak veel tijd. Je klikt door honderden webwinkels en weet aan het eind nog steeds niet wat je moet kiezen. LeukeKeuze moet dat makkelijker maken.</p>' +
@@ -7263,7 +7263,7 @@
       '<h2>Hosting</h2><p>De website staat bij GitHub Pages (GitHub, Inc.). Bij elk bezoek ziet de server technische gegevens, zoals je IP-adres. GitHub gebruikt die om de site veilig en werkend te houden. Wij krijgen deze gegevens niet.</p>' +
       '<h2>Bezoekersstatistieken</h2><p>Om te zien hoeveel mensen de site bezoeken en welke pagina’s en knoppen ze gebruiken, gebruiken we GoatCounter. Dat werkt zonder cookies en zonder persoonlijke gegevens te bewaren: er wordt geen IP-adres opgeslagen en we zien niet wie je bent. We zien alleen aantallen, zoals welke pagina’s populair zijn, uit welk land bezoekers komen en via welke site ze binnenkwamen.</p>' +
       '<h2>Lettertypes</h2><p>De lettertypes staan op onze eigen site. Er wordt dus niets bij Google Fonts opgehaald.</p>' +
-      '<h2>Partnerlinks en cookies van winkels</h2><p>Klik je op “Bekijk bij …”, dan ga je naar de winkel. Vaak loopt die link via een partnernetwerk, zoals Daisycon, TradeTracker, Awin, het bol partnerprogramma of het partnerprogramma van Amazon. Zij plaatsen dan een cookie om te zien dat je via LeukeKeuze kwam. Zo kan de winkel ons een kleine vergoeding geven als je iets koopt. Wij zien niet wie je bent of wat je koopt; alleen hoeveel er via onze links is verkocht. Op de site van de winkel gelden hun eigen privacyverklaring en cookies.</p>' +
+      '<h2>Partnerlinks en cookies van winkels</h2><p>Klik je op “Koop nu”, dan ga je naar de winkel. Vaak loopt die link via een partnernetwerk, zoals Daisycon, TradeTracker, Awin, het bol partnerprogramma of het partnerprogramma van Amazon. Zij plaatsen dan een cookie om te zien dat je via LeukeKeuze kwam. Zo kan de winkel ons een kleine vergoeding geven als je iets koopt. Wij zien niet wie je bent of wat je koopt; alleen hoeveel er via onze links is verkocht. Op de site van de winkel gelden hun eigen privacyverklaring en cookies.</p>' +
       '<h2 lang="en">Privacy Policy (English summary)</h2><p lang="en">Controller: Marius (LeukeKeuze), Kromhout 108, 3311 RH Dordrecht, The Netherlands, leukekeuze.nl@gmail.com. ' +
       'No accounts and no own tracking or advertising cookies. Favourites, recently viewed items and the name for your wish list are stored only in your own browser; a shared wish list puts the first name and product ids in the link. Drawing lots (lootjes trekken) stores the group name, the first names entered, who drew whom, couples who may not draw each other and optional wishes in a Supabase database in the EU (Frankfurt); everything of a group is deleted automatically after 60 days. ' +
       'The Sinterklaas poem generator sends the first name and description you enter to our own Supabase function and on to OpenAI, which writes the poem; we store nothing, OpenAI does not train on this data and keeps it temporarily for abuse monitoring under its own policy. The gift helper VONK and the search work entirely in your browser. ' +

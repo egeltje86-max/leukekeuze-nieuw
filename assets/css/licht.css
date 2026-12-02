@@ -3382,6 +3382,7 @@ html.kp-open, html.kp-open body { overflow: hidden; }
 .nw .nw-kaart a.nw-knop { margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; border-radius: 12px; border: 0; text-decoration: none; background: linear-gradient(180deg, #f2a541, #e08a1e); color: #2b1606; font: 800 14px/1.1 Manrope, system-ui, sans-serif; text-align: center; padding: 6px 10px; box-shadow: none; }
 .nw .nw-kaart a.nw-knop:hover { filter: brightness(1.05); }
 .nw .nw-kaart a.nw-knop:focus-visible { outline: 3px solid #e2b45a; outline-offset: 2px; }
+.nw .nw-kaart .nw-bij { display: block; text-align: center; font: 600 12.5px/1.3 Manrope, system-ui, sans-serif; color: #6d5a4e; margin-top: 6px; } /* 2-12-2026: knop heet nu 'Koop nu', de winkel staat eronder */
 .nw .nw-meer { margin: 18px 0 0; }
 .nw .nw-meer a, .nw .nw-verder a, .nw .nw-vragen a { color: #e2b45a; font-weight: 700; }
 .nw .nw-hoe ol { margin: 0; padding-left: 22px; max-width: 70ch; display: grid; gap: 10px; color: #eadccb; line-height: 1.55; }

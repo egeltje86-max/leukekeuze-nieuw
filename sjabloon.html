@@ -5,6 +5,11 @@
   <meta name="p:domain_verify" content="62160e1e88cc9ed807f134e87aacb15d"/>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>/* NAAR DE WINKEL (2-12-2026, Marius: 'als je erop klikt wordt het 2 keer geladen'): kom je via 'Koop nu' (?naar=winkel), dan zie je onze productpagina
+     niet eerst even, maar alleen 'Je gaat naar de winkel…' tot de winkel er is. Lukt doorsturen niet, dan komt de pagina na 4 seconden gewoon tevoorschijn. */
+  (function () { if (!/[?&]naar=winkel(&|$)/.test(location.search)) return; var h = document.documentElement; h.className += ' naar-winkel';
+    var st = document.createElement('style'); st.textContent = 'html.naar-winkel body{visibility:hidden}html.naar-winkel body::after{content:"Je gaat naar de winkel…";visibility:visible;position:fixed;inset:0;display:grid;place-items:center;background:#F7F3EC;color:#141A2A;font:700 18px Manrope,system-ui,sans-serif}';
+    document.head.appendChild(st); setTimeout(function () { h.className = h.className.replace(/ ?naar-winkel/, ''); }, 4000); })();</script>
   <title>LeukeKeuze – de mooiste cadeaus voor elk moment</title>
   <meta name="description" content="LeukeKeuze zoekt met de hand mooie cadeaus en producten uit. Kies op moment, persoon of budget en koop bij bekende winkels.">
   <link rel="canonical" href="https://leukekeuze.nl/">
@@ -210,8 +215,8 @@
     q = location.search.replace(/^\?/, '').split('&');
     for (i = 0; i < q.length; i++) if (q[i] && !/^(utm_[a-z_]+|gclid|fbclid|msclkid|srsltid|gad_source|gbraid|wbraid|proef)=/i.test(q[i])) return;
     document.getElementById('app').innerHTML = t.innerHTML; h.className += ' wz-klaar'; } catch (e) {} })();</script>
-  <script>/* KOOPKNOP (12-11-2026): kwam je via 'Bekijk bij …' op een productkaart (?naar=winkel), dan meteen door naar de winkel, met de partnerlink van deze pagina. */
-  (function () { if (!/[?&]naar=winkel(&|$)/.test(location.search)) return; var a = document.querySelector('#app a[data-winkel][href^="http"]'); if (a) location.replace(a.href); })();</script>
+  <script>/* KOOPKNOP (12-11-2026): kwam je via 'Koop nu' (eerst 'Bekijk bij …') op een productkaart (?naar=winkel), dan meteen door naar de winkel, met de partnerlink van deze pagina. */
+  (function () { if (!/[?&]naar=winkel(&|$)/.test(location.search)) return; var a = document.querySelector('#app a[data-winkel][href^="http"]'); if (a) location.replace(a.href); else { var h = document.documentElement; h.className = h.className.replace(/ ?naar-winkel/, ''); } })();</script>
 
   <footer class="footer">
     <div class="binnen">

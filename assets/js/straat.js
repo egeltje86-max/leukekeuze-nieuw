@@ -385,6 +385,13 @@
         return p && (!max || p.prijs <= max) && (!set || set[p.id]) && !p.drank && !K.drank(p) && !GROF.test(p.titel) && p.prijs >= 3 && (!etC || NV.filter([p], etC).length) ? p : null;
       });
     }
+    /* ETALAGE HOMEPAGE (2-12-2026, Marius: 'haal dit weg, dit heb ik niet gekozen; we bieden geen beste aan; doe dan de biercheque en dat tegeltje'):
+       zonder gekozen persoon staan in de etalage alleen de biercheques en het Delfts blauwe fototegeltje van Make Me Famous (Sinterklaas-cheque tot en met 5 december).
+       Ze zijn met de hand gekozen, dus de drankregel van de etalage geldt hier niet. Terug naar de oude etalage: window.LK_HOME_ETALAGE_HAND = false. */
+    if (!pr.slug && window.LK_HOME_ETALAGE_HAND !== false) {
+      var hand = (inSeizoen(['10-15', '12-05']) ? ['bierch-0325fb0395'] : []).concat(['mmf-63b16f5c97', 'bierch-39dea6c2d9', 'bierch-64e888b69d']);
+      et = hand.map(function (id) { return K.PER[id]; }).filter(function (p) { return p && (!max || p.prijs <= max); });
+    }
     var uit = { pr: pr, max: max, open: open, dicht: dicht, totaal: Object.keys(alleUit).length, etalage: et };
     CACHE[sleutel] = uit; return uit;
   }
@@ -713,7 +720,7 @@
       ult ? boven + kiezer(st, true) + naKies + welkom + kop : boven + welkom + kiezer(st) + naKies + kop;
     if (st.etalage.length) {
       h += '<section class="gang top-etalage"><div class="gang-kop"><img src="' + novaRond(st.pr.ic) + '" alt="" loading="lazy">' +
-        '<div><small>De etalage</small><h2>' + esc(st.pr.wie ? 'Onze beste cadeaus ' + st.pr.tekst : 'Onze beste cadeaus van dit moment') + (st.max ? ' ' + esc(tekstBedrag(st.max)) : '') + '</h2></div></div>' +
+        '<div><small>De etalage</small><h2>' + esc(st.pr.wie ? 'Onze tips ' + st.pr.tekst : 'Onze tips van dit moment') /* 2-12-2026 (Marius: 'we bieden geen beste aan'): was 'Onze beste cadeaus …' */ + (st.max ? ' ' + esc(tekstBedrag(st.max)) : '') + '</h2></div></div>' +
         '<div class="sh-schap" data-sh-schap="top">' + st.etalage.slice(0, PER_KEER).map(kaart).join('') + '</div>' +
         '<div class="gang-voet">' + (st.etalage.length > PER_KEER ? '<button class="sh-meer" type="button" data-sh-meer="top">Laat er nog ' + Math.min(STAP, Math.min(st.etalage.length, MAX_IN_GANG) - PER_KEER) + ' zien</button>' : '') +
         '</div></section>'; /* 22-11-2026 (Marius: 'ik heb niet gevraagd om een knop naar alle cadeaus'): geen link 'Alle cadeaus voor …' meer; je bent al in de straat voor die persoon */
@@ -979,7 +986,7 @@
     /* ULTIEM (30-11-2026): met een gekozen volgorde (?sort=) één lijst in die volgorde, zonder etalage en soorten */
     if (o.eenLijst || o.plat) gangen.push({ naam: o.eenLijst ? o.h1 : 'Alle cadeaus in deze volgorde', lijst: lijst, ic: o.ic || o.rond || '', een: true });
     else {
-      if (o.etalage !== false && lijst.length >= 12) gangen.push({ naam: 'Onze beste keuzes', lijst: lijst.slice(0, MAX_IN_GANG), ic: o.rond || '', top: true });
+      if (o.etalage !== false && lijst.length >= 12) gangen.push({ naam: 'Onze tips' /* 2-12-2026: was 'Onze beste keuzes' */, lijst: lijst.slice(0, MAX_IN_GANG), ic: o.rond || '', top: true });
       (o.delen || []).forEach(function (d) { if (d.lijst && d.lijst.length >= (d.min || 3)) gangen.push(d); });
       /* 22-11-2026: wat al in de etalage staat, staat in zijn soort achteraan, zodat je in elke soort eerst cadeaus ziet die je nog niet zag.
          Er gaat niets weg: het aantal per soort blijft gelijk. */
@@ -1238,33 +1245,113 @@
            een link in het venster naar een pagina van de site (Bekijk dit cadeau, Alles over dit cadeau) gaat via de router van app.js,
            dus het venster (dat aan <body> hangt) bleef over de productpagina staan, en sluiten deed history.back() = terug naar de lijst.
            Nu gaat het venster eerst dicht, zonder terug te gaan; de link opent daarna gewoon de productpagina. */
+        var ka = e.target.closest('[data-k-ander]');
+        if (ka && !(e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) { e.preventDefault(); openBlad(ka.getAttribute('data-k-ander'), blad.style.getPropertyValue('--k')); tel('straat/venster-lijkt/' + ka.getAttribute('data-k-ander'), 'Venster: lijkt hierop'); return; }
         var a = e.target.closest('a[href]');
         if (a && a.getAttribute('target') !== '_blank') { verbergBlad(); bladStap = false; }
       }); }
+    /* VENSTER 5 (2-12-2026, Marius koos voorbeeld 5 uit vijf: 'Venster met Lijkt hierop'; 'Koop nu' op de knop):
+       geen gestreepte luifel meer, foto links met naam en prijs, altijd uitleg, 'Koop nu', 'Meer over dit cadeau' en vier cadeaus die erop lijken.
+       De uitleg en de echte winkellink komen uit de gebouwde productpagina (/p/<id>/), die we op de achtergrond ophalen:
+       daarna gaat 'Koop nu' meteen naar de winkel (eerst liep de knop via onze productpagina: die laadde dan eerst, 'het wordt 2 keer geladen').
+       De achterkant staat stil zolang het venster open is (zetSlot). Terug: window.LK_VENSTER_OUD = true. */
     var e2 = window.LK.esc, fav = window.LK.isFavoriet(p.id), pp = '/p/' + e2(p.id) + '/';
     var geenKnop = /elektrische-steps|elektrische-fietsen|op-brandstof/.test((p.vak || '') + ' ' + (p.sub || ''));
+    var oud = window.LK_VENSTER_OUD === true;
     var knop = geenKnop ? '<a class="k-knop" href="' + pp + '">Bekijk dit cadeau ' + icn('pijl') + '</a>'
-      : '<a class="k-knop kaart-koop" data-id="' + e2(p.id) + '" href="' + pp + '?naar=winkel" target="_blank" rel="sponsored nofollow noopener">Bekijk bij ' + e2(p.shop || 'de winkel') + ' ' + icn('pijl') + '</a>';
+      : '<a class="k-knop kaart-koop" data-id="' + e2(p.id) + '" href="' + pp + '?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="Koop nu bij ' + e2(p.shop || 'de winkel') + '">Koop nu ' + icn('pijl') + '</a>';
     blad.style.setProperty('--k', kleur || '#8F6620'); blad.style.setProperty('--kd', 'color-mix(in srgb,' + (kleur || '#8F6620') + ' 72%,#000)');
-    blad.innerHTML = '<div class="k-doos" role="dialog" aria-modal="true" aria-label="' + e2(p.titel) + '"><div class="k-greep"></div>' +
-      '<button class="k-sluit" type="button" data-sluit-blad aria-label="Sluiten">' + icn('sluit') + '</button>' +
-      '<div class="k-foto"><img src="/' + e2(p.beeld) + '.webp" alt="' + e2(p.titel) + '"></div><h3>' + e2(p.titel) + '</h3>' + (window.LK.sterHtml ? window.LK.sterHtml(p, true) : '') + (p.waarom ? '<p>' + e2(p.waarom) + '</p>' : '') +
-      '<div class="k-onder"><span class="k-prijs">' + window.LK.euro(p.prijs) + '</span>' +
-      '<button class="hartje k-hart" type="button" data-fav="' + e2(p.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Haal van je verlanglijstje' : 'Zet op je verlanglijstje') + '">' + icn('hart') + '</button>' + knop + '</div>' +
-      '<p class="k-klein">De prijs kan bij de winkel net anders zijn. <a href="' + pp + '">Alles over dit cadeau</a></p></div>';
-    blad.hidden = false; document.body.style.overflow = 'hidden';
+    var hart = '<button class="hartje k-hart" type="button" data-fav="' + e2(p.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Haal van je verlanglijstje' : 'Zet op je verlanglijstje') + '">' + icn('hart') + '</button>';
+    var uitleg = p.waarom || p.kort || '';
+    if (oud) {
+      blad.innerHTML = '<div class="k-doos" role="dialog" aria-modal="true" aria-label="' + e2(p.titel) + '"><div class="k-greep"></div>' +
+        '<button class="k-sluit" type="button" data-sluit-blad aria-label="Sluiten">' + icn('sluit') + '</button>' +
+        '<div class="k-foto"><img src="/' + e2(p.beeld) + '.webp" alt="' + e2(p.titel) + '"></div><h3>' + e2(p.titel) + '</h3>' + (window.LK.sterHtml ? window.LK.sterHtml(p, true) : '') + (uitleg ? '<p>' + e2(uitleg) + '</p>' : '') +
+        '<div class="k-onder"><span class="k-prijs">' + window.LK.euro(p.prijs) + '</span>' + hart + knop + '</div>' +
+        '<p class="k-klein">De prijs kan bij de winkel net anders zijn. <a href="' + pp + '">Alles over dit cadeau</a></p></div>';
+    } else {
+      blad.innerHTML = '<div class="k-doos k5" role="dialog" aria-modal="true" aria-label="' + e2(p.titel) + '"><div class="k-greep"></div>' +
+        '<button class="k-sluit" type="button" data-sluit-blad aria-label="Sluiten">' + icn('sluit') + '</button>' +
+        '<div class="k-kop"><div class="k-foto"><img src="/' + e2(p.beeld) + '.webp" alt="' + e2(p.titel) + '"></div><div class="k-info">' +
+        '<div class="k-winkel">' + e2(p.shop || '') + '</div><h3>' + e2(p.titel) + '</h3>' + (window.LK.sterHtml && window.LK.sterHtml(p) ? '<div class="k-ster">' + window.LK.sterHtml(p) + '</div>' : '') +
+        '<div class="k-prijsrij"><span class="k-prijs">' + window.LK.euro(p.prijs) + '</span>' + hart + '</div></div></div>' +
+        '<p class="k-uitleg"' + (uitleg ? '' : ' data-k-laadt') + '>' + (uitleg ? e2(uitleg) : 'Even kijken wat we over dit cadeau weten…') + '</p>' +
+        '<p class="k-voorwie" hidden></p>' + knop +
+        '<p class="k-klein">Je koopt bij ' + e2(p.shop || 'de winkel') + '. De prijs kan daar net anders zijn. <a href="' + pp + '">Meer over dit cadeau ›</a></p>' +
+        lijktHierop(p) + '</div>';
+      vulBlad(p);
+    }
+    blad.hidden = false; zetSlot(true); var dz = blad.querySelector('.k-doos'); if (dz) dz.scrollTop = 0;
     /* eigen stap in de geschiedenis: de terugknop van de telefoon sluit eerst het venster */
     if (!bladStap) { try { history.pushState({ kblad: 1 }, '', location.href); bladStap = true; } catch (e) {} }
     tel('straat/venster/' + (p.shop || 'winkel') + '/' + p.id, 'Cadeaustraat: venster');
     /* ULTIEM (30-11-2026): wat je in het venster bekijkt, komt bij 'Laatst bekeken' op de homepage (alleen op dit apparaat) */
     try { var lb = JSON.parse(localStorage.getItem('lk-bekeken') || '[]'); lb = (Array.isArray(lb) ? lb : []).filter(function (x) { return x !== p.id; }); lb.unshift(p.id); localStorage.setItem('lk-bekeken', JSON.stringify(lb.slice(0, 12))); } catch (e) {}
   }
-  function verbergBlad() { if (!blad) return; blad.hidden = true; blad.innerHTML = ''; document.body.style.overflow = ''; }
-  function sluitBlad() { verbergBlad(); if (bladStap) { bladStap = false; history.back(); } }
+  function verbergBlad() { if (!blad) return; blad.hidden = true; blad.innerHTML = ''; zetSlot(false); }
+  /* De achterkant stil zetten (2-12-2026, Marius: 'als ik met de knop schuif gaat de achterkant bewegen'): overflow:hidden op <body> houdt een
+     telefoon niet tegen, dus de pagina zelf vastzetten op zijn plek en bij sluiten terug naar dezelfde hoogte. */
+  var slotY = 0, slotAan = false;
+  function zetSlot(aan) {
+    var b = document.body;
+    if (aan && !slotAan) { slotY = window.scrollY || 0; slotAan = true; b.style.position = 'fixed'; b.style.top = -slotY + 'px'; b.style.left = '0'; b.style.right = '0'; b.style.width = '100%'; b.style.overflow = 'hidden'; }
+    else if (!aan && slotAan) { slotAan = false; b.style.position = ''; b.style.top = ''; b.style.left = ''; b.style.right = ''; b.style.width = ''; b.style.overflow = ''; window.scrollTo(0, slotY); }
+  }
+  /* Uitleg, 'voor wie' en de echte winkellink uit de gebouwde productpagina. Eén keer per cadeau ophalen; mislukt het, dan blijft de knop via /p/<id>/?naar=winkel gaan. */
+  var BLAD_INFO = {};
+  function vulBlad(p) {
+    function zet(info) {
+      if (!blad || blad.hidden) return;
+      var doos = blad.querySelector('.k-doos'); if (!doos || doos.getAttribute('aria-label') !== p.titel) return;
+      var u = doos.querySelector('.k-uitleg');
+      if (u && info.uitleg && (u.hasAttribute('data-k-laadt') || info.uitleg.length > u.textContent.length)) { u.textContent = info.uitleg; u.removeAttribute('data-k-laadt'); }
+      else if (u && u.hasAttribute('data-k-laadt')) { u.textContent = 'Meer over dit cadeau lees je op de pagina van het cadeau en bij de winkel.'; u.removeAttribute('data-k-laadt'); }
+      var vw = doos.querySelector('.k-voorwie');
+      if (vw && info.voor) { vw.innerHTML = '<b>Voor wie:</b> ' + window.LK.esc(info.voor); vw.hidden = false; }
+      var k = doos.querySelector('a.kaart-koop');
+      if (k && info.link) k.href = info.link;
+    }
+    if (BLAD_INFO[p.id]) { zet(BLAD_INFO[p.id]); return; }
+    if (!window.fetch || !window.DOMParser) return;
+    fetch('/p/' + encodeURIComponent(p.id) + '/').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      var info = {};
+      if (t) {
+        var d = new DOMParser().parseFromString(t, 'text/html');
+        var w = d.querySelector('#app .waarom p'); if (w) info.uitleg = w.textContent.trim();
+        d.querySelectorAll('#app .advies dt').forEach(function (dt) { if (/voor wie/i.test(dt.textContent) && dt.nextElementSibling) info.voor = dt.nextElementSibling.textContent.trim(); });
+        var a = d.querySelector('#app a[data-winkel][href^="http"]'); if (a) info.link = a.getAttribute('href');
+      }
+      BLAD_INFO[p.id] = info; zet(info);
+    }).catch(function () { BLAD_INFO[p.id] = {}; zet({}); });
+  }
+  /* Vier cadeaus die erop lijken: zelfde vakje (anders dezelfde groep), prijs dichtbij, geen drank (behalve bij drank), geen grove grap. */
+  function lijktHierop(p) {
+    var L = window.LK && window.LK.zichtbaar ? window.LK.zichtbaar() : []; if (!L || !L.length) return '';
+    var drank = /wijn|whisk|gin|bier|champagne|prosecco|rum|port|dranken/.test((p.vak || '') + ' ' + (p.groep || '') + ' ' + (p.cat || ''));
+    var GRF = /\b(fuck|f\*ck|kut|lul|piemel|pik|seks|sex|tieten|borsten|middelvinger|shit|bitch|klootzak)\b/i; /* zelfde als GROF bovenaan (die staat in een andere functie) */
+    function ok(q) { return q.id !== p.id && q.beeld && q.prijs >= 3 && !GRF.test(q.titel || '') && (drank || !(q.drank || /wijn|whisk|gin|bier|champagne|prosecco|rum|port/.test((q.vak || '') + ' ' + (q.groep || '')) || q.cat === 'dranken')); }
+    var zelfde = L.filter(function (q) { return q.vak && q.vak === p.vak && q.groep === p.groep && ok(q); });
+    if (zelfde.length < 4) zelfde = zelfde.concat(L.filter(function (q) { return q.groep && q.groep === p.groep && q.afd === p.afd && q.vak !== p.vak && ok(q); }));
+    var lp = Math.log(Math.max(p.prijs || 10, 1)), gezien = {}, kop = {}, uit = [];
+    zelfde.sort(function (a, b) { return Math.abs(Math.log(Math.max(a.prijs, 1)) - lp) - Math.abs(Math.log(Math.max(b.prijs, 1)) - lp); });
+    zelfde.forEach(function (q) {
+      if (uit.length >= 4 || gezien[q.id]) return;
+      var k2 = (q.titel || '').toLowerCase().split(/\s+/).slice(0, 2).join(' '); if (kop[k2]) return;
+      gezien[q.id] = 1; kop[k2] = 1; uit.push(q);
+    });
+    if (uit.length < 2) return '';
+    var e2 = window.LK.esc;
+    return '<h4 class="k-h">Lijkt hierop</h4><div class="k-rij">' + uit.map(function (q) {
+      return '<a class="k-ander" href="/p/' + e2(q.id) + '/" data-k-ander="' + e2(q.id) + '"><img loading="lazy" src="/' + e2(q.beeld) + '-klein.webp" alt=""><span class="k-at">' + e2(q.titel) + '</span><span class="k-ap">' + window.LK.euro(q.prijs) + '</span></a>';
+    }).join('') + '</div>';
+  }
+  var naSluit = false; /* 2-12-2026: na het sluiten (history.back) niet nog een keer laten tekenen of verspringen: zelfde adres, zelfde plek */
+  function sluitBlad() { verbergBlad(); if (bladStap) { bladStap = false; naSluit = true; history.back(); } }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && blad && !blad.hidden) sluitBlad(); });
   /* Terugknop: dit luistert vóór app.js (straat.js laadt eerst). Sluit het venster, of laat een stap binnen de straat (#winkel-…) aan de straat,
      zodat app.js niet denkt dat je de site verlaat ('Tik nog een keer op terug …'). */
   window.addEventListener('popstate', function (e) {
+    if (naSluit) { naSluit = false; e.stopImmediatePropagation(); window.scrollTo(0, slotY); return; }
     if (blad && !blad.hidden) { bladStap = false; verbergBlad(); e.stopImmediatePropagation(); return; }
     if (bladStap) { bladStap = false; e.stopImmediatePropagation(); return; }
     if (S && location.pathname === '/' && location.hash !== vorige && document.querySelector('#app > .sh')) e.stopImmediatePropagation();
