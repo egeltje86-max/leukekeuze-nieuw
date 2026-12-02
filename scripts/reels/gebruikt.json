@@ -2,6 +2,19 @@
  "uitleg": "Elk product dat ooit in een fotoreel stond. Kies voor een nieuwe reel nooit een id uit deze lijst (Marius 23-11-2026: geen herhalingen, geen eentonige reels; kies ook niet steeds hetzelfde thema of hetzelfde soort product). Na elke reel: een regel bovenaan erbij (datum, kop, thema, ids). Reels van eind oktober tot 11 november staan hier niet in; kies bij twijfel producten met sinds vanaf 2026-11-16. Nakijken: node scripts/reels/gebruikt.js <id> ...",
  "reels": [
   {
+   "datum": "2 december 2026",
+   "kop": "Net binnen: 6 nieuwe cadeaus",
+   "thema": "nieuw, gadgets, wonen, spel, cadeau onder 25",
+   "ids": [
+    "parfum-88abdb788a",
+    "favosh-2261a1754d",
+    "bol-9300000224606040",
+    "bol-9300000229498989",
+    "grotek-911b858f0a",
+    "bol-9200000076823036"
+   ]
+  },
+  {
    "datum": "20 december 2026 (klaargezet 2 december)",
    "kop": "Kerst-pronkstukken",
    "thema": "kerst, 6 cadeaus om mee uit te pakken",
@@ -10,7 +23,7 @@
     "expert-a7f712f26d",
     "coolbl-ac34ab6501",
     "tf-107002008",
-    "legoshop-29672ee024",
+    "legoshop-4eb3e495a4",
     "goodfu-d6a402fd5b"
    ]
   },
@@ -46,11 +59,11 @@
    "thema": "kerst, 6 cadeaus voor lange kerstdagen",
    "ids": [
     "legoshop-fb6167ad68",
-    "legoshop-cb33fbdfaa",
+    "bol-9300000187249540",
     "cl-bol-connetix-64",
     "cl-wrebbit-hp-express",
     "cl-rb-gebouw",
-    "lego-11387"
+    "cl-lego-76470"
    ]
   },
   {
@@ -88,7 +101,7 @@
     "yr-fe8189d697",
     "lego-80e6a08688",
     "dk-00040236",
-    "bol-9300000182901246",
+    "dk-00040822",
     "dvzn-a8efee7908"
    ]
   },

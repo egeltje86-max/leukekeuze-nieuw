@@ -8,6 +8,16 @@ const lees = f => JSON.parse(fs.readFileSync(path.join(D, f), 'utf8'));
 const schrijf = (f, x) => fs.writeFileSync(path.join(D, f), typeof x === 'string' ? x : JSON.stringify(x, null, 1) + '\n');
 const ins = lees('instellingen.json'); let wacht = lees('wachtrij.json'), klaar = lees('geplaatst.json');
 if (process.argv.includes('--vrijgeven') && ins.aan) {
+  // 2-12-2026: pins van cadeaus die niet meer te koop zijn (afgekeurd, uitverkocht, samengevoegd) gaan uit de wachtrij
+  try {
+    global.window = global.window || { dispatchEvent() {} }; global.Event = global.Event || function () {}; global.document = global.document || {};
+    require(path.join(__dirname, '..', 'assets', 'js', 'producten-lean.js'));
+    const st = {}; (window.LK_PRODUCTEN || []).forEach(p => { st[p.id] = p.status; });
+    let pn = {}; try { pn = require(path.join(__dirname, '..', 'assets', 'data', 'prijzen-nu.json')); pn = pn.p || pn; } catch (e) {}
+    const voor = wacht.length;
+    wacht = wacht.filter(p => !(p.id in st) || (st[p.id] === 'goedgekeurd' && !(pn[p.id] && pn[p.id].w)));
+    if (wacht.length < voor) console.log('uit de wachtrij (niet meer te koop):', voor - wacht.length);
+  } catch (e) { console.log('productcheck overgeslagen:', e.message); }
   const nu = new Date(), n = Math.min(ins.perDag || 15, wacht.length);
   wacht.splice(0, n).forEach((p, i) => klaar.push(Object.assign({}, p, { datum: new Date(nu.getTime() + i * 60000).toISOString() })));
   schrijf('wachtrij.json', wacht); schrijf('geplaatst.json', klaar);

@@ -77,6 +77,7 @@ LIVE = [p for p in P if p['status'] == 'goedgekeurd']
 titel = {p['id']: p['titel'] for p in P}
 
 # 3. verdiensten
+AWNAAM = {str(x.get('id')): x.get('naam') for x in (AW.get('programmas') or [])}
 def soort(t):
     s = str(t.get('status', '')).lower()
     if t.get('uitbetaald'): return 'uitbetaald'
@@ -90,7 +91,9 @@ for n, v in (V.get('netwerken') or {}).items():
     som = collections.defaultdict(float); aant = collections.Counter()
     for t in v.get('transacties') or []:
         k = soort(t); som[k] += t.get('bedrag') or 0; aant[k] += 1
-        verkopen.append({'datum': t.get('datum'), 'netwerk': n, 'winkel': t.get('winkel'), 'product_id': t.get('ref') or 'onbekend',
+        wk = t.get('winkel') or ''
+        if wk.startswith('Awin-winkel '): wk = AWNAAM.get(wk.split()[-1], wk)
+        verkopen.append({'datum': t.get('datum'), 'netwerk': n, 'winkel': wk, 'product_id': t.get('ref') or 'onbekend',
                          'product': t.get('titel') or titel.get(t.get('ref') or '', 'onbekend'), 'bestelwaarde_eur': t.get('omzet'),
                          'commissie_eur': round(t.get('bedrag') or 0, 2), 'status': k})
     net[n] = {'stand_ophalen': v.get('stand'), 'verkopen': sum(aant.values()), 'voorlopig_eur': round(som['voorlopig'], 2), 'goedgekeurd_eur': round(som['goedgekeurd'], 2),
