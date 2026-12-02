@@ -217,6 +217,19 @@ def laptop_bestanden():
         zet('goed' if uren(t) < 17 else 'let op', 'Prijswacht (rapport)', 'Laatste rapport %s.' % tijd(t),
             '' if uren(t) < 17 else 'Laptop aan? Draait om 12:30, 16:30 en 20:30.')
     except Exception: pass
+    # 2-12-2026: is het laatste rapport van de laptop ook echt door de piloot toegepast? (op 1-12 sloeg GitHub de piloot over
+    # en zei dit rapport toch 'alles goed')
+    try:
+        tg = haal('https://raw.githubusercontent.com/%s/main/keurkamer/nazorg/toegepast.json?t=%d' % (REPO, int(time.time())))
+        for bestand, sleutel, naam in (('wacht-laatste.json', 'gemaakt', 'Ochtendrapport'), ('prijswacht-laatste.json', 'prijswacht', 'Prijswacht-rapport')):
+            st = (json.loads(lees(os.path.join(KLOON, 'keurkamer', 'nazorg', bestand), '{}') or '{}').get('gemaakt') or '')[:16]
+            if not st: continue
+            t = dt.datetime.fromisoformat(st)
+            if st == (tg.get(sleutel) or '')[:16]: zet('goed', naam + ' toegepast', 'Rapport van %s staat op de site.' % tijd(t))
+            elif uren(t) > 4: zet('let op', naam + ' toegepast', 'Rapport van %s is nog niet door de piloot toegepast (%d uur oud).' % (tijd(t), uren(t)),
+                                   'Start de piloot met de hand: ' + ACTIONS + '/workflows/piloot.yml > Run workflow > Run workflow (zonder vinkjes).')
+            else: zet('info', naam + ' toegepast', 'Rapport van %s wacht op de volgende beurt van de piloot.' % tijd(t))
+    except Exception: pass
     # IndexNow
     ix = [l for l in (lees(os.path.join(DOC, 'LeukeKeuze-Ochtendoverzicht', 'indexnow-log.txt'), '') or '').splitlines() if 'klaar' in l]
     if ix:

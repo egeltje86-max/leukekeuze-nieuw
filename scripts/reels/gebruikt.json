@@ -2,6 +2,201 @@
  "uitleg": "Elk product dat ooit in een fotoreel stond. Kies voor een nieuwe reel nooit een id uit deze lijst (Marius 23-11-2026: geen herhalingen, geen eentonige reels; kies ook niet steeds hetzelfde thema of hetzelfde soort product). Na elke reel: een regel bovenaan erbij (datum, kop, thema, ids). Reels van eind oktober tot 11 november staan hier niet in; kies bij twijfel producten met sinds vanaf 2026-11-16. Nakijken: node scripts/reels/gebruikt.js <id> ...",
  "reels": [
   {
+   "datum": "20 december 2026 (klaargezet 2 december)",
+   "kop": "Kerst-pronkstukken",
+   "thema": "kerst, 6 cadeaus om mee uit te pakken",
+   "ids": [
+    "butchery-a4a0ef51b1",
+    "expert-a7f712f26d",
+    "coolbl-ac34ab6501",
+    "tf-107002008",
+    "legoshop-29672ee024",
+    "goodfu-d6a402fd5b"
+   ]
+  },
+  {
+   "datum": "19 december 2026 (klaargezet 2 december)",
+   "kop": "Spellen voor de kerstdagen",
+   "thema": "kerst, 6 spellen voor aan tafel",
+   "ids": [
+    "cl-ttr-europe",
+    "cl-azul",
+    "cl-escape2",
+    "cl-the-mind",
+    "cl-wavelength",
+    "dvzn-493447"
+   ]
+  },
+  {
+   "datum": "18 december 2026 (klaargezet 2 december)",
+   "kop": "Even verwennen met kerst",
+   "thema": "kerst, 6 cadeaus om van te genieten",
+   "ids": [
+    "bol-9200000103861041",
+    "eufr-7c526ec005",
+    "bol-9300000156729476",
+    "bol-9300000252637281",
+    "bol-9300000165813734",
+    "bol-9300000241675022"
+   ]
+  },
+  {
+   "datum": "17 december 2026 (klaargezet 2 december)",
+   "kop": "Bouwen onder de kerstboom",
+   "thema": "kerst, 6 cadeaus voor lange kerstdagen",
+   "ids": [
+    "legoshop-fb6167ad68",
+    "legoshop-cb33fbdfaa",
+    "cl-bol-connetix-64",
+    "cl-wrebbit-hp-express",
+    "cl-rb-gebouw",
+    "lego-11387"
+   ]
+  },
+  {
+   "datum": "16 december 2026 (klaargezet 2 december)",
+   "kop": "Kerstcadeau met een naam",
+   "thema": "kerst, 6 cadeaus die je persoonlijk maakt",
+   "ids": [
+    "ptm-9",
+    "bol-9300000152299678",
+    "cg-pers-monthflower-mug",
+    "bol-9300000336461363",
+    "cg-pers-doormatpets-doormat",
+    "cg-pers-fineartpetblanket-blanket-plush"
+   ]
+  },
+  {
+   "datum": "15 december 2026 (klaargezet 2 december)",
+   "kop": "Grappige kerstcadeaus",
+   "thema": "kerst, 6 cadeaus waar ze om moeten lachen",
+   "ids": [
+    "cl-exploding",
+    "cg-chocolade-game-controller",
+    "dvzn-52168e65a7",
+    "dvzn-afce12f961",
+    "cg-kattendeurbel",
+    "bol-9300000085320242"
+   ]
+  },
+  {
+   "datum": "14 december 2026 (klaargezet 2 december)",
+   "kop": "Lootje of collega: onder € 15",
+   "thema": "kerst, 6 kleine cadeaus die goed vallen",
+   "ids": [
+    "grotek-0c8724ca97",
+    "yr-fe8189d697",
+    "lego-80e6a08688",
+    "dk-00040236",
+    "bol-9300000182901246",
+    "dvzn-a8efee7908"
+   ]
+  },
+  {
+   "datum": "13 december 2026 (klaargezet 2 december)",
+   "kop": "Kerst voor opa en oma",
+   "thema": "kerst, 6 cadeaus voor de gezellige dagen",
+   "ids": [
+    "dgsw-af39be86e2",
+    "cl-25949",
+    "dw-4000161470748",
+    "dk-00022238",
+    "massa-a6d3d7888a",
+    "country-b8fd99e550"
+   ]
+  },
+  {
+   "datum": "12 december 2026 (klaargezet 2 december)",
+   "kop": "Knus de kerst door",
+   "thema": "kerst, 6 cadeaus voor koude voeten",
+   "ids": [
+    "cg-magnetron-sloffen",
+    "bt-51963303362899",
+    "hema-a7c1cc7068",
+    "coolgi-29be901732",
+    "hema-3c25674700",
+    "cg-eenhoorn-sloffen"
+   ]
+  },
+  {
+   "datum": "11 december 2026 (klaargezet 2 december)",
+   "kop": "Kerstsfeer in huis",
+   "thema": "kerst, 6 dingen die je huis laten stralen",
+   "ids": [
+    "country-0fd006d070",
+    "cl-mini-boom",
+    "cl-sp-kerstbal-foto",
+    "fiftie-a1c52250e5",
+    "bellat-974a7b5866",
+    "hema-0c88d19aa6"
+   ]
+  },
+  {
+   "datum": "10 december 2026 (klaargezet 2 december)",
+   "kop": "Kerst voor tieners",
+   "thema": "kerst, 6 cadeaus die wél gewaardeerd worden",
+   "ids": [
+    "dvzn-436068",
+    "lego-77243",
+    "t2-nedgame-8b7f297dc1",
+    "dvzn-814850",
+    "bol-9300000173400085",
+    "cl-flip7"
+   ]
+  },
+  {
+   "datum": "9 december 2026 (klaargezet 2 december)",
+   "kop": "Kerst voor kinderen",
+   "thema": "kerst, 6 cadeaus om onder de boom te leggen",
+   "ids": [
+    "legoshop-1ae0c988a1",
+    "dgsw-780a605d79",
+    "dgsw-43da623e7f",
+    "cl-sq-stitch20",
+    "dgsw-4e2de9f551",
+    "dgsw-c7416f7ea7"
+   ]
+  },
+  {
+   "datum": "8 december 2026 (klaargezet 2 december)",
+   "kop": "Kerst voor hem",
+   "thema": "kerst, 6 cadeaus waar hij écht mee bezig is",
+   "ids": [
+    "cl-gta6",
+    "bol-9300000237345417",
+    "999g-999win01",
+    "cl-jackdaniels-bbq",
+    "cl-kersttrui",
+    "999g-999bom01"
+   ]
+  },
+  {
+   "datum": "7 december 2026 (klaargezet 2 december)",
+   "kop": "Kerst voor haar",
+   "thema": "kerst, 6 cadeaus waar ze blij van wordt",
+   "ids": [
+    "bol-9300000303263562",
+    "bol-9300000189482940",
+    "bp-p0061ke",
+    "bol-9300000266921937",
+    "yr-4836003522",
+    "lego-10370"
+   ]
+  },
+  {
+   "datum": "6 december 2026 (klaargezet 2 december)",
+   "kop": "Kerstcadeaus onder € 25",
+   "thema": "kerst, 6 cadeaus die je meteen snapt",
+   "ids": [
+    "legoshop-066404f501",
+    "g999-19814045ea",
+    "hema-57f8ed0fec",
+    "bol-9300000008252018",
+    "smartp-4849c81cba",
+    "dvzn-fef9e43e90"
+   ]
+  },
+  {
    "datum": "1 december 2026",
    "kop": "Slagharen onder de boom",
    "thema": "belevenis, dagje uit, overnachting, gezin, kerst",
