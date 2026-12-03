@@ -512,10 +512,10 @@
   /* Het Cadeauloket: de kieshulp (VONK) als eerste gevel van de straat */
   function loket(st) {
     var q = st.pr.wie && st.pr.wie !== 'baby' ? '?voor=' + st.pr.wie : '';
-    return '<a class="gevel nova loket-gevel" href="' + ['', 'vonk', ''].join('/') + q + '" style="--k:#C9962E" aria-label="Het Cadeauloket: weet je het niet? Beantwoord drie vragen en krijg meteen ideeën">' +
+    return '<a class="gevel nova loket-gevel" href="' + ['', 'vonk', ''].join('/') + q + '" style="--k:#C9962E" aria-label="De Keuzehulp: weet je het niet? Beantwoord drie vragen en krijg meteen ideeën">' +
       '<span class="gv"><span class="gv-raam loket"><img src="' + NB + 'rond/winkel-cadeauloket-klein.webp" alt="" loading="lazy"><b>Drie vragen, meteen ideeën</b></span>' +
-      gvBeeld('cadeauloket') + gvBord('Het Cadeauloket') + '<span class="gv-deur">Vraag het loket</span></span><span class="stoep"></span>' +
-      gvTekst('Weet je het niet?', 'Beantwoord drie vragen en krijg meteen cadeau-ideeën.', 'Onze kieshulp', 'Vraag het loket') + '</a>';
+      gvBeeld('cadeauloket') + gvBord('De Keuzehulp') + '<span class="gv-deur">Naar de Keuzehulp</span></span><span class="stoep"></span>' +
+      gvTekst('Weet je het niet?', 'Beantwoord drie vragen en krijg meteen cadeau-ideeën.', 'De Keuzehulp van LeukeKeuze', 'Naar de Keuzehulp') + '</a>';
   }
 
   function gevel(x, st) {
@@ -547,7 +547,7 @@
     return '<a class="pk" href="/p/' + esc(p.id) + '/" data-sh-blad="' + esc(p.id) + '">' + /* een link: werkt ook al voordat de site helemaal geladen is */
       /* 26-11-2026: tussen de onderdelen een spatie (in de flexkaart onzichtbaar) en de foto met de naam als alt, zodat programma's die de pagina
          uitlezen naam, prijs en winkel niet aan elkaar plakken; de oude prijs heet voor hen 'was', zodat hij niet als losse prijs telt. */
-      '<span class="pk-foto"><img loading="lazy" src="' + K.klein(p) + '" alt="' + esc(p.titel) + '">' + (kort >= 5 ? '<span class="pk-korting' + (echt ? ' echt' : '') + '">-' + kort + '%</span>' : '') + '</span> ' +
+      '<span class="pk-foto"><img loading="lazy" src="' + K.klein(p) + '" alt="">' /* 3-12-2026 (klanttest): de naam staat al in dezelfde link, dus de foto is versiering (anders leest een voorleesprogramma de naam twee keer) */ + '' + (kort >= 5 ? '<span class="pk-korting' + (echt ? ' echt' : '') + '">-' + kort + '%</span>' : '') + '</span> ' +
       '<span class="pk-t">' + esc(p.titel) + '</span> ' +
       '<span class="pk-p">' + euro(p.prijs) + '</span> ' + (kort ? '<span class="pk-oudrij"><s class="pk-oud"><span class="sr-only">was </span>' + euro(p.oudePrijs) + '</s>' + (echt ? ' <span class="pk-echt">Echt lager</span>' : '') + '</span> ' : '') +
       '<span class="pk-w">bij ' + esc(p.shop || '') + (p.mnd ? ' · vanaf ' + p.mnd + ' mnd' : '') + '</span>' + (window.LK && LK.sterHtml && LK.sterHtml(p) ? ' <span class="pk-ster">' + LK.sterHtml(p) + '</span>' : '') + '</a>';
@@ -594,7 +594,7 @@
     ['kortingscodes', 'Kortingscodes', 'col-kortingscodes']];
   /* Handig: [adres, naam, rondje van Nova, seizoen, extern] */
   var HANDIG = [[pad('lootjes-trekken'), 'Lootjes trekken', 'h-lootjes-trekken'], [pad('sint-rijmmachine'), 'Sint-gedicht', 'h-sint-gedicht', ['10-15', '12-05']],
-    [pad('gids/surprise-maken'), 'Surprise maken', 'h-surprise-maken', ['10-15', '12-05']], [pad('vonk'), 'Kieshulp', 'h-kieshulp'],
+    [pad('gids/surprise-maken'), 'Surprise maken', 'h-surprise-maken', ['10-15', '12-05']], [pad('vonk'), 'Keuzehulp', 'h-kieshulp'],
     [pad('favorieten'), 'Mijn lijstje', 'h-verlanglijstje'], [pad('zoek'), 'Zelf zoeken', 'h-zelf-zoeken'],
     [pad('tiktok'), 'Gezien op TikTok', 'h-tiktok'], ['https://www.amazon.nl/shop/leukekeuze?tag=leukekeuze-21', 'Onze lijsten op Amazon', 'h-amazon-lijsten', null, true]];
   /* Lange namen breken netjes af op een vaste plek (zachte streepjes) */

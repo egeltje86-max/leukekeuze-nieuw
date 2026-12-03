@@ -342,18 +342,18 @@
     'Ditverzinjeniet': { datum: '20 november 2026', gratis: 60, snel: 'Snelle verzending vanuit Nederland', kosten: 'Gratis verzending vanaf € 60', retour: 'Tot 365 dagen retour (€ 2,99 per retour)', naamNiet: 'Met naam of eigen tekst kun je niet retourneren' },
     'Cadeau.nl': { datum: '3 december 2026', gratis: 60, morgen: true, snel: 'Voor 22:45 besteld, morgen in huis', kosten: 'Verzenden vanaf € 4,99, gratis vanaf € 60', retour: 'Tot 365 dagen retour (€ 2,99 per retour)' },
     'De Grote Speelgoedwinkel': { datum: '3 december 2026', morgen: true, snel: 'Op werkdagen voor 17:00 besteld: dezelfde dag verzonden, meestal morgen in huis', kosten: 'Brievenbuspakje € 4,95, gewoon pakket € 6,49', retour: '14 dagen bedenktijd' },
-    'CoolGift': { datum: '24 november 2026', gratis: 49, morgen: true, snel: 'Op voorraad en voor 21:55 besteld: morgen in huis (met naam of foto: 3 tot 9 werkdagen)', kosten: 'Verzenden € 4,95, gratis vanaf € 49', retour: 'Tot 90 dagen ruilen of retour' },
-    'Coolblue': { datum: '20 november 2026', gratis: 0, kosten: 'Gratis bezorgd', retour: 'Gratis ruilen' },
+    'CoolGift': { datum: '24 november 2026', gratis: 49, morgen: true, snel: 'Op voorraad en voor 21:55 besteld: morgen in huis (met naam of foto: 3 tot 9 werkdagen)', verzend: 4.95, kosten: 'Verzenden € 4,95, gratis vanaf € 49', retour: 'Tot 90 dagen ruilen of retour' },
+    'Coolblue': { datum: '20 november 2026', gratis: 0, verzend: 0, kosten: 'Gratis bezorgd', retour: 'Gratis ruilen' },
     'Bax Music': { datum: '22 november 2026', gratis: 99, morgen: true, snel: 'Voor 23:00 besteld, morgen in huis (als het op voorraad is)', kosten: 'Gratis verzending vanaf € 99', retour: '30 dagen \'niet goed, geld terug\'' },
     'HEMA': { datum: '20 november 2026', retour: 'Binnen 30 dagen gratis retour' },
     'Dille & Kamille': { retour: 'Tot 100 dagen retour' },
-    'LEGO': { datum: '24 november 2026', gratis: 55, snel: 'Bezorging duurt 2 tot 3 werkdagen', kosten: 'Bezorgen € 5,95, gratis vanaf € 55', retour: 'Gratis retour; besteld tussen 1 november en 24 december: tot 90 dagen' },
-    'Boekenwereld.com': { datum: '3 december 2026', gratis: 19.95, morgen: true, snel: 'Voor 22:00 besteld, (over)morgen in huis', kosten: 'Verzenden € 2,95, gratis vanaf € 19,95' },
+    'LEGO': { datum: '24 november 2026', gratis: 55, snel: 'Bezorging duurt 2 tot 3 werkdagen', verzend: 5.95, kosten: 'Bezorgen € 5,95, gratis vanaf € 55', retour: 'Gratis retour; besteld tussen 1 november en 24 december: tot 90 dagen' },
+    'Boekenwereld.com': { datum: '3 december 2026', gratis: 19.95, morgen: true, snel: 'Voor 22:00 besteld, (over)morgen in huis', verzend: 2.95, kosten: 'Verzenden € 2,95, gratis vanaf € 19,95' },
     'Grote Kadoshop': { datum: '20 november 2026', retour: '14 dagen bedenktijd, terugsturen op eigen kosten' },
     'Parfumania': { datum: '3 december 2026', morgen: true, snel: 'Vandaag besteld, morgen in huis (voorwaarden bij Parfumania)', retour: '30 dagen retour' },
     'Countrylifestyle': { datum: '20 november 2026', retour: '14 dagen retour' },
     /* 2-12-2026: van makemefamous.nl (productpagina). 'actie' = regel met einddatum; verdwijnt vanzelf. Kerstdatum 16/18 december kwam van Make Me Famous zelf (bericht via TradeTracker, 2-12). */
-    'Make Me Famous': { datum: '2 december 2026', gratis: 45, snel: 'Op bestelling gemaakt in Nederland, levertijd 2 tot 4 werkdagen', kosten: 'Verzenden € 4,50, gratis vanaf € 45', retour: 'Gepersonaliseerde tegeltjes kun je niet retourneren; komt het beschadigd aan, dan krijg je gratis een nieuw', actie: [['Op tijd onder de kerstboom: bestel uiterlijk 16 december, met spoed tot 18 december (zegt Make Me Famous zelf)', '2026-12-18'], ['Cadeauverpakking gratis tot en met 16 december (je pakt zelf in)', '2026-12-16']] }
+    'Make Me Famous': { datum: '2 december 2026', gratis: 45, snel: 'Op bestelling gemaakt in Nederland, levertijd 2 tot 4 werkdagen', verzend: 4.5, kosten: 'Verzenden € 4,50, gratis vanaf € 45', retour: 'Gepersonaliseerde tegeltjes kun je niet retourneren; komt het beschadigd aan, dan krijg je gratis een nieuw', actie: [['Op tijd onder de kerstboom: bestel uiterlijk 16 december, met spoed tot 18 december (zegt Make Me Famous zelf)', '2026-12-18'], ['Cadeauverpakking gratis tot en met 16 december (je pakt zelf in)', '2026-12-16']] }
   };
   function euroKort(n) { return '€ ' + (Math.round(n * 100) % 100 ? Number(n).toFixed(2).replace('.', ',') : String(Math.round(n))); }
   /* GOOGLE-HERSTEL (19-11-2026, GO Marius): eigen cadeau-advies op productpagina's die Google eerder goed liet zien.
@@ -402,6 +402,17 @@
     return '<div class="wh-bezorg"><h2>' + ic('winkel') + 'Bezorgen en retour bij ' + esc(p.shop) + '</h2><ul>' +
       r.map(function (x) { return '<li>' + ic(x[0]) + '<span>' + esc(x[1]) + '</span></li>'; }).join('') +
       '</ul><p class="wh-bron">Zo staat het op de site van ' + esc(p.shop) + ' (nagekeken op ' + (w.datum || BEZORG_DATUM) + '). Kijk bij het bestellen even of het nog klopt.</p></div>';
+  }
+  /* VERZENDREGEL (3-12-2026, klanttest: 'zet bekende verzendkosten direct bij de prijs'; GO Marius). Alleen wat de winkel zelf zegt (BEZORG_INFO):
+     een vast bedrag (verzend), gratis vanaf een grens, of de zin van de winkel. Geen gegevens = geen regel. Uit: window.LK_VERZENDREGEL = false. */
+  function verzendRegel(p) {
+    var w = WINKELHULP && window.LK_VERZENDREGEL !== false && BEZORG_INFO[p.shop]; if (!w || p.afd === 'belevenissen') return '';
+    var t = w.verzend === 0 ? 'Gratis bezorgd'
+      : (w.gratis && p.prijs >= w.gratis) ? 'Gratis verzending (vanaf ' + euroKort(w.gratis) + ')'
+      : typeof w.verzend === 'number' ? 'Verzending ' + euroKort(w.verzend) + (w.gratis ? ', gratis vanaf ' + euroKort(w.gratis) : '')
+      : w.kosten || '';
+    if (!t) return '';
+    return '<p class="verzendregel">' + ic('cadeau') + '<span>' + esc(t) + ' <small>volgens ' + esc(p.shop) + '</small></span></p>';
   }
   function whHash(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h >>> 0; }
   function doeErBij(p, weg) {
@@ -2733,7 +2744,7 @@
     var leeg = leegBlok(gekozen ? 'Niets met deze keuze' : 'Hier komen binnenkort mooie producten',
       gekozen ? 'Met deze filters vinden we hier niets. Haal een filter weg of bekijk alles.' : 'We zijn deze categorie nog aan het vullen. Kijk alvast verder:',
       gekozen ? '<a class="knop knop-goud" href="' + maakAdres(pad, {}) + '">Toon alles hier</a> <a class="knop knop-rand" href="/c/cadeaus">Alle cadeaus</a>'
-              : '<a class="knop knop-rand" href="/c/cadeaus">Alle cadeaus</a> <a class="knop knop-goud" href="/vonk">Probeer VONK</a>');
+              : '<a class="knop knop-rand" href="/c/cadeaus">Alle cadeaus</a> <a class="knop knop-goud" href="/vonk">Probeer de Keuzehulp</a>');
 
     var anderen = CATS.filter(function (x) { return x.slug !== c.slug; });
     var ouder = c.onder ? window.LK_CAT(c.onder) : null;
@@ -2864,7 +2875,7 @@
       '</select>' + ic('omlaag') + '</label></div></div>';
     var leeg = alles.length
       ? leegBlok('Niets in dit budget', 'Kies een ander budget of bekijk alles.', '<a class="knop knop-rand" href="' + pad + '">Alles bekijken</a>')
-      : leegBlok('Deze afdeling vullen we nu', 'We kiezen de cadeaus voor ' + naam + ' met de hand uit. Kijk alvast verder:', '<a class="knop knop-rand" href="/voor">Voor iemand anders</a> <a class="knop knop-goud" href="/vonk">Probeer VONK</a>');
+      : leegBlok('Deze afdeling vullen we nu', 'We kiezen de cadeaus voor ' + naam + ' met de hand uit. Kijk alvast verder:', '<a class="knop knop-rand" href="/voor">Voor iemand anders</a> <a class="knop knop-goud" href="/vonk">Probeer de Keuzehulp</a>');
 
     /* Selectie: favorieten en populaire producten, sfeerfoto's eerst. Stap 4 indeling: een vast raster van 4, geen schuifrij. */
     /* 7-11-2026: staat er een topkeuze voor deze pagina, dan is 'Onze selectie' gewoon de top daarvan (één systeem). */
@@ -3288,7 +3299,7 @@
       verrasKnop(lijst) + '<label class="sorteer"><span class="verborgen">Sorteren</span><select data-sorteer="' + esc(maakAdres(pad, Object.assign({}, q, { sort: '' }))) + '">' +
         sorteerOpties.map(function (o) { return '<option value="' + o[0] + '"' + ((q.sort || 'aanbevolen') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') +
       '</select>' + ic('omlaag') + '</label></div></div>';
-    var leeg = !alles.length ? leegBlok('Deze afdeling vullen we nu', 'We zoeken hier nog mooie cadeaus voor. Kijk alvast verder:', '<a class="knop knop-rand" href="/">Naar de voorpagina</a> <a class="knop knop-goud" href="/vonk">Probeer VONK</a>') : leegBlok('Niets in dit budget', 'Kies een ander budget of bekijk alles.', '<a class="knop knop-rand" href="' + pad + '">Alles bekijken</a>');
+    var leeg = !alles.length ? leegBlok('Deze afdeling vullen we nu', 'We zoeken hier nog mooie cadeaus voor. Kijk alvast verder:', '<a class="knop knop-rand" href="/">Naar de voorpagina</a> <a class="knop knop-goud" href="/vonk">Probeer de Keuzehulp</a>') : leegBlok('Niets in dit budget', 'Kies een ander budget of bekijk alles.', '<a class="knop knop-rand" href="' + pad + '">Alles bekijken</a>');
     var selectie = (window.LK_TOPKEUZE && window.LK_TOPKEUZE[pad]) ? lijst.slice(0, 10) : sorteer(alles.filter(function (p) { return (p.favoriet || p.populair) && p.sfeer; })).slice(0, 10);
     if (selectie.length < 4) selectie = [];
     /* Aanbiedingen (5-11-2026, GO Marius): 'Deals van vandaag' = elke dag 12 andere topdeals (vanaf 30% korting),
@@ -3567,6 +3578,7 @@
           '<div class="prijs">' + (prijsOud(p) ? '<span class="circa" title="prijs kan veranderd zijn">ca.</span> ' : '') + '<span data-variant-prijs>' + LK.euro(p.prijs) + '</span>' + (p.oudePrijs > p.prijs && !prijsOud(p) ? ' <s class="oud">' + LK.euro(p.oudePrijs) + '</s>' : '') + '</div>' +
           /* 17-11-2026 (GO Marius): korting uit onze eigen prijsgeschiedenis; we zeggen eerlijk waar de doorgestreepte prijs vandaan komt. */
           (p.laag30 && p.oudePrijs > p.prijs && !prijsOud(p) ? '<p class="laag30"><b>Echt lager.</b> Doorgestreept: de laagste prijs die wij in de 30 dagen vóór deze prijsdaling zagen.</p>' : '') +
+          verzendRegel(p) + /* VERZENDREGEL 3-12-2026 */
           /* Stap 5 indeling (6-11-2026, plan deel 8): de knop direct onder de prijs, binnen het eerste scherm; kleur en maat eronder. */
           '<div class="product-acties" data-acties>' + knop +
             '<button class="hartknop" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Haal van je verlanglijstje' : 'Zet op je verlanglijstje') + '">' + ic('hart') + '</button>' +
@@ -4183,8 +4195,9 @@
         (ULT && q.q && (q.voor || q.prijs || q.sort) ? '' : '<div class="werkbalk">' + (ULT && q.q ? '' : prijsChips('/zoek', q)) + '<span class="aantal">' + getal(lijst.length) + (lijst.length === 1 ? ' product' : ' producten') + '</span></div>') +
         filterPaneel('/zoek', q) +
         (q.q ? '<div class="sectie-kop" style="margin-top:6px"><div><h2>★ Door ons gekozen</h2></div></div>' : '') +
-        gridMeer(lijst, leegBlok(q.q ? 'Nog niets uitgekozen voor dit woord' : 'Niets gevonden', q.q ? 'Kijk hieronder in het aanbod van onze winkels, of laat VONK zoeken.' : 'Probeer een ander woord, een ander budget, of laat VONK zoeken.',
-          '<a class="knop knop-goud" href="/vonk">Probeer VONK</a>'), q.q ? 8 : 24) +
+        /* 3-12-2026 (klanttest): bij niets gevonden meteen drie wegen: ander woord (het zoekvak staat bovenaan), de categorieën of de Keuzehulp. */
+        gridMeer(lijst, leegBlok(q.q ? 'Geen cadeaus gevonden voor “' + esc(q.q) + '”' : 'Niets gevonden', q.q ? 'Probeer een ander woord in het zoekvak, kijk bij de categorieën of laat de Keuzehulp kiezen. Soms staat het hieronder nog bij onze winkels.' : 'Probeer een ander woord, een ander budget, of laat de Keuzehulp kiezen.',
+          '<a class="knop knop-rand" href="/categorieen">Bekijk de categorieën</a> <a class="knop knop-goud" href="/vonk">Probeer de Keuzehulp</a>'), q.q ? 8 : 24) +
         /* 22-11-2026 (Marius: 'waarom kan ik er dan meer dan 700 zien'; 'ja is goed'): 'Meer in onze winkels' alleen als we zelf minder dan 12 cadeaus hebben, en dan hooguit 12, zonder pakken en dubbele. */
         (q.q && lijst.length >= 12 && !/rebul/i.test(q.q) ? '<div class="aw-bol"><a class="knop knop-rand" href="' + esc(bolZoek(q.q)) + '" target="_blank" rel="sponsored nofollow noopener">Zoek ook op bol naar “' + esc(q.q) + '” ' + ic('pijl') + '</a></div>' : '') +
         (q.q && lijst.length < 12 ? '<section class="sectie alle-winkels" data-alle-winkels data-kort="12" data-q="' + esc(q.q) + '" data-prijs="' + esc(q.prijs || 'alle') + '">' +
@@ -4432,7 +4445,8 @@
     { id: 'techniek', label: 'Techniek & gadgets', vak: ['elektronica/telefoon-opladen', 'elektronica/cameras', 'elektronica/koptelefoons', 'elektronica/tablets-ereaders', 'elektronica/drones-vr', 'elektronica/gadgets-trackers', 'elektronica/speakers', 'elektronica/beamers', 'elektronica/sfeerlicht-smarthome', 'sieraden/smartwatches'] },
     { id: 'gamen', label: 'Gamen', vak: ['elektronica/gaming'] },
     { id: 'sport', label: 'Sport & buiten', vak: ['sport-outdoor', 'metaaldetectie'] },
-    { id: 'lezen', label: 'Lezen', vak: ['boeken-media/thrillers-romans', 'boeken-media/leesplezier', 'boeken-media/strips-manga', 'boeken-media/luisterboeken', 'boeken-media/e-readers', 'boeken-media/puzzelboeken', 'boeken-media/kinderboeken', 'elektronica/tablets-ereaders'] },
+    /* 3-12-2026: puzzelboeken horen niet bij 'lezen' (bij 'zus die van lezen houdt' stonden woordzoekers bovenaan); die vind je met 'puzzel'. */
+    { id: 'lezen', label: 'Lezen', vak: ['boeken-media/thrillers-romans', 'boeken-media/leesplezier', 'boeken-media/strips-manga', 'boeken-media/luisterboeken', 'boeken-media/e-readers', 'boeken-media/kinderboeken', 'elektronica/tablets-ereaders'] },
     { id: 'muziek', label: 'Muziek & films', vak: ['boeken-media/muziek', 'boeken-media/films-series', 'elektronica/platenspelers', 'speelgoed/muziek-karaoke'] },
     { id: 'creatief', label: 'Knutselen & hobby', vak: ['hobby', 'speelgoed/knutselen-kleuren', 'boeken-media/kleurboeken'] },
     { id: 'wonen', label: 'Wonen & sfeer', vak: ['wonen/lampen', 'wonen/vloerkleden', 'wonen/wanddecoratie', 'wonen/klokken', 'wonen/vazen-bloemen', 'wonen/kussens-plaids', 'wonen/kaarsen', 'wonen/spiegels', 'wonen/opbergen-dienbladen', 'wonen/fotolijsten', 'wonen/huisgeuren', 'wonen/deurmatten'] },
@@ -4441,6 +4455,20 @@
     { id: 'dieren', label: 'Dieren', vak: ['dieren'] },
     { id: 'christelijk', label: 'Christelijk', vak: ['christelijk'] }
   ];
+  /* KEUZEHULP (3-12-2026): korte reden op de kaart als het cadeau bij een interesse hoort. */
+  var INT_ZIN = { koken: 'Voor wie graag kookt', koffie: 'Voor de koffie- en theeliefhebber', lekkers: 'Voor de zoetekauw', drankje: 'Voor wie van een goed glas houdt',
+    verzorging: 'Om zich mee te verwennen', sieraden: 'Voor wie van sieraden houdt', mode: 'Voor wie van mode houdt', techniek: 'Voor de gadgetliefhebber', gamen: 'Voor de gamer',
+    sport: 'Voor wie graag sport of buiten is', lezen: 'Voor de lezer', muziek: 'Voor de muziek- en filmliefhebber', creatief: 'Voor wie graag creatief bezig is',
+    wonen: 'Voor een gezellig huis', tuin: 'Voor wie graag tuiniert of klust', spelen: 'Om mee te spelen', dieren: 'Voor de dierenvriend', christelijk: 'Christelijk cadeau' };
+  var WAT_ZIN = { bier: 'Voor de bierliefhebber', wijn: 'Voor de wijnliefhebber', whisk: 'Voor de whiskyliefhebber', gin: 'Voor de ginliefhebber', champagne: 'Om op te proosten',
+    vissen: 'Voor de visser', golf: 'Voor de golfer', darts: 'Voor de darter', hardlopen: 'Voor de hardloper', fiets: 'Voor de fietser', wandel: 'Voor de wandelaar', kampe: 'Voor de kampeerder',
+    voetbal: 'Voor de voetbalfan', yoga: 'Voor wie aan yoga doet', klim: 'Voor de klimmer', bbq: 'Voor wie graag barbecuet', koffie: 'Voor de koffieliefhebber', thee: 'Voor de theeliefhebber',
+    camera: 'Voor de fotograaf', film: 'Voor de filmliefhebber', lego: 'Voor de LEGO-fan', puzzel: 'Voor de puzzelaar', spel: 'Voor wie graag een spelletje doet',
+    hond: 'Voor de hondenliefhebber', kat: 'Voor de kattenliefhebber', paard: 'Voor de paardenliefhebber' };
+  function interesseZin(h, w) {
+    var eerste = String(w || '').split(' ')[0];
+    return (eerste && WAT_ZIN[eerste]) || (h && !w && INT_ZIN[h]) || '';
+  }
   function vonkHobby(p, id) {
     var h = VONK_HOBBY.filter(function (x) { return x.id === id; })[0];
     if (!h) return true;
@@ -4497,7 +4525,7 @@
   ];
   function vonkLees(zin) {
     var t = ' ' + vouw(zin || '').replace(/[,.!?;:]/g, ' ') + ' ', q = {}, m;
-    VL_VOOR.some(function (r) { if (r[0].test(t)) { q.voor = r[1]; return true; } return false; });
+    VL_VOOR.some(function (r) { var mw = t.match(r[0]); if (mw) { q.voor = r[1]; if (/^(vader|papa|moeder|mama|opa|oma|broer|zus|vriend|vriendin|collega|juf|meester|zoon|dochter|man|vrouw|schoonvader|schoonmoeder|oom|tante|neef|nicht|neefje|nichtje|kleinkind|kleinzoon|kleindochter|baas|buurman|buurvrouw|zwager|schoonzus|opa en oma|grootouders|schoonouders)$/.test(mw[1])) q.wie = mw[1]; return true; } return false; });
     VL_MOMENT.some(function (r) { if (r[0].test(t)) { q.moment = r[1]; return true; } return false; });
     /* Leeftijd: 'van 7', '7 jaar', 'wordt 10' */
     if ((m = t.match(/\b(\d{1,2})\s*(jaar|jarige|jr)\b|\bwordt (\d{1,2})\b|\bvan (\d{1,2})\b(?! ?(euro|eur))/))) {
@@ -4510,8 +4538,22 @@
     else if ((m = t.match(/\b(max|maximaal|maximum|tot|onder|hooguit|niet meer dan|rond|ongeveer|zo'?n|budget|van)\s*(de\s*|een\s*|is\s*|van\s*)?(€\s*|eur\s*|euro\s*)?(\d{1,4})\s*(euro|eur|€|,-)?/)) && (/max|tot|onder|hooguit|niet meer|budget/.test(m[1]) || m[5] || m[3]))
       q.budget = 'tot' + (/rond|ongeveer|zo/.test(m[1]) ? Math.ceil(+m[4] * 1.15 / 5) * 5 : +m[4]);
     else if ((m = t.match(/(€\s*(\d{1,4})|(\d{1,4})\s*(euro|eur)\b)/))) q.budget = 'tot' + (m[2] || m[3]);
+    /* KEUZEHULP (3-12-2026, klanttest): 'onder €50' werd '€25-50', omdat 'tot50' een oud adres is (LK_PRIJS_OUD). Een getypt maximum is altijd 0 tot dat bedrag. */
+    if (q.budget && /^tot\d+$/.test(q.budget) && window.LK_PRIJS_OUD && window.LK_PRIJS_OUD[q.budget]) q.budget = 'r0-' + q.budget.slice(3);
     var wat = [];
-    VL_HOBBY.forEach(function (r) { if (r[0].test(t)) { if (!q.hobby) q.hobby = r[1]; if (r[2] && r[1] === q.hobby && wat.indexOf(r[2]) === -1) wat.push(r[2]); } });
+    /* KEUZEHULP (3-12-2026, klanttest: 'vader die van tuinieren en bier houdt' werd alleen bier): elke interesse in de volgorde van de zin.
+       De eerste wordt hobby (+ wat), de tweede ook (+ ookwat). */
+    var gevonden = [];
+    VL_HOBBY.forEach(function (r) { var mh = r[0].exec(t); if (mh) gevonden.push({ h: r[1], w: r[2] || '', i: mh.index }); });
+    gevonden.sort(function (a, b) { return a.i - b.i; });
+    var ookwat = [];
+    gevonden.forEach(function (g) {
+      if (!q.hobby) q.hobby = g.h;
+      else if (!q.ook && g.h !== q.hobby) q.ook = g.h;
+      if (g.w && g.h === q.hobby && wat.indexOf(g.w) === -1) wat.push(g.w);
+      if (g.w && q.ook && g.h === q.ook && ookwat.indexOf(g.w) === -1) ookwat.push(g.w);
+    });
+    if (ookwat.length) q.ookwat = ookwat.join(' ');
     if (q.hobby === 'christelijk' && !q.voor) q.voor = 'iedereen';
     /* Jongen of meisje, opa of oma (01-11-2026): geen filter, wel een voorkeur in de volgorde (q.g). */
     if (/\b(jongen|jongetje|jongens|zoon|zoontje|neefje|kleinzoon|opa|grootvader|broer|broertje)\b/.test(t)) q.g = 'hem';
@@ -4522,12 +4564,13 @@
     /* Baby/peuter/kleuter zegt al genoeg over de leeftijd. */
     if (q.voor === 'kind' && !q.leeftijd) { if (/\b(baby|babietje|dreumes|peuter|pasgeboren|kraam)/.test(t)) q.leeftijd = '0-2'; else if (/\bkleuter/.test(t)) q.leeftijd = '3-5'; }
     /* 'iets origineels', 'praktisch', 'luxe' of 'persoonlijk': die soort gaat voor. */
-    if (/originee?l|uniek|apart|grappig|bijzonders?\b/.test(t)) q.soort = 'origineel';
+    if (/grappig|grappigs|\bgrap|humor|lachen|lollig/.test(t)) q.soort = 'grappig'; /* KEUZEHULP 3-12-2026: grapcadeaus alleen bovenaan als je erom vraagt */
+    else if (/originee?l|uniek|apart|bijzonders?\b/.test(t)) q.soort = 'origineel';
     else if (/praktisch|handig|nuttig/.test(t)) q.soort = 'praktisch';
     else if (/luxe|chique|exclusief|duur/.test(t)) q.soort = 'luxe';
     else if (/persoonlijk|met naam|gegraveerd|eigen foto/.test(t)) q.soort = 'persoonlijk';
     /* Overige woorden die geen persoon, moment, budget of vulwoord zijn (bijv. 'stijltang', 'puzzel'): die zoeken we letterlijk. */
-    var VUL = /^(iets|wat|een|de|het|voor|mijn|me|die|dat|van|houdt|houden|graag|leuk|leuke|leuks|mooi|mooie|mooie|cadeau|cadeaus|cadeautje|kado|zoek|zoeken|ik|wil|met|en|of|max|maximaal|maximum|tot|onder|euro|eur|rond|ongeveer|budget|jaar|jarige|is|gek|op|wordt|ze|hij|zij|hem|haar|er|nog|ook|heel|erg|lief|lieve|aan|te|om|in|bij|naar|kan|moet|geven|geef|kopen|best|beste|origineel|origineels|originele|praktisch|praktische|handig|handigs|handige|luxe|luxes|persoonlijk|persoonlijks|bijzonder|bijzonders|uniek|uniels|apart|grappig|grappigs|chique|exclusief|duur|dure|goedkoop|goedkope|vindt|vind|leuk|ideeen|idee|tip|tips|nodig|hebben|heeft|zo|n|zon|niet|meer|dan|vanaf|boven|hooguit|ze|zijn|haar|die|vind|geschikt|willen|iemand|alles|niks|niets|hoeft|wil)$/;
+    var VUL = /^(iets|wat|een|de|het|voor|mijn|me|die|dat|van|houdt|houden|graag|leuk|leuke|leuks|mooi|mooie|mooie|cadeau|cadeaus|cadeautje|kado|zoek|zoeken|ik|wil|met|en|of|max|maximaal|maximum|tot|onder|euro|eur|rond|ongeveer|budget|jaar|jarige|is|gek|op|wordt|ze|hij|zij|hem|haar|er|nog|ook|heel|erg|lief|lieve|aan|te|om|in|bij|naar|kan|moet|geven|geef|kopen|best|beste|origineel|origineels|originele|praktisch|praktische|handig|handigs|handige|luxe|luxes|persoonlijk|persoonlijks|bijzonder|bijzonders|uniek|uniels|apart|grappig|grappigs|chique|exclusief|duur|dure|goedkoop|goedkope|vindt|vind|leuk|ideeen|idee|tip|tips|nodig|hebben|heeft|zo|n|zon|niet|meer|dan|vanaf|boven|hooguit|ze|zijn|haar|die|vind|geschikt|willen|iemand|alles|niks|niets|hoeft|wil|grap|grappen|humor|lachen|lollig|lolligs|interesse|interesses)$/;
     var rest = t.split(/[^a-z0-9]+/).filter(function (w) {
       if (w.length < 4 || /^\d+$/.test(w) || VUL.test(w)) return false;
       var los = ' ' + w + ' ';
@@ -4555,8 +4598,14 @@
     /* Getypt woord (bijv. 'lego' of 'vissen'): streng, alleen echte treffers (wens van Marius, 01-11-2026). */
     /* Nakijkbeurt 6-11-2026: eerst producten met álle woorden ('knuffel met naam' = knuffels met een naam), pas als dat niets geeft één woord. */
     if (watW.length) {
-      var alleW = alle.filter(function (p) { var zt = zoekTekstV(p); return watW.every(function (w) { return bevatEen(zt, w); }); });
-      alle = alleW.length ? alleW : alle.filter(function (p) { var zt = zoekTekstV(p); return watW.some(function (w) { return bevat(zt, w); }); });
+      /* KEUZEHULP (3-12-2026, klanttest: bij 'bier' stonden Chivas en Bombay Sapphire bovenaan, omdat de groep 'Bier & sterke drank' heet).
+         Eerst de strakke zoektekst (ZOEK STRAK: van een gemengde naam alleen het deel dat bij het cadeau past); pas bij minder dan 5 treffers de ruime. */
+      var zoekIn = function (fn) {
+        var a = alle.filter(function (p) { var zt = fn(p); return watW.every(function (w) { return bevatEen(zt, w); }); });
+        return a.length ? a : alle.filter(function (p) { var zt = fn(p); return watW.some(function (w) { return bevat(zt, w); }); });
+      };
+      var strak = ZOEK_STRAK ? zoekIn(zoekStrakV) : [];
+      alle = strak.length >= 5 ? strak : zoekIn(zoekTekstV);
     }
     if (lft) alle = alle.filter(function (p) { var a = kindLeeftijd(p); return a ? (a[0] <= lft.tot && a[1] >= lft.van) : lft.van >= 3; });
     /* 11-11-2026 (grote controle): dezelfde regels als op de Voor wie-pagina's ('alleen zekere cadeaus').
@@ -6844,13 +6893,13 @@
     var g2 = document.querySelector('[data-meer-grid]'); if (g2) { var weg = g2.querySelector('[data-fav="' + nieuw.id.replace(/"/g, '') + '"]'); var pk = weg && weg.closest('.prodkaart'); if (pk) pk.remove(); }
   });
   function vonk(q) {
-    zetTitel('VONK cadeauzoeker');
+    zetTitel('Keuzehulp: in 3 vragen een cadeau');
     var V = window.LK_VONK;
     var kind = q.voor === 'kind', lft = kind ? VONK_LEEFTIJD.filter(function (x) { return x.id === q.leeftijd; })[0] : null;
     var stap = !q.voor ? 1 : (kind && !lft) ? 1.5 : !q.moment ? 2 : !q.budget ? 3 : 4;
     var stappen = kind ? [1, 1.5, 2, 3] : [1, 2, 3];
     var balk = '<div class="vonk-stapjes" aria-hidden="true">' + stappen.map(function (n) { return '<span class="' + (n <= stap ? 'aan' : '') + '"></span>'; }).join('') + '</div>';
-    var kop = paginakop({ titel: 'VONK', tekst: 'Beantwoord 3 vragen. VONK kiest direct passende cadeaus voor je.', kruimel: [{ tekst: 'VONK' }], klasse: 'vonk-kop' });
+    var kop = paginakop({ titel: 'Keuzehulp', tekst: 'Beantwoord 3 vragen. De Keuzehulp kiest direct passende cadeaus voor je.', kruimel: [{ tekst: 'Keuzehulp' }], klasse: 'vonk-kop' });
     var BUDGET = PRIJZEN.map(function (p) { return { id: p.id === 'alle' ? 'geen' : p.id, label: p.id === 'alle' ? 'Maakt niet uit' : p.label }; });
     var label = function (lijst, id) { var x = lijst.find(function (o) { return o.id === id; }); return x ? x.label : id; };
 
@@ -6891,9 +6940,9 @@
     function vfKop(klein) {
       return '<section class="vf-kop' + (klein ? ' vf-klein' : '') + '"><img class="vf-snoer" src="/images/straat/lichtsnoer.webp" alt="" width="1440" height="120" decoding="async">' +
         '<div class="binnen vf-kop-binnen"><img class="vf-icoon" src="/images/vonk/vonk-icoon.webp" alt="" width="96" height="96" decoding="async">' +
-        (klein ? '<div><p class="vf-label">VONK · de cadeauhulp</p><h1>Wie ga je blij maken?</h1></div>' :
-          '<p class="vf-label">VONK · de cadeauhulp</p><h1>Wie ga je blij maken?</h1>' +
-          '<p class="vf-zin">Drie korte vragen. Daarna kiest VONK zes cadeaus die echt passen, voor in de schoen of onder de boom.</p>') + '</div></section>';
+        (klein ? '<div><p class="vf-label">De Keuzehulp van LeukeKeuze</p><h1>Wie ga je blij maken?</h1></div>' :
+          '<p class="vf-label">De Keuzehulp van LeukeKeuze</p><h1>Wie ga je blij maken?</h1>' +
+          '<p class="vf-zin">Drie korte vragen. Daarna kiest de Keuzehulp zes cadeaus die echt passen, voor in de schoen of onder de boom.</p>') + '</div></section>';
     }
     var terug = '';
     if (stap > 1 && stap < 4) {
@@ -6909,86 +6958,107 @@
     if (stap === 3) inhoud = vraag(VONKF ? 'Hoeveel wil je uitgeven?' : 'Wat is je budget?', BUDGET, 'budget');
 
     if (stap === 4) {
-      var hobby = VONK_HOBBY.some(function (x) { return x.id === q.hobby; }) ? q.hobby : '';
-      var B = vonkBasis(q, lft, hobby), past = B.past, alle = B.alle, watW = B.watW, echt = B.echt, pastVoor = B.pastVoor, hob = B.hob, lftZeker = B.lftZeker;
-      var watWeinig = watW.length ? (alle.length < 6 ? alle.length : -1) : undefined;
-      /* 01-11-2026 (Nova/Marius): bij Sinterklaas geen kerstspullen en bij Kerst geen Sinterklaas-spullen. */
-      var KERSTW = /kerst|christmas|xmas|rendier|kerstman|sneeuwpop|advent/i, SINTW = /sinterklaas|\bsint\b|\bpiet|pakjesavond|schoencadeau|chocoladeletter|kruidnoot|pepernoot|speculaas/i;
-      var pastMom = function (p) {
-        if (!past(p.moment, q.moment)) return false;
-        if (q.moment === 'sinterklaas' && KERSTW.test(p.titel || '')) return false;
-        if (q.moment === 'kerst' && SINTW.test(p.titel || '')) return false;
-        return true;
-      };
-      var precies = alle.filter(function (p) { return hob(p) && pastVoor(p) && pastMom(p) && lftZeker(p) && B.zeker(p); });
-      /* Weinig treffers? Eerst 'voor iedereen' (zelfde moment), dan dezelfde persoon met een ander moment. Altijd binnen budget en interesse. */
-      var ruimer = [], anders = [];
-      if (precies.length < 12) {
-        ruimer = alle.filter(function (p) { return precies.indexOf(p) === -1 && hob(p) && (p.voor || []).indexOf('iedereen') !== -1 && pastMom(p); });
-        /* 29-11-2026 (controle VONK): bij een kind vulde 'voor iedereen' aan met een Rituals-set, een pizzaschep en een parapluhouder (3 tot 5 jaar, € 50 tot 100).
-           Bij een kind vult VONK alleen aan met speelgoed, spellen en kinderboeken waarvan de leeftijd past. */
-        if (q.voor === 'kind') ruimer = ruimer.filter(function (p) { return (p.afd === 'speelgoed' || p.afd === 'spellen-puzzels' || /kinder/.test((p.groep || '') + ' ' + (p.vak || ''))) && lftZeker(p); });
-        anders = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastVoor(p); });
-      }
-      var VOORKEUR = ['geuren-verzorging', 'sieraden', 'dranken', 'elektronica', 'mode-beauty', 'cadeaus', 'wonen', 'eten-drinken', 'keuken', 'speelgoed', 'boeken-media', 'sport-outdoor', 'hobby'];
-      var spreid = function (lijst) {
-        var groep = {}, volgorde = [];
-        lijst.forEach(function (p) { var k = hobby ? p.cat + '/' + p.sub : p.cat; if (!groep[k]) { groep[k] = []; volgorde.push(k); } groep[k].push(p); });
-        volgorde.sort(function (a, b) { var ia = VOORKEUR.indexOf(a), ib = VOORKEUR.indexOf(b); return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib); });
-        if (q.mix) volgorde.sort(function (a, b) { return mixGetal(a + q.mix) - mixGetal(b + q.mix); });
-        var uit = [], rond = 0, bezig = true;
-        while (bezig) { bezig = false; volgorde.forEach(function (c) { if (groep[c][rond]) { uit.push(groep[c][rond]); bezig = true; } }); rond++; }
-        return uit;
-      };
-      /* Punten (01-11-2026): hoe beter een cadeau past, hoe hoger het komt. Zoals grote cadeauzoekers het doen: budget is hard,
-         de rest telt op. Echt voor deze persoon gekozen +3, past bij het moment +2, gevraagde soort +2, onze favoriet +2, populair +1,
-         mooie sfeerfoto +1, past bij de hoogte van het budget +1 (geen cadeau van €3 bij 'tot €50'), nieuw +0,5. */
-      var budMax = prijsFilter(q.budget).max, soortKeus = q.soort && q.soort !== 'geen' ? q.soort : '';
-      var punten = function (p) {
-        var n = 0;
-        if (q.voor !== 'iedereen' && echt(p) === 0) n += 3;
-        if (q.moment !== 'iedereen' && (p.moment || []).indexOf(q.moment) !== -1) n += 2;
-        if (soortKeus && (p.soort || []).indexOf(soortKeus) !== -1) n += 2;
-        if (p.favoriet) n += 2; if (p.populair) n += 1; if (p.sfeer) n += 1;
-        if (isFinite(budMax) && budMax > 0 && p.prijs >= budMax * 0.35) n += 1;
-        if (p.nieuw) n += 0.5;
-        return n;
-      };
-      var schud = function (lijst) {
-        var basis = q.mix ? lijst.slice().sort(function (a, b) { return mixGetal(a.id + q.mix) - mixGetal(b.id + q.mix); }) : sorteer(lijst);
-        /* stabiel: eerst op punten, bij gelijke punten de volgorde van hierboven */
-        return basis.map(function (p, i) { return [p, i, punten(p)]; }).sort(function (a, b) { return b[2] - a[2] || a[1] - b[1]; }).map(function (x) { return x[0]; });
-      };
-      var soortEerst = function (l) { if (!q.soort) return l; return l.filter(function (p) { return (p.soort || []).indexOf(q.soort) !== -1; }).concat(l.filter(function (p) { return (p.soort || []).indexOf(q.soort) === -1; })); };
-      var groep = function (lijst) { return soortEerst(daisyconLaag(spreid(schud(lijst)))); };
-      var alles = q.voor === 'iedereen' ? groep(precies).concat(groep(ruimer), groep(anders)) :
-        groep(precies.filter(function (p) { return echt(p) === 0; })).concat(groep(precies.filter(function (p) { return echt(p) !== 0; })), groep(ruimer), groep(anders));
+      /* KEUZEHULP (3-12-2026, klanttest van een ander hulpje, GO Marius): grapcadeaus alleen bovenaan als je om iets grappigs vraagt,
+         en twee interesses ('tuinieren en bier') krijgen allebei een plek in de eerste zes. lijstVoor maakt de lijst voor één interesse. */
+      var isGrap = function (p) { return (p.ookIn || []).indexOf('cadeaus/grappig') !== -1; };
+      var LEEFTIJDGRAP = /looprek|rollator|bejaard|retired|pensionado|kunstgebit|incontinent|prostaat|ouderdom|over the hill|over de heuvel|oude zak|ouwe zak/i;
+      var heeftS = function (p, s) { return s === 'grappig' ? isGrap(p) : (p.soort || []).indexOf(s) !== -1; };
+      var lijstVoor = function (q) {
+        var grapWeg = function (p) { if (q.soort === 'grappig' || (q.wat && q.wat.length)) return false; return LEEFTIJDGRAP.test(p.titel || '') || (q.voor === 'opa-oma' && isGrap(p)); };
+        var hobby = VONK_HOBBY.some(function (x) { return x.id === q.hobby; }) ? q.hobby : '';
+        var B = vonkBasis(q, lft, hobby), past = B.past, alle = B.alle, watW = B.watW, echt = B.echt, pastVoor = B.pastVoor, hob = B.hob, lftZeker = B.lftZeker;
+        var watWeinig = watW.length ? (alle.length < 6 ? alle.length : -1) : undefined;
+        /* 01-11-2026 (Nova/Marius): bij Sinterklaas geen kerstspullen en bij Kerst geen Sinterklaas-spullen. */
+        var KERSTW = /kerst|christmas|xmas|rendier|kerstman|sneeuwpop|advent/i, SINTW = /sinterklaas|\bsint\b|\bpiet|pakjesavond|schoencadeau|chocoladeletter|kruidnoot|pepernoot|speculaas/i;
+        var pastMom = function (p) {
+          if (!past(p.moment, q.moment)) return false;
+          if (q.moment === 'sinterklaas' && KERSTW.test(p.titel || '')) return false;
+          if (q.moment === 'kerst' && SINTW.test(p.titel || '')) return false;
+          return true;
+        };
+        var precies = alle.filter(function (p) { return hob(p) && pastVoor(p) && pastMom(p) && lftZeker(p) && B.zeker(p); });
+        /* Weinig treffers? Eerst 'voor iedereen' (zelfde moment), dan dezelfde persoon met een ander moment. Altijd binnen budget en interesse. */
+        var ruimer = [], anders = [];
+        if (precies.length < 12) {
+          ruimer = alle.filter(function (p) { return precies.indexOf(p) === -1 && hob(p) && (p.voor || []).indexOf('iedereen') !== -1 && pastMom(p); });
+          /* 29-11-2026 (controle VONK): bij een kind vulde 'voor iedereen' aan met een Rituals-set, een pizzaschep en een parapluhouder (3 tot 5 jaar, € 50 tot 100).
+             Bij een kind vult VONK alleen aan met speelgoed, spellen en kinderboeken waarvan de leeftijd past. */
+          if (q.voor === 'kind') ruimer = ruimer.filter(function (p) { return (p.afd === 'speelgoed' || p.afd === 'spellen-puzzels' || /kinder/.test((p.groep || '') + ' ' + (p.vak || ''))) && lftZeker(p); });
+          anders = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastVoor(p); });
+        }
+        var VOORKEUR = ['geuren-verzorging', 'sieraden', 'dranken', 'elektronica', 'mode-beauty', 'cadeaus', 'wonen', 'eten-drinken', 'keuken', 'speelgoed', 'boeken-media', 'sport-outdoor', 'hobby'];
+        var spreid = function (lijst) {
+          var groep = {}, volgorde = [];
+          lijst.forEach(function (p) { var k = hobby ? p.cat + '/' + p.sub : p.cat; if (!groep[k]) { groep[k] = []; volgorde.push(k); } groep[k].push(p); });
+          volgorde.sort(function (a, b) { var ia = VOORKEUR.indexOf(a), ib = VOORKEUR.indexOf(b); return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib); });
+          if (q.mix) volgorde.sort(function (a, b) { return mixGetal(a + q.mix) - mixGetal(b + q.mix); });
+          var uit = [], rond = 0, bezig = true;
+          while (bezig) { bezig = false; volgorde.forEach(function (c) { if (groep[c][rond]) { uit.push(groep[c][rond]); bezig = true; } }); rond++; }
+          return uit;
+        };
+        /* Punten (01-11-2026): hoe beter een cadeau past, hoe hoger het komt. Zoals grote cadeauzoekers het doen: budget is hard,
+           de rest telt op. Echt voor deze persoon gekozen +3, past bij het moment +2, gevraagde soort +2, onze favoriet +2, populair +1,
+           mooie sfeerfoto +1, past bij de hoogte van het budget +1 (geen cadeau van €3 bij 'tot €50'), nieuw +0,5. */
+        var budMax = prijsFilter(q.budget).max, soortKeus = q.soort && q.soort !== 'geen' ? q.soort : '';
+        var punten = function (p) {
+          var n = 0;
+          if (q.voor !== 'iedereen' && echt(p) === 0) n += 3;
+          if (q.moment !== 'iedereen' && (p.moment || []).indexOf(q.moment) !== -1) n += 2;
+          if (soortKeus && heeftS(p, soortKeus)) n += 2;
+          if (p.favoriet) n += 2; if (p.populair) n += 1; if (p.sfeer) n += 1;
+          if (isFinite(budMax) && budMax > 0 && p.prijs >= budMax * 0.35) n += 1;
+          if (p.nieuw) n += 0.5;
+          return n;
+        };
+        var schud = function (lijst) {
+          var basis = q.mix ? lijst.slice().sort(function (a, b) { return mixGetal(a.id + q.mix) - mixGetal(b.id + q.mix); }) : sorteer(lijst);
+          /* stabiel: eerst op punten, bij gelijke punten de volgorde van hierboven */
+          return basis.map(function (p, i) { return [p, i, punten(p)]; }).sort(function (a, b) { return b[2] - a[2] || a[1] - b[1]; }).map(function (x) { return x[0]; });
+        };
+        var soortEerst = function (l) { if (!q.soort) return l; return l.filter(function (p) { return heeftS(p, q.soort); }).concat(l.filter(function (p) { return !heeftS(p, q.soort); })); };
+        var groep = function (lijst) { return soortEerst(daisyconLaag(spreid(schud(lijst)))); };
+        var alles = q.voor === 'iedereen' ? groep(precies).concat(groep(ruimer), groep(anders)) :
+          groep(precies.filter(function (p) { return echt(p) === 0; })).concat(groep(precies.filter(function (p) { return echt(p) !== 0; })), groep(ruimer), groep(anders));
 
-      /* Voorkeur in de volgorde (01-11-2026): bij 'meisje'/'oma' eerst wat niet duidelijk voor jongens/mannen is (en andersom),
-         en bij kinderen zonder budget eerst cadeaus tot €80. Niets valt weg, het schuift alleen naar achteren. */
-      var JONGENS = /\b(heren|mannen|jongens)\b|nerf|fortnite|monster jam|beyblade|hot wheels|ninjago|scheer|baard/i;
-      var MEISJES = /\b(dames|vrouwen|meisjes)\b|barbie|gabby|\bk3\b|poppenhuis|eenhoorn|unicorn|hello kitty|make-?up|nagellak|rainbow high|\bl\.?o\.?l\b|bratz|polly pocket|oorbel/i;
-      var straf = function (p) {
-        var s = 0, v = p.voor || [], tt = p.titel || '';
-        if (q.g === 'haar' && ((v.indexOf('hem') !== -1 && v.indexOf('haar') === -1) || JONGENS.test(tt))) s += 2;
-        if (q.g === 'hem' && ((v.indexOf('haar') !== -1 && v.indexOf('hem') === -1) || MEISJES.test(tt))) s += 2;
-        if ((kind || q.voor === 'tiener') && q.budget === 'geen' && p.prijs > 80) s += 1;
-        /* Sinterklaas of Kerst gekozen: wat in dat feestvak staat (of het feest in de naam heeft) eerst. */
-        if (feest && !LK.hoortBij(p, 'cadeaus', q.moment) && !(q.moment === 'kerst' ? KERSTW : SINTW).test(tt)) s += 1;
-        return s;
+        /* Voorkeur in de volgorde (01-11-2026): bij 'meisje'/'oma' eerst wat niet duidelijk voor jongens/mannen is (en andersom),
+           en bij kinderen zonder budget eerst cadeaus tot €80. Niets valt weg, het schuift alleen naar achteren. */
+        var JONGENS = /\b(heren|mannen|jongens)\b|nerf|fortnite|monster jam|beyblade|hot wheels|ninjago|scheer|baard/i;
+        var MEISJES = /\b(dames|vrouwen|meisjes)\b|barbie|gabby|\bk3\b|poppenhuis|eenhoorn|unicorn|hello kitty|make-?up|nagellak|rainbow high|\bl\.?o\.?l\b|bratz|polly pocket|oorbel/i;
+        var straf = function (p) {
+          var s = 0, v = p.voor || [], tt = p.titel || '';
+          if (q.g === 'haar' && ((v.indexOf('hem') !== -1 && v.indexOf('haar') === -1) || JONGENS.test(tt))) s += 2;
+          if (q.g === 'hem' && ((v.indexOf('haar') !== -1 && v.indexOf('hem') === -1) || MEISJES.test(tt))) s += 2;
+          if ((kind || q.voor === 'tiener') && q.budget === 'geen' && p.prijs > 80) s += 1;
+          if (grapWeg(p)) s += 2; /* KEUZEHULP 3-12-2026: leeftijdsgrap (looprek, 'I'm retired') niet bovenaan, tenzij je om iets grappigs vraagt */
+          /* Sinterklaas of Kerst gekozen: wat in dat feestvak staat (of het feest in de naam heeft) eerst. */
+          if (feest && !LK.hoortBij(p, 'cadeaus', q.moment) && !(q.moment === 'kerst' ? KERSTW : SINTW).test(tt)) s += 1;
+          return s;
+        };
+        var feest = q.moment === 'sinterklaas' || q.moment === 'kerst';
+        alles = alles.map(function (p, i) { return [p, i, straf(p)]; }).sort(function (a, b) { return a[2] - b[2] || a[1] - b[1]; }).map(function (x) { return x[0]; });
+        /* Getypt woord met weinig treffers (bijv. golf vanaf €100): die paar treffers altijd vooraan. */
+        if (watW.length && typeof watWeinig === 'number' && watWeinig > 0) {
+          var isRaak = function (p) { var zt = zoekTekstV(p); return watW.some(function (w) { return bevat(zt, w); }); };
+          alles = alles.filter(isRaak).concat(alles.filter(function (p) { return !isRaak(p); }));
+        }
+        /* 11-11-2026 (grote controle): sieraden ook bij VONK achteraan, net als op de andere lijsten (wens Marius). Niet als de bezoeker
+           er zelf om vraagt: de interesse 'Sieraden & horloges' of een getypt woord. Er valt niets weg. */
+        if (!watW.length && hobby !== 'sieraden') alles = sieradenLaat(alles, '/vonk');
+        return { alles: alles, hobby: hobby, watW: watW, watWeinig: watWeinig, echt: echt };
       };
-      var feest = q.moment === 'sinterklaas' || q.moment === 'kerst';
-      if (q.g || kind || q.voor === 'tiener' || feest) alles = alles.map(function (p, i) { return [p, i, straf(p)]; }).sort(function (a, b) { return a[2] - b[2] || a[1] - b[1]; }).map(function (x) { return x[0]; });
-      /* Getypt woord met weinig treffers (bijv. golf vanaf €100): die paar treffers altijd vooraan. */
-      if (watW.length && typeof watWeinig === 'number' && watWeinig > 0) {
-        var isRaak = function (p) { var zt = zoekTekstV(p); return watW.some(function (w) { return bevat(zt, w); }); };
-        alles = alles.filter(isRaak).concat(alles.filter(function (p) { return !isRaak(p); }));
+      var L1 = lijstVoor(q), hobby = L1.hobby, watW = L1.watW, watWeinig = L1.watWeinig, echt = L1.echt, alles = L1.alles;
+      var ook = q.ook && q.ook !== hobby && VONK_HOBBY.some(function (x) { return x.id === q.ook; }) ? q.ook : '';
+      var bronVan = {};
+      if (ook) {
+        /* Om en om uit de twee lijsten, zonder dubbele. Zo staat van elke interesse iets in de eerste zes. */
+        var a1 = alles, a2 = lijstVoor(Object.assign({}, q, { hobby: ook, wat: q.ookwat || undefined, ook: undefined, ookwat: undefined })).alles;
+        var samen = [], al = {}, i1 = 0, i2 = 0;
+        var pak = function (lijst, idx, b) { while (idx < lijst.length && al[lijst[idx].id]) idx++; if (idx < lijst.length) { al[lijst[idx].id] = 1; bronVan[lijst[idx].id] = b; samen.push(lijst[idx]); idx++; } return idx; };
+        while (i1 < a1.length || i2 < a2.length) { i1 = pak(a1, i1, 1); i2 = pak(a2, i2, 2); }
+        alles = samen;
       }
-      /* 11-11-2026 (grote controle): sieraden ook bij VONK achteraan, net als op de andere lijsten (wens Marius). Niet als de bezoeker
-         er zelf om vraagt: de interesse 'Sieraden & horloges' of een getypt woord. Er valt niets weg. */
-      if (!watW.length && hobby !== 'sieraden') alles = sieradenLaat(alles, '/vonk');
       /* De 6 VONK-keuzes: liefst nog niet eerder getoond in dit bezoek. Zelfde vraag = zelfde 6 (ook na 'terug'). */
-      var sleutel = [q.voor, q.leeftijd || '', q.moment, q.budget, hobby, q.wat || '', q.soort || '', q.mix || '', q.g || ''].join('|');
+      var sleutel = [q.voor, q.leeftijd || '', q.moment, q.budget, hobby, q.wat || '', q.soort || '', q.mix || '', q.g || '', ook, q.ookwat || ''].join('|');
       var geh = vonkGeheugen(); geh.gezien = geh.gezien || []; geh.per = geh.per || {};
       if ((geh.nietLeuk || []).length && !q.zes) { var nl2 = geh.nietLeuk; alles = alles.filter(function (p) { return nl2.indexOf(p.id) === -1; }); } /* 8-11-2026: wat je 'niet leuk' vond komt dit bezoek niet terug */
       var zes = (q.zes ? q.zes.split(',') : (geh.per[sleutel] || [])).map(function (id) { return alles.filter(function (p) { return p.id === id; })[0]; }).filter(Boolean);
@@ -7000,6 +7070,7 @@
         var heeft = function (p, s) { return (p.soort || []).indexOf(s) !== -1; };
         var VAKJES = [['best'], ['origineel'], ['praktisch'], ['best'], ['origineel'], ['luxe', 'persoonlijk']];
         zes = []; var gekozenSoort = {};
+        if (ook) zes = alles.slice(0, 6); /* twee interesses: om en om, de mixer slaat over */
         /* Specifiek getypt woord met maar een paar treffers: die eerst, de mixer vult de rest. */
         if (watW.length && typeof watWeinig === 'number' && watWeinig > 0) zes = alles.slice(0, Math.min(watWeinig, 6));
         VAKJES.slice(zes.length).forEach(function (soorten) {
@@ -7025,6 +7096,9 @@
       };
       var waarom = function (p) {
         var r = [], SOORTNAAM = { origineel: 'Origineel', praktisch: 'Praktisch', luxe: 'Iets bijzonders', persoonlijk: 'Persoonlijk' };
+        /* KEUZEHULP 3-12-2026: eerst waarom het bij de interesse past ('Voor de bierliefhebber'). */
+        var iz = interesseZin(bronVan[p.id] === 2 ? ook : hobby, bronVan[p.id] === 2 ? (q.ookwat || '') : (q.wat || ''));
+        if (iz) r.push(iz);
         var gs = (geh.soort || {})[p.id] || ['origineel', 'persoonlijk', 'luxe', 'praktisch'].filter(function (x) { return (p.soort || []).indexOf(x) !== -1; })[0] || '';
         if (gs && SOORTNAAM[gs]) r.push(SOORTNAAM[gs]);
         if (p.favoriet || p.populair) r.push('Onze favoriet');
@@ -7035,23 +7109,29 @@
         if (bud && bud.max && isFinite(bud.max)) r.push('Onder €' + bud.max);
         /* 11-11-2026 (Marius: 'kan dit ook netter en strakker'): hooguit twee korte redenen; wat de bezoeker zelf al koos ('Gekozen voor …', 'Leuk voor …') alleen als er niets anders is. */
         var kern = r.filter(function (x) { return !/^(Gekozen voor|Leuk voor) /.test(x); });
+        if (iz && kern[0] !== iz) kern.unshift(iz);
         return (kern.length ? kern : r).slice(0, 2).join(' · ');
       };
 
       VONK_LAATST.waarom = waarom;
       /* ---- Weergave (01-11-2026, compact voor telefoon): smalle balk met keuzes + 'Aanpassen'-paneel, cadeaus direct eronder. ---- */
       var adres = function (wijzigen) { var nq = Object.assign({}, q); delete nq.mix; delete nq.zes; Object.keys(wijzigen).forEach(function (k) { if (wijzigen[k] === null) delete nq[k]; else nq[k] = wijzigen[k]; }); return maakAdres('/vonk', nq); };
-      var hijZij = q.voor === 'haar' ? 'zij' : q.voor === 'hem' ? 'hij' : 'hij of zij';
+      var hijZij = q.voor === 'haar' || q.g === 'haar' ? 'zij' : q.voor === 'hem' || q.g === 'hem' ? 'hij' : 'hij of zij';
       /* Label in de balk: tik = paneel open; kruisje = deze keuze weg. */
       var label2 = function (tekst, weg) {
         return '<span class="vlabel"><button type="button" data-filter-open>' + esc(tekst) + '</button>' +
           (weg ? '<a class="vlabel-weg" href="' + weg + '" aria-label="' + esc(tekst) + ' weghalen">' + ic('sluit') + '</a>' : '') + '</span>';
       };
+      /* Een interesse weghalen terwijl er twee zijn: de tweede schuift op naar de eerste plek. */
+      var wegEerste = ook ? adres({ hobby: ook, wat: q.ookwat || null, ook: null, ookwat: null, zin: null }) : null;
+      var SOORT_LABEL = { origineel: 'Origineel', praktisch: 'Praktisch', luxe: 'Luxe', persoonlijk: 'Persoonlijk', grappig: 'Iets grappigs' };
       var balkLabels =
-        label2(q.voor === 'iedereen' ? 'Voor iedereen' : 'Voor ' + label(V.voor, q.voor).toLowerCase().replace(/^een /, '')) +
+        label2(q.voor === 'iedereen' ? 'Voor iedereen' : 'Voor ' + (q.wie || label(V.voor, q.voor).toLowerCase().replace(/^een /, ''))) +
         (lft ? label2(lft.label, null) : '') +
-        (q.wat ? label2('“' + q.wat + '”', adres({ wat: null, zin: null })) : '') +
-        (hobby && !q.wat ? label2(label(VONK_HOBBY, hobby), adres({ hobby: null })) : '') +
+        (q.wat ? label2('“' + q.wat + '”', wegEerste || adres({ wat: null, zin: null })) : '') +
+        (hobby && !q.wat ? label2(label(VONK_HOBBY, hobby), wegEerste || adres({ hobby: null })) : '') +
+        (ook ? label2(q.ookwat ? '“' + q.ookwat + '”' : label(VONK_HOBBY, ook), adres({ ook: null, ookwat: null, zin: null })) : '') +
+        (q.soort && SOORT_LABEL[q.soort] ? label2(SOORT_LABEL[q.soort], adres({ soort: null })) : '') +
         (q.moment !== 'iedereen' ? label2(label(V.moment, q.moment), adres({ moment: 'iedereen' })) : '') +
         (q.budget !== 'geen' ? label2(prijsFilter(q.budget).label, adres({ budget: 'geen' })) : '');
       var chipRij = function (opties, sl, huidig, extra) {
@@ -7068,7 +7148,8 @@
           (q.voor === 'kind' ? '<h3>Leeftijd</h3>' + chipRij(VONK_LEEFTIJD, 'leeftijd', q.leeftijd) : '') +
           '<h3>Moment</h3>' + chipRij(V.moment, 'moment', q.moment) +
           '<h3>Budget</h3>' + chipRij(eigenB.concat(BUDGET), 'budget', q.budget) +
-          '<h3>Waar houdt ' + hijZij + ' van?</h3>' + chipRij(VONK_HOBBY, 'hobby', q.wat ? '' : hobby, { wat: null, zin: null }) +
+          '<h3>Waar houdt ' + hijZij + ' van?</h3>' + chipRij(VONK_HOBBY, 'hobby', q.wat ? '' : hobby, { wat: null, zin: null, ook: null, ookwat: null }) +
+          '<h3>Soort cadeau</h3>' + chipRij([{ id: null, label: 'Maakt niet uit' }].concat(['origineel', 'praktisch', 'persoonlijk', 'grappig'].map(function (k) { return { id: k, label: SOORT_LABEL[k] }; })), 'soort', q.soort || null) +
           '<div class="vonk-paneel-voet"><a class="knop knop-rand" href="/vonk">Opnieuw beginnen</a><button class="knop knop-goud" type="button" data-filter-dicht>Toon ' + alles.length + ' cadeaus</button></div>' +
         '</div></div>';
       /* Niets gevonden: eerlijk zeggen, en laten zien waar het wél zit (alleen opties die echt iets opleveren). */
@@ -7095,11 +7176,11 @@
       /* 01-11-2026 22:55: op wens van Marius/Nova voorlopig UIT (te groot, resultaten pasten niet). Nieuwe compacte versie eerst op de testversie. */
       /* 'Nog persoonlijker' (01-11-2026, idee Nova; compact op wens van Marius): één regel met een keuzelijstje.
          Alleen interesses waar binnen deze keuzes minstens 6 cadeaus achter zitten. Kiezen = nieuwe zes, en naar boven. */
-      if (zes.length && !q.wat) {
+      if (zes.length && !q.wat && !ook) {
         var telH = function (id) { var B2 = vonkBasis(q, lft, id); return B2.alle.filter(function (p) { return B2.hob(p) && (B2.pastVoor(p) || (p.voor || []).indexOf('iedereen') !== -1); }).length; };
         var hobbies = VONK_HOBBY.filter(function (h) { return !(h.id === 'drankje' && (kind || q.voor === 'tiener')) && telH(h.id) >= 6; });
         if (hobbies.length) persoonlijker = '<div class="vonk-pers">' + ic('vonk') + '<label><span>Nog persoonlijker? Waar houdt ' + hijZij + ' van?</span>' +
-          '<select data-vonk-hobby="' + esc(adres({ hobby: '__H__', wat: null, zin: null })) + '">' +
+          '<select data-vonk-hobby="' + esc(adres({ hobby: '__H__', wat: null, zin: null, ook: null, ookwat: null })) + '">' +
           '<option value="">' + (hobby ? 'Alle interesses' : 'Kies een interesse') + '</option>' +
           hobbies.map(function (h) { return '<option value="' + h.id + '"' + (h.id === hobby ? ' selected' : '') + '>' + esc(h.label) + '</option>'; }).join('') +
           '</select></label></div>';
@@ -7111,7 +7192,7 @@
           '<button class="vonk-aanpassen" type="button" data-filter-open>' + ic('filter') + ' Aanpassen</button></div>' +
         paneel +
         (zes.length ?
-          '<h2 class="vonk-titel">VONK kiest deze ' + zes.length + ' voor jou</h2>' + weinigH +
+          '<h2 class="vonk-titel">' + zes.length + ' tips voor ' + (q.wie ? (/^(juf|meester|baas)$/.test(q.wie) ? 'de ' : 'je ') + esc(q.wie) : q.voor === 'iedereen' ? 'jou' : esc(label(V.voor, q.voor).toLowerCase())) + '</h2>' + weinigH + persoonlijker +
           (q.wat && alles.length < 6 ? '<p class="vonk-begreep">Er zijn er maar ' + alles.length + ' met “' + esc(q.wat) + '” binnen je keuzes.' + (opties.length ? ' Meer vinden:' : '') + '</p>' + (opties.length ? '<div class="chips vonk-meer-tips">' + opties.join('') + '</div>' : '') : '') +
           '<div class="vonk-zes">' +
             '<div class="vonk-fonkel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
@@ -7120,9 +7201,8 @@
           (alles.length > 6 ? '<div class="vonk-toover"><a class="knop knop-goud" href="' + maakAdres('/vonk', mq) + '">' + ic('vonk') + ' Nog een keer toveren</a>' : '<div class="vonk-toover">') +
             '<button class="knop knop-rand" type="button" data-vonk-deel="' + esc(maakAdres('/vonk', Object.assign({}, q, { mix: undefined, zes: zes.map(function (p) { return p.id; }).join(',') }))) + '">' + ic('deel') + ' Deel deze ' + zes.length + '</button></div>'
           : tips) +
-        persoonlijker +
         (rest.length ? '<section class="sectie vonk-meer"><div class="sectie-kop"><div><h2>Meer passende cadeaus</h2></div><span class="vonk-noot"><strong>' + alles.length + '</strong> in totaal</span></div>' + gridMeer(rest, '', 12) + '</section>' : '') +
-        '<p class="vonk-noot" style="margin-top:14px">VONK kijkt naar de kenmerken die wij bij elk product invullen. Je budget wordt nooit overschreden.</p>' +
+        '<p class="vonk-noot" style="margin-top:14px">De Keuzehulp kijkt naar de kenmerken die wij bij elk product invullen. Je budget wordt nooit overschreden.</p>' +
         '</div>';
     }
 
@@ -7220,14 +7300,14 @@
     'hoe-werkt-het': ['Hoe werkt LeukeKeuze?',
       '<p>LeukeKeuze is geen webwinkel. Wij zoeken mooie cadeaus en producten uit bij bekende winkels en zetten ze overzichtelijk bij elkaar.</p>' +
       '<h2>1. Wij zoeken uit</h2><p>Een groot deel van de cadeaus kiest Marius zelf uit lijsten met foto en prijs. Een ander deel vindt een automatische hulp met vaste regels, en Marius keurt het daarna. We testen de producten niet zelf; de uitleg komt van de winkel en de fabrikant. <a href="/info/over-ons">Meer over hoe we kiezen</a>.</p>' +
-      '<h2>2. Jij zoekt op jouw manier</h2><p>Per categorie, per budget, met de zoekbalk of met VONK. Met het hartje bewaar je wat je leuk vindt.</p>' +
+      '<h2>2. Jij zoekt op jouw manier</h2><p>Per categorie, per budget, met de zoekbalk of met de Keuzehulp. Met het hartje bewaar je wat je leuk vindt.</p>' +
       '<h2>3. Je koopt bij de winkel</h2><p>Met de knop “Koop nu” ga je naar de winkel. Daar bestel en betaal je. Bezorging, garantie en retour regel je met die winkel.</p>' +
       '<h2>Wat verdienen wij eraan?</h2><p>Koop je iets via onze link, dan krijgen wij soms een kleine vergoeding van de winkel. Jij betaalt daardoor niets extra.</p>'],
     'over-ons': ['Over LeukeKeuze',
       '<p>Hoi, ik ben Marius uit Dordrecht. Ik maak LeukeKeuze naast mijn werk in de keuken. Het idee is simpel: een cadeau zoeken kost vaak veel tijd. Je klikt door honderden webwinkels en weet aan het eind nog steeds niet wat je moet kiezen. LeukeKeuze moet dat makkelijker maken.</p>' +
       /* 2-12-2026: eigen tegeltje (Marius liet het maken bij Make Me Famous). */
       '<figure class="zelf-foto"><img src="/images/leukekeuze-tegeltje.webp" alt="Delfts blauw tegeltje met LeukeKeuze.nl, een hartje en cadeautjes" width="900" height="900" loading="lazy" decoding="async"><figcaption>Ons eigen tegeltje. Ik liet het maken bij Make Me Famous; <a href="/p/mmf-63b16f5c97/">zo bestel je er zelf een met je eigen foto</a>.</figcaption></figure>' +
-      '<h2>Wat je hier vindt</h2><p>Op LeukeKeuze staan cadeaus en producten van bekende winkels, uitgezocht om te geven. Ze zijn geordend op <a href="/c/cadeaus">voor wie</a>, op <a href="/c/cadeaus/onder-15">budget</a> en op onderwerp, van <a href="/c/christelijk">christelijke cadeaus</a> tot <a href="/c/hobby/rc-auto-s">bestuurbare auto\'s</a>. In de <a href="/gids">cadeaugidsen</a> zet ik per gelegenheid de beste ideeën op een rij, en met <a href="/vonk">VONK</a> vind je in een paar klikken iets passends.</p>' +
+      '<h2>Wat je hier vindt</h2><p>Op LeukeKeuze staan cadeaus en producten van bekende winkels, uitgezocht om te geven. Ze zijn geordend op <a href="/c/cadeaus">voor wie</a>, op <a href="/c/cadeaus/onder-15">budget</a> en op onderwerp, van <a href="/c/christelijk">christelijke cadeaus</a> tot <a href="/c/hobby/rc-auto-s">bestuurbare auto\'s</a>. In de <a href="/gids">cadeaugidsen</a> zet ik per gelegenheid de beste ideeën op een rij, en met <a href="/vonk">de Keuzehulp</a> vind je in een paar klikken iets passends.</p>' +
       /* 26-11-2026 (Operatie AI-vindbaarheid 001, GO Marius): eerlijk over hoe de cadeaus op de site komen; niet meer 'elk product bekijk ik zelf'. */
       '<h2>Hoe de cadeaus op de site komen</h2><ul>' +
       '<li>Een groot deel kies ik zelf uit lijsten met foto, prijs en uitleg van de winkel. Ik tik aan wat erbij mag en wat weg moet.</li>' +
@@ -7264,7 +7344,7 @@
       '<h2>Je verlanglijstje delen</h2><p>Deel je je lijstje, dan staan je voornaam (als je die invult) en de gekozen producten in de deellink. Alleen wie die link krijgt, ziet dat. Het lijstje zelf bewaren wij niet op een server.</p>' +
       '<h2>Lootjes trekken</h2><p>Bij lootjes trekken bewaren we wel iets, anders kan iedereen zijn eigen lootje niet openen. In een database bij Supabase (servers in de Europese Unie, Frankfurt) staan dan: de groepsnaam, het feest en het budget, de voornamen die je invult, wie wie getrokken heeft, welke stellen elkaar niet mogen trekken, en als iemand dat zelf invult zijn verlanglijstje (cadeaus van onze site en een korte eigen wens). Wie wie heeft, ziet alleen degene die het lootje opent; de organisator ziet alleen wie al heeft gekeken. Vul daarom alleen voornamen in, geen achternamen of andere gegevens. Alles van een groep wordt na 60 dagen automatisch gewist. Wil je dat het eerder weg is, mail ons dan met de naam van de groep.</p>' +
       '<h2>De Sint-rijmmachine</h2><p>Bij de rijmmachine vul je een voornaam en een paar woorden over iemand in. Die gegevens sturen we naar onze eigen rekenfunctie bij Supabase en van daaruit naar OpenAI, die het gedicht schrijft. Wij slaan je invoer en het gedicht nergens op. OpenAI gebruikt deze gegevens niet om zijn modellen te trainen en bewaart ze volgens zijn eigen beleid tijdelijk voor controle op misbruik (op dit moment maximaal 30 dagen). Vul daarom alleen in wat je ook in een gedicht zou zetten: geen adres, telefoonnummer, gezondheid of andere gevoelige dingen. Om misbruik tegen te gaan telt onze rekenfunctie kort hoeveel gedichten er per internetadres worden gemaakt; dat wordt niet bewaard.</p>' +
-      '<h2>VONK en zoeken</h2><p>De cadeauhulp VONK en de zoekfunctie werken helemaal in je eigen browser. Wat je daar intypt, wordt niet naar ons of naar anderen gestuurd.</p>' +
+      '<h2>Keuzehulp en zoeken</h2><p>De Keuzehulp en de zoekfunctie werken helemaal in je eigen browser. Wat je daar intypt, wordt niet naar ons of naar anderen gestuurd.</p>' +
       '<h2>Hosting</h2><p>De website staat bij GitHub Pages (GitHub, Inc.). Bij elk bezoek ziet de server technische gegevens, zoals je IP-adres. GitHub gebruikt die om de site veilig en werkend te houden. Wij krijgen deze gegevens niet.</p>' +
       '<h2>Bezoekersstatistieken</h2><p>Om te zien hoeveel mensen de site bezoeken en welke pagina’s en knoppen ze gebruiken, gebruiken we GoatCounter. Dat werkt zonder cookies en zonder persoonlijke gegevens te bewaren: er wordt geen IP-adres opgeslagen en we zien niet wie je bent. We zien alleen aantallen, zoals welke pagina’s populair zijn, uit welk land bezoekers komen en via welke site ze binnenkwamen.</p>' +
       '<h2>Lettertypes</h2><p>De lettertypes staan op onze eigen site. Er wordt dus niets bij Google Fonts opgehaald.</p>' +
@@ -9351,7 +9431,7 @@
       '<div class="lade-label">Acties</div><div class="lade-links">' + collectiesVan('acties').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       '<div class="lade-label">Cadeau-ideeën</div><div class="lade-links">' + collectiesVan('ideeen').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       (ULT ? filmLade : '') +
-      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'VONK cadeauzoeker') + link('/gids', 'Cadeaugidsen') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + link('/kerstwensen/', 'Kerstwensen') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
+      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'Keuzehulp') + link('/gids', 'Cadeaugidsen') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + link('/kerstwensen/', 'Kerstwensen') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
   }
   /* Collecties in twee groepen: acties (kortingen) en cadeau-ideeën. Verborgen collecties blijven bereikbaar via hun adres. */
   var COLLECTIE_ACTIES = ['black-friday', 'aanbiedingen', 'kortingscodes'];
@@ -10256,7 +10336,7 @@
     ['/c/spellen-puzzels/pokemon-verzamelkaarten/verzamelkaarten-pokemon', 'pokemon kaarten|pokemonkaarten|pokemon kaartjes|pokemon booster|pokemon boosters|boosterpakje|boosterpakjes|booster pack|boosterpack|booster packs|pokemon pakjes|pokemon pakje'],
     ['/tiktok', 'tiktok|tik tok|gezien op tiktok|instagram|filmpje|reels'],
     ['/favorieten', 'mijn lijstje|verlanglijst|verlanglijstje|wensenlijst|favorieten'],
-    ['/vonk', 'kieshulp|vonk|help mij kiezen|help me kiezen|cadeauzoeker|weet niet wat'],
+    ['/vonk', 'keuzehulp|kieshulp|vonk|help mij kiezen|help me kiezen|cadeauzoeker|weet niet wat'],
     ['/winkels', 'winkels|webshops|partners|onze winkels']
   ];
   var ZD = null;
@@ -10391,7 +10471,7 @@
     document.documentElement.classList.add('lk-gestart'); /* WIJZER: vanaf nu tekent de app de pagina zelf */
     /* 12-11-2026: de gebouwde pagina zegt al 'Producten' (anders sprong het woord op een trage telefoon even van Categorieën naar Producten). */
     $$('button[data-onder="categorieen"]').forEach(function (a) { var t = a.lastChild; if (t && t.nodeType === 3) t.nodeValue = SOORTEN ? 'Producten' : 'Categorieën'; });
-    if (WIJZER === 'b') $$('a[data-onder="vonk"], a[data-nav="vonk"]').forEach(function (a) { var t = a.lastChild; if (t && t.nodeType === 3 && /VONK/.test(t.nodeValue)) t.nodeValue = 'Kieshulp'; }); /* een nieuwe bezoeker weet niet wat VONK is */
+    if (WIJZER === 'b') $$('a[data-onder="vonk"], a[data-nav="vonk"]').forEach(function (a) { var t = a.lastChild; if (t && t.nodeType === 3 && /VONK|Kieshulp/.test(t.nodeValue)) t.nodeValue = 'Keuzehulp'; }); /* een nieuwe bezoeker weet niet wat VONK is */
     window.LK.ga = ga;
     if (!window.LK_DEEL) { bouwLade(); bouwMega(); } /* SNEL (PAK): de menu's uit de gebouwde pagina blijven staan tot de hele lijst er is */
     netteLinks(document); /* menu-links netjes met een slash erachter (ook voor de sitemap) */

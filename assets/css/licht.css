@@ -3456,3 +3456,8 @@ html, body { max-width: 100%; }
 .zelf-foto img{display:block;width:100%;max-width:420px;height:auto;margin:12px 0 0;border-radius:14px;border:1px solid #E5D7BE}
 figure.zelf-foto{margin:18px 0}
 figure.zelf-foto figcaption{margin-top:8px;font-size:15px;color:#4A5160}
+
+/* VERZENDREGEL (3-12-2026): bekende verzendkosten direct onder de prijs op de productpagina. */
+.product-info .verzendregel{display:flex;align-items:flex-start;gap:6px;margin:2px 0 10px;font-size:14px;line-height:1.4;color:#3A4052}
+.product-info .verzendregel svg{width:16px;height:16px;flex:0 0 16px;margin-top:2px;color:#8F6620}
+.product-info .verzendregel small{color:#5F667A;font-size:13px}
