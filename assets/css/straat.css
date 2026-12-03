@@ -487,6 +487,7 @@ html.combi .sh .cb-cat p{margin:0 0 12px;color:#5F667A;font-size:15px}
 .ult-opties a svg{width:18px;height:18px;flex:none}
 .ult-opties a.aan{background:#1F2B48;border-color:#1F2B48;color:#FFFFFF}
 .ult-opties a.aan small{color:#F2CB74}
+.ult-blad-noot{margin:10px 4px 0;font:500 13.5px/1.45 Manrope,system-ui,sans-serif;color:#5F667A} /* 3-12-2026 (werklijst S11): bedrag zonder verzendkosten */
 .ult-wis{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0}
 .ult-wis .ult-n{font:700 14px/1.2 Manrope,system-ui,sans-serif;color:#5F667A;margin-right:4px}
 .ult-wis a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;background:#1F2B48;color:#FFFFFF;text-decoration:none;font:700 13.5px/1 Manrope,system-ui,sans-serif}

@@ -976,6 +976,35 @@
       (w && w.extra && o.extra !== false ? '<div class="sh-extra">' + w.extra.map(function (e) { return '<a href="' + e[1] + '">' + (e[2] ? '<img src="' + novaRond(e[2]) + '" alt="">' : '') + esc(e[0]) + '</a>'; }).join('') + '</div>' : '') +
       '</div></section>';
   }
+  /* SOORTMIX (3-12-2026, werklijst klanttest S09 en de groepen C02 t/m C80): in de eerste 8 van de etalage van een afdeling of groep staan minstens 3
+     verschillende soorten (vakjes, of groepen op een afdeling) als die er zijn. Bij Bouwen dus niet alleen LEGO en DUPLO, maar ook knikkerbanen of
+     magnetisch bouwen. De eerste 3 (de handgekozen toppers) blijven staan. Ontbreekt een soort, dan komt zijn beste cadeau (volgens de volgorde van de
+     pagina) op plek 5, daarna 7; daarvoor schuift het laatste cadeau van een soort die er al vaker staat net achter de eerste 8. Er gaat niets weg en er
+     komt niets bij van een andere pagina. Uit: window.LK_SOORTMIX = false. */
+  function soortMix(et, delen, lijst) {
+    if (window.LK_SOORTMIX === false || !et || et.length < 8 || !delen || delen.length < 2) return et;
+    if (/^\/c\/mode-sieraden\/schoenen-sloffen\/?$/.test(location.pathname)) return et; /* C29: bij Schoenen & sloffen staan de sloffen vooraan, geen sneakers of laarzen erbij halen */
+    var deelVan = {}, met = 0;
+    delen.forEach(function (d, i) { if (d.lijst && d.lijst.length) met++; (d.lijst || []).forEach(function (p) { if (deelVan[p.id] === undefined) deelVan[p.id] = i; }); });
+    var doel = Math.min(3, met); if (doel < 2) return et;
+    var r = et.slice(), N = 8, PLEK = [4, 6, 5];
+    for (var ronde = 0; ronde < 3; ronde++) {
+      var kop = r.slice(0, N), tel = {};
+      kop.forEach(function (p) { var i = deelVan[p.id]; if (i !== undefined) tel[i] = (tel[i] || 0) + 1; });
+      if (Object.keys(tel).length >= doel) break;
+      var kand = null;
+      for (var k = 0; k < lijst.length; k++) { var q = lijst[k], qi = deelVan[q.id]; if (qi !== undefined && !tel[qi] && kop.indexOf(q) === -1) { kand = q; break; } }
+      if (!kand) break;
+      var weg = -1;
+      for (var j = N - 1; j >= 3; j--) { var wi = deelVan[r[j].id]; if (wi === undefined || tel[wi] > 1) { weg = j; break; } }
+      if (weg === -1) break;
+      var oud = r.splice(weg, 1)[0];
+      var al = r.indexOf(kand); if (al !== -1) r.splice(al, 1);
+      r.splice(PLEK[ronde], 0, kand);
+      r.splice(N, 0, oud);
+    }
+    return r.slice(0, et.length);
+  }
   /* o: { sleutels (voor het interieur), label, h1, tekst, rond, kleur, terug: [adres, tekst], lijst (gesorteerd), delen: [{naam, naar, ic, lijst}],
          etalage (true/false), kopDelen ('Soorten'/'Afdelingen'), voor: [{naam, naar, aan}], alles: adres van de lijst met filters, eenLijst (soort-pagina) } */
   function winkelWeergave(o) {
@@ -987,7 +1016,7 @@
     /* ULTIEM (30-11-2026): met een gekozen volgorde (?sort=) één lijst in die volgorde, zonder etalage en soorten */
     if (o.eenLijst || o.plat) gangen.push({ naam: o.eenLijst ? o.h1 : 'Alle cadeaus in deze volgorde', lijst: lijst, ic: o.ic || o.rond || '', een: true });
     else {
-      if (o.etalage !== false && lijst.length >= 12) gangen.push({ naam: 'Onze tips' /* 2-12-2026: was 'Onze beste keuzes' */, lijst: lijst.slice(0, MAX_IN_GANG), ic: o.rond || '', top: true });
+      if (o.etalage !== false && lijst.length >= 12) gangen.push({ naam: 'Onze tips' /* 2-12-2026: was 'Onze beste keuzes' */, lijst: o.soortMix ? soortMix(lijst.slice(0, MAX_IN_GANG), o.delen || [], lijst) : lijst.slice(0, MAX_IN_GANG), ic: o.rond || '', top: true });
       (o.delen || []).forEach(function (d) { if (d.lijst && d.lijst.length >= (d.min || 3)) gangen.push(d); });
       /* 22-11-2026: wat al in de etalage staat, staat in zijn soort achteraan, zodat je in elke soort eerst cadeaus ziet die je nog niet zag.
          Er gaat niets weg: het aantal per soort blijft gelijk. */
@@ -1056,8 +1085,9 @@
       if (s.vakjes && s.vakjes.length && hz) o.delen = s.vakjes.map(function (x) { return { naam: x.naam, naar: pad + x.slug + '/', ic: x.beeld ? '/' + x.beeld : '', lijst: lijst.filter(function (p) { return hz(p, c.slug, s.slug, x.slug); }) }; });
       else o.delen = deelPerGroep(lijst);
       if (!o.delen.filter(function (d) { return d.lijst.length >= 3; }).length) o.delen = deelPerGroep(lijst);
+      o.soortMix = true; /* S09: minstens 3 soorten in de eerste 8 van de etalage */
     } else {
-      o.terug = ['/', 'Naar de Cadeaustraat']; o.tekst = c.tekst || ''; o.kopDelen = 'Afdelingen';
+      o.terug = ['/', 'Naar de Cadeaustraat']; o.tekst = c.tekst || ''; o.kopDelen = 'Afdelingen'; o.soortMix = true; /* S09 */
       o.delen = (c.subs || []).filter(function (x) { return !x.verborgen; }).map(function (x) { return { naam: x.naam, naar: pad + x.slug + '/', ic: groepIcoon(c.slug, x.slug) || (x.beeld ? '/' + x.beeld : ''), lijst: hz ? lijst.filter(function (p) { return hz(p, c.slug, x.slug); }) : [] }; });
     }
     if (c.slug === 'belevenissen' && window.LK_NW_BALK) o.boven = (o.boven || '') + window.LK_NW_BALK(); /* 30-11-2026: balk naar /nachtje-weg/ */

@@ -511,7 +511,10 @@
       ONDERWERP.forEach(function (o) { if (o[0].test(pd)) o[1].split(' ').forEach(function (k) { vrij[k] = 1; }); });
       return { pad: pd, vak: d[0] === 'c' && d.length >= 4, vrij: vrij, q: i === -1 ? '' : t.slice(i + 1) };
     }
-    function sleutels(x, vrij) { var k = []; if (x.s && !vrij['s:' + x.s]) k.push('s:' + x.s); if (x.f && !vrij['f:' + x.f]) k.push('f:' + x.f); if (x.m && !vrij['m:' + x.m] && x.m !== x.f) k.push('m:' + x.m); return k; }
+    /* FANLAMP (3-12-2026, werklijst klanttest C37): een lampje van een game, film of serie telt ook als 'fanlamp'. Op Verlichting geldt de grens voor
+       lampen niet (de pagina gaat over lampen), maar die voor fanlampen wel: hooguit 2 in de eerste 6 en nooit twee naast elkaar, zodat ook gewone
+       tafellampen, nachtlampjes en lichtsnoeren vooraan staan. Op andere pagina's verandert er niets (daar telt de grens voor lampen al). */
+    function sleutels(x, vrij) { var k = []; if (x.s && !vrij['s:' + x.s]) k.push('s:' + x.s); if (x.s === 'lamp' && x.f && !vrij['s:fanlamp']) k.push('s:fanlamp'); if (x.f && !vrij['f:' + x.f]) k.push('f:' + x.f); if (x.m && !vrij['m:' + x.m] && x.m !== x.f) k.push('m:' + x.m); return k; }
     /* De regels op de eerste n van een lijst. kort = een rij (afdeling, kraampje, soort): dan in de eerste 4 hooguit 2 per soort of merk, in de eerste 8 hooguit 3. */
     function keur(l, c, n, kort) {
       if (!l || l.length < 4) return l;
@@ -519,7 +522,7 @@
       var kop = l.slice(0, n), rest = l.slice(n), vrij = Object.assign({}, c.vrij);
       var info = kop.map(function (p, i) { return { p: p, i: i, s: soortVan(p), f: franVan(p), m: merkVan(p), w: woordenVan(p), laag: !c.vak && (alledaags(p.titel || '') || smal(p, c)) }; });
       /* gaat de lijst zelf over één soort of figuur (60% of meer)? dan geen grens daarvoor */
-      var tel = {}; info.forEach(function (x) { ['s:' + x.s, 'f:' + x.f, 'm:' + x.m].forEach(function (k) { if (!/:$/.test(k)) tel[k] = (tel[k] || 0) + 1; }); });
+      var tel = {}; info.forEach(function (x) { ['s:' + x.s, 'f:' + x.f, 'm:' + x.m, x.s === 'lamp' && x.f ? 's:fanlamp' : ''].forEach(function (k) { if (k && !/:$/.test(k)) tel[k] = (tel[k] || 0) + 1; }); });
       Object.keys(tel).forEach(function (k) { if (tel[k] >= kop.length * 0.6) vrij[k] = 1; });
       var g1 = kort ? 4 : 6, g2 = kort ? 8 : 12, plaatsLaag = kort ? 4 : 12;
       var pool = info.filter(function (x) { return !x.laag; }), laag = info.filter(function (x) { return x.laag; }), uit = [], cnt = {};

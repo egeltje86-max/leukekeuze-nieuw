@@ -2559,9 +2559,9 @@
       return '<a href="' + esc(href) + '" data-ult-kies="' + soort + '/' + esc(waarde || 'alles') + '"' + (aan ? ' class="aan" aria-current="true"' : '') + '><span>' + esc(tekst) + '</span>' +
         (n != null ? '<small>' + getal(n) + (n === 1 ? ' cadeau' : ' cadeaus') + '</small>' : '') + (aan ? ic('vink') : '') + '</a>';
     };
-    var keus = function (soort, kop, vraag, waarde, inhoud) {
+    var keus = function (soort, kop, vraag, waarde, inhoud, noot) {
       return '<details class="ult-keus" data-ult="' + soort + '"><summary><small>' + esc(kop) + '</small><b>' + esc(waarde) + '</b>' + ic('omlaag') + '</summary>' +
-        '<div class="ult-blad" role="dialog" aria-label="' + esc(kop) + '"><p class="ult-blad-kop">' + esc(vraag) + '</p><div class="ult-opties">' + inhoud + '</div></div></details>';
+        '<div class="ult-blad" role="dialog" aria-label="' + esc(kop) + '"><p class="ult-blad-kop">' + esc(vraag) + '</p><div class="ult-opties">' + inhoud + '</div>' + (noot ? '<p class="ult-blad-noot">' + esc(noot) + '</p>' : '') + '</div></details>';
     };
     /* Voor wie */
     var voorWaarde = 'Iedereen', voorHtml = '';
@@ -2588,7 +2588,7 @@
     h += keus('prijs', 'Bedrag', 'Hoeveel mag het kosten?', ultNaam(ULT_PRIJS, q.prijs), ULT_PRIJS.map(function (x) {
       var aan = x[0] === (q.prijs || ''), n = tel({ voor: voorNu, prijs: x[0] });
       return n === 0 && !aan ? '' : optie('prijs', x[0], link({ voor: q.voor, prijs: x[0], sort: q.sort }), x[1], aan, n);
-    }).join(''));
+    }).join(''), 'Het bedrag is de prijs bij de winkel, zonder verzendkosten. Een cadeau van precies € 25 valt onder Tot € 25.'); /* 3-12-2026 (werklijst S11) */
     if (q.prijs) wis.push([link({ voor: q.voor, sort: q.sort }), ultNaam(ULT_PRIJS, q.prijs, 1)]);
     /* Volgorde */
     h += keus('sort', 'Volgorde', 'In welke volgorde?', ultNaam(ULT_SORT, q.sort), ULT_SORT.map(function (x) {
@@ -2659,6 +2659,9 @@
     /* 15-11-2026: drank alleen op de drankplek (zie geenDrank). Op de eigen groepen van drank en in het eigen vakje van een product blijft hij staan. */
     var drankPlek = c.slug === 'dranken' || (c.slug === 'eten-drinken' && s && DRANK_GROEP[s.slug]);
     if (!drankPlek && window.LK_DRANK_OVERAL !== true) basis = basis.filter(function (p) { return !p.drank || drankVerdwaald(p) || (v && p.afd === c.slug && p.groep === s.slug && p.vak === v.slug); });
+    /* 3-12-2026 (werklijst S20): op de cadeaupagina's onder /c/cadeaus (Sinterklaas, Kerst, Onder € 15 …) geen losse onderdelen zoals navullingen
+       (paginaregels 'los'), net als op Voor wie, gelegenheden en collecties. In hun eigen vakje blijven ze staan. */
+    if (c.slug === 'cadeaus') basis = basis.filter(function (p) { return !p.los; });
     BASIS = basis;
     /* 26-11-2026: de knop 'Toon N cadeaus' telt ook wat de keurmeester van deze pagina haalt, zodat het aantal klopt met de lijst. */
     TEL = function (nq) { var l = kmUit(basis.filter(function (p) { return binnenPrijs(p, nq.prijs) && voorFilter(p, nq.voor) && knopFilter(p, nq, knoppen) && extraFilter(p, nq); }), pad + (nq.voor ? '?voor=' + nq.voor : ''));
@@ -9959,8 +9962,36 @@
       if (/^\/voor\/[^\/]+/.test(location.pathname) && !sessionStorage.getItem('lkwzg')) { sessionStorage.setItem('lkwzg', '1'); wzTel('gezien'); }
       if (location.pathname === '/' && !sessionStorage.getItem('lkwzh')) { sessionStorage.setItem('lkwzh', '1'); wzTel('home'); }
     } catch (e) {} }
+    /* ZOEKROUTE (3-12-2026, werklijst klanttest S14): van zoeken of de Keuzehulp naar een cadeau en een winkel, één keer per bezoek per stap.
+       zoek-route/<zoeken|keuzehulp>/<start|leeg|product|winkel>/<mobiel|computer>. Hier staat nooit de zoektekst in (die staat alleen in het gewone
+       paginaadres /zoek?q=…, zoals altijd). Alleen in dit tabblad (sessionStorage), geen cookie. Een tweede keer zoeken in hetzelfde bezoek telt niet opnieuw,
+       dus 'winkel' gedeeld door 'start' = het deel van de zoekers dat bij een winkel uitkomt. Kliks uit AI-verkeer staan apart in via/ en binnen/.
+       Marius zelf telt niet mee (skipgc via ?eigen=1). Uit: window.LK_ZOEKROUTE_TEL = false. */
+    function zrApparaat() { try { return matchMedia('(max-width: 760px)').matches ? 'mobiel' : 'computer'; } catch (e) { return 'onbekend'; } }
+    function zrTel(soort, stap) {
+      if (window.LK_ZOEKROUTE_TEL === false || !soort) return;
+      try { var k = 'lkzr-' + soort + '-' + stap; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) { return; }
+      var pad = 'zoek-route/' + soort + '/' + stap + '/' + zrApparaat();
+      (function stuur(n) {
+        if (!window.goatcounter || !window.goatcounter.count) { if (n < 6) setTimeout(function () { stuur(n + 1); }, 1500); return; }
+        try { window.goatcounter.count({ path: pad, title: 'Zoekroute: ' + soort + ' ' + stap, event: true }); } catch (e) {}
+      })(0);
+    }
+    function zrLaatst() { try { return sessionStorage.getItem('lkzr-laatst') || ''; } catch (e) { return ''; } }
+    function zrKijk() {
+      var pad = location.pathname, soort = '';
+      if (/^\/zoek\/?$/.test(pad) && /[?&]q=./.test(location.search)) soort = 'zoeken';
+      else if (/^\/vonk\/?$/.test(pad) && document.querySelector('#app .vonk-uitslag')) soort = 'keuzehulp';
+      if (soort) {
+        try { sessionStorage.setItem('lkzr-laatst', soort); } catch (e) {}
+        zrTel(soort, 'start');
+        var leeg = soort === 'zoeken' ? !document.querySelector('#app .prodgrid .prodkaart') && !!document.querySelector('#app .leeg') : !document.querySelector('#app .vonk-zes .vonk-keus, #app .vonk-zes a');
+        if (leeg) zrTel(soort, 'leeg');
+      } else if (/^\/p\/[^\/]+/.test(pad) && zrLaatst()) zrTel(zrLaatst(), 'product');
+    }
     document.addEventListener('click', function (e) {
       try {
+        if (e.target.closest('a[rel~="sponsored"]') && zrLaatst()) zrTel(zrLaatst(), 'winkel');
         if (e.target.closest('#app .prodgrid .prodkaart a') && /^\/voor\/[^\/]+/.test(location.pathname)) wzTel('product');
         else if (e.target.closest('a[rel~="sponsored"]')) { if (sessionStorage.getItem('lkwzg')) wzTel('winkel'); if (sessionStorage.getItem('lkwzh')) wzTel('home-winkel'); }
         if (location.pathname === '/' && e.target.closest('#app [data-tel="voor-wie"] a')) wzTel('home-voorwie');
@@ -9969,6 +10000,7 @@
     window.addEventListener('lk-route', function () {
       var d = deelVan(location.pathname); if (d) herkomst = d;
       wzGezien();
+      setTimeout(function () { try { zrKijk(); } catch (x) {} }, 400); /* ZOEKROUTE (S14) */
       try { var wzH = document.querySelector('.wz-rol [data-wz-hier]'); if (wzH && wzH.parentNode.scrollWidth > wzH.parentNode.clientWidth) wzH.parentNode.scrollLeft = Math.max(0, wzH.offsetLeft - 16); } catch (x) {}
       /* Handboek P0 (12-11-2026): een pagina die zichzelf opnieuw tekent (product na het laden van de details, gids, lijstje)
          stuurt lk-route nog een keer. Dat telde als tweede bezoek. Nu telt elk adres één keer per keer dat je erheen gaat. */
