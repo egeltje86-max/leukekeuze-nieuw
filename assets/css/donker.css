@@ -1673,6 +1673,11 @@ html.donker .k-blad .k5 .k-knop{background:linear-gradient(180deg,#F2CB74,#D9A84
 html.donker .k-blad .k5 .k-h{color:#eee7da}
 html.donker .k-blad .k5 .k-ander{color:#eee7da}
 html.donker .k-blad .k5 .k-ander img{background:#1c263c;border:1px solid rgba(217,168,72,0.3)}
+html.donker .sh .cb-route{border:1px solid #1F2B48;background:#1F2B48;color:#fff}
+html.donker .sh .cb-route-goud{background:#F2CB74;border-color:#B8862E;color:#141A2A}
+html.donker .sh .cb-route:focus-visible{outline:3px solid #B8862E}
+html.donker.donker .sh .cb-route{background:#2A3858;border-color:#3A4A70}
+html.donker.donker .sh .cb-route-goud{background:#F2CB74;border-color:#B8862E;color:#141A2A}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}

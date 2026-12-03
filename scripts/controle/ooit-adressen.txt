@@ -754,6 +754,7 @@
 /c/tuin-klussen/buiten-leven/
 /c/tuin-klussen/buiten-leven/bbq-buitenkoken/
 /c/tuin-klussen/buiten-leven/buitenverlichting/
+/c/tuin-klussen/buiten-leven/handgereedschap-tuin/
 /c/tuin-klussen/buiten-leven/tuinmeubelen/
 /c/tuin-klussen/buiten-leven/vuurkorven-terrasverwarmers/
 /c/tuin-klussen/buiten-leven/zwembaden-jacuzzi-s/

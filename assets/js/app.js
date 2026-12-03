@@ -4673,7 +4673,9 @@
     var opHome = function (f) { return function () { return location.pathname === '/' || location.pathname === '' ? f() : ''; }; };
     /* 27-11-2026 (keuze Marius: 'Categorieën weer bovenaan'): de 15 categorieën staan weer bovenaan de homepage, de straat eronder.
        Cijfers 13-19 nov tegen 22-26 nov: bezoeken aan categoriepagina's van 29 naar 17 per dag, kliks vanaf de homepage van 0,7 naar 0 per dag. */
-    window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + '<div class="cb-blok cb-beleef-top">' + belevenisBalk() + '</div>' + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
+    /* 3-12-2026 (werklijst S03, klanttest): twee duidelijke routes boven de categorieën: zelf zoeken of de Keuzehulp. Uit: window.LK_TWEE_ROUTES = false */
+    var tweeRoutes = function () { return window.LK_TWEE_ROUTES === false ? '' : '<div class="cb-twee" data-tel="homeroute"><button type="button" class="cb-route" data-zoek-focus>' + ic('zoek') + '<span>Zoek een cadeau</span></button><a class="cb-route cb-route-goud" href="/vonk/">' + ic('vonk') + '<span>Help mij kiezen</span></a></div>'; };
+    window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + '<div class="cb-blok cb-beleef-top">' + belevenisBalk() + '</div>' + tweeRoutes() + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
     window.LK_STRAAT_NA_KIES = opHome(function () { var r = rijmBlok('home'); return laatstBekekenStraat() + (r ? '<div class="cb-rijm">' + r + '</div>' : '') + '<div class="cb-blok cb-seizoen">' + seizoenBlok(bfBordAan()) + '</div>'; });
     /* Wat met de straat van de homepage was verdwenen en goed werkte (Marius 22-11-2026: 'blijven opletten dat er geen dingen verloren gaan die goed zijn'):
        het blok Belevenissen met de Lamborghini-race (best verdienende cadeau), de topwinkels, de eigen kleurboeken en 'zo werkt het'. */
@@ -10296,6 +10298,19 @@
     ['/gids/cadeau-18-jaar', '18 jaar|18e verjaardag|18de verjaardag|achttien jaar|18 worden|meisje 18 jaar|jongen 18 jaar'],
     ['/gids/black-friday-2026', 'wanneer is black friday|wanneer black friday|black friday datum|datum black friday|wanneer is cyber monday|cyber monday|black friday tips'],
     ['/gids/kerstpakket-ideeen', 'kerstpakket|kerstpakketten|kerst pakket|kerstpakket ideeen|kerstbox'],
+    /* 3-12-2026 (werklijst S04, klantproeven): hobbywoorden naar de soort met echte gebruiksproducten (vakjes die op 3-12 weer aan staan). */
+    ['/c/sport-outdoor/fitness-yoga/yoga-pilates', 'yoga|yoga cadeau|yogacadeau|yogamat|yoga mat|yogablok|yogaset|pilates|yogi|yoga liefhebber|yogaliefhebber|iemand die van yoga houdt'],
+    ['/c/koken-tafelen/koffie-thee-zetten/koffiemachines', 'koffie zetten|koffiezetten|koffiezetter|koffieliefhebber|koffie liefhebber|barista|filterkoffie|pour over|v60|french press|cafetiere|moka|percolator|koffiemolen|melkopschuimer|handmatig koffie zetten|cadeau koffieliefhebber'],
+    ['/c/sport-outdoor/fietsen-steps/fietsaccessoires', 'fietsbel|fietsbellen|fietslampje|fietslampjes|fietsverlichting|fietscadeau|fiets cadeau|cadeau fietser|fietser|fietsaccessoires|wielrenner'],
+    ['/c/dieren/hond/manden-kussens', 'hondenmand|hondenmanden|hondenkussen|hondenbed|hondenbench|mand voor hond'],
+    ['/c/dieren/hond/riemen-halsbanden', 'hondenriem|hondenriemen|halsband|halsbanden|riem voor hond|wandelcadeau hond'],
+    ['/c/dieren/kat/krabpalen-manden', 'krabpaal|krabpalen|kattenmand|kattenmanden|kattenbed|kattenkussen|rustplek kat'],
+    ['/c/beauty-verzorging/scheren-baard/scheerapparaten-trimmers', 'scheerapparaat|scheerapparaten|baardtrimmer|baard trimmer|trimmer|oneblade|scheren|tondeuse|baardcadeau'],
+    ['/c/tuin-klussen/buiten-leven/handgereedschap-tuin', 'tuingereedschap|snoeischaar|snoeischaren|plantschep|verplantschepje|knielkussen|tuinhandschoenen'],
+    ['/c/eten-drinken/bier-sterke-drank/bierpakketten', 'bierpakket|bierpakketten|bier pakket|bierproeverij|bierliefhebber|bier liefhebber|cadeau bierliefhebber|biercadeau|bier cadeau'],
+    ['/c/eten-drinken/bier-sterke-drank/speciaalbier', 'speciaalbier|speciaal bier|speciaalbieren|craft beer|craftbeer'],
+    /* 3-12-2026 (assortimentsonderzoek): 'tuinieren' vond losse producten; nu de afdeling Tuin & planten. */
+    ['/c/tuin-klussen/tuin-planten', 'tuinieren|tuinier|tuiniers|tuinierster|tuinliefhebber|tuinliefhebbers|tuinman|tuinvrouw|groene vingers|cadeau tuin|tuin cadeau|tuincadeau|tuincadeaus|iemand die graag tuiniert'],
     ['/collectie/grappige-cadeaus', 'grappig|grappige|grappig cadeau|grappig cadeautje|grappige cadeautjes|gekke cadeaus|gek cadeau|fun cadeau|humor|humor cadeau|lachen|om te lachen|grap|grappen|fop|foppen|fopartikelen|prank'],
     ['/collectie/originele-cadeaus', 'origineel|originele|origineel cadeau|iets origineels|uniek cadeau|unieke cadeaus|bijzonder cadeau|bijzondere cadeaus|iets bijzonders|apart cadeau|iemand die alles heeft|heeft alles|alles heeft|verrassend cadeau'],
     ['/collectie/persoonlijke-cadeaus', 'met naam|cadeau met naam|naam erop|met tekst|gepersonaliseerd|gepersonaliseerde cadeaus|persoonlijk|persoonlijk cadeau|met foto|eigen foto|foto cadeau|fotocadeau|gegraveerd|graveren|gravure'],
@@ -10389,6 +10404,17 @@
     if (restW.length) return null;
     return wt[0] || null;
   }
+
+  /* 3-12-2026 (S03): 'Zoek een cadeau' op de homepage zet de cursor in het zoekvak bovenaan */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-zoek-focus]');
+    if (!b) return;
+    var inp = document.querySelector('[data-zoekrij] input') || document.querySelector('form[data-zoek] input');
+    if (!inp) { ga('/zoek'); return; }
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, 0); }
+    inp.focus();
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'home/route/zoek', title: 'Zoek een cadeau', event: true }); } catch (x) {}
+  });
 
   document.addEventListener('submit', function (e) {
     var v = e.target.closest('[data-vonk-typ]');

@@ -86,7 +86,7 @@
     "seoTitel": "Koken en tafelen – pannen, koffie en thee, mokken, glazen en servies",
     "groepen": [
      { "slug": "koken-bakken", "naam": "Koken & bakken", "beeld": "images/sub/iconen/icoon-koken-tafelen-koken-bakken.webp", "weg": ["opbergen-voorraadpotten"], "uit": ["wonen/koken-bakken"] },
-     { "slug": "koffie-thee-zetten", "naam": "Koffie & thee zetten", "beeld": "images/sub/iconen/icoon-koken-tafelen-koffie-thee-zetten.webp", "weg": ["koffiemachines"], "uit": ["wonen/koffie-thee-zetten/koffiemachines", "wonen/koffie-thee-zetten/theepotten"], "erf": "wonen/koffie-thee-zetten" },
+     { "slug": "koffie-thee-zetten", "naam": "Koffie & thee zetten", "beeld": "images/sub/iconen/icoon-koken-tafelen-koffie-thee-zetten.webp", "uit": ["wonen/koffie-thee-zetten/koffiemachines", "wonen/koffie-thee-zetten/theepotten"], "erf": "wonen/koffie-thee-zetten" },
      { "slug": "mokken-glazen", "naam": "Mokken & glazen", "beeld": "images/sub/iconen/icoon-koken-tafelen-mokken-glazen.webp", "uit": ["wonen/koffie-thee-zetten/mokken-theeglazen", "wonen/tafelen/glazen"],
        "tekst": "Mokken en theeglazen voor elke dag, en glazen voor aan tafel.", "seoTitel": "Mokken, theeglazen en glazen" },
      { "slug": "tafelen-borrel", "naam": "Tafelen & borrel", "beeld": "images/sub/iconen/icoon-koken-tafelen-tafelen-borrel.webp", "uit": ["wonen/tafelen/servies", "wonen/tafelen/borrelplanken-serveren"], "erf": "wonen/tafelen",
@@ -118,18 +118,18 @@
   { "slug": "sport-outdoor", "naam": "Sport & outdoor", "kort": "Sport & outdoor",
     "groepen": [
      { "slug": "darts", "naam": "Darts", "weg": ["verlichting-surrounds", "dartmatten-oches"], "uit": ["sport-outdoor/darts"] },
-     { "slug": "fitness-yoga", "naam": "Fitness & yoga", "weg": ["yoga-pilates"], "uit": ["sport-outdoor/fitness-yoga", "sport-outdoor/wandelen-hardlopen/hardlopen"] },
+     { "slug": "fitness-yoga", "naam": "Fitness & yoga", "uit": ["sport-outdoor/fitness-yoga", "sport-outdoor/wandelen-hardlopen/hardlopen"] },
      { "slug": "outdoor-avontuur", "naam": "Outdoor & avontuur", "beeld": "images/sub/iconen/icoon-sport-outdoor-outdoor-avontuur.webp", "weg": ["klimmen-boulderen", "metaaldetectors", "pinpointers-uitrusting", "magneetvissen", "munten-vondsten"], "uit": ["sport-outdoor/kamperen-outdoor", "sport-outdoor/wandelen-hardlopen/wandelen", "sport-outdoor/metaaldetectie", { "van": "sport-outdoor/noodpakket-survival", "alsVak": { "slug": "noodpakket-survival", "naam": "Noodpakket & survival" } }],
        "erf": "sport-outdoor/kamperen-outdoor",
        "tekst": "Voor wie graag buiten is: kamperen, wandelen, vissen, messen en multitools, verrekijkers en zaklampen, en een noodpakket voor als het tegenzit.", "seoTitel": "Outdoor en avontuur – kamperen, wandelen en survival" },
-     { "slug": "fietsen-steps", "naam": "Fietsen & steps", "weg": ["fietsaccessoires"], "uit": ["sport-outdoor/fietsen-steps"] },
+     { "slug": "fietsen-steps", "naam": "Fietsen & steps", "uit": ["sport-outdoor/fietsen-steps"] },
      { "slug": "balsport-spel", "naam": "Balsport & spel", "uit": ["sport-outdoor/balsport-spel"] },
      { "slug": "water-wintersport", "naam": "Water & winter", "uit": ["sport-outdoor/water-wintersport"] }
     ] },
   { "slug": "tuin-klussen", "naam": "Tuin & buiten", "kort": "Tuin & buiten", "tekst": "Voor de tuin en buiten: planten, vogelhuisjes, barbecue en sfeer.", "seoTitel": "Tuin en buiten cadeaus – planten, vogelhuisjes en BBQ",
     "groepen": [
      { "slug": "tuin-planten", "naam": "Tuin & planten", "weg": ["regentonnen-compost"], "uit": ["tuin-klussen/tuin-planten"] },
-     { "slug": "buiten-leven", "naam": "Buiten leven", "weg": ["tuinmeubelen", "buitenverlichting", "vuurkorven-terrasverwarmers", "gereedschapssets", "elektrisch-gereedschap", "handgereedschap", "handgereedschap-tuin", "tuinmachines"], "uit": ["tuin-klussen/buiten-leven", "tuin-klussen/klussen", "tuin-klussen/tuingereedschap"] }
+     { "slug": "buiten-leven", "naam": "Buiten leven", "weg": ["tuinmeubelen", "buitenverlichting", "vuurkorven-terrasverwarmers", "gereedschapssets", "elektrisch-gereedschap", "handgereedschap", "tuinmachines"], "uit": ["tuin-klussen/buiten-leven", "tuin-klussen/klussen", "tuin-klussen/tuingereedschap"] }
     ] },
   { "slug": "boeken-media", "naam": "Boeken & muziek", "kort": "Boeken & muziek",
     "groepen": [
@@ -140,8 +140,8 @@
     ] },
   { "slug": "dieren", "naam": "Dieren", "kort": "Dieren",
     "groepen": [
-     { "slug": "hond", "naam": "Hond", "weg": ["riemen-halsbanden", "manden-kussens", "reptielen-terrarium", "aquarium", "kippen", "vogels", "konijn-knaagdier", "paardrijden"], "wegNaar": {"vogels": "/c/tuin-klussen/tuin-planten/vogelhuisjes-insectenhotels"}, "uit": ["dieren/hond", "dieren/klein-dier", "dieren/paard", "dieren/vogels-vissen"] },
-     { "slug": "kat", "naam": "Kat", "weg": ["krabpalen-manden"], "uit": ["dieren/kat"] }
+     { "slug": "hond", "naam": "Hond", "weg": ["reptielen-terrarium", "aquarium", "kippen", "vogels", "konijn-knaagdier", "paardrijden"], "wegNaar": {"vogels": "/c/tuin-klussen/tuin-planten/vogelhuisjes-insectenhotels"}, "uit": ["dieren/hond", "dieren/klein-dier", "dieren/paard", "dieren/vogels-vissen"] },
+     { "slug": "kat", "naam": "Kat", "uit": ["dieren/kat"] }
     ] },
   { "slug": "belevenissen", "naam": "Belevenissen", "kort": "Belevenissen",
     "groepen": [
