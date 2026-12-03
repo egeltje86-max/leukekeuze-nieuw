@@ -80,8 +80,13 @@ FILTER = {
 # ververst (laatst 19-11), dus bol-prijzen en -voorraad liepen achter. Nu elke ochtend, met Marius' eigen script (dat leest zijn
 # eigen inloggegevens; wij lezen het niet en loggen alleen of het lukte). Lukt het niet, dan blijven de oude feeds staan.
 BOLDIR = os.path.join(os.environ.get('USERPROFILE') or os.path.expanduser('~'), 'Documents', 'LeukeKeuze-Bol')
+# 3-12-2026: Marius' script haalt bewust 21 van de 26 bol-lijsten op. De vijf hieronder (e-books, studieboeken, buitenlandse
+# boeken, cadeaubonnen, losse onderdelen voor apparaten) hebben wij niet nodig en blijven van 19-11. Ze telden mee als 'oudste',
+# waardoor het logboek elke ochtend 'NIET ververst' zei terwijl de 21 wel vers waren.
+BOL_NIET_NODIG = ('digital-reading', 'educational-books', 'gift-cards', 'international-books', 'mda')
 def bol_stand():
-    f = glob.glob(os.path.join(BOLDIR, 'feeds', 'product-feed_*-v2.csv.gz'))
+    f = [x for x in glob.glob(os.path.join(BOLDIR, 'feeds', 'product-feed_*-v2.csv.gz'))
+         if not any('product-feed_%s-v2' % g in os.path.basename(x) for g in BOL_NIET_NODIG)]
     return len(f), (min(os.path.getmtime(x) for x in f) if f else 0)
 try:
     n_voor, oud_voor = bol_stand(); CMD = os.path.join(BOLDIR, 'VERNIEUW-BOL-FEEDS.cmd')
