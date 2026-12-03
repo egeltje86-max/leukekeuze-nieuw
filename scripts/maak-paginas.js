@@ -44,7 +44,7 @@ const MAPPEN = ['c', 'p', 'info', 'gids', 'vonk', 'zoek', 'winkels', 'favorieten
 /* 9-11-2026 (GO Marius, Sitewacht): een vakje (/c/afdeling/groep/vakje/) met minder dan 6 producten oogt leeg.
    Google slaat het dan over (noindex, niet in de sitemap); de pagina en de producten blijven gewoon bereikbaar. Vanaf 6 producten telt hij vanzelf weer mee. */
 const DUN = (pad, aantal) => /^\/c\/[^/]+\/[^/]+\/[^/]+\/$/.test(pad) && typeof aantal === 'number' && aantal < 6;
-const GEEN_INDEX = /^\/(favorieten|zoek|lijst|etalage)(\/|$)/; /* etalage: testversie (3-12-2026), uit GEEN_INDEX na GO van Marius */ /* ook zonder slash erachter (31-10-2026: /zoek stond per ongeluk in de sitemap) */
+const GEEN_INDEX = /^\/(favorieten|zoek|lijst)(\/|$)/; /* etalage: sinds 3-12-2026 (GO Marius) in Google */ /* ook zonder slash erachter (31-10-2026: /zoek stond per ongeluk in de sitemap) */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain' };
 

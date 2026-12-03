@@ -1,7 +1,7 @@
 # Etalages (3-12-2026, opdracht Nova via Marius: 'Project NOVA – Etalage')
 
 Een pagina `/etalage/` met vijf etalages en een klein blok van 6 cadeaus op de homepage.
-**Testversie**: alleen te zien op `/etalage/` (niet in het menu, noindex, niet in de sitemap) en het homepageblok alleen met `?proef=etalages`.
+**Live voor iedereen sinds 3-12-2026 15:34 (GO Marius)**: `/etalage/` in het menu (Meer), in Google en de sitemap; homepageblok voor iedereen. Zelf zonder blok: `?proef=etalages-uit`.
 
 ## De vijf etalages
 

@@ -5104,6 +5104,7 @@
   /* 17-11-2026: de Amazon Storefront (ideeënlijsten), met partnercode. Gebruikt op /tiktok, in het menu en op de homepage. */
   var AMZ_SHOP = 'https://www.amazon.nl/shop/leukekeuze?tag=leukekeuze-21';
   var TIKTOK_REELS = [
+    { vanaf: '2026-12-03', datum: '3 december', kop: 'Net binnen: 6 nieuwe cadeaus', tekst: 'Een corgi van FurReal die aan de riem met je meeloopt, een Stitch & Angel-wekker met nachtlampje, een beer van 33 cm om zelf met verf te gieten, een karaoke-speaker met 2 microfoons, de KidiZoom Duo FX en een PAW Patrol-dinoset.', ids: ['bol-9300000171842688', 'bol-9300000226260800', 'bol-9300000365113906', 'bol-9300000236204791', 'bol-9300000170755970', 'bol-9300000252262238'], naar: '/voor/kinderen/', naarTekst: 'Meer voor kinderen' },
     { vanaf: '2026-12-02', datum: '2 december', kop: 'Nog 3 nachtjes: het grote pakje', tekst: 'Zes kindercadeaus van € 35 tot € 45: lasergame voor twee, de pop van Rumi uit KPop Demon Hunters, een Mario Kart-racebaan, de magische spiegel van Magic Mixies, een 3D-pen en Pokémon Labyrinth dat oplicht in het donker.', ids: ['bol-9300000179894063',  'dgsw-03feabcb05',  'dgsw-d4414b0434',  'dgsw-ef164ff607',  'bol-9300000384740916',  'bgs-0023e5f63f'] },
     { vanaf: '2026-12-02', datum: '2 december', kop: 'Potter-fan op je lootje?', tekst: 'Zes magische cadeaus onder € 25: kaars met toverstaf, glas van Zweinstein, Harry Potter UNO, Gouden Snaai, toverdrank-lichtsnoer, LEGO Sorteerceremonie.', ids: ['superz-623865c396', 'dvzn-31dec2c07a', 'wizard-9112760a29', 'grotek-3a242be334', 'wizard-ec087bda28', 'dgsw-1d513aa898'], naar: '/zoek?q=harry%20potter', naarTekst: 'Meer voor Potter-fans' },
     // 2-12-2026: kerstreels voor 6 t/m 20 december, klaargezet in de Drive van Marius. Ze staan pas vanaf hun dag op /tiktok/.
@@ -6243,8 +6244,10 @@
      etalage/verras, etalage/filter/<categorie>, etalage/naar/<etalage>; bezoeken = de pagina /etalage/ zelf. <etalage> 'home' = het blok op de homepage. */
   var ETL_HOME = (function () {
     try { var q = location.search;
-      if (/[?&]proef=etalages-uit(&|$)/.test(q)) localStorage.removeItem('lketalages'); else if (/[?&]proef=etalages(&|$)/.test(q)) localStorage.setItem('lketalages', '1');
-      return window.LK_ETALAGES_LIVE === true || localStorage.getItem('lketalages') === '1'; } catch (e) { return window.LK_ETALAGES_LIVE === true; }
+      /* LIVE voor iedereen sinds 3-12-2026 15:34 (GO Marius). Zelf zonder: ?proef=etalages-uit (weer aan: ?proef=etalages); helemaal uit: window.LK_ETALAGES_LIVE = false. */
+      if (window.LK_ETALAGES_LIVE === false) return false;
+      if (/[?&]proef=etalages-uit(&|$)/.test(q)) localStorage.setItem('lketalages', '0'); else if (/[?&]proef=etalages(&|$)/.test(q)) localStorage.setItem('lketalages', '1');
+      return localStorage.getItem('lketalages') !== '0'; } catch (e) { return window.LK_ETALAGES_LIVE !== false; }
   })();
   var ETL_MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
   function etlDatum(s) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? (+m[3]) + ' ' + ETL_MND[+m[2] - 1] : ''; }
@@ -9557,7 +9560,7 @@
       '<div class="lade-label">Acties</div><div class="lade-links">' + collectiesVan('acties').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       '<div class="lade-label">Cadeau-ideeën</div><div class="lade-links">' + collectiesVan('ideeen').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       (ULT ? filmLade : '') +
-      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'Keuzehulp') + link('/gids', 'Cadeaugidsen') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + link('/kerstwensen/', 'Kerstwensen') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
+      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'Keuzehulp') + link('/gids', 'Cadeaugidsen') + link('/etalage/', 'De etalage') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + link('/kerstwensen/', 'Kerstwensen') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
   }
   /* Collecties in twee groepen: acties (kortingen) en cadeau-ideeën. Verborgen collecties blijven bereikbaar via hun adres. */
   var COLLECTIE_ACTIES = ['black-friday', 'aanbiedingen', 'kortingscodes'];
