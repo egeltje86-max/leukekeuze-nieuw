@@ -8051,7 +8051,7 @@
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kies iets voor haar zelf, niet alleen voor de baby.", "Liever geen alcohol, en bij verzorging iets dat voor zwangere vrouwen gemaakt is, zoals de body butter van Weleda.", "Op het eind van de zwangerschap is gemak alles: warme sloffen, een zachte hoodie, een slaapmasker.", "Weet je het niet zeker? Een dagboek om de zwangerschap te onthouden is altijd goed."] },
         { kop: "Om te onthouden", tekst: "Een dagboek, een kalender of een afdruk van haar buik.", ids: ["sp-zwangerschapsdagboek", "bol-9300000182882794", "bw-relax-mama-kalender", "hm-gipsbuik-set"] },
         { kop: "Om haar te verwennen", tekst: "Verzorging die voor zwangere vrouwen gemaakt is, en rust.", ids: ["bol-9300000135987373", "cl-wolk-slaapmasker", "cg-magnetron-sloffen", "ww-meraki-northern-dawn"] },
-        { kop: "Met een knipoog", tekst: "Om mee te lachen, ook voor de aanstaande vader en de grote broer of zus.", ids: ["t2-boekenwereld-b0e9d04a02", "t2-boekenwereld-5ac1708068", "t2-boekenwereld-de461c7770", "bol-9300000247255531"] },
+        { kop: "Met een knipoog", tekst: "Om mee te lachen, ook voor de aanstaande vader en de grote broer of zus.", ids: ["t2-boekenwereld-b0e9d04a02", "t2-boekenwereld-5ac1708068", "t2-boekenwereld-de461c7770", "mmf-c24b8a9eac"] },
         { kop: "Lekker warm", tekst: "Voor de lange avonden op de bank.", ids: ["hema-efaa95f521", "coolgi-29be901732", "bt-49287145423187", "dvzn-e0769c29c2"] },
         { kop: "Alvast voor de baby", tekst: "Iets om te geven als de baby er bijna is.", ids: ["ptm-4", "bol-9300000196788950", "knufk-bambam-pakket", "bp-l196"] }
       ],
@@ -8456,7 +8456,7 @@
         { kop: 'Lekkers voor onder de boom', tekst: 'Koffie, thee, chocolade of truffelsaus in een mooie verpakking. Altijd goed, voor iedereen.',
           ids: ['bol-9300000240085621', 'bol-9300000008252018', 'bol-9300000251768734', 'bol-9300000241393562', 'bol-9300000250399375'] },
         { kop: 'Gezellig in huis', tekst: 'Lichtjes, een kandelaar of kerstbekers: cadeaus waar je de hele decembermaand wat aan hebt.',
-          ids: ['bol-9300000229498501', 'dkam-13500706be', 'hema-10bdca1c6e', 'dvzn-291755'] },
+          ids: ['bol-9300000229498501', 'hema-e9c1e6219b', 'hema-10bdca1c6e', 'dvzn-291755'] },
         { kop: 'Samen aan tafel', tekst: 'Een puzzel of spel voor de dagen tussen Kerst en Oud en Nieuw.',
           ids: ['bol-9300000172981367', 'bol-9300000133136276', 'bol-9300000227351956'] }
       ],
@@ -8639,7 +8639,7 @@
         { kop: 'Om samen in te schrijven', tekst: 'Een boek waarin iedere collega een berichtje of herinnering schrijft. Dat bewaart iemand jaren.',
           ids: ['amz-9465708399', 'bol-9200000064944767'] },
         { kop: 'Voor op de nieuwe werkplek (€10 tot €30)', tekst: 'Iets handigs voor de nieuwe baan, zodat ze bij elke kop koffie even aan jullie denken.',
-          ids: ['dvzn-339379', 'bol-9300000023740845', 'gt-lexon-usb-lamp', 'cg-newton-kinetic-balls'] },
+          ids: ['dvzn-339379', 'bol-9300000023740845', 'gt-lexon-usb-lamp', 'mega-492fdf1f4c'] },
         { kop: 'Met het hele team (€20 en meer)', tekst: 'Als iedereen een paar euro geeft, kun je samen voor iets moois gaan.',
           ids: ['gestr-fe3d14ff38', 'bol-9300000244686329', 'butchery-80f271721c', 'bol-9300000141326647'] },
         { kop: 'Zo regel je het samen in 4 stappen', tekst: 'Met een paar afspraken is het zo geregeld.',

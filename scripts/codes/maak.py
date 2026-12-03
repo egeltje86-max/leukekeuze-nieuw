@@ -73,7 +73,7 @@ AWIN_NL = {
   '4130666': ('Tot 50% korting op een selectie', 'Geselecteerde Yves Rocher-producten met tot 50% korting. Gratis levering vanaf €30.'),
   '4023867': ('1 kopen = 1 gratis', 'Kies je favoriete product en krijg een tweede gratis. De korting gaat vanzelf in je winkelmandje.'),
   '4075833': ('Adventskalender 2026', '24 deurtjes met 24 beautyverrassingen tot Kerstmis. Leuk om cadeau te doen of zelf te houden.'),
-  '4161418': ('Black Friday: tot 45% korting', 'Slimme, lichte outdoorspullen van Flextail met tot 45% korting.'),
+  '4161418': ('Sale: tot 45% korting', 'Slimme, lichte outdoorspullen van Flextail met tot 45% korting.'),
   '3911477': ('10% op de Zero Lantern', 'Met deze code krijg je 10% korting op de nieuwe Zero Lantern: een campinglamp van maar 56 gram.'),
   '3519202': ('15% op de Ezy Set', 'Met deze code krijg je 15% korting op de Vollyc Ezy Set, die je bagage tot 85% kleiner maakt.'),
 }
