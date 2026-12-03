@@ -524,13 +524,23 @@
       /* gaat de lijst zelf over één soort of figuur (60% of meer)? dan geen grens daarvoor */
       var tel = {}; info.forEach(function (x) { ['s:' + x.s, 'f:' + x.f, 'm:' + x.m, x.s === 'lamp' && x.f ? 's:fanlamp' : ''].forEach(function (k) { if (k && !/:$/.test(k)) tel[k] = (tel[k] || 0) + 1; }); });
       Object.keys(tel).forEach(function (k) { if (tel[k] >= kop.length * 0.6) vrij[k] = 1; });
-      var g1 = kort ? 4 : 6, g2 = kort ? 8 : 12, plaatsLaag = kort ? 4 : 12;
+      var g1 = kort ? 4 : 6, g2 = kort ? 8 : 12, g3 = kort ? 0 : 24, plaatsLaag = kort ? 4 : 12;
+      /* EERSTE 24 GEVARIEERD (3-12-2026, eindcontrole; Marius: 'herstellen'): op lijsten die niet over één soort gaan (Voor wie, gelegenheden, collecties,
+         /c/cadeaus) in de eerste 24 ook hooguit 8 van één winkel (5 in de eerste 12) en hooguit 2 met dezelfde eerste woorden ('Jan van Haasteren',
+         'Pizzasnijder in de vorm van', 1 in de eerste 12). Overal in de eerste 24 hooguit 4 van één soort, figuur of merk. Er gaat niets weg: wat te veel is
+         schuift net achter plek 24. Niet op categoriepagina's (daar mag één merk of winkel overheersen) en niet op de pagina van een winkel. */
+      var breed = !kort && (!/^\/c\//.test(c.pad) || /^\/c\/cadeaus(\/|$)/.test(c.pad)) && !/(^|&)winkel=/.test(c.q || '');
+      function extra(x) { if (!breed) return []; var k = []; if (x.p.shop && !vrij['w:' + x.p.shop]) k.push('w:' + x.p.shop); if (x.n) k.push('n:' + x.n); return k; }
+      info.forEach(function (x) { x.n = x.w.length >= 3 ? woordenVan(x.p).slice(0, 2).join(' ') : ''; });
+      if (breed) { var tw = {}; info.forEach(function (x) { if (x.p.shop) tw[x.p.shop] = (tw[x.p.shop] || 0) + 1; }); Object.keys(tw).forEach(function (k) { if (tw[k] >= kop.length * 0.6) vrij['w:' + k] = 1; }); }
       var pool = info.filter(function (x) { return !x.laag; }), laag = info.filter(function (x) { return x.laag; }), uit = [], cnt = {};
-      function grens(i) { return i < g1 ? 2 : i < g2 ? 3 : 1e9; }
+      function grens(i) { return i < g1 ? 2 : i < g2 ? 3 : i < g3 ? 4 : 1e9; }
+      function grensX(k, i) { if (i >= g3) return 1e9; return k.charAt(0) === 'w' ? (i < g2 ? 5 : 8) : (i < g2 ? 1 : 2); }
       function past(x, i) {
         var ks = sleutels(x, vrij), v = uit[i - 1];
         if (v && i < g2) { var vk = sleutels(v, vrij); for (var a = 0; a < ks.length; a++) if (vk.indexOf(ks[a]) !== -1) return false; }
         var g = grens(i); for (var b = 0; b < ks.length; b++) if ((cnt[ks[b]] || 0) >= g) return false;
+        var xs = extra(x); for (var c2 = 0; c2 < xs.length; c2++) if ((cnt[xs[c2]] || 0) >= grensX(xs[c2], i)) return false;
         if (i < g2) for (var e = 0; e < uit.length; e++) if (lijktOp(x.w, uit[e].w)) return false; /* bijna hetzelfde cadeau (andere kleur of maat) niet twee keer vooraan */
         return true;
       }
@@ -539,7 +549,7 @@
         if (!pool.length) { pool = laag; laag = []; }
         var i = uit.length, j = 0;
         for (var k = 0; k < pool.length; k++) if (past(pool[k], i)) { j = k; break; }
-        var x = pool.splice(j, 1)[0]; uit.push(x); sleutels(x, vrij).forEach(function (s) { cnt[s] = (cnt[s] || 0) + 1; });
+        var x = pool.splice(j, 1)[0]; uit.push(x); sleutels(x, vrij).concat(extra(x)).forEach(function (s) { cnt[s] = (cnt[s] || 0) + 1; });
       }
       /* prijzen door elkaar in de eerste 6 (alleen lijsten, niet in een rij): staan er alleen dure of alleen goedkope, dan één uit een andere prijsklasse naar plek 6 */
       if (!kort && uit.length > 6) {
@@ -559,7 +569,7 @@
       ids.forEach(function (id) { var i = plek[id]; var p = i !== undefined ? l[i] : (erbij ? erbij(id) : null); if (p && !g[id]) { g[id] = 1; voor.push(p); } });
       return voor.length ? voor.concat(l.filter(function (p) { return !g[p.id]; })) : l;
     }
-    function lijst(l, pad, erbij) { if (!AAN || !l || l.length < 4) return l; var c = ctxVan(pad); return keur(nova(l, c.pad, erbij), c, 24, false); }
+    function lijst(l, pad, erbij) { if (!AAN || !l || l.length < 4) return l; var c = ctxVan(pad); return keur(nova(l, c.pad, erbij), c, 40, false); } /* 3-12-2026: 40 (was 24), zodat er uit plek 25-40 iets naar voren kan als de eerste 24 te eentonig zijn */
     function rij(l, pad, n) { if (!AAN || !l || l.length < 4) return l; return keur(l, ctxVan(pad), n || 16, true); }
     return { aan: function () { return AAN; }, lijst: lijst, rij: rij, keur: keur, ctx: ctxVan, soort: soortVan, fran: franVan, laag: function (p, pad) { var c = ctxVan(pad); return alledaags(p.titel || '') || !!smal(p, c); } };
   })();

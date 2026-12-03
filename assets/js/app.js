@@ -5188,11 +5188,12 @@
     /* 28-11-2026: een reel met 'vanaf' (de dag dat Marius hem plaatst) komt pas op die dag op deze pagina */
     /* 3-12-2026: altijd de nieuwste bovenaan (op 'vanaf'; de lijst stond niet op volgorde, waardoor de reel van vandaag onder die van gisteren stond),
        en na pakjesavond (6 december t/m half oktober) geen reels meer over Sint, nachtjes of schoencadeautjes: die tekst klopt dan niet meer. */
-    var naSint = vandaag.slice(5) > '12-05' || vandaag.slice(5) < '10-15';
+    var naSint = vandaag.slice(5) > '12-05' || vandaag.slice(5) < '10-15', ttGezien = {};
     var rijen = TIKTOK_REELS.filter(function (r) { return (!r.vanaf || r.vanaf <= vandaag) && !(naSint && /nachtje|pakjesavond|sinterklaas|\bsint\b|schoen/i.test(r.kop + ' ' + (r.naar || ''))); })
       .map(function (r, i) { return { r: r, i: i }; }).sort(function (a, b) { var x = a.r.vanaf || '0', y = b.r.vanaf || '0'; return x < y ? 1 : x > y ? -1 : a.i - b.i; }).map(function (o) { return o.r; })
       .map(function (r, i) {
-      var l = r.ids.map(function (id) { return opZ[id]; }).filter(Boolean);
+      /* 3-12-2026 (eindcontrole): een cadeau dat al in een nieuwer filmpje staat, staat er bij een ouder filmpje niet nog een keer. */
+      var l = r.ids.map(function (id) { return opZ[id]; }).filter(function (p) { if (!p || ttGezien[p.id]) return false; ttGezien[p.id] = 1; return true; });
       if (!l.length) return '';
       var kop = '<span class="tt-datum">' + (i === 0 ? '<b>Nieuwste filmpje</b> · ' : '') + esc(r.datum) + '</span><span class="tt-kop">' + esc(r.kop) + '</span>';
       var binnen = '<p class="tt-tekst">' + esc(r.tekst) + '</p><div class="prodgrid">' + l.map(LK.productKaart).join('') + '</div>' +
