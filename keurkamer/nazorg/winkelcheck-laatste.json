@@ -1,19 +1,21 @@
 {
- "datum": "2026-12-02",
- "nagekeken": 568,
- "klopt": 336,
- "prijs": 9,
- "weg": 11,
- "onbekend": 207,
- "zonderAdres": 93,
+ "datum": "2026-12-03",
+ "nagekeken": 551,
+ "klopt": 351,
+ "prijs": 7,
+ "weg": 6,
+ "onbekend": 175,
+ "zonderAdres": 86,
  "twijfelWinkels": [
+  "Dille & Kamille",
   "Fietsweb"
  ],
  "grotePrijssprong": [],
  "nietLeesbaar": [
-  "Decantalo: 84",
-  "Kaartje2go: 45",
+  "Decantalo: 83",
   "Joybuy: 23",
+  "Kaartje2go: 13",
+  "Trendmax: 11",
   "Megagadgets: 10"
  ]
 }
