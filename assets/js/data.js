@@ -1057,7 +1057,7 @@ window.LK_COLLECTIES = [
   /* Nog op tijd voor pakjesavond (18-11-2026, GO Marius op voorstel 2): alleen Sinterklaascadeaus van winkels die zelf zeggen dat je bestelling de volgende (werk)dag in huis is
      (BEZORG_INFO in app.js, nagekeken 18-11-2026 op hun eigen site). In de menu's van 1 t/m 5 december; de pagina zelf bestaat altijd (Google heeft tijd nodig). */
   { slug: 'op-tijd-voor-pakjesavond', naam: 'Nog op tijd voor pakjesavond', kicker: 'Snel in huis', beeld: 'images/sub/sub-cadeaus-sinterklaas.webp', seoTitel: 'Nog op tijd voor pakjesavond – snel in huis',
-    tekst: 'Laat met je cadeau? Hier staan alleen Sinterklaascadeaus van winkels die zelf zeggen dat je bestelling de volgende (werk)dag in huis is als je op tijd bestelt: Cadeau.nl (voor 22:45 besteld, morgen in huis), De Grote Speelgoedwinkel (op werkdagen voor 17:00 besteld, meestal morgen in huis), Boekenwereld.com (op werkdagen voor 22:00 besteld, volgende werkdag in huis) Parfumania (vandaag besteld, morgen in huis, met voorwaarden) en CoolGift (op voorraad en voor 21:55 besteld, morgen in huis; met naam of foto duurt het 3 tot 9 werkdagen, die staan hier dus niet). Pakjesavond is zaterdag 5 december: bestel liefst uiterlijk donderdag 3 december, want bij drukte kan een pakket een dag later komen.',
+    tekst: 'Laat met je cadeau? Hier staan alleen Sinterklaascadeaus van winkels die zelf zeggen dat je bestelling de volgende (werk)dag in huis is als je op tijd bestelt: Cadeau.nl (voor 22:45 besteld, morgen in huis), De Grote Speelgoedwinkel (op werkdagen voor 17:00 besteld, meestal morgen in huis), Boekenwereld.com (voor 22:00 besteld, (over)morgen in huis), Parfumania (vandaag besteld, morgen in huis, met voorwaarden) en CoolGift (op voorraad en voor 21:55 besteld, morgen in huis; met naam of foto duurt het 3 tot 9 werkdagen, die staan hier dus niet). Pakjesavond is zaterdag 5 december: bestel liefst uiterlijk donderdag 3 december, want bij drukte kan een pakket een dag later komen.',
     zoek: 'op tijd pakjesavond snel in huis morgen in huis last minute sinterklaas',
     winkels: ['Cadeau.nl', 'De Grote Speelgoedwinkel', 'Boekenwereld.com', 'Parfumania', 'CoolGift'], moment: 'sinterklaas', vakken: LK_ALLE_GROEPEN, seizoen: ['12-01', '12-05'], lijstKop: 'Alle cadeaus die snel in huis zijn',
     uit: /kerst|christmas|halloween|pasen|paas/i },
@@ -1983,3 +1983,22 @@ function LK_VERHUIS(L, T) {
   window.LK_VERHUISD = { pad: r.pad, terug: r.terug };
 })();
 /* ===== einde 4.0 ===== */
+/* 3-12-2026: 'Nog op tijd voor pakjesavond' zegt op vrijdag 4 en zaterdag 5 december eerlijk wat nog kan.
+   Op 4-12 valt Boekenwereld.com eraf (die zegt '(over)morgen in huis', te krap); op 5-12 zegt de pagina dat bestellen niet meer op tijd komt.
+   De bouw van die dag (piloot) tekent de tekst van die dag; in de browser telt de datum van de bezoeker. */
+(function () {
+  var c = (window.LK_COLLECTIES || []).filter(function (x) { return x.slug === 'op-tijd-voor-pakjesavond'; })[0];
+  if (!c) return;
+  var d = new Date(), md = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  if (md === '12-04') {
+    c.winkels = ['Cadeau.nl', 'De Grote Speelgoedwinkel', 'Parfumania', 'CoolGift'];
+    c.tekst = 'Pakjesavond is morgen, zaterdag 5 december. Bestel je vandaag, kijk dan bij de winkel of ze ook op zaterdag bezorgen. Cadeau.nl zegt: voor 22:45 besteld, morgen in huis. Parfumania: vandaag besteld, morgen in huis (met voorwaarden). CoolGift: op voorraad en voor 21:55 besteld, morgen in huis. De Grote Speelgoedwinkel verstuurt op werkdagen voor 17:00 dezelfde dag. Boekenwereld.com staat er vandaag niet bij: die zegt (over)morgen in huis, en dat is te krap. Te laat? Een cadeaubon of belevenis die je per mail krijgt, komt altijd op tijd.';
+    c.kicker = 'Laatste kans';
+  } else if (md === '12-05') {
+    c.tekst = 'Vandaag is het pakjesavond. Wat je nu bestelt, komt niet meer op tijd. Wel op tijd: een cadeaubon of belevenis die je meteen per mail krijgt, een gedicht uit de Sint-rijmmachine, kleurplaten om te printen en het dobbelspel met cadeautjes. Viert je familie later pakjesavond? Dan kun je hieronder nog kiezen.';
+    c.kicker = 'Vandaag pakjesavond';
+  } else if (md > '12-05' || md < '10-15') {
+    c.tekst = 'Pakjesavond is voorbij. Deze winkels zeggen zelf dat je bestelling snel in huis is: Cadeau.nl, De Grote Speelgoedwinkel, Boekenwereld.com, Parfumania en CoolGift. Zoek je een kerstcadeau, kijk dan bij Kerst.';
+    c.kicker = 'Snel in huis';
+  }
+})();

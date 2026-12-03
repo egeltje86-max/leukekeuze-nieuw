@@ -340,17 +340,17 @@
   var BEZORG_DATUM = '18 november 2026'; /* 20-11-2026: per winkel 'datum' als die later opnieuw is nagekeken (controlroom\verzend-zoek.py). */
   var BEZORG_INFO = {
     'Ditverzinjeniet': { datum: '20 november 2026', gratis: 60, snel: 'Snelle verzending vanuit Nederland', kosten: 'Gratis verzending vanaf € 60', retour: 'Tot 365 dagen retour (€ 2,99 per retour)', naamNiet: 'Met naam of eigen tekst kun je niet retourneren' },
-    'Cadeau.nl': { datum: '20 november 2026', gratis: 60, morgen: true, snel: 'Voor 22:45 besteld, morgen in huis', kosten: 'Verzenden vanaf € 4,99, gratis vanaf € 60', retour: 'Tot 365 dagen retour (€ 2,99 per retour)' },
-    'De Grote Speelgoedwinkel': { datum: '20 november 2026', morgen: true, snel: 'Op werkdagen voor 17:00 besteld: dezelfde dag verzonden, meestal morgen in huis', kosten: 'Brievenbuspakje € 4,95, gewoon pakket € 6,49', retour: '14 dagen bedenktijd' },
+    'Cadeau.nl': { datum: '3 december 2026', gratis: 60, morgen: true, snel: 'Voor 22:45 besteld, morgen in huis', kosten: 'Verzenden vanaf € 4,99, gratis vanaf € 60', retour: 'Tot 365 dagen retour (€ 2,99 per retour)' },
+    'De Grote Speelgoedwinkel': { datum: '3 december 2026', morgen: true, snel: 'Op werkdagen voor 17:00 besteld: dezelfde dag verzonden, meestal morgen in huis', kosten: 'Brievenbuspakje € 4,95, gewoon pakket € 6,49', retour: '14 dagen bedenktijd' },
     'CoolGift': { datum: '24 november 2026', gratis: 49, morgen: true, snel: 'Op voorraad en voor 21:55 besteld: morgen in huis (met naam of foto: 3 tot 9 werkdagen)', kosten: 'Verzenden € 4,95, gratis vanaf € 49', retour: 'Tot 90 dagen ruilen of retour' },
     'Coolblue': { datum: '20 november 2026', gratis: 0, kosten: 'Gratis bezorgd', retour: 'Gratis ruilen' },
     'Bax Music': { datum: '22 november 2026', gratis: 99, morgen: true, snel: 'Voor 23:00 besteld, morgen in huis (als het op voorraad is)', kosten: 'Gratis verzending vanaf € 99', retour: '30 dagen \'niet goed, geld terug\'' },
     'HEMA': { datum: '20 november 2026', retour: 'Binnen 30 dagen gratis retour' },
     'Dille & Kamille': { retour: 'Tot 100 dagen retour' },
     'LEGO': { datum: '24 november 2026', gratis: 55, snel: 'Bezorging duurt 2 tot 3 werkdagen', kosten: 'Bezorgen € 5,95, gratis vanaf € 55', retour: 'Gratis retour; besteld tussen 1 november en 24 december: tot 90 dagen' },
-    'Boekenwereld.com': { datum: '20 november 2026', gratis: 19.95, morgen: true, snel: 'Op werkdagen voor 22:00 besteld, volgende werkdag in huis', kosten: 'Verzenden € 2,95, gratis vanaf € 19,95' },
+    'Boekenwereld.com': { datum: '3 december 2026', gratis: 19.95, morgen: true, snel: 'Voor 22:00 besteld, (over)morgen in huis', kosten: 'Verzenden € 2,95, gratis vanaf € 19,95' },
     'Grote Kadoshop': { datum: '20 november 2026', retour: '14 dagen bedenktijd, terugsturen op eigen kosten' },
-    'Parfumania': { datum: '20 november 2026', morgen: true, snel: 'Vandaag besteld, morgen in huis (voorwaarden bij Parfumania)', retour: '30 dagen retour' },
+    'Parfumania': { datum: '3 december 2026', morgen: true, snel: 'Vandaag besteld, morgen in huis (voorwaarden bij Parfumania)', retour: '30 dagen retour' },
     'Countrylifestyle': { datum: '20 november 2026', retour: '14 dagen retour' },
     /* 2-12-2026: van makemefamous.nl (productpagina). 'actie' = regel met einddatum; verdwijnt vanzelf. Kerstdatum 16/18 december kwam van Make Me Famous zelf (bericht via TradeTracker, 2-12). */
     'Make Me Famous': { datum: '2 december 2026', gratis: 45, snel: 'Op bestelling gemaakt in Nederland, levertijd 2 tot 4 werkdagen', kosten: 'Verzenden € 4,50, gratis vanaf € 45', retour: 'Gepersonaliseerde tegeltjes kun je niet retourneren; komt het beschadigd aan, dan krijg je gratis een nieuw', actie: [['Op tijd onder de kerstboom: bestel uiterlijk 16 december, met spoed tot 18 december (zegt Make Me Famous zelf)', '2026-12-18'], ['Cadeauverpakking gratis tot en met 16 december (je pakt zelf in)', '2026-12-16']] }
@@ -5128,7 +5128,12 @@
     var z = geenDrank(LK.zichtbaar(true)) /* STIL: een reel toont ook stille producten */, opZ = {}; z.forEach(function (p) { opZ[p.id] = p; });
     var vandaag = (function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })();
     /* 28-11-2026: een reel met 'vanaf' (de dag dat Marius hem plaatst) komt pas op die dag op deze pagina */
-    var rijen = TIKTOK_REELS.filter(function (r) { return !r.vanaf || r.vanaf <= vandaag; }).map(function (r, i) {
+    /* 3-12-2026: altijd de nieuwste bovenaan (op 'vanaf'; de lijst stond niet op volgorde, waardoor de reel van vandaag onder die van gisteren stond),
+       en na pakjesavond (6 december t/m half oktober) geen reels meer over Sint, nachtjes of schoencadeautjes: die tekst klopt dan niet meer. */
+    var naSint = vandaag.slice(5) > '12-05' || vandaag.slice(5) < '10-15';
+    var rijen = TIKTOK_REELS.filter(function (r) { return (!r.vanaf || r.vanaf <= vandaag) && !(naSint && /nachtje|pakjesavond|sinterklaas|\bsint\b|schoen/i.test(r.kop + ' ' + (r.naar || ''))); })
+      .map(function (r, i) { return { r: r, i: i }; }).sort(function (a, b) { var x = a.r.vanaf || '0', y = b.r.vanaf || '0'; return x < y ? 1 : x > y ? -1 : a.i - b.i; }).map(function (o) { return o.r; })
+      .map(function (r, i) {
       var l = r.ids.map(function (id) { return opZ[id]; }).filter(Boolean);
       if (!l.length) return '';
       var kop = '<span class="tt-datum">' + (i === 0 ? '<b>Nieuwste filmpje</b> · ' : '') + esc(r.datum) + '</span><span class="tt-kop">' + esc(r.kop) + '</span>';
@@ -9123,7 +9128,10 @@
     var nu = new Date().toISOString().slice(0, 10), r = [];
     var kerstGids = /kerst|advent/.test(g.slug), liefde = /valentijn|samen|trouwdag|kraam|babyshower|housewarming|afscheid|pensioen/.test(g.slug);
     if (!BF_WEG && nu <= '2026-11-30' && g.slug !== 'black-friday-2026' && !liefde) r.push('Black Friday is op vrijdag 27 november, Cyber Monday op maandag 30 november. Veel van onze winkels hebben nu al acties: <a href="/collectie/black-friday">bekijk de deals</a>.');
-    if (nu <= '2026-12-05' && !kerstGids && !liefde) r.push('Pakjesavond is op zaterdag 5 december. Bestel liefst uiterlijk donderdag 3 december; ben je laat, kijk dan bij <a href="/collectie/op-tijd-voor-pakjesavond">Nog op tijd voor pakjesavond</a>.');
+    /* 3-12-2026: op 4 en 5 december klopt 'bestel uiterlijk donderdag' niet meer; dan zegt het blok wat nog wel kan. */
+    if (nu <= '2026-12-03' && !kerstGids && !liefde) r.push('Pakjesavond is op zaterdag 5 december. Bestel liefst uiterlijk donderdag 3 december; ben je laat, kijk dan bij <a href="/collectie/op-tijd-voor-pakjesavond">Nog op tijd voor pakjesavond</a>.');
+    else if (nu === '2026-12-04' && !kerstGids && !liefde) r.push('Pakjesavond is morgen. Bestel je vandaag, kijk dan bij <a href="/collectie/op-tijd-voor-pakjesavond">Nog op tijd voor pakjesavond</a> welke winkels zeggen dat het morgen in huis is. Een cadeaubon of belevenis die je per mail krijgt, komt altijd op tijd.');
+    else if (nu === '2026-12-05' && !kerstGids && !liefde) r.push('Vandaag is het pakjesavond. Wat je nu bestelt, komt niet meer op tijd. Wel op tijd: een cadeaubon of belevenis die je per mail krijgt, en een gedicht uit de <a href="/sint-rijmmachine/">Sint-rijmmachine</a>.');
     if (nu <= '2026-12-24' && (kerstGids || nu > '2026-12-05') && !liefde) r.push('Kerst is op vrijdag 25 en zaterdag 26 december. Bestel ruim op tijd: rond kerst bezorgen winkels vaak een dag later.');
     if (!r.length) return '';
     return '<aside class="gids-nu" aria-label="Goed om te weten">' + (gidsFeest() ? gidsSticker('cadeau', 'gs-nu') : ic('klok')) + '<div><strong>Goed om te weten</strong>' + r.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div></aside>';
