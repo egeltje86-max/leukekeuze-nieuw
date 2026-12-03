@@ -2125,7 +2125,7 @@
     return '<section class="sectie" data-tel="zo-werkt-het">' +
       '<div class="stappen klein">' +
         '<div class="stap"><span class="nr">1</span><div><h3>Wij zoeken uit</h3><p>Alleen wat we echt goed vinden, komt op de site.</p></div></div>' +
-        '<div class="stap"><span class="nr">2</span><div><h3>Jij kiest</h3><p>Op persoon, categorie of met VONK.</p></div></div>' +
+        '<div class="stap"><span class="nr">2</span><div><h3>Jij kiest</h3><p>Op persoon, categorie of met de Keuzehulp.</p></div></div>' +
         '<div class="stap"><span class="nr">3</span><div><h3>Je koopt bij de winkel</h3><p>Je bestelt en betaalt zoals je gewend bent. Via onze links krijgen wij soms een kleine vergoeding; jij betaalt niets extra.</p></div></div>' +
       '</div>' +
     '</section>';
