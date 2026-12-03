@@ -1411,6 +1411,29 @@ html.donker figure.zelf-foto figcaption{color:#c3c8d4}
 html.donker .product-info .verzendregel{color:#c3c8d4}
 html.donker .product-info .verzendregel svg{color:#e7c893}
 html.donker .product-info .verzendregel small{color:#a3aaba}
+html.donker .etl-oog{color:#e7c893;background:#232e47;border:1px solid rgba(217,168,72,0.3)}
+html.donker .etl-hoofd h1{color:#eee7da}
+html.donker .etl-hoofd p{color:#c3c8d4}
+html.donker .etl-hoofd a{color:#e7c893}
+html.donker .etl-naar-knop{border:1.5px solid rgba(217,168,72,0.3);background:#1c263c;color:#eee7da}
+html.donker .etl-naar-knop:hover{border-color:#b8862e}
+html.donker .etl-verras-knop{background:#223259;color:#ffffff}
+html.donker .etl-verras-knop svg{color:#f2cb74}
+html.donker .etl-verras-knop.klein{background:#1c263c;color:#eee7da;border:1.5px solid rgba(217,168,72,0.3)}
+html.donker .etl-verras-in{background:#1c263c;border:2px solid #f2cb74}
+html.donker .etl-verras-label{color:#c3c8d4}
+html.donker .etl-kop h2{color:#eee7da}
+html.donker .etl-kop p{color:#c3c8d4}
+html.donker .etl-reden{color:#c3c8d4}
+html.donker .etl-leeg{color:#c3c8d4}
+html.donker .etl-voet{color:#c3c8d4}
+html.donker .etl-voet a{color:#e7c893}
+html.donker .etl-home{background:#1c263c;border:1px solid rgba(217,168,72,0.3)}
+html.donker .etl-home-kop small{color:#e7c893}
+html.donker .etl-home-kop h2{color:#eee7da}
+html.donker .etl-home-alle{color:#e7c893}
+html.donker .etl-home-knop{background:#223259;color:#ffffff!important}
+html.donker .etl-home-knop:hover{background:#1f2d52}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}

@@ -16,6 +16,8 @@ try { require('./donker/maak.js'); } catch (e) { console.log('donker.css niet ge
 /* Sint-rijmmachine (7-11-2026): cadeaulijst met alle producten voor de serverfunctie 'sint-rijm' (data/rijm-catalogus.json). */
 /* 28-11-2026: llms.txt volgt het seizoen (Black Friday weg na 30-11, pakjesavond na 5-12, kerst erbij vanaf 6-12). */
 try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'seo/llms-seizoen.js')], { stdio: 'inherit' }); } catch (e) { console.log('llms-seizoen mislukt: ' + e.message); }
+/* ETALAGES (3-12-2026): de editie van Nova (scripts/etalages/editie.json) keuren en assets/js/etalages.js maken. Niet goed = de vorige etalages.js blijft staan. */
+try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'etalages/maak.js'), '--uitslag', path.join(__dirname, '..', 'keurkamer', 'data', 'etalage-uitslag.txt')], { stdio: 'inherit' }); } catch (e) { console.log('etalage-editie niet goed, de vorige blijft staan'); }
 try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'rijmmachine/maak-rijm-catalogus.js'), path.join(__dirname, '../data/rijm-catalogus.json')], { stdio: 'inherit' }); } catch (e) { console.error('rijm-catalogus niet gelukt:', e.message); }
 /* Sneller voor wie vaker komt (14-11-2026, Marius: 'de website laad traag'): het nummer achter elk bestand komt nu uit de inhoud van dat
    bestand zelf. Een telefoon haalt dus alleen opnieuw op wat echt veranderd is; eerst kreeg alles bij elke update een nieuw nummer
@@ -29,7 +31,7 @@ function versieVan(rel) {
   return BESTANDS_VERSIE[rel];
 }
 fs.writeFileSync(path.join(ROOT, 'sjabloon.html'), fs.readFileSync(path.join(ROOT, 'sjabloon.html'), 'utf8')
-  .replace(/(assets\/(?:css\/(?:stijl|licht|straat|donker|nacht)\.css|js\/(?:data|producten-lean|producten-site|gedeeld|straat|app|topkeuze|teksten|nacht|cadeauziel|gidsadvies|etalage)\.js))(\?v=\d+)?"/g, function (m, rel) { return rel + '?v=' + versieVan(rel) + '"'; }));
+  .replace(/(assets\/(?:css\/(?:stijl|licht|straat|donker|nacht)\.css|js\/(?:data|producten-lean|producten-site|gedeeld|straat|app|topkeuze|teksten|nacht|cadeauziel|gidsadvies|etalage|etalages)\.js))(\?v=\d+)?"/g, function (m, rel) { return rel + '?v=' + versieVan(rel) + '"'; }));
 const SJABLOON = fs.readFileSync(path.join(ROOT, 'sjabloon.html'), 'utf8');
 let SJ_UIT = ''; /* het sjabloon met de icoontjes van kop, menu en onderbalk er al in (zie verderop) */
 /* Veiligheidsslot (1-11-2026): staat er nog een half samengevoegd stuk (<<<<<<< / >>>>>>>) in het sjabloon of in de bronbestanden,
@@ -38,11 +40,11 @@ for (const f of ['sjabloon.html', 'assets/js/app.js', 'assets/js/data.js', 'asse
   const p = path.join(ROOT, f);
   if (fs.existsSync(p) && /^(<{7}|>{7}) /m.test(fs.readFileSync(p, 'utf8'))) { console.error('STOP: samenvoegfout in ' + f + ' - eerst oplossen, er is niets gebouwd.'); process.exit(1); }
 }
-const MAPPEN = ['c', 'p', 'info', 'gids', 'vonk', 'zoek', 'winkels', 'favorieten', 'categorieen', 'lijst', 'voor', 'gelegenheid', 'collectie', 'sint-rijmmachine', 'lootjes-trekken', 'tiktok', 'woordzoeker', 'dobbelspel', 'kleurplaten', 'kerstwensen', 'nachtje-weg'];
+const MAPPEN = ['c', 'p', 'info', 'gids', 'vonk', 'zoek', 'winkels', 'favorieten', 'categorieen', 'lijst', 'voor', 'gelegenheid', 'collectie', 'sint-rijmmachine', 'lootjes-trekken', 'tiktok', 'woordzoeker', 'dobbelspel', 'kleurplaten', 'kerstwensen', 'nachtje-weg', 'etalage'];
 /* 9-11-2026 (GO Marius, Sitewacht): een vakje (/c/afdeling/groep/vakje/) met minder dan 6 producten oogt leeg.
    Google slaat het dan over (noindex, niet in de sitemap); de pagina en de producten blijven gewoon bereikbaar. Vanaf 6 producten telt hij vanzelf weer mee. */
 const DUN = (pad, aantal) => /^\/c\/[^/]+\/[^/]+\/[^/]+\/$/.test(pad) && typeof aantal === 'number' && aantal < 6;
-const GEEN_INDEX = /^\/(favorieten|zoek|lijst)(\/|$)/; /* ook zonder slash erachter (31-10-2026: /zoek stond per ongeluk in de sitemap) */
+const GEEN_INDEX = /^\/(favorieten|zoek|lijst|etalage)(\/|$)/; /* etalage: testversie (3-12-2026), uit GEEN_INDEX na GO van Marius */ /* ook zonder slash erachter (31-10-2026: /zoek stond per ongeluk in de sitemap) */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain' };
 
@@ -281,7 +283,7 @@ function maakPagina(info, lade, mega, aftel, zoekrij) {
   /* Start bij de homepage en de categorieënpagina (die is nergens gelinkt, maar bestaat wel). */
   /* Sint-rijmmachine (7-11-2026): de pagina wordt ook los meegenomen (het blok op de homepage verdwijnt na 5 december). */
   /* Lootjes trekken (14-11-2026): de pagina wordt ook los meegenomen. */
-  const gezien = new Set(['/', '/categorieen/', '/lijst/', '/sint-rijmmachine/', '/lootjes-trekken/', '/tiktok/', '/woordzoeker/', '/dobbelspel/', '/kleurplaten/', '/kerstwensen/', '/nachtje-weg/']), rij = ['/', '/categorieen/', '/lijst/', '/sint-rijmmachine/', '/lootjes-trekken/', '/tiktok/', '/woordzoeker/', '/dobbelspel/', '/kleurplaten/', '/kerstwensen/', '/nachtje-weg/'], paginas = [];
+  const gezien = new Set(['/', '/categorieen/', '/lijst/', '/sint-rijmmachine/', '/lootjes-trekken/', '/tiktok/', '/woordzoeker/', '/dobbelspel/', '/kleurplaten/', '/kerstwensen/', '/nachtje-weg/', '/etalage/']), rij = ['/', '/categorieen/', '/lijst/', '/sint-rijmmachine/', '/lootjes-trekken/', '/tiktok/', '/woordzoeker/', '/dobbelspel/', '/kleurplaten/', '/kerstwensen/', '/nachtje-weg/', '/etalage/'], paginas = [];
   /* Stap 3 indeling (6-11-2026): lijstpagina's tonen nog maar 24 kaarten, dus de kruipbeurt vindt niet meer elk product via een lijst.
      Daarom krijgt elk goedgekeurd product zijn pagina rechtstreeks (eerst 10.426 pagina's, zonder dit 7.057). */
   /* MINDER PRODUCTPAGINA'S IN GOOGLE (15-11-2026, GO Marius): zie scripts/seo/google-producten.js. */

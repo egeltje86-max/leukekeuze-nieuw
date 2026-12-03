@@ -3461,3 +3461,46 @@ figure.zelf-foto figcaption{margin-top:8px;font-size:15px;color:#4A5160}
 .product-info .verzendregel{display:flex;align-items:flex-start;gap:6px;margin:2px 0 10px;font-size:14px;line-height:1.4;color:#3A4052}
 .product-info .verzendregel svg{width:16px;height:16px;flex:0 0 16px;margin-top:2px;color:#8F6620}
 .product-info .verzendregel small{color:#5F667A;font-size:13px}
+
+/* ================== ETALAGES (3-12-2026, opdracht Nova via Marius; testversie, zie het blok ETALAGES in app.js) ================== */
+.etl{padding-block:8px 40px}
+.etl-hoofd{margin:6px 0 14px}
+.etl-oog{display:inline-block;font:800 12px/1 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8F6620;background:#F7EEDB;border:1px solid #E5D7BE;border-radius:999px;padding:6px 10px}
+.etl-hoofd h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:10px 0 8px;color:#141A2A}
+.etl-hoofd p{max-width:62ch;margin:0;color:#4a4f60;font-size:16px;line-height:1.55}
+.etl-hoofd a{color:#8F6620;font-weight:700}
+.etl-naar{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.etl-naar::-webkit-scrollbar{display:none}
+.etl-naar-knop{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #E5D7BE;background:#FFFCF7;color:#141A2A;font:700 14px Manrope,sans-serif;cursor:pointer;white-space:nowrap}
+.etl-naar-knop:hover{border-color:#B8862E}
+.etl-balk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 14px}
+.etl-filter{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 300px;padding-bottom:2px}
+.etl-filter::-webkit-scrollbar{display:none}
+.etl-filter .chip{flex:0 0 auto;min-height:44px;white-space:nowrap}
+.etl-filter .chip span{opacity:.7;font-weight:600;margin-left:2px}
+.etl-verras-knop{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:#1F2B48;color:#fff;font:800 15px Manrope,sans-serif;cursor:pointer;flex:0 0 auto}
+.etl-verras-knop svg{width:18px;height:18px;color:#F2CB74}
+.etl-verras-knop.klein{min-height:44px;margin-top:10px;background:#FFFCF7;color:#141A2A;border:1.5px solid #E5D7BE}
+.etl-verras:empty{display:none}
+.etl-verras-in{background:#FFFCF7;border:2px solid #F2CB74;border-radius:18px;padding:14px;margin:0 0 18px}
+.etl-verras-label{margin:0 0 10px;font-size:15px;color:#4a4f60}
+.etl-verras .etl-grid{grid-template-columns:minmax(0,320px)}
+.etl-sectie{margin:26px 0 8px;scroll-margin-top:calc(var(--header-h,64px) + 12px)}
+.etl-kop h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(22px,4.6vw,30px);margin:0 0 4px;color:#141A2A}
+.etl-kop p{margin:0 0 12px;color:#4a4f60;font-size:15px;line-height:1.5}
+.etl-reden{font-size:13px;line-height:1.4;color:#4a4f60;margin:6px 0 8px}
+.etl-item[hidden]{display:none!important}
+.etl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:760px){.etl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.etl-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.etl-item{min-width:0;display:flex}.etl-item>.prodkaart{flex:1;min-width:0}
+.etl-leeg{color:#4a4f60;font-size:15px;margin:4px 0 0}
+.etl-voet{margin:28px 0 0;color:#4a4f60;font-size:15px;line-height:1.5}
+.etl-voet a{color:#8F6620;font-weight:700}
+.etl-home{margin:24px 0 8px;padding:16px;background:#FFFCF7;border:1px solid #E5D7BE;border-radius:18px}
+.etl-home-kop{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.etl-home-kop small{display:block;font:800 12px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8F6620}
+.etl-home-kop h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(22px,4.6vw,28px);margin:4px 0 0;color:#141A2A}
+.etl-home-alle{font-weight:800;color:#8F6620;min-height:44px;display:inline-flex;align-items:center}
+.etl-home-knop{margin:14px auto 0;display:flex;justify-content:center;align-items:center;max-width:420px;min-height:52px;border-radius:999px;background:#1F2B48;color:#fff!important;font:800 16px Manrope,sans-serif;text-decoration:none}
+.etl-home-knop:hover{background:#141A2A}

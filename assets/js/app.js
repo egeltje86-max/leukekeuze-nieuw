@@ -4685,7 +4685,7 @@
     window.LK_STRAAT_NA_KIES = opHome(function () { var r = rijmBlok('home'); return laatstBekekenStraat() + (r ? '<div class="cb-rijm">' + r + '</div>' : '') + '<div class="cb-blok cb-seizoen">' + seizoenBlok(bfBordAan()) + '</div>'; });
     /* Wat met de straat van de homepage was verdwenen en goed werkte (Marius 22-11-2026: 'blijven opletten dat er geen dingen verloren gaan die goed zijn'):
        het blok Belevenissen met de Lamborghini-race (best verdienende cadeau), de topwinkels, de eigen kleurboeken en 'zo werkt het'. */
-    window.LK_STRAAT_NA_ETALAGE = function () { return ''; }; /* 1-12-2026 (Marius: 'haal die belevenissen naar voren, zet die banner boven de website'): de balk staat nu bovenaan de homepage */
+    window.LK_STRAAT_NA_ETALAGE = opHome(function () { return typeof window.LK_ETALAGE_HOME === 'function' ? window.LK_ETALAGE_HOME() : ''; }); /* ETALAGES (3-12-2026, testversie): alleen met ?proef=etalages */ /* 1-12-2026 (Marius: 'haal die belevenissen naar voren, zet die banner boven de website'): de balk staat nu bovenaan de homepage */
     window.LK_STRAAT_ONDER = opHome(function () { return '<div class="cb-blok">' + winkelTopBlok() + eigenKaart() + zoWerktBlok() + '</div>'; });
   }
   function themaKeuze() { var d = document.documentElement.classList.contains('nacht') ? 'donker' : 'licht'; try { return localStorage.getItem('lkthema') || d; } catch (e) { return d; } } /* 26-11-2026: standaard licht; 29-11-2026: in de boulevard standaard donker */
@@ -6231,6 +6231,114 @@
         '<p class="nw-verder">Meer ideeën: <a href="/gids/weekendje-weg-cadeau/">Weekendje weg cadeau</a> · <a href="/gids/belevenis-cadeau/">Belevenis cadeau</a> · <a href="/c/belevenissen/">Alle belevenissen</a> · <a href="/kerstwensen/">Kerstwensen</a></p>' +
       '</div></div>';
   }
+
+  /* ================== ETALAGES (3-12-2026, opdracht Nova via Marius: 'Project NOVA – Etalage') — TESTVERSIE, NOG NIET LIVE ==================
+     Vijf etalages om rond te kijken in plaats van te zoeken (idee uit het winkelonderzoek in Den Bosch, 3-12): onze favorieten, bijzondere ontdekkingen,
+     nieuw in de collectie (vanzelf, op de echte datum 'sinds'), kleine cadeaus tot en met € 10, buiten de gebaande paden. Pagina /etalage/ en op de homepage
+     een blok met 6 producten. Gegevens: assets/js/etalages.js (gemaakt door scripts/etalages/maak.js uit scripts/etalages/editie.json; uitleg voor Nova
+     in scripts/etalages/LEES-MIJ.md). Alleen goedgekeurde producten; wat niet meer te koop is of te duur werd (kleine cadeaus) valt hier vanzelf weg.
+     Testversie: /etalage/ staat op noindex en nergens gelinkt (GEEN_INDEX in maak-paginas.js); het blok op de homepage alleen met ?proef=etalages
+     (blijft onthouden op dat apparaat; uit: ?proef=etalages-uit). Na GO van Marius: window.LK_ETALAGES_LIVE = true hieronder, 'etalage' uit GEEN_INDEX,
+     en een link in het menu. Tellingen (GoatCounter, gebeurtenissen): etalage/product/<etalage>/<id>, etalage/winkel/<etalage>/<id>, etalage/bewaar/<etalage>/<id>,
+     etalage/verras, etalage/filter/<categorie>, etalage/naar/<etalage>; bezoeken = de pagina /etalage/ zelf. <etalage> 'home' = het blok op de homepage. */
+  var ETL_HOME = (function () {
+    try { var q = location.search;
+      if (/[?&]proef=etalages-uit(&|$)/.test(q)) localStorage.removeItem('lketalages'); else if (/[?&]proef=etalages(&|$)/.test(q)) localStorage.setItem('lketalages', '1');
+      return window.LK_ETALAGES_LIVE === true || localStorage.getItem('lketalages') === '1'; } catch (e) { return window.LK_ETALAGES_LIVE === true; }
+  })();
+  var ETL_MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+  function etlDatum(s) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? (+m[3]) + ' ' + ETL_MND[+m[2] - 1] : ''; }
+  function etlTel(pad, titel) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: pad.slice(0, 180), title: (titel || 'Etalage').slice(0, 120), event: true }); } catch (e) {} }
+  function etlData() { var d = window.LK_ETALAGES; return d && d.etalages && d.etalages.length ? d : null; }
+  function etlTe(id) { var p = LK.vind(id); return p && p.status === 'goedgekeurd' && +p.prijs > 0 && p.beeld ? p : null; }
+  function etlNieuw(a, al) {
+    var grens = new Date(Date.now() - a.dagen * 864e5).toISOString().slice(0, 10), per = {}, uit = [];
+    var lijst = LK.zichtbaar().filter(function (p) { return p.sinds && p.sinds >= grens && !al[p.id] && p.beeld && !p.drank && !GROF_T.test(p.titel || '') && !isKaartje(p) && p.shop !== 'La Redoute'; })
+      .sort(function (x, y) { return x.sinds < y.sinds ? 1 : x.sinds > y.sinds ? -1 : (x.id < y.id ? -1 : 1); });
+    for (var i = 0; i < lijst.length && uit.length < a.max; i++) { var p = lijst[i], k = p.afd || '?'; if ((per[k] || 0) >= a.perAfdeling) continue; per[k] = (per[k] || 0) + 1; uit.push([p, 'Nieuw op de site sinds ' + etlDatum(p.sinds) + '.']); }
+    return uit;
+  }
+  function etlLijst(et, al) {
+    if (et.auto) return etlNieuw(et.auto, al);
+    return (et.items || []).map(function (r) { var p = etlTe(r[0]); return p && !(et.max && +p.prijs > et.max) ? [p, r[1]] : null; }).filter(Boolean);
+  }
+  function etlKaart(p, reden, slug) {
+    var k = LK.productKaart(p).replace(/<p class="reden">[\s\S]*?<\/p>/, ''), r = '<p class="reden etl-reden">' + esc(reden) + '</p>';
+    k = k.indexOf('<div class="kaart-voet">') > -1 ? k.replace('<div class="kaart-voet">', r + '<div class="kaart-voet">') : k.replace(/<\/div><\/article>$/, r + '</div></article>');
+    return '<div class="etl-item" data-etl="' + esc(slug) + '" data-afd="' + esc(p.afd || '') + '">' + k + '</div>';
+  }
+  function etlAfdNaam(a) { var c = window.LK_CAT && window.LK_CAT(a); return c && c.naam ? c.naam : a; }
+  function etalagePagina() {
+    var d = etlData(); if (!d) return nietGevonden();
+    var al = {}; d.etalages.forEach(function (et) { (et.items || []).forEach(function (r) { al[r[0]] = 1; }); });
+    var secties = d.etalages.map(function (et) { return { et: et, lijst: etlLijst(et, al) }; }).filter(function (x) { return x.lijst.length >= 4; });
+    var afd = {}, n = 0; secties.forEach(function (x) { x.lijst.forEach(function (r) { var a = r[0].afd || ''; if (a) afd[a] = (afd[a] || 0) + 1; n++; }); });
+    var werelden = Object.keys(afd).sort(function (x, y) { return afd[y] - afd[x] || (x < y ? -1 : 1); });
+    zetTitel('Etalage: ' + n + ' cadeaus om rond te kijken');
+    window.LK_SEO = 'Rondkijken zonder te zoeken: vijf etalages met onze favorieten, bijzondere ontdekkingen, nieuwe cadeaus, kleine cadeautjes tot 10 euro en cadeaus buiten de gebaande paden. Bij elk cadeau staat waarom.';
+    return '<div class="etl binnen">' +
+      '<nav class="kruimel" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">›</span> <span>Etalage</span></nav>' +
+      '<header class="etl-hoofd"><span class="etl-oog">Editie van ' + esc(etlDatum(d.van)) + ' tot ' + esc(etlDatum(d.tot)) + '</span><h1>De etalage</h1>' +
+        '<p>Rondkijken zonder te zoeken, zoals in een echte cadeauwinkel. Vijf etalages met cadeaus die we zelf uitkozen, en bij elk cadeau waarom. Wat je mooi vindt bewaar je met het hartje; je vindt het terug bij <a href="/favorieten">Mijn lijstje</a>.</p></header>' +
+      '<nav class="etl-naar" aria-label="Naar een etalage">' + secties.map(function (x) { return '<button type="button" class="etl-naar-knop" data-etl-naar="' + esc(x.et.slug) + '">' + esc(x.et.naam) + '</button>'; }).join('') + '</nav>' +
+      '<div class="etl-balk"><div class="etl-filter" role="group" aria-label="Kies een soort cadeau"><button type="button" class="chip" data-etl-wereld="" aria-pressed="true">Alles <span>' + n + '</span></button>' +
+        werelden.map(function (a) { return '<button type="button" class="chip" data-etl-wereld="' + esc(a) + '" aria-pressed="false">' + esc(etlAfdNaam(a)) + ' <span>' + afd[a] + '</span></button>'; }).join('') + '</div>' +
+        '<button type="button" class="etl-verras-knop" data-etl-verras>' + ic('vonk') + '<span>Verras me</span></button></div>' +
+      '<div class="etl-verras" id="etl-verras" aria-live="polite"></div>' +
+      secties.map(function (x) {
+        return '<section class="etl-sectie" id="etl-' + esc(x.et.slug) + '" data-etl-sectie="' + esc(x.et.slug) + '" aria-labelledby="etl-kop-' + esc(x.et.slug) + '">' +
+          '<div class="etl-kop"><h2 id="etl-kop-' + esc(x.et.slug) + '">' + esc(x.et.naam) + '</h2>' + (x.et.zin ? '<p>' + esc(x.et.zin) + '</p>' : '') + '</div>' +
+          '<div class="prodgrid etl-grid">' + x.lijst.map(function (r) { return etlKaart(r[0], r[1], x.et.slug); }).join('') + '</div>' +
+          '<p class="etl-leeg" hidden>Geen cadeaus van deze soort in deze etalage.</p></section>';
+      }).join('') +
+      '<p class="etl-voet">Elke week een nieuwe etalage. Prijzen zoals de winkel ze vandaag noemt; je koopt bij de winkel zelf. <a href="/vonk/">Liever geholpen met kiezen? Probeer de Keuzehulp</a>.</p>' +
+      '</div>';
+  }
+  function etalageHomeBlok() {
+    if (!ETL_HOME) return '';
+    var d = etlData(); if (!d || !d.home) return '';
+    var reden = {}; d.etalages.forEach(function (et) { (et.items || []).forEach(function (r) { reden[r[0]] = r[1]; }); });
+    var lijst = d.home.map(etlTe).filter(Boolean); if (lijst.length < 4) return '';
+    return '<section class="etl-home" aria-labelledby="etl-home-kop"><div class="etl-home-kop"><div><small>De etalage van deze week</small><h2 id="etl-home-kop">Rondkijken zonder te zoeken</h2></div>' +
+      '<a class="etl-home-alle" href="/etalage/">Alle 5 etalages ›</a></div>' +
+      '<div class="prodgrid etl-grid">' + lijst.map(function (p) { return etlKaart(p, reden[p.id] || '', 'home'); }).join('') + '</div>' +
+      '<a class="etl-home-knop" href="/etalage/">Kijk verder in de etalage</a></section>';
+  }
+  window.LK_ETALAGE_HOME = etalageHomeBlok;
+  /* filter, 'Verras me', naar een etalage, en de tellingen */
+  document.addEventListener('click', function (e) {
+    var root = e.target.closest('.etl, .etl-home'); if (!root) return;
+    var w = e.target.closest('[data-etl-wereld]');
+    if (w) {
+      var a = w.getAttribute('data-etl-wereld');
+      root.querySelectorAll('[data-etl-wereld]').forEach(function (b) { b.setAttribute('aria-pressed', b === w ? 'true' : 'false'); });
+      root.querySelectorAll('.etl-sectie').forEach(function (s) {
+        var zicht = 0; s.querySelectorAll('.etl-item').forEach(function (it) { var aan = !a || it.getAttribute('data-afd') === a; it.hidden = !aan; if (aan) zicht++; });
+        var leeg = s.querySelector('.etl-leeg'); if (leeg) leeg.hidden = zicht > 0;
+      });
+      etlTel('etalage/filter/' + (a || 'alles'), 'Etalage: filter ' + (a ? etlAfdNaam(a) : 'alles'));
+      return;
+    }
+    var n = e.target.closest('[data-etl-naar]');
+    if (n) { var s = document.getElementById('etl-' + n.getAttribute('data-etl-naar')); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); etlTel('etalage/naar/' + n.getAttribute('data-etl-naar'), 'Etalage: naar ' + n.textContent); return; }
+    if (e.target.closest('[data-etl-verras]')) {
+      var vak = document.getElementById('etl-verras'), nu = vak && vak.getAttribute('data-id');
+      var kies = [].slice.call(root.querySelectorAll('.etl-sectie .etl-item')).filter(function (it) { return !it.hidden && it.querySelector('[data-fav]') && it.querySelector('[data-fav]').getAttribute('data-fav') !== nu; });
+      if (!vak || !kies.length) return;
+      var it = kies[Math.floor(Math.random() * kies.length)], id = it.querySelector('[data-fav]').getAttribute('data-fav'), sec = it.closest('.etl-sectie'), kop = sec && sec.querySelector('h2');
+      vak.setAttribute('data-id', id);
+      vak.innerHTML = '<div class="etl-verras-in"><p class="etl-verras-label">Verrassing uit <b>' + esc(kop ? kop.textContent : 'de etalage') + '</b></p><div class="prodgrid etl-grid">' + it.outerHTML.replace('data-etl="', 'data-etl="verras-') + '</div>' +
+        '<button type="button" class="etl-verras-knop klein" data-etl-verras>' + ic('vonk') + '<span>Nog een keer</span></button></div>';
+      vak.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      etlTel('etalage/verras', 'Etalage: Verras me');
+      return;
+    }
+    var item = e.target.closest('.etl-item'); if (!item) return;
+    var et = item.getAttribute('data-etl') || 'onbekend', f = item.querySelector('[data-fav]'), pid = f ? f.getAttribute('data-fav') : '';
+    if (e.target.closest('[data-fav]')) { if (f.getAttribute('aria-pressed') !== 'true') etlTel('etalage/bewaar/' + et + '/' + pid, 'Etalage: bewaard op het lijstje'); return; }
+    if (e.target.closest('a.kaart-koop')) { etlTel('etalage/winkel/' + et + '/' + pid, 'Etalage: naar de winkel'); return; }
+    if (e.target.closest('a[href^="/p/"]')) etlTel('etalage/product/' + et + '/' + pid, 'Etalage: product bekeken');
+  }, true);
 
   /* ---------- printen: alleen de kleurplaat (of je eigen ingekleurde versie) op A4 ---------- */
   function kpPrint(id, src) {
@@ -9707,6 +9815,7 @@
     else if (d[0] === 'kleurplaten' && window.LK_KLEURPLATEN !== false) html = kleurplatenPagina(d[1]);
     else if (d[0] === 'kerstwensen' && window.LK_KERSTWENSEN !== false) html = kerstwensenPagina();
     else if (d[0] === 'nachtje-weg' && window.LK_NACHTJE_WEG !== false) html = nachtjeWegPagina();
+    else if (d[0] === 'etalage' && window.LK_ETALAGES_UIT !== true) html = etalagePagina();
     else if (d[0] === 'favorieten') html = favorieten();
     else if (d[0] === 'lijst') html = gedeeldeLijst(a.q);
     else if (d[0] === 'info') html = info(d[1]);
