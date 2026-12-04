@@ -431,5 +431,18 @@
 ],
 "opSite": 295,
 "seconden": 932
+},
+{
+"tijd": "2026-12-04T16:30",
+"deel": "1",
+"nagekeken": 3897,
+"gelezen": 2802,
+"klopt": 2567,
+"prijs": 216,
+"weg": 16,
+"groteSprong": 3,
+"twijfel": [],
+"opSite": 385,
+"seconden": 846
 }
 ]
