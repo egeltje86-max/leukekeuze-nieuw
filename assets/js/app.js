@@ -9254,7 +9254,7 @@
     if (!l.length) return '';
     /* Strakke minitegels (huisstijl 11-11-2026): gelijke vakken met een rond plaatje van de topkeuze uit die gids. */
     return '<section class="sectie" aria-label="Cadeau per leeftijd"><div class="sectie-kop"><div><h2>Cadeau per leeftijd</h2><p>Per leeftijd de beste ideeën, voor jongens en meisjes.</p></div></div>' +
-      '<div class="mini-raster breed">' + l.map(function (g) { return miniTegel(g.leeftijd + ' jaar', '/gids/' + g.slug, 'images/producten/' + g.beeld + '-klein.webp'); }).join('') + '</div></section>';
+      '<div class="mini-raster breed">' + l.map(function (g) { return miniTegel(g.leeftijd + ' jaar', '/gids/' + g.slug, 'images/light-luxury/rond/leeftijd-' + (g.leeftijd < 10 ? '0' : '') + g.leeftijd + '-jaar-klein.webp'); }).join('') + '</div></section>'; /* 4-12-2026: leeftijdsrondjes van Nova */
   }
   function leesOok(sleutel) {
     /* Gidsen van de homepage (seizoen) eerst, daarna de rest in de volgorde van GIDSEN. */
