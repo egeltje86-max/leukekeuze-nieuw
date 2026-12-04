@@ -416,5 +416,20 @@
 "twijfel": [],
 "opSite": 109,
 "seconden": 955
+},
+{
+"tijd": "2026-12-04T12:30",
+"deel": "0",
+"nagekeken": 3932,
+"gelezen": 2861,
+"klopt": 2634,
+"prijs": 209,
+"weg": 9,
+"groteSprong": 4,
+"twijfel": [
+"Favoshop"
+],
+"opSite": 295,
+"seconden": 932
 }
 ]
