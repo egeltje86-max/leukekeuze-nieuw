@@ -8870,6 +8870,51 @@
           ids: ['ww-dgg43412153851', 'dvzn-376007', 'dvzn-358202', 'dvzn-401757'] }
       ],
       slot: 'Meer voor huisdieren vind je bij <a href="/c/dieren">Dieren</a>. Ook een kat in huis? Kijk bij <a href="/c/dieren/kat">Katten</a>.' },
+    /* 5-12-2026 (Marius: meer gevonden worden door ChatGPT en Google): drie nieuwe liefhebber-gidsen. */
+    { slug: 'cadeau-kattenliefhebber', beeld: 'grotek-472820e498', vakken: ['dieren/kat', 'dieren'],
+      titel: 'Cadeau voor een kattenliefhebber (en voor de kat zelf)', kort: 'Voor het baasje én de kat: van een krabplank in gekke vormen tot een mok vol poezen. Van €8 tot €27.',
+      intro: 'Voor een echte kattenmens is de kat gewoon familie. Een cadeau voor de kat is dus eigenlijk een cadeau voor het baasje, en andersom. Twee dingen om op te letten: geef geen snoepjes of voer zonder te overleggen, want veel katten hebben een gevoelige maag of een dieet, en niet elke kat is dol op kattenkruid. Speelgoed, iets om op te krabben of iets leuks voor in huis is altijd goed. Ik zette de leukste ideeën op een rij.',
+      delen: [
+        { kop: 'Waar let je op?', tekst: 'Drie dingen voordat je kiest:',
+          lijst: [
+            'Geen snoepjes of voer zonder overleg: veel katten hebben een gevoelige maag of een dieet.',
+            'Niet elke kat houdt van kattenkruid, dus kies liever speelgoed dat het ook zonder doet.',
+            'Een krabplank of krabpaal scheelt de bank: bijna elke kat gebruikt er een.'
+          ] },
+        { kop: 'Voor de kat zelf', tekst: 'Van een muisje met veren tot een laserpen en een eigen kattenhuisje.',
+          ids: ['dvzn-143248', 'dvzn-559824', 'grotek-9892fa5f3d', 'dvzn-829382'] },
+        { kop: 'Krabben mag', tekst: 'Krabplanken in gekke vormen die ook nog eens leuk staan in de kamer.',
+          ids: ['dvzn-896662', 'dvzn-723463', 'cg-haai-kattenmand-deluxe', 'dvzn-42cf2c8c5a'] },
+        { kop: 'Voor het baasje', tekst: 'Een spaarpot met een stelende kat, een mok vol poezen of een lampje in de vorm van een kat: hier zie je de kattenliefde vanaf.',
+          ids: ['dvzn-6791', 'dvzn-506a2e0706', 'cadeau-c6c97ade65', 'dvzn-99610b59d5'] }
+      ],
+      slot: 'Meer voor de kat vind je bij <a href="/c/dieren/kat">Katten</a>. Ook een hond in huis? Lees dan <a href="/gids/cadeau-hondenliefhebber">Cadeau voor een hondenliefhebber</a>.' },
+    { slug: 'cadeau-koffieliefhebber', beeld: 'joybuy-ccde07788e', vakken: ['wonen/koffie-thee-zetten', 'eten-drinken/koffie-thee', 'keuken/koffie-thee'],
+      titel: 'Cadeau voor een koffieliefhebber: van French press tot een grappige mok', kort: 'Voor wie niet zonder koffie kan: iets om mee te zetten, om te proeven en om uit te drinken. Van €8 tot €30.',
+      intro: 'Iemand die van koffie houdt, maak je blij met iets rond dat ene kopje van de dag. Je hoeft geen dure machine te kopen: een French press, een setje siropen of bonen om te proeven, of gewoon een mooie mok doen het net zo goed. Let even op hoe diegene koffie zet (met bonen, cups of filter), dan kies je iets wat echt past. Hier zijn de leukste ideeën.',
+      delen: [
+        { kop: 'Om te proeven', tekst: 'Siropen om mee te variëren, of bonen en cups om nieuwe smaken te ontdekken.',
+          ids: ['bol-9300000019746126', 'bol-9300000240085621', 'bol-9300000172779296', 'cl-whittard-bonen'] },
+        { kop: 'Zelf de perfecte bak zetten', tekst: 'Een klassieke French press en iets om de cups netjes in op te bergen.',
+          ids: ['joybuy-ccde07788e', 'dvzn-362282', 'dk-00025723'] },
+        { kop: 'Voor onderweg en op kantoor', tekst: 'Een beker die je koffie warm houdt, of gewoon een mok met een knipoog.',
+          ids: ['dvzn-561478', 'hobbym-cfe3d81cbf', 'dvzn-401757'] }
+      ],
+      slot: 'Meer vind je bij <a href="/c/eten-drinken/lekkernijen/koffie">Koffie</a> en <a href="/c/wonen/koffie-thee-zetten/koffiemachines">Koffie zetten</a>.' },
+    { slug: 'cadeau-tuinliefhebber', beeld: 'dvzn-738626', vakken: ['tuin-klussen/planten-potten', 'tuin-klussen/moestuin-kweken', 'tuin-klussen/tuingereedschap', 'tuin-klussen/vogels-insecten', 'tuin-klussen'],
+      titel: 'Cadeau voor een tuinliefhebber: van kweekset tot vogelhuisje', kort: 'Voor wie graag tuiniert, op het balkon of in de volle grond: kweken, mooi groen en iets voor de vogels. Van €3 tot €47.',
+      intro: 'Iemand met groene vingers maak je blij met iets om te kweken, iets moois voor in de tuin of iets voor de vogels. In de winter is een kweekset voor binnen of een vogelhuisje juist leuk, want dan kan er buiten weinig. Let even op of diegene een tuin, een balkon of alleen een vensterbank heeft, dan kies je iets wat past. Ik zette de leukste ideeën op een rij.',
+      delen: [
+        { kop: 'Zelf kweken en zaaien', tekst: 'Een kweekset, zaadjes of een moestuinkalender: leuk om mee te beginnen, ook binnen.',
+          ids: ['bol-9200000056314395', 'dk-00018018', 'dvzn-221671', 'dk-00043272'] },
+        { kop: 'Mooi op het balkon of in de tuin', tekst: 'Een bloempot met pit, een kruik die de planten zelf water geeft of een plantenlamp.',
+          ids: ['dvzn-738626', 'dk-00041645', 'dvzn-172862', 'gestr-13567ce9db'] },
+        { kop: 'Handig gereedschap', tekst: 'Een nette set gereedschap en een goede snoeischaar gaan jaren mee.',
+          ids: ['dkam-f1fdd608e4', 'dkam-8983db1d2d', 'warent-db8bc1f869'] },
+        { kop: 'Voor de vogels', tekst: 'Een vogelhuisje en voer- en drinkschaaltjes: zo wordt de tuin ook in de winter druk bezocht.',
+          ids: ['dvzn-794561', 'dvzn-803492', 'dk-00041373', 'dk-00044805'] }
+      ],
+      slot: 'Meer vind je bij <a href="/c/tuin-klussen/planten-potten">Planten en potten</a> en <a href="/c/tuin-klussen/vogels-insecten">Vogelhuisjes</a>.' },
     { slug: 'valentijnscadeau-voor-haar', beeld: 'bp-l087', vakken: ['valentijn/voor-haar', 'valentijn', 'cadeaus/voor-haar', 'sieraden'],
       titel: 'Valentijnscadeau voor haar: romantische cadeaus voor je vriendin of vrouw', kort: 'Hartjessieraden, rozen die nooit verwelken en iets om haar te verwennen. Van €9 tot €50.',
       intro: 'Een valentijnscadeau voor haar moet vooral laten zien dat je aan haar denkt. Dat hoeft niet duur te zijn: een sieraad met een hartje, rozen die nooit verwelken of een avondje verwennen zeggen vaak meer dan een groot cadeau. En het mooie is: deze cadeaus zijn het hele jaar goed, voor jullie jubileum of gewoon zomaar. Ik zette de mooiste op een rij.',
@@ -9184,6 +9229,18 @@
       ['Wat geef je een hondenliefhebber?', 'Iets voor de hond zelf, zoals stevig speelgoed, of iets voor het baasje, zoals een voerbak die mooi staat in huis.'],
       ['Mag ik hondensnoepjes cadeau geven?', 'Liever niet zonder het te vragen. Veel honden hebben een allergie of volgen een dieet. Speelgoed is altijd veilig.'],
       ['Welk speelgoed is goed voor een hond die alles kapot maakt?', 'Stevig rubber speelgoed, zoals van KONG. Pluche en stof zijn dan snel stuk.']] },
+    'cadeau-kattenliefhebber': { top: [['Onze topkeuze', 'grotek-472820e498'], ['Voor de kat zelf', 'dvzn-829382'], ['Grappigste', 'dvzn-6791']], faq: [
+      ['Wat geef je een kattenliefhebber?', 'Iets voor de kat zelf, zoals speelgoed of een krabplank, of iets voor het baasje, zoals een mok of een spaarpot met een kat erop.'],
+      ['Mag ik kattensnoepjes cadeau geven?', 'Liever niet zonder te vragen. Veel katten hebben een gevoelige maag of een dieet. Speelgoed is altijd veilig.'],
+      ['Houdt elke kat van kattenkruid?', 'Nee, een deel van de katten reageert er niet op. Kies daarom liever speelgoed dat het ook zonder kattenkruid doet.']] },
+    'cadeau-koffieliefhebber': { top: [['Onze topkeuze', 'joybuy-ccde07788e'], ['Om te proeven', 'bol-9300000172779296'], ['Leukste', 'dvzn-362282']], faq: [
+      ['Wat geef je een koffieliefhebber?', 'Iets om koffie mee te zetten (zoals een French press), iets om te proeven (siropen of bonen) of een leuke mok. Kijk wel even hoe diegene koffie zet.'],
+      ['Wat geef je iemand die al een dure koffiemachine heeft?', 'Dan is proeven leuk: een setje siropen of bijzondere bonen. Of iets voor erbij, zoals een mooie beker voor onderweg.'],
+      ['Is koffie als cadeau niet saai?', 'Niet als je het persoonlijk maakt: kies smaken die diegene nog niet kent, of een leuke mok met een knipoog erbij.']] },
+    'cadeau-tuinliefhebber': { top: [['Onze topkeuze', 'bol-9200000056314395'], ['Mooiste', 'dvzn-738626'], ['Voor de vogels', 'dvzn-794561']], faq: [
+      ['Wat geef je een tuinliefhebber?', 'Iets om te kweken (een kweekset of zaadjes), iets moois voor in de tuin of op het balkon, of iets voor de vogels. Kijk of diegene een tuin, een balkon of een vensterbank heeft.'],
+      ['Wat is een leuk tuincadeau voor in de winter?', 'Een kweekset voor binnen, een moestuinkalender voor het nieuwe seizoen of een vogelhuisje: in de winter is er buiten weinig te doen, maar hier heeft diegene meteen plezier van.'],
+      ['Geef je gereedschap als cadeau?', 'Zeker. Een nette set of een goede snoeischaar gaat jaren mee en wordt vaak gebruikt. Kies liever kwaliteit dan een grote goedkope set.']] },
     'valentijnscadeau-voor-haar': { top: [['Onze topkeuze', 'pry-k729'], ['Rozen die blijven', 'lego-40460'], ['Om te verwennen', 'cl-dk-scrub']], faq: [
       ['Wat geef je je vriendin voor Valentijn?', 'Een sieraad met een hartje, rozen die niet verwelken of een verwenmoment. Met een handgeschreven kaartje erbij zegt het meer dan een duur cadeau.'],
       ['Wanneer is het Valentijnsdag?', 'Elk jaar op 14 februari.'],

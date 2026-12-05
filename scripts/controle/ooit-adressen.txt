@@ -995,6 +995,7 @@
 /gids/cadeau-50-jaar/
 /gids/cadeau-60-jaar/
 /gids/cadeau-hondenliefhebber/
+/gids/cadeau-kattenliefhebber/
 /gids/cadeau-kind-1-jaar/
 /gids/cadeau-kind-10-jaar/
 /gids/cadeau-kind-11-jaar/
@@ -1007,7 +1008,9 @@
 /gids/cadeau-kind-7-jaar/
 /gids/cadeau-kind-8-jaar/
 /gids/cadeau-kind-9-jaar/
+/gids/cadeau-koffieliefhebber/
 /gids/cadeau-trouwdag-jubileum/
+/gids/cadeau-tuinliefhebber/
 /gids/cadeau-voetballer/
 /gids/cadeau-voor-broer/
 /gids/cadeau-voor-collega/
