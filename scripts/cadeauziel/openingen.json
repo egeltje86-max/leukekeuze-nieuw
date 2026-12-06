@@ -1,5 +1,5 @@
 {
-"_uitleg": "Operatie Cadeauziel fase 2 (Dark Nova, 24-11-2026, GO Marius): openingen per pagina (p) en per afdeling van een straatwinkel (s). Bron: cadeauziel-ranglijsten.json van Nova, snapshot 2026-11-24. Black Friday en Aanbiedingen niet (deals volgen de live prijs). Maken: node scripts/cadeauziel/maak.js 24-11-2026 (beoordeling Nova): op de pagina's van Eten & drinken staan bloemen, stenen en wierook achteraan in de opening (niet op Bloemen & rozen en Brievenbuscadeaus zelf). 27-11-2026 (Marius: 'voor bad, huid en spa wil ik wat meer exclusieve producten'): de afdeling Bad, huid & spa van De Parfumerie en de pagina's van Bad, huid & spa beginnen met de luxe merken uit de ERBIJ-lijst; Picco massage gun en Willy Wash zijn weg. 27-11-2026 (Marius: 'beauty en verzorging ook'): de opening van Beauty & verzorging en de schappen Parfum, Cadeausets en Haar & make-up van De Parfumerie beginnen met luxe merken (Chanel, Jo Malone, La Mer, Molton Brown, YSL, Clarins); bruisballen en grapjes staan daarna. 27-11-2026 (ERBIJ-lijst make-up, haar en scheren): Make-up & haar en Scheren & baard (pagina's en schappen) beginnen met de luxe keuzes; vijf ervan staan ook in de opening van Beauty & verzorging.",
+"_uitleg": "Operatie Cadeauziel fase 2 (Dark Nova, 24-11-2026, GO Marius): openingen per pagina (p) en per afdeling van een straatwinkel (s). Bron: cadeauziel-ranglijsten.json van Nova, snapshot 2026-11-24. Black Friday en Aanbiedingen niet (deals volgen de live prijs). Maken: node scripts/cadeauziel/maak.js 24-11-2026 (beoordeling Nova): op de pagina's van Eten & drinken staan bloemen, stenen en wierook achteraan in de opening (niet op Bloemen & rozen en Brievenbuscadeaus zelf). 27-11-2026 (Marius: 'voor bad, huid en spa wil ik wat meer exclusieve producten'): de afdeling Bad, huid & spa van De Parfumerie en de pagina's van Bad, huid & spa beginnen met de luxe merken uit de ERBIJ-lijst; Picco massage gun en Willy Wash zijn weg. 27-11-2026 (Marius: 'beauty en verzorging ook'): de opening van Beauty & verzorging en de schappen Parfum, Cadeausets en Haar & make-up van De Parfumerie beginnen met luxe merken (Chanel, Jo Malone, La Mer, Molton Brown, YSL, Clarins); bruisballen en grapjes staan daarna. 27-11-2026 (ERBIJ-lijst make-up, haar en scheren): Make-up & haar en Scheren & baard (pagina's en schappen) beginnen met de luxe keuzes; vijf ervan staan ook in de opening van Beauty & verzorging. 6-12-2026 (Marius): op Bordspellen bovenaan Risk, Monopoly, Ganzenbord, Stratego, Rummikub en Doolhof.",
 "p": {
 "/c/wonen/verlichting": [
 "dvzn-995816",
@@ -703,6 +703,12 @@
 "woewoe-fc0b0c3d9d"
 ],
 "/c/spellen-puzzels": [
+"bol-9200000058617186",
+"bol-9300000196801528",
+"bol-9300000081813489",
+"bol-9300000150167198",
+"bol-1004004000008403",
+"bol-1004004004912001",
 "superz-c50480fac5",
 "bol-9200000073803176",
 "dvzn-815505",
@@ -3556,6 +3562,12 @@
 "dgsw-4c3abf146c"
 ],
 "/c/spellen-puzzels/bordspellen": [
+"bol-9200000058617186",
+"bol-9300000196801528",
+"bol-9300000081813489",
+"bol-9300000150167198",
+"bol-1004004000008403",
+"bol-1004004004912001",
 "bol-9300000271848241",
 "g999-21054b63f2",
 "dvzn-493447",
@@ -3570,7 +3582,6 @@
 "bgs-f04e05c013",
 "dvzn-873615",
 "bol-9300000246863962",
-"bol-1004004000008403",
 "bgs-2431fb52e5",
 "bol-9300000160071670",
 "g999-575cc304d0",
@@ -12361,6 +12372,11 @@
 "bol-9300000173046931"
 ],
 "/c/spellen-puzzels/bordspellen/bordspellen-voor-het-gezin": [
+"bol-9300000196801528",
+"bol-9300000081813489",
+"bol-9300000150167198",
+"bol-1004004000008403",
+"bol-1004004004912001",
 "dvzn-493447",
 "dg-d910d2acb4",
 "bol-9300000259069428",
@@ -12371,7 +12387,6 @@
 "bgs-0023e5f63f",
 "bol-9300000172861629",
 "bol-9300000246863962",
-"bol-1004004000008403",
 "bol-9300000174512287",
 "cl-ttr-europe",
 "g999-a899a22640",
@@ -12387,6 +12402,7 @@
 "bol-9300000266628657"
 ],
 "/c/spellen-puzzels/bordspellen/strategiespellen": [
+"bol-9200000058617186",
 "bol-9300000160071670",
 "bgs-f04e05c013",
 "bol-9300000271848241",
