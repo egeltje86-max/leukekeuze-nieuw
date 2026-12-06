@@ -1,18 +1,18 @@
 {
- "datum": "2026-12-05",
- "nagekeken": 538,
- "klopt": 326,
+ "datum": "2026-12-06",
+ "nagekeken": 540,
+ "klopt": 327,
  "prijs": 3,
- "weg": 0,
+ "weg": 1,
  "onbekend": 204,
- "zonderAdres": 96,
+ "zonderAdres": 90,
  "twijfelWinkels": [
   "Favoshop"
  ],
  "grotePrijssprong": [],
  "nietLeesbaar": [
-  "Decantalo: 76",
-  "Kaartje2go: 40",
+  "Decantalo: 75",
+  "Kaartje2go: 42",
   "Joybuy: 24",
   "Megagadgets: 14"
  ]
