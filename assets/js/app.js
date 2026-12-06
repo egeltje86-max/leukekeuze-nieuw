@@ -4188,6 +4188,12 @@
         if (lg.length >= 3) { lijst = lg; ruim = ''; bedoeld = ''; vanPagina = gg.naam; }
       }
     }
+    var awSectie = (q.q && lijst.length < 12 ? '<section class="sectie alle-winkels" data-alle-winkels data-kort="12" data-q="' + esc(q.q) + '" data-prijs="' + esc(q.prijs || 'alle') + '">' +
+          '<div class="sectie-kop"><div><h2>' + (lijst.length ? 'Meer in onze winkels' : 'Wel te koop bij onze partnerwinkels') + '</h2><p class="uitleg">Uit onze partnerwinkels. Deze producten hebben wij niet zelf gekeurd; je koopt ze bij de winkel zelf.</p></div></div>' +
+          '<div class="aw-inhoud"><p class="aw-laden">Even zoeken in alle winkels…</p></div>' +
+          /* 11-11-2026 (Marius: 'als je naar Atelier Rebul zoekt wil ik niet naar bol doorgestuurd worden'): bij dit merk geen knop naar bol; het loopt alleen via Parfumania. */
+          (/rebul/i.test(q.q) ? '' : '<div class="aw-bol"><a class="knop knop-rand" href="' + esc(bolZoek(q.q)) + '" target="_blank" rel="sponsored nofollow noopener">Zoek ook op bol naar “' + esc(q.q) + '” ' + ic('pijl') + '</a></div>') +
+        '</section>' : '');
     return paginakop({ titel: titel, kruimel: [{ tekst: 'Zoeken' }] }) +
       '<div class="binnen">' +
         '<div style="margin-top:18px">' + zoekForm(q.q) + '</div>' +
@@ -4202,16 +4208,13 @@
         filterPaneel('/zoek', q) +
         (q.q ? '<div class="sectie-kop" style="margin-top:6px"><div><h2>★ Door ons gekozen</h2></div></div>' : '') +
         /* 3-12-2026 (klanttest): bij niets gevonden meteen drie wegen: ander woord (het zoekvak staat bovenaan), de categorieën of de Keuzehulp. */
-        gridMeer(lijst, leegBlok(q.q ? 'Geen cadeaus gevonden voor “' + esc(q.q) + '”' : 'Niets gevonden', q.q ? 'Probeer een ander woord in het zoekvak, kijk bij de categorieën of laat de Keuzehulp kiezen. Soms staat het hieronder nog bij onze winkels.' : 'Probeer een ander woord, een ander budget, of laat de Keuzehulp kiezen.',
+        /* WINKELZOEK (6-12-2026): niets bij ons gevonden, dan staan de partnerproducten meteen bovenaan */
+        (lijst.length ? '' : awSectie) +
+        gridMeer(lijst, leegBlok(q.q ? 'Geen cadeaus gevonden voor “' + esc(q.q) + '”' : 'Niets gevonden', q.q ? 'Probeer een ander woord in het zoekvak, kijk bij de categorieën of laat de Keuzehulp kiezen. Hierboven zie je wat onze partnerwinkels wel hebben.' : 'Probeer een ander woord, een ander budget, of laat de Keuzehulp kiezen.',
           '<a class="knop knop-rand" href="/categorieen">Bekijk de categorieën</a> <a class="knop knop-goud" href="/vonk">Probeer de Keuzehulp</a>'), q.q ? 8 : 24) +
         /* 22-11-2026 (Marius: 'waarom kan ik er dan meer dan 700 zien'; 'ja is goed'): 'Meer in onze winkels' alleen als we zelf minder dan 12 cadeaus hebben, en dan hooguit 12, zonder pakken en dubbele. */
         (q.q && lijst.length >= 12 && !/rebul/i.test(q.q) ? '<div class="aw-bol"><a class="knop knop-rand" href="' + esc(bolZoek(q.q)) + '" target="_blank" rel="sponsored nofollow noopener">Zoek ook op bol naar “' + esc(q.q) + '” ' + ic('pijl') + '</a></div>' : '') +
-        (q.q && lijst.length < 12 ? '<section class="sectie alle-winkels" data-alle-winkels data-kort="12" data-q="' + esc(q.q) + '" data-prijs="' + esc(q.prijs || 'alle') + '">' +
-          '<div class="sectie-kop"><div><h2>' + (lijst.length ? 'Meer in onze winkels' : 'Wel te koop bij onze partnerwinkels') + '</h2><p class="uitleg">Uit onze partnerwinkels. Deze producten hebben wij niet zelf gekeurd; je koopt ze bij de winkel zelf.</p></div></div>' +
-          '<div class="aw-inhoud"><p class="aw-laden">Even zoeken in alle winkels…</p></div>' +
-          /* 11-11-2026 (Marius: 'als je naar Atelier Rebul zoekt wil ik niet naar bol doorgestuurd worden'): bij dit merk geen knop naar bol; het loopt alleen via Parfumania. */
-          (/rebul/i.test(q.q) ? '' : '<div class="aw-bol"><a class="knop knop-rand" href="' + esc(bolZoek(q.q)) + '" target="_blank" rel="sponsored nofollow noopener">Zoek ook op bol naar “' + esc(q.q) + '” ' + ic('pijl') + '</a></div>') +
-        '</section>' : '') +
+        (lijst.length ? awSectie : '') +
       '</div>';
   }
 
