@@ -4207,7 +4207,7 @@
         /* 22-11-2026 (Marius: 'waarom kan ik er dan meer dan 700 zien'; 'ja is goed'): 'Meer in onze winkels' alleen als we zelf minder dan 12 cadeaus hebben, en dan hooguit 12, zonder pakken en dubbele. */
         (q.q && lijst.length >= 12 && !/rebul/i.test(q.q) ? '<div class="aw-bol"><a class="knop knop-rand" href="' + esc(bolZoek(q.q)) + '" target="_blank" rel="sponsored nofollow noopener">Zoek ook op bol naar “' + esc(q.q) + '” ' + ic('pijl') + '</a></div>' : '') +
         (q.q && lijst.length < 12 ? '<section class="sectie alle-winkels" data-alle-winkels data-kort="12" data-q="' + esc(q.q) + '" data-prijs="' + esc(q.prijs || 'alle') + '">' +
-          '<div class="sectie-kop"><div><h2>Meer in onze winkels</h2><p class="uitleg">Alles wat onze partnerwinkels verkopen. Deze producten hebben wij niet zelf gekeurd.</p></div></div>' +
+          '<div class="sectie-kop"><div><h2>' + (lijst.length ? 'Meer in onze winkels' : 'Wel te koop bij onze partnerwinkels') + '</h2><p class="uitleg">Uit onze partnerwinkels. Deze producten hebben wij niet zelf gekeurd; je koopt ze bij de winkel zelf.</p></div></div>' +
           '<div class="aw-inhoud"><p class="aw-laden">Even zoeken in alle winkels…</p></div>' +
           /* 11-11-2026 (Marius: 'als je naar Atelier Rebul zoekt wil ik niet naar bol doorgestuurd worden'): bij dit merk geen knop naar bol; het loopt alleen via Parfumania. */
           (/rebul/i.test(q.q) ? '' : '<div class="aw-bol"><a class="knop knop-rand" href="' + esc(bolZoek(q.q)) + '" target="_blank" rel="sponsored nofollow noopener">Zoek ook op bol naar “' + esc(q.q) + '” ' + ic('pijl') + '</a></div>') +
@@ -4320,6 +4320,24 @@
     }).catch(function (e) { if (!sleutel && e && e.message === 'geen uitpakker') return 'oud'; return sleutel ? null : []; });
     return AW.laden[pad];
   }
+  var WZ_API = 'https://oivhdejsvmsudfrulwsn.supabase.co/functions/v1/winkelzoek', WZ_AAN = window.LK_WINKELZOEK !== false;
+  function zoekPartners(q, max) {
+    var ctl = window.AbortController ? new AbortController() : null, tijd = setTimeout(function () { if (ctl) ctl.abort(); }, 5000);
+    return fetch(WZ_API + '?n=48&q=' + encodeURIComponent(q) + (max && max < 1e8 ? '&max=' + max : ''), ctl ? { signal: ctl.signal } : {}).then(function (r) {
+      clearTimeout(tijd); if (!r.ok) throw new Error(r.status); return r.json();
+    }).then(function (j) {
+      if (!j || !j.r) throw new Error('leeg');
+      return j.r.filter(function (x) { return !dcDirect(x.l); }).map(function (x) {
+        return { t: x.t, p: +x.p, w: x.w, l: x.l, f: x.f, m: x.m || '', z: ' ' + (x.t + ' ' + (x.m || '') + ' ' + x.w).toLowerCase().replace(/[^a-z0-9\u00e0-\u00ff\u20ac]+/g, ' '), tl: ' ' + x.t.toLowerCase().replace(/[^a-z0-9\u00e0-\u00ff\u20ac]+/g, ' '), g: '' };
+      });
+    });
+  }
+  function toonAwKnop(aw) {
+    $('.aw-inhoud', aw).innerHTML = '<div class="aw-laadknop"><button class="knop knop-rand" type="button" data-aw-laad>Zoek ook in onze winkels ' + ic('pijl') + '</button>' +
+      '<p class="uitleg">Doorzoekt ruim 250.000 producten van onze partnerwinkels. Dat is een groot bestand, dus het laden duurt even.</p></div>';
+    aw.removeAttribute('data-wz-telefoon');
+    aw.addEventListener('click', function (e) { if (e.target.closest('[data-aw-laad]')) { $('.aw-inhoud', aw).innerHTML = '<p class="aw-laden">Even zoeken in alle winkels…</p>'; aw.setAttribute('data-wz-oud', ''); vulAlleWinkels(aw); } });
+  }
   var EIGEN_T = null, EIGEN_BRON = null;
   function sleutelT(w, t) { return String(w || '').toLowerCase().replace(/[^a-z0-9]+/g, '') + '|' + String(t || '').toLowerCase().replace(/[^a-z0-9\u00e0-\u00ff]+/g, ''); }
   function eigenTitels() { var z = LK.zichtbaar(); if (EIGEN_T && EIGEN_BRON === z) return EIGEN_T; EIGEN_BRON = z; EIGEN_T = {}; z.forEach(function (p) { EIGEN_T[sleutelT(p.shop, p.titel)] = 1; }); return EIGEN_T; }
@@ -4329,7 +4347,15 @@
     var q = sec.getAttribute('data-q') || '', pf = prijsFilter(sec.getAttribute('data-prijs'));
     var woorden = q.toLowerCase().split(/\s+/).filter(Boolean).map(stam);
     var doel = $('.aw-inhoud', sec);
-    laadWinkels(sec.getAttribute('data-sleutel') || '').then(function (alles) {
+    /* WINKELZOEK (6-12-2026, Marius: 'als mensen iets zoeken wat niet op de site staat maar wel bij mijn partners, dat het dan razendsnel te zien is
+       en via mijn link gekocht kan worden'): op de zoekpagina vragen we de partnerproducten aan de Supabase-functie 'winkelzoek' (een halve seconde,
+       een paar KB) in plaats van het bestand van 16 MB. Lukt dat niet, dan op de computer het oude bestand en op de telefoon de oude knop. */
+    var bron = sec.getAttribute('data-sleutel') ? laadWinkels(sec.getAttribute('data-sleutel')) : (WZ_AAN && q && !sec.hasAttribute('data-wz-oud') ? zoekPartners(q, pf.max).catch(function () {
+      if (sec.hasAttribute('data-wz-telefoon')) { toonAwKnop(sec); return null; }
+      return laadWinkels('');
+    }) : laadWinkels(''));
+    bron.then(function (alles) {
+      if (alles === null && sec.hasAttribute('data-wz-telefoon')) return;
       if (!alles) { sec.remove(); return; }
       /* Oudere browser (bijv. iPhone van voor 2023) kan het ingepakte bestand niet uitpakken: dat zeggen we gewoon. */
       if (alles === 'oud') { doel.innerHTML = '<p class="uitleg">Zoeken in alle winkels werkt niet in deze oudere browser. Probeer het op een ander apparaat of in een nieuwere browser.</p>'; return; }
@@ -4415,7 +4441,9 @@
           return '<article class="prodkaart awkaart">' +
             '<a class="beeld echt" href="' + esc(x.l) + '" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-hidden="true"><img src="' + esc(x.f) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var k=this.closest(\'.awkaart\');if(k)k.style.display=\'none\'"></a>' +
             '<div class="info"><span class="shop">' + esc(x.w) + '</span><h3><a href="' + esc(x.l) + '" target="_blank" rel="sponsored nofollow noopener">' + esc(x.t) + '</a></h3>' +
-            '<div class="prijs">' + LK.euro(x.p) + '</div></div></article>';
+            '<div class="prijs">' + LK.euro(x.p) + '</div></div>' +
+            /* WINKELZOEK (6-12-2026): meteen kopen via onze partnerlink */
+            '<div class="kaart-voet"><a class="kaart-koop" href="' + esc(x.l) + '" target="_blank" rel="sponsored nofollow noopener" aria-label="Koop nu bij ' + esc(x.w) + '">Koop nu ' + ic('pijl') + '</a></div></article>';
         }).join('');
         doel.innerHTML = !hits.length ? '<div class="leeg"><strong>Ook in onze winkels niets gevonden</strong>Probeer een ander of korter woord.</div>' :
           '<div class="werkbalk">' + prijsChips + /* 9-11-2026 (Marius): "ze hoeven geen winkel te kiezen", dus geen winkelknoppen meer */ '<div class="werkbalk-onder"><span class="aantal">' + l.length + (l.length === 1 ? ' product' : ' producten') + '</span>' + sorteer + '</div></div>' +
@@ -9929,11 +9957,9 @@
       /* Op een telefoon is het bestand met álle winkelproducten groot (zoekpagina). Daar laden we het pas als je erom vraagt;
          categoriepagina's hebben een klein eigen bestand en laden meteen. */
       var groot = !aw.getAttribute('data-sleutel') && window.matchMedia && window.matchMedia('(max-width: 759px)').matches && !AW.laden['assets/zoek/alle.json.gz'];
-      if (groot) {
-        $('.aw-inhoud', aw).innerHTML = '<div class="aw-laadknop"><button class="knop knop-rand" type="button" data-aw-laad>Zoek ook in onze winkels ' + ic('pijl') + '</button>' +
-          '<p class="uitleg">Doorzoekt ruim 250.000 producten van onze partnerwinkels. Dat is een groot bestand, dus het laden duurt even.</p></div>';
-        aw.addEventListener('click', function (e) { if (e.target.closest('[data-aw-laad]')) { $('.aw-inhoud', aw).innerHTML = '<p class="aw-laden">Even zoeken in alle winkels…</p>'; vulAlleWinkels(aw); } });
-      } else if (aw.getAttribute('data-sleutel') && 'IntersectionObserver' in window) {
+      if (groot && WZ_AAN && aw.getAttribute('data-q')) { aw.setAttribute('data-wz-telefoon', ''); vulAlleWinkels(aw); }
+      else if (groot) toonAwKnop(aw);
+      else if (aw.getAttribute('data-sleutel') && 'IntersectionObserver' in window) {
         /* Pas laden als je bijna onderaan bent: bovenaan blijft de pagina net zo snel. */
         var awKijker = new IntersectionObserver(function (es) {
           if (es.some(function (e) { return e.isIntersecting; })) { awKijker.disconnect(); vulAlleWinkels(aw); }

@@ -16,6 +16,7 @@ try { require('./donker/maak.js'); } catch (e) { console.log('donker.css niet ge
 /* Sint-rijmmachine (7-11-2026): cadeaulijst met alle producten voor de serverfunctie 'sint-rijm' (data/rijm-catalogus.json). */
 /* 28-11-2026: llms.txt volgt het seizoen (Black Friday weg na 30-11, pakjesavond na 5-12, kerst erbij vanaf 6-12). */
 try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'seo/llms-seizoen.js')], { stdio: 'inherit' }); } catch (e) { console.log('llms-seizoen mislukt: ' + e.message); }
+try { require('./zoek/delen.js')(); } catch (e) { console.log('winkelzoek-delen mislukt: ' + e.message); } /* 6-12-2026: winkelindex in stukken voor Supabase (scripts/zoek/delen.js) */
 /* ETALAGES (3-12-2026): de editie van Nova (scripts/etalages/editie.json) keuren en assets/js/etalages.js maken. Niet goed = de vorige etalages.js blijft staan. */
 try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'etalages/maak.js'), '--uitslag', path.join(__dirname, '..', 'keurkamer', 'data', 'etalage-uitslag.txt')], { stdio: 'inherit' }); } catch (e) { console.log('etalage-editie niet goed, de vorige blijft staan'); }
 try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'rijmmachine/maak-rijm-catalogus.js'), path.join(__dirname, '../data/rijm-catalogus.json')], { stdio: 'inherit' }); } catch (e) { console.error('rijm-catalogus niet gelukt:', e.message); }
