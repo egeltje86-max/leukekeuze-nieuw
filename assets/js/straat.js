@@ -1022,7 +1022,7 @@
          Er gaat niets weg: het aantal per soort blijft gelijk. */
       /* 6-12-2026 (Marius: 'onze tips zijn niet beter, zet die onderaan; ze moeten eerst de echte cadeaus zien'): op Kerst eerst de soorten
          (Kerst, kerstspullen ...), 'Onze tips' onderaan. Uit: window.LK_TIPS_ONDER = false. */
-      var tipsOnder = window.LK_TIPS_ONDER !== false && /^\/c\/cadeaus\/kerst(\/|$)/.test(location.pathname) && gangen.length > 1 && gangen[0].top;
+      var tipsOnder = window.LK_TIPS_ONDER !== false && gangen.length > 1 && gangen[0].top; /* 6-12-2026 ('ja andere ook'): op alle winkelpagina's */
       if (tipsOnder) gangen.push(gangen.shift());
       else if (gangen.length && gangen[0].top) {
         var inEt = {}; gangen[0].lijst.forEach(function (p) { inEt[p.id] = 1; });
