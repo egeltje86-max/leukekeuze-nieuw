@@ -1027,6 +1027,7 @@
 /gids/cadeau-voor-vrouw/
 /gids/cadeau-voor-zus/
 /gids/cadeau-wijnliefhebber/
+/gids/cadeau-zelf-maken/
 /gids/cadeau-zwangere-vrouw/
 /gids/geuren-trends-2026/
 /gids/housewarming-cadeau/
