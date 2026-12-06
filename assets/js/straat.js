@@ -1020,7 +1020,11 @@
       (o.delen || []).forEach(function (d) { if (d.lijst && d.lijst.length >= (d.min || 3)) gangen.push(d); });
       /* 22-11-2026: wat al in de etalage staat, staat in zijn soort achteraan, zodat je in elke soort eerst cadeaus ziet die je nog niet zag.
          Er gaat niets weg: het aantal per soort blijft gelijk. */
-      if (gangen.length && gangen[0].top) {
+      /* 6-12-2026 (Marius: 'onze tips zijn niet beter, zet die onderaan; ze moeten eerst de echte cadeaus zien'): op Kerst eerst de soorten
+         (Kerst, kerstspullen ...), 'Onze tips' onderaan. Uit: window.LK_TIPS_ONDER = false. */
+      var tipsOnder = window.LK_TIPS_ONDER !== false && /^\/c\/cadeaus\/kerst(\/|$)/.test(location.pathname) && gangen.length > 1 && gangen[0].top;
+      if (tipsOnder) gangen.push(gangen.shift());
+      else if (gangen.length && gangen[0].top) {
         var inEt = {}; gangen[0].lijst.forEach(function (p) { inEt[p.id] = 1; });
         gangen = gangen.map(function (x) {
           if (x.top) return x;

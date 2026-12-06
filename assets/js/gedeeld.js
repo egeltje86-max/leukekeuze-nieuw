@@ -49,7 +49,7 @@
   function zichtbaar(metStil) {
     var l = producten();
     if (!zichtbaarCache || zichtbaarBron !== l) {
-      zichtbaarBron = l; metStilCache = l.filter(function (p) { return p.status === 'goedgekeurd'; });
+      zichtbaarBron = l; metStilCache = l.filter(function (p) { return p.status === 'goedgekeurd' && !p.sz; }); /* sz: Sinterklaas buiten het seizoen (splits-producten.js), ook niet in zoeken */
       zichtbaarCache = window.LK_STIL_OOK === true ? metStilCache : metStilCache.filter(function (p) { return !p.stil; });
     }
     var z = metStil ? metStilCache : zichtbaarCache;

@@ -42,6 +42,17 @@ function keurkamerSlot(p) {
   return p;
 }
 function zoekW() { try { return fs.readdirSync(path.join(ROOT, 'assets/zoek/w')).filter(f => /\.json$/.test(f) && f[0] !== '_').map(f => f.slice(0, -5)).sort().join('|'); } catch (e) { return ''; } }
+/* Sinterklaas buiten het seizoen (zie bij lean.push): van 6 december tot en met 14 oktober. Testen met LK_DATUM=2026-12-06. */
+const SINT_NU = process.env.LK_DATUM ? new Date(process.env.LK_DATUM + 'T12:00:00') : new Date();
+const SINT_MD = (SINT_NU.getMonth() + 1) * 100 + SINT_NU.getDate();
+const SINT_UIT = process.env.LK_SINT_ALTIJD !== '1' && (SINT_MD >= 1206 || SINT_MD < 1015);
+const SINT_RE = /sinterklaas|\bsint\b(?!-)|chocolade ?letter|letter ?repen|pepernot|kruidnot|speculaaspop|\bpiet\b|pietje|rijmpiet/i;
+function isSint(p) {
+  const m = p.moment || ['kerst', 'sinterklaas', 'verjaardag'];
+  if (m.indexOf('sinterklaas') === -1 && !/chocoladeletters/.test(p.vak || '')) return false;
+  return SINT_RE.test(p.titel || '') || /chocoladeletters/.test(p.vak || '');
+}
+let nSint = 0;
 function splits() {
   const w = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'assets/js/producten.js'), 'utf8'))(w);
   const lean = [], det = {};
@@ -149,8 +160,13 @@ function splits() {
     if (l.oudePrijs) { const dd = p.gecontroleerd || p.sinds, t = Date.parse(dd || ''); if (!dd || !isFinite(t) || Date.now() - t > 7 * 864e5) { d.vanOud = l.oudePrijs; delete l.oudePrijs; nVanOud++; } } /* vanOud (in de details): de van-prijs blijft bewaard voor de nazorg (effectief-site.js), de site toont hem niet */
     /* Eerlijke deal uit onze eigen prijsgeschiedenis, alleen als de winkel zelf geen van-prijs geeft. */
     if (H30 && !l.oudePrijs && p.status === 'goedgekeurd' && !p.samengevoegd) { const dl = HIST.deal(H30, p.id, p.prijs); if (dl) { l.oudePrijs = dl.van; l.laag30 = 1; d.laag30 = dl; nLaag30++; } }
+    /* 6-12-2026 (Marius: 'dit zijn sinterklaas cadeaus, die mogen van de website'): na pakjesavond tot half oktober zijn cadeaus die echt bij
+       Sinterklaas horen (chocoladeletters, pepernoten, Sint-boeken en -puzzels, Siepie) stil (niet in lijsten) en ook niet te vinden met zoeken (sz).
+       De productpagina blijft bestaan; volgend seizoen (vanaf 15-10) komen ze vanzelf terug. Uit: LK_SINT_ALTIJD=1 bij de bouw. */
+    if (SINT_UIT && p.status === 'goedgekeurd' && isSint(p)) { l.stil = 1; l.sz = 1; nSint++; }
     lean.push(l); det[p.id] = d;
   }
+  if (SINT_UIT) console.log('Sinterklaas buiten het seizoen verborgen: ' + nSint);
   console.log('korting niet in de lijst omdat de prijs ouder is dan 7 dagen: ' + nVanOud + ' | deal uit eigen prijsgeschiedenis (lager dan de laagste prijs van 30 dagen): ' + nLaag30);
   /* Snelheid (31-10-2026): JSON.parse van een tekst is in browsers een stuk sneller dan het lezen van een JavaScript-object van 2,5 MB.
      De tekst staat tussen enkele quotes; alleen \ en ' hoeven dan ontsnapt te worden. */
