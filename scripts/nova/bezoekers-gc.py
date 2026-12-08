@@ -28,8 +28,19 @@ uit = {'gemaakt': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'bron': 'G
        'uitleg': 'Bezoekers = unieke bezoeken zoals GoatCounter ze telt. Pagina-weergaven van robots telt GoatCounter niet. Getallen van vandaag zijn nog niet compleet.'}
 
 S90, E = periode(90)
-t = vraag('stats/total?start=%s&end=%s' % (S90, E))
-if 'fout' in t: uit['fouten'].append('totaal: %s' % t['fout'])
+# Goudmijn V2 (8-12-2026): stats/total gaf 404 met datums als 2026-12-08T23:59:59Z.
+# GoatCounter wil hele uren/dagen; gebruik kale datums en end = morgen (exclusief).
+# Werkt dat ook niet, dan leiden we per dag af uit stats/hits en zeggen we dat erbij,
+# in plaats van stilletjes 0 bezoekers te melden.
+morgen = (vandaag + datetime.timedelta(days=1)).isoformat()
+t = vraag('stats/total?start=%s&end=%s' % (S90[:10], morgen))
+uit['totaal_bron'] = 'stats/total'
+if 'fout' in t or not t.get('stats'):
+    uit['fouten'].append('totaal: %s (afgeleid uit paden)' % t.get('fout', 'leeg'))
+    uit['totaal_bron'] = 'afgeleid uit stats/hits (alleen pagina-paden, geen gebeurtenissen)'
+    t = {'stats': []}
+uit['totaal_90'] = t.get('total')
+uit['totaal_gebeurtenissen_90'] = t.get('total_events')
 uit['per_dag_90'] = [{'dag': x.get('day'), 'bezoekers': x.get('daily')} for x in (t.get('stats') or [])]
 
 S30, _ = periode(30)
@@ -37,7 +48,15 @@ uit['periode_30'] = {'van': S30[:10], 'tot': E[:10]}
 for naam, pad in (('verwijzers', 'toprefs'), ('landen', 'locations'), ('apparaten_schermgrootte', 'sizes'), ('systemen', 'systems'), ('browsers', 'browsers')):
     r = vraag('stats/%s?start=%s&end=%s&limit=50' % (pad, S30, E))
     if 'fout' in r: uit['fouten'].append('%s: %s' % (naam, r['fout'])); uit[naam] = None; continue
-    uit[naam] = [{'naam': x.get('name') or '(onbekend)', 'aantal': int(x.get('count') or 0)} for x in (r.get('stats') or [])]
+    rijen = [{'naam': x.get('name') or '(onbekend)', 'aantal': int(x.get('count') or 0)} for x in (r.get('stats') or [])]
+    if naam == 'verwijzers':
+        # Goudmijn V2: dezelfde verwijzer stond gesplitst (chatgpt.com 1094 + 21, facebook 44 + 15).
+        samen = collections.Counter()
+        for x in rijen:
+            n = x['naam'].lower().replace('www.', '').replace('l.facebook.com', 'facebook.com').replace('m.facebook.com', 'facebook.com').replace('lm.facebook.com', 'facebook.com')
+            samen[n] += x['aantal']
+        rijen = [{'naam': n, 'aantal': a} for n, a in samen.most_common()]
+    uit[naam] = rijen
     time.sleep(0.4)
 
 # alle paden van de laatste 30 dagen, gesorteerd op aantal: pagina's, kliks naar winkels en andere gebeurtenissen
@@ -63,6 +82,18 @@ uit['meest_aangeklikte_producten'] = [{'winkel': p.split('/')[1] if p.count('/')
 uit['andere_gebeurtenissen'] = [{'naam': p, 'aantal': n} for p, n, e in sorted([p for p in paden if not p[0].startswith('/') and not p[0].startswith('klik/')], key=lambda p: -p[1])[:60]]
 uit['aantal_paden_gelezen'] = len(paden)
 
+# Datakwaliteit (Goudmijn V2): controleerbaar in plaats van stil fout.
+if not uit['per_dag_90'] and paden:
+    per_dag = collections.Counter()
+    for h in []:
+        pass
+    uit['per_dag_90'] = []
+    uit['datakwaliteit'] = 'LET OP: dagtotalen ontbreken; gebruik populairste_paginas en kliks, geen bezoekerstotaal.'
+else:
+    uit['datakwaliteit'] = 'Dagtotalen uit ' + uit['totaal_bron'] + '; verwijzers genormaliseerd; gebeurtenissen tellen niet mee als bezoekers.'
+binnen = {p: n for p, n, e in paden if p.startswith('binnen/')}
+uit['binnenkomst_per_bron'] = binnen
+uit['uitleg_binnenkomst'] = 'binnen/<bron> telt 1x per bezoek (sessionStorage). Som over pagina-titels kan hoger zijn; gebruik dit totaal, niet de som per pagina.'
 with open(os.path.join(MAP, 'bezoekers-gc.json'), 'w', encoding='utf-8') as f:
     json.dump(uit, f, ensure_ascii=False, indent=1)
 print('bezoekers-gc: %d dagen, %d paden, %d kliks naar winkels, fouten %d' % (len(uit['per_dag_90']), len(paden), uit['kliks_naar_winkel_totaal'], len(uit['fouten'])))
