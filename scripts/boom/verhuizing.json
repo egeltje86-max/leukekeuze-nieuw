@@ -56,7 +56,7 @@
      { "slug": "sieraden", "naam": "Sieraden", "uit": ["mode-sieraden/sieraden"] },
      { "slug": "horloges", "naam": "Horloges", "uit": ["mode-sieraden/horloges"] },
      { "slug": "tassen-portemonnees", "naam": "Tassen", "weg": ["koffers-reistassen", "toilettassen"], "uit": ["mode-sieraden/tassen-portemonnees"] },
-     { "slug": "accessoires", "naam": "Accessoires", "weg": ["zonnebrillen", "handschoenen"], "uit": ["mode-sieraden/accessoires"] },
+     { "slug": "accessoires", "naam": "Accessoires", "weg": ["handschoenen"], "uit": ["mode-sieraden/accessoires"] },
      { "slug": "kleding", "naam": "Kleding", "uit": ["mode-sieraden/kleding"] },
      { "slug": "schoenen-sloffen", "naam": "Schoenen & sloffen", "uit": ["mode-sieraden/schoenen-sloffen"] }
     ] },
