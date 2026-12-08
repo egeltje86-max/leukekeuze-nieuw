@@ -65,68 +65,7 @@
     });
   }
 
-  /* ---------- 3. Lootjes: zes rollen op eigenschappen, echt vernieuwbaar ---------- */
-  var ROLLEN = ['Veilige keuze', 'Grappig', 'Persoonlijk', 'Nuttig', 'Verrassend', 'Wow'];
-  function rolVan(p) {
-    var t = ((p.titel || '') + ' ' + (p.waarom || '') + ' ' + (p.soort || []).join(' ')).toLowerCase();
-    if (/gepersonaliseerd|met naam|eigen foto|gravure|met tekst/.test(t)) return 'Persoonlijk';
-    if (/grappig|fun|nutteloos|useless|grap|humor/.test(t)) return 'Grappig';
-    if (p.prijs >= 50 || /lamborghini|belevenis|uitje|workshop|rondvaart|kickbike/.test(t)) return 'Wow';
-    if (/origineel|bijzonder|zwevend|doolhof|kluis|verborgen/.test(t)) return 'Verrassend';
-    if (/handig|praktisch|oplader|houder|organizer|keuken|tuin/.test(t)) return 'Nuttig';
-    return 'Veilige keuze';
-  }
-  function lootBudget() {
-    var r = document.querySelector('input[name="budget"]:checked');
-    if (r) return +r.value || 15;
-    var m = /tot \u20ac\s*(\d+)/.exec(document.body.textContent || '');
-    return m ? +m[1] : 15;
-  }
-  var lootGetoond = {};
-  function lootSelectie(budget) {
-    var pool = (window.LK_PRODUCTEN || []).filter(function (p) {
-      return p.status === 'goedgekeurd' && p.prijs > 0 && p.prijs <= budget && p.prijs >= budget * 0.35 &&
-        !/redoute/i.test(p.shop || '') && !/advent/i.test(p.titel || '') && !p.drank && !lootGetoond[p.id];
-    }).sort(function (a, b) { return (b.rang || 0) - (a.rang || 0); });
-    var uit = [], winkels = {};
-    ROLLEN.forEach(function (rol) {
-      var kand = pool.filter(function (p) { return rolVan(p) === rol && uit.indexOf(p) === -1 && !winkels[p.shop]; })[0]
-        || pool.filter(function (p) { return rolVan(p) === rol && uit.indexOf(p) === -1; })[0];
-      if (kand) { uit.push({ rol: rol, p: kand }); winkels[kand.shop] = 1; }
-    });
-    /* Minder dan zes is eerlijk; nooit opvullen met herhaling of slechte producten. */
-    uit.forEach(function (x) { lootGetoond[x.p.id] = 1; });
-    return uit;
-  }
-  function lootKaart(x) {
-    var p = x.p;
-    return '<article class="prodkaart gm-lootkaart"><span class="gm-rol">' + x.rol + '</span>' +
-      '<a href="/p/' + p.id + '/"><img src="/images/producten/' + p.id + '-klein.webp" alt="" loading="lazy" width="300" height="300">' +
-      '<strong>' + p.titel.replace(/</g, '&lt;') + '</strong></a>' +
-      '<span class="prijs">\u20ac ' + Number(p.prijs).toFixed(2).replace('.', ',') + '</span> <span class="shop">' + p.shop + '</span>' +
-      '<a class="gm-koop" href="/p/' + p.id + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener">Koop nu \u2192</a></article>';
-  }
-  function lootRollen() {
-    if (!/^\/lootjes-trekken\//.test(location.pathname)) return;
-    var grid = document.querySelector('[data-loot-starttips] .prodgrid, .lt .sectie .prodgrid');
-    if (!grid || grid.getAttribute('data-gm-rollen')) return;
-    if (!window.LK_PRODUCTEN) { setTimeout(lootRollen, 800); return; }
-    grid.setAttribute('data-gm-rollen', '1');
-    /* bestaande kaarten als getoond markeren zodat vernieuwen nooit herhaalt */
-    grid.querySelectorAll('a[href^="/p/"]').forEach(function (a) {
-      var id = (a.getAttribute('href').match(/\/p\/([^/]+)/) || [])[1]; if (id) lootGetoond[id] = 1;
-    });
-    var knop = document.createElement('button');
-    knop.type = 'button'; knop.className = 'knop knop-rand gm-andere';
-    knop.textContent = 'Andere selectie';
-    knop.addEventListener('click', function () {
-      var sel = lootSelectie(lootBudget());
-      if (!sel.length) { knop.textContent = 'Geen nieuwe passende cadeaus meer'; knop.disabled = true; return; }
-      grid.innerHTML = sel.map(lootKaart).join('');
-      tel('lootjes/andere-selectie', 'Lootjes andere selectie');
-    });
-    grid.parentNode.appendChild(knop);
-  }
+  /* Lootjes wordt door de bestaande app-logica afgehandeld. */
 
   document.addEventListener('click', function (e) {
     var k = e.target.closest && e.target.closest('[data-gm-knop]');
@@ -135,11 +74,11 @@
     if (g) tel('gids/direct/' + g.getAttribute('data-gm-gids'), 'Gids directe koopknop');
   });
 
-  function start() { homeStrip(); gidsKnoppen(); lootRollen(); }
+  function start() { homeStrip(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   /* De app tekent pagina's opnieuw zonder herladen; kijk mee, maar goedkoop. */
   var timer = null;
   new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(start, 250); })
     .observe(document.documentElement, { childList: true, subtree: true });
-  window.LK_GOUDMIJN_API = { fase: kerstFase, start: start, rolVan: rolVan, lootSelectie: lootSelectie };
+  window.LK_GOUDMIJN_API = { fase: kerstFase, start: start };
 })();

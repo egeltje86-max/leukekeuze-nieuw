@@ -61,14 +61,19 @@ for naam, pad in (('verwijzers', 'toprefs'), ('landen', 'locations'), ('apparate
 
 # alle paden van de laatste 30 dagen, gesorteerd op aantal: pagina's, kliks naar winkels en andere gebeurtenissen
 weg, paden = [], []
+paden_compleet = False
 for ronde in range(60):
     r = vraag('stats/hits?start=%s&end=%s&limit=100' % (S30, E) + ('&exclude_paths=' + ','.join(str(i) for i in weg) if weg else ''))
     if 'fout' in r: uit['fouten'].append('paden: %s' % r['fout']); break
     for h in r.get('hits') or []:
         weg.append(h.get('path_id')); paden.append((h.get('path') or '', int(h.get('count') or 0), h.get('event')))
-    if not r.get('more') or not r.get('hits'): break
+    if not r.get('more') or not r.get('hits'):
+        paden_compleet = not r.get('more')
+        break
     time.sleep(0.4)
-pag = sorted([p for p in paden if p[0].startswith('/')], key=lambda p: -p[1])
+pag = sorted([p for p in paden if p[0].startswith('/') and not p[2]], key=lambda p: -p[1])
+uit['paginaweergaven_30'] = sum(n for p, n, e in pag) if paden_compleet else None
+uit['paden_compleet_30'] = paden_compleet
 uit['populairste_paginas'] = [{'pagina': p, 'bezoeken': n, 'adres': 'https://leukekeuze.nl' + p} for p, n, e in pag[:60]]
 kl = sorted([p for p in paden if p[0].startswith('klik/')], key=lambda p: -p[1])
 uit['kliks_naar_winkel_totaal'] = sum(n for p, n, e in kl)
@@ -83,10 +88,7 @@ uit['andere_gebeurtenissen'] = [{'naam': p, 'aantal': n} for p, n, e in sorted([
 uit['aantal_paden_gelezen'] = len(paden)
 
 # Datakwaliteit (Goudmijn V2): controleerbaar in plaats van stil fout.
-if not uit['per_dag_90'] and paden:
-    per_dag = collections.Counter()
-    for h in []:
-        pass
+if not uit['per_dag_90']:
     uit['per_dag_90'] = []
     uit['datakwaliteit'] = 'LET OP: dagtotalen ontbreken; gebruik populairste_paginas en kliks, geen bezoekerstotaal.'
 else:
