@@ -3241,7 +3241,7 @@
     if (voorSlug && (!pv || g.labels || !g.vakken)) return nietGevonden();
     var voorNaam = pv ? pv.kort.replace(/^Voor /, '').toLowerCase() : '';
     var alles = pv ? basisAlles.filter(function (p) { return voorFilter(p, pv.slug, pad); }) : basisAlles;
-    if (pv && alles.length < 10) return nietGevonden();
+    if (pv && alles.length < 1) return nietGevonden();
     var hoofdPad = pad; if (pv) pad = pad + '/' + pv.slug;
     zetTitel(pv ? (g.seoKort || g.naam) + ' voor ' + voorNaam + (g.seoKort ? '' : ': cadeau-ideeën') : (g.seoTitel || g.naam));
     BASIS = alles;
@@ -3250,7 +3250,7 @@
     if (!g.labels && g.vakken && !g.korting && !g.codes) {
       var vk = (g.voorWie || GELEGENHEID_VOOR).map(function (slug) {
         var p2 = window.LK_PERSOON(slug); if (!p2) return '';
-        var n = basisAlles.filter(function (p) { return voorFilter(p, slug, hoofdPad); }).length; if (n < 10) return '';
+        var n = basisAlles.filter(function (p) { return voorFilter(p, slug, hoofdPad); }).length; if (n < 1) return '';
         var hier = pv && pv.slug === slug;
         return '<a class="chip' + (hier ? ' actief' : '') + '" href="' + hoofdPad + '/' + slug + '"' + (hier ? ' aria-current="page"' : '') + '>' + esc(p2.kort) + '</a>';
       }).join('');
@@ -3260,7 +3260,7 @@
         var VOORICO = { hem: '👔', haar: '👗', kinderen: '🧒', tieners: '🎧', 'opa-oma': '👵', collega: '💼', baby: '🍼' };
         voorKnopjes = slimNav((pv ? [{ id: 'iedereen', naam: 'Iedereen', naar: hoofdPad, icoon: '🎁' }] : []).concat((g.voorWie || GELEGENHEID_VOOR).map(function (slug) {
           var p2 = window.LK_PERSOON(slug); if (!p2) return null;
-          var n = basisAlles.filter(function (p) { return voorFilter(p, slug, hoofdPad); }).length; if (n < 10) return null;
+          var n = basisAlles.filter(function (p) { return voorFilter(p, slug, hoofdPad); }).length; if (n < 1) return null;
           return { id: slug, naam: p2.kort, beeld: p2.beeld, naar: hoofdPad + '/' + slug, actief: !!(pv && pv.slug === slug), n: n, icoon: VOORICO[slug] };
         }).filter(Boolean)), { titel: 'Voor wie zoek je iets?' }, 'Voor wie');
       }
@@ -3268,7 +3268,7 @@
       if (STRAK && STRAK2 && vk) {
         voorKnopjes = '<h2 class="srij-kop">Voor wie?</h2>' + soortRij((pv ? [{ id: '_alles', alles: true, naam: 'Iedereen', naar: hoofdPad }] : []).concat((g.voorWie || GELEGENHEID_VOOR).map(function (slug) {
           var p2 = window.LK_PERSOON(slug); if (!p2) return null;
-          var n = basisAlles.filter(function (p) { return voorFilter(p, slug, hoofdPad); }).length; if (n < 10) return null;
+          var n = basisAlles.filter(function (p) { return voorFilter(p, slug, hoofdPad); }).length; if (n < 1) return null;
           return { id: slug, naam: p2.kort, beeld: p2.beeld, naar: hoofdPad + '/' + slug, actief: !!(pv && pv.slug === slug), n: n };
         }).filter(Boolean)), {}, 'Voor wie', 'raster'); /* volgorde: meeste cadeaus eerst, net als de tegels nu */
       }
@@ -3280,7 +3280,7 @@
       var isGel = hoofdPad.indexOf('/gelegenheid/') === 0;
       var wsVoor = (!g.labels && g.vakken && !g.korting) ? (g.voorWie || GELEGENHEID_VOOR).map(function (slug) {
         var p2 = window.LK_PERSOON(slug); if (!p2) return null;
-        if (basisAlles.filter(function (p) { return voorFilter(p, slug, hoofdPad); }).length < 10) return null;
+        if (basisAlles.filter(function (p) { return voorFilter(p, slug, hoofdPad); }).length < 1) return null;
         return { naam: p2.kort, naar: hoofdPad + '/' + slug + '/', aan: !!(pv && pv.slug === slug) };
       }).filter(Boolean) : [];
       if (wsVoor.length) wsVoor.unshift({ naam: 'Iedereen', naar: hoofdPad + '/', aan: !pv });
@@ -3860,7 +3860,7 @@
     mom.forEach(function (m) { pers.forEach(function (ps) {
       var M = WL_MOMENT[m], naar;
       if (m === 'moederdag' || m === 'vaderdag') return;
-      if (m === 'verjaardag') { var g = window.LK_GELEGENHEID('verjaardag'); naar = g && GELEGENHEID_VOOR.indexOf(ps) !== -1 && verzamelLijst(g).filter(function (p) { return voorFilter(p, ps); }).length >= 10 ? M[2] + '/' + ps : ''; }
+      if (m === 'verjaardag') { var g = window.LK_GELEGENHEID('verjaardag'); naar = g && GELEGENHEID_VOOR.indexOf(ps) !== -1 && verzamelLijst(g).filter(function (p) { return voorFilter(p, ps); }).length >= 1 ? M[2] + '/' + ps : ''; }
       else naar = M[2] + '?voor=' + ps;
       if (naar) uit.push({ naam: M[1] + ' voor ' + naamVan(ps), naar: naar, soort: 'pagina' });
     }); });
