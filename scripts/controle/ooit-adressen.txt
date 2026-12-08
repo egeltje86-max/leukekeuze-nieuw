@@ -865,6 +865,7 @@
 /collectie/adventskalenders/haar/
 /collectie/adventskalenders/hem/
 /collectie/adventskalenders/kinderen/
+/collectie/adventskalenders/opa-oma/
 /collectie/adventskalenders/tieners/
 /collectie/belevenissen/
 /collectie/black-friday/
@@ -872,7 +873,9 @@
 /collectie/brievenbuscadeaus/collega/
 /collectie/brievenbuscadeaus/haar/
 /collectie/brievenbuscadeaus/hem/
+/collectie/brievenbuscadeaus/kinderen/
 /collectie/brievenbuscadeaus/opa-oma/
+/collectie/brievenbuscadeaus/tieners/
 /collectie/cadeaubonnen/
 /collectie/cadeaupakketten/
 /collectie/cadeaupakketten/collega/
@@ -919,9 +922,11 @@
 /collectie/persoonlijke-cadeaus/tieners/
 /collectie/schoencadeautjes/
 /collectie/toppers-van-nu/
+/collectie/toppers-van-nu/collega/
 /collectie/toppers-van-nu/haar/
 /collectie/toppers-van-nu/hem/
 /collectie/toppers-van-nu/kinderen/
+/collectie/toppers-van-nu/opa-oma/
 /collectie/toppers-van-nu/tieners/
 /dobbelspel/
 /etalage/
