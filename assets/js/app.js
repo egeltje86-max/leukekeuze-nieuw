@@ -5111,8 +5111,8 @@
     var h = 2166136261; String(zaad || '').split('').forEach(function (c) { h = Math.imul(h ^ c.charCodeAt(0), 16777619); });
     var rnd = function () { h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
     var schud = function (l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var x = l[i]; l[i] = l[j]; l[j] = x; } return l; };
-    var gezien = {}, tel = {}, uit = [];
-    var mag = function (p, laag) { return p && p.status === 'goedgekeurd' && !gezien[p.id] && !(p.drank && window.LK_DRANK_OVERAL !== true) && p.afd !== 'eten-drinken' &&
+    var gezien = {}, tel = {}, uit = [], zichtbaar = new Set(LK.zichtbaar().map(function(p){return p.id;}));
+    var mag = function (p, laag) { return p && zichtbaar.has(p.id) && p.status === 'goedgekeurd' && p.prijs > 0 && !/redoute/i.test(p.shop || '') && !/advent/i.test(p.titel || '') && !gezien[p.id] && !(p.drank && window.LK_DRANK_OVERAL !== true) && p.afd !== 'eten-drinken' &&
       !isKaartje(p) && !isSieraad(p) && !/cracker/i.test(p.titel || '') && p.prijs <= budget && p.prijs >= budget * laag; };
     var neem = function (p) { var s = lootSoort(p); if ((tel[s[0]] || 0) >= s[1]) return false; tel[s[0]] = (tel[s[0]] || 0) + 1; gezien[p.id] = 1; uit.push(p); return true; };
     var vul = function (ids, laag) {
@@ -6591,8 +6591,32 @@
     var m = LOOT_MOMENT[mo] || LOOT_MOMENT.s, tips = lootTips(b, mo, 'start-' + mo + b).slice(0, 8);
     if (tips.length < 4) return '';
     return '<div class="sectie-kop"><div><h2>Cadeautips tot ' + lootEuro(b) + (mo === 'a' ? '' : ' voor ' + esc(m[0])) + '</h2><p>Alvast ideeën voor wie straks een lootje trekt. Kies hierboven een ander feest of bedrag, dan veranderen ze mee.</p></div></div>' +
-      grid(tips) + '<p class="lt-terug"><a class="knop knop-rand" href="' + m[2] + '?prijs=r0-' + b + '">Meer cadeaus tot ' + lootEuro(b) + '</a></p>';
+      grid(tips) + (window.LK_GOUDMIJN === false ? '' : '<button type="button" class="knop knop-rand gm-andere" data-gm-start-andere>Andere algemene cadeautips</button>') + '<p class="lt-terug"><a class="knop knop-rand" href="' + m[2] + '?prijs=r0-' + b + '">Meer cadeaus tot ' + lootEuro(b) + '</a></p>';
   }
+
+  /* Alleen algemene starttips vernieuwen. Nooit het verlanglijstje of de uitslag vervangen. */
+  var gmStartGezien = new Set(), gmStartSleutel = '';
+  document.addEventListener('click',function(e){
+    var knop=e.target.closest && e.target.closest('[data-gm-start-andere]');
+    if(!knop || window.LK_GOUDMIJN===false) return;
+    var vak=knop.closest('[data-loot-starttips]'), f=document.querySelector('form[data-loot]');
+    if(!vak || !f) return;
+    var bg=f.querySelector('input[name=budget]:checked'), mo=f.querySelector('input[name=moment]:checked');
+    if(!bg || !mo) return;
+    var b=Number(bg.value), sleutel=mo.value+'|'+b, raster=vak.querySelector('.prodgrid');
+    if(!raster || !(b>0)) return;
+    if(sleutel!==gmStartSleutel){gmStartSleutel=sleutel;gmStartGezien.clear();}
+    raster.querySelectorAll('a[href^="/p/"]').forEach(function(a){var id=(a.getAttribute('href').match(/^\/p\/([^/?]+)/)||[])[1];if(id)gmStartGezien.add(id);});
+    var uit=[];
+    for(var ronde=0;ronde<24 && uit.length<6;ronde++){
+      lootTips(b,mo.value,'goudmijn-start-'+sleutel+'-'+ronde).forEach(function(p){
+        if(uit.length<6 && !gmStartGezien.has(p.id)){uit.push(p);gmStartGezien.add(p.id);}
+      });
+    }
+    if(!uit.length){knop.textContent='Geen nieuwe passende algemene tips meer';knop.disabled=true;return;}
+    raster.outerHTML=grid(uit);vulIconen(vak);lootTel('lootjes/andere-algemene-tips');
+  });
+
   function lootjes(q) {
     if (q.l) return lootUitslag(lootLees(q.l));
     if (q.g) return lootGroep(q);
@@ -6651,7 +6675,7 @@
         '<p class="lt-sub">Niet verder vertellen! 🤫</p>' +
       '</div></section>' +
       '<div class="binnen lt">' +
-        (tips.length ? '<section class="sectie"><div class="sectie-kop"><div><h2>Cadeautips tot ' + lootEuro(b) + '</h2><p>Met de hand uitgezocht. Tik op een cadeau voor meer uitleg.</p></div></div>' +
+        (tips.length ? '<section class="sectie" data-loot-algemene-tips><div class="sectie-kop"><div><h2>Algemene cadeautips tot ' + lootEuro(b) + '</h2><p>Niet afgestemd op persoonlijke wensen of leeftijd. Controleer zelf of het cadeau past.</p></div></div>' +
           grid(tips) + '<p class="lt-terug"><a class="knop knop-rand" href="' + m[2] + '?prijs=r0-' + b + '">Meer cadeaus voor ' + esc(m[0]) + '</a></p></section>' : '') +
         '<section class="sectie lt-zelf"><h2>Zelf ook lootjes trekken?</h2><p>Met je familie, vrienden of collega’s. Gratis en zonder account.</p><a class="knop knop-goud" href="/lootjes-trekken/">🎲 Lootjes trekken</a></section>' +
         '<section class="sectie lt-zelf"><h2>Weet je niet wat je wilt hebben?</h2><p>Zet cadeaus op je verlanglijstje met het hartje en stuur het naar de groep.</p><a class="knop knop-rand" href="/gids/verlanglijstje-maken">❤ Verlanglijstje maken</a></section>' +
@@ -6709,7 +6733,8 @@
   var LW = null, LW_TIMER = null;
   function lwMag(p) { return p && p.status === 'goedgekeurd' && !p.drank && p.prijs > 0 && p.prijs <= LW.budget && !isKaartje(p); }
   function lwZijn(r) {
-    var l = (r.zijnWensen || []).map(function (id) { return LK.vind(id); }).filter(function (p) { return p && p.status === 'goedgekeurd'; });
+    var zichtbaar = new Set(LK.zichtbaar().map(function(p){return p.id;})), budget = Number(r.budget);
+    var l = (r.zijnWensen || []).map(function (id) { return LK.vind(id); }).filter(function (p) { return p && zichtbaar.has(p.id) && p.status === 'goedgekeurd' && budget > 0 && p.prijs > 0 && p.prijs <= budget; });
     var tekst = String(r.zijnTekst || '').trim();
     if (l.length || tekst) lootTel('lootjes/wens-gezien');
     return '<section class="sectie lw-zijn"><div class="sectie-kop"><div><h2>Wat wil jouw lootje graag hebben?</h2>' +
@@ -6783,6 +6808,7 @@
       .replace('<p class="lt-sub">Niet verder vertellen! 🤫</p>', '<p class="lt-sub">Niet verder vertellen! 🤫</p><p class="lt-bewaar"><button class="knop knop-rand" type="button" data-loot-kopieer="' + esc(url) + '">Bewaar je lootje: kopieer je eigen linkje</button></p>')
       .replace('<div class="binnen lt">', function (m) { return m + (wens ? lwZijn(r) : ''); }) /* functie: tekst van bezoekers met $ wordt zo nooit een vervangpatroon */
       .replace(/<section class="sectie lt-zelf"><h2>Weet je niet wat je wilt hebben\?<\/h2>[\s\S]*?<\/section>/, function (m) { return wens ? lwMijn() : m; });
+    if (wens && ((r.zijnWensen || []).length || String(r.zijnTekst || '').trim())) { var algemene = p.querySelector('[data-loot-algemene-tips]'); if(algemene) algemene.remove(); }
     if (wens) lwTeken('');
     var b = lootLeesOpslag('lkloot-b-' + g);
     if (b) lootVraag({ actie: 'status', g: g, beheer: b }).then(function (gr) { var z = p.querySelector('.lt'); if (z) { z.insertAdjacentHTML('beforeend', lootBeheerHtml(g, gr)); vulIconen(z); } }, function () {});
@@ -10815,4 +10841,23 @@
     /* Mocht het seintje om wat voor reden niet komen (oude browser): even later zelf kijken. */
     var wacht = setInterval(function () { if (klaarVoorStart()) { clearInterval(wacht); start(); } }, 150);
   }
+})();
+
+/* Nova V2.2: buttons also work on previously generated guide pages. */
+(function(){
+  function voegKoopknoppenToe(){
+    if(window.LK_GOUDMIJN===false || !/^\/gids\//.test(location.pathname)) return;
+    document.querySelectorAll('.gidsitem .gi-knop[href^="/p/"]').forEach(function(a){
+      var id=(a.getAttribute('href').match(/^\/p\/([a-zA-Z0-9_-]+)\/?$/)||[])[1];
+      if(!id || a.parentNode.querySelector('.gm-koop')) return;
+      var p=window.LK && typeof window.LK.vind==='function' ? window.LK.vind(id):null;
+      if(!p || p.status!=='goedgekeurd') return;
+      var k=document.createElement('a'); k.className='gm-koop';
+      k.href='/p/'+id+'/?naar=winkel'; k.target='_blank'; k.rel='sponsored nofollow noopener';
+      k.textContent='Naar de winkel'; k.setAttribute('aria-label','Naar de winkel voor dit cadeau');
+      a.parentNode.appendChild(k);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',voegKoopknoppenToe); else voegKoopknoppenToe();
+  var timer; new MutationObserver(function(){clearTimeout(timer);timer=setTimeout(voegKoopknoppenToe,150);}).observe(document.documentElement,{subtree:true,childList:true});
 })();

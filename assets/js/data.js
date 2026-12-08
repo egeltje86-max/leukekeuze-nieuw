@@ -25,8 +25,9 @@ window.LK_INSTELLINGEN = {
   /* Populair: wat Nederlanders het meest zoeken (OpenSEO, okt 2026) en waar wij genoeg producten voor hebben.
      Sinterklaas en Kerst vooraan zolang het seizoen is. Rituals (368.000) en airfryers (90.500) komen erbij zodra die vakjes gevuld zijn. */
   populair: [
-    { label: 'Sinterklaas', naar: '/c/cadeaus/sinterklaas' },
     { label: 'Kerst', naar: '/c/cadeaus/kerst' },
+    { label: 'Lootjes trekken', naar: '/lootjes-trekken/' },
+    { label: 'Kerst onder € 25', naar: '/c/cadeaus/kerst?prijs=r0-25' },
     { label: 'LEGO', naar: '/c/speelgoed/lego' },
     { label: 'Gaming', naar: '/c/elektronica/gaming' },
     { label: 'Darts', naar: '/c/sport-outdoor/darts' },
@@ -57,13 +58,14 @@ window.LK_INSTELLINGEN = {
   ],
   /* Onze favorieten (stap 1 homepage, 6-11-2026, keuze Marius): zes handgekozen cadeaus vlak onder 'Voor wie'.
      Regels: goede foto, €40-€115, voor haar én hem, verschillende winkels, geen speelgoed. We noemen het 'favorieten', niet 'bestsellers': dat kunnen we nog niet bewijzen. */
-  favorieten: { kicker: 'Uitgezocht door ons', titel: 'Onze favorieten van dit moment', tekst: 'Zes cadeaus die we nu zelf zouden geven.', knop: 'Meer cadeaus', naar: '/c/cadeaus',
+  favorieten: { kicker: 'Uitgezocht door ons', titel: 'Onze kerstfavorieten', tekst: 'Zes cadeaus die we nu zelf onder de boom zouden leggen.', knop: 'Meer cadeaus', naar: '/c/cadeaus',
     /* Zes stuks, zoals het plan (deel 7). Gekozen uit de 12 van Marius (6-11-2026, kieskaart): populair + mooie foto, voor haar en voor hem, €40-140.
        Marshall Emberton II was uitverkocht -> Emberton III; Instax en Ticket to Ride staan op de site als samengevoegd product (cl-...).
        Reserve, zelfde ronde: bol-9300000179581364 (Swarovski), bol-9300000237950295 (Michael Kors), dc-1141534911 (Hibiki), bol-9300000271848241 (schaakbord), cl-ttr-europe, dvzn-647292 (rendier).
        De adventskalender na 1 december wisselen (stap 9: favorieten per seizoen). */
     /* 15-11-2026 (Marius koos zelf, ERBIJ-lijst keuze/erbij-favorieten-1): lampjes die branden, een book nook, de Useless Box en Yara Moi. Oude zes: cl-rit-advent, bol-9300000285253019, bol-9300000163354878, cl-instax12, bol-9300000131876375, cl-emberton3. */
-    ids: ['dvzn-995816', 'bol-9300000240443530', 'cg-useless-box', 'cadeau-b56544b12a', 'dvzn-8cd9a3bdbb', 'grotek-7165b1437f'] },
+    /* Goudmijn V2 (8-12-2026): bewezen verkopers + persoonlijk + wow; geen dubbele Harry Potter-lamp, geen CoolGift (0 verkopen) in de etalage. */
+    ids: (function () { var d = new Date(), md = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); return (md >= '12-26' || md <= '01-06') ? ['cl-emberton3', 'dvzn-8cd9a3bdbb', 'hema-efaa95f521', 'mmf-b4b1343fa9', 'dk-9393c6d57b', 'grotek-7165b1437f'] : ['dvzn-995816', 'dvzn-8cd9a3bdbb', 'hema-efaa95f521', 'mmf-b4b1343fa9', 'dk-9393c6d57b', 'grotek-7165b1437f']; })() },
   /* Stap 2 indeling (6-11-2026, GO Marius): het seizoensblok op de homepage: één grote kaart en twee kleine, op datum (deel 7 van het plan).
      De eerste kaart van een periode is de grote. Datums zijn maand-dag; het jaar maakt niet uit. */
   seizoen: {

@@ -3504,3 +3504,11 @@ figure.zelf-foto figcaption{margin-top:8px;font-size:15px;color:#4A5160}
 .etl-home-alle{font-weight:800;color:#8F6620;min-height:44px;display:inline-flex;align-items:center}
 .etl-home-knop{margin:14px auto 0;display:flex;justify-content:center;align-items:center;max-width:420px;min-height:52px;border-radius:999px;background:#1F2B48;color:#fff!important;font:800 16px Manrope,sans-serif;text-decoration:none}
 .etl-home-knop:hover{background:#141A2A}
+
+/* Operatie Goudmijn V2: kerststrip, gids-koopknop, lootjes-rollen (Modern Luxury, licht). */
+.gm-knoppen{display:flex;flex-wrap:wrap;gap:.6rem}
+.gm-knoppen .knop{min-height:44px;display:inline-flex;align-items:center}
+.gm-koop{display:inline-flex;align-items:center;min-height:44px;margin-left:.6rem;padding:.45rem .9rem;border-radius:999px;background:#0A1020;color:#F7F3EC;font-weight:700;text-decoration:none}
+.gm-koop:hover{background:#B8862E;color:#0A1020}
+.gm-rol{display:inline-block;margin:.4rem 0 0 .4rem;padding:.15rem .55rem;border:1px solid #B8862E;border-radius:999px;color:#7a5a1d;background:#FFFCF7;font-size:.78rem;font-weight:700}
+.gm-andere{margin-top:.8rem;min-height:44px}
