@@ -129,7 +129,7 @@
   { "slug": "tuin-klussen", "naam": "Tuin & buiten", "kort": "Tuin & buiten", "tekst": "Voor de tuin en buiten: planten, vogelhuisjes, barbecue en sfeer.", "seoTitel": "Tuin en buiten cadeaus – planten, vogelhuisjes en BBQ",
     "groepen": [
      { "slug": "tuin-planten", "naam": "Tuin & planten", "weg": ["regentonnen-compost"], "uit": ["tuin-klussen/tuin-planten"] },
-     { "slug": "buiten-leven", "naam": "Buiten leven", "weg": ["tuinmeubelen", "buitenverlichting", "vuurkorven-terrasverwarmers", "gereedschapssets", "elektrisch-gereedschap", "handgereedschap", "tuinmachines"], "uit": ["tuin-klussen/buiten-leven", "tuin-klussen/klussen", "tuin-klussen/tuingereedschap"] }
+     { "slug": "buiten-leven", "naam": "Buiten leven", "weg": ["tuinmeubelen", "buitenverlichting", "gereedschapssets", "elektrisch-gereedschap", "handgereedschap", "tuinmachines"], "uit": ["tuin-klussen/buiten-leven", "tuin-klussen/klussen", "tuin-klussen/tuingereedschap"] }
     ] },
   { "slug": "boeken-media", "naam": "Boeken & muziek", "kort": "Boeken & muziek",
     "groepen": [
