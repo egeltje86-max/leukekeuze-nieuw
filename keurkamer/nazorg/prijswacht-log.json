@@ -595,5 +595,18 @@
 ],
 "opSite": 190,
 "seconden": 868
+},
+{
+"tijd": "2026-12-08T16:30",
+"deel": "1",
+"nagekeken": 3880,
+"gelezen": 2869,
+"klopt": 2718,
+"prijs": 118,
+"weg": 30,
+"groteSprong": 3,
+"twijfel": [],
+"opSite": 217,
+"seconden": 810
 }
 ]
