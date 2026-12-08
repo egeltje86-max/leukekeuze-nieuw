@@ -73,7 +73,7 @@
   { "slug": "wonen", "naam": "Wonen", "kort": "Wonen",
     "tekst": "Maak het thuis mooi en gezellig: decoratie, kaarsen en geur, lampen, plaids en kussens, en alles voor kerst.",
     "groepen": [
-     { "slug": "woondecoratie", "naam": "Woondecoratie", "weg": ["spiegels", "opbergen-dienbladen"], "uit": ["wonen/woondecoratie"] },
+     { "slug": "woondecoratie", "naam": "Woondecoratie", "weg": ["opbergen-dienbladen"], "uit": ["wonen/woondecoratie"] },
      { "slug": "kaarsen-geur", "naam": "Kaarsen & geur", "uit": ["wonen/kaarsen-geur"] },
      { "slug": "verlichting", "naam": "Verlichting", "uit": ["wonen/verlichting"] },
      { "slug": "woontextiel", "naam": "Woontextiel", "weg": ["vloerkleden"], "uit": ["wonen/woontextiel"] },
