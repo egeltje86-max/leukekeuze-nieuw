@@ -117,7 +117,7 @@
     ] },
   { "slug": "sport-outdoor", "naam": "Sport & outdoor", "kort": "Sport & outdoor",
     "groepen": [
-     { "slug": "darts", "naam": "Darts", "weg": ["verlichting-surrounds", "dartmatten-oches"], "uit": ["sport-outdoor/darts"] },
+     { "slug": "darts", "naam": "Darts", "weg": ["dartmatten-oches"], "uit": ["sport-outdoor/darts"] },
      { "slug": "fitness-yoga", "naam": "Fitness & yoga", "uit": ["sport-outdoor/fitness-yoga", "sport-outdoor/wandelen-hardlopen/hardlopen"] },
      { "slug": "outdoor-avontuur", "naam": "Outdoor & avontuur", "beeld": "images/sub/iconen/icoon-sport-outdoor-outdoor-avontuur.webp", "weg": ["klimmen-boulderen", "metaaldetectors", "pinpointers-uitrusting", "magneetvissen", "munten-vondsten"], "uit": ["sport-outdoor/kamperen-outdoor", "sport-outdoor/wandelen-hardlopen/wandelen", "sport-outdoor/metaaldetectie", { "van": "sport-outdoor/noodpakket-survival", "alsVak": { "slug": "noodpakket-survival", "naam": "Noodpakket & survival" } }],
        "erf": "sport-outdoor/kamperen-outdoor",
