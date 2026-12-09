@@ -1520,11 +1520,13 @@
     document.querySelectorAll('[data-mand-toe]').forEach(zetKnop);
   }
   function nav() {
-    var kop=document.querySelector('.header-rechts'), onder=document.querySelector('.onderbalk');
-    [kop,onder].forEach(function(el,i){
-      if(!el||el.querySelector('[data-mand-open]'))return;
-      var b=document.createElement('button');b.type='button';b.className=i?'lk-mand-nav':'icoonknop lk-mand-nav';b.setAttribute('data-mand-open','');b.setAttribute('aria-label','Open winkelmandje');
-      b.innerHTML='<span>'+icoon+'</span>'+(i?'Mandje':'')+'<span class="teller" data-mand-teller hidden>0</span>';el.appendChild(b);
+    var kop=document.querySelector('.header-rechts'), onder=document.querySelector('.onderbalk'), straat=document.querySelector('.header .binnen');
+    [kop,onder,straat].forEach(function(el,i){
+      if(!el||(i===2?el.querySelector(':scope > .lk-mand-straat'):el.querySelector('[data-mand-open]')))return;
+      var b=document.createElement('button');b.type='button';b.className=i===1?'lk-mand-nav':i===2?'icoonknop lk-mand-nav lk-mand-straat':'icoonknop lk-mand-nav';b.setAttribute('data-mand-open','');b.setAttribute('aria-label','Open winkelmandje');
+      b.innerHTML='<span>'+icoon+'</span>'+(i===1?'Mandje':'')+'<span class="teller" data-mand-teller hidden>0</span>';el.appendChild(b);
+      if(i===1)el.classList.add('lk-mand-vijf');
+      if(i===2)document.documentElement.classList.add('lk-mand-kop-aan');
     });
   }
   function scan() {gepland=false;nav();plaats(document.getElementById('app'));plaats(document.querySelector('.k-blad'));bijwerken();}

@@ -625,3 +625,9 @@ html.donker .sh .cb-route-goud{background:#F2CB74;border-color:#B8862E;color:#14
 .lk-mand-leeg svg{width:52px;height:52px;color:#9a7938}
 .lk-mand-dialoog :focus-visible,.lk-mand-toe:focus-visible,.lk-mand-nav:focus-visible{outline:2px solid #9a7938;outline-offset:2px}
 @media(max-width:600px){.lk-mand-dialoog{width:100%;height:100dvh;max-height:100dvh;border-radius:0;margin:0;border:0}.lk-mand-kop{padding-top:max(12px,env(safe-area-inset-top))}.lk-mand-inhoud{padding:10px}.lk-mand-winkel{padding:9px}.lk-mand-regelacties{gap:4px}.lk-mand-regelacties button{padding:5px}.lk-mand-voet{padding-inline:12px}.onderbalk .lk-mand-nav{min-width:0}}
+
+.onderbalk.lk-mand-vijf{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lk-mand-straat{display:none!important}
+html.lk-mand-kop-aan.sh-thuis .header .lk-mand-straat,html.lk-mand-kop-aan.sh-kop .header .lk-mand-straat{display:flex!important;position:absolute;right:max(12px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);align-items:center;justify-content:center;color:#8f6620}
+html.lk-mand-kop-aan.sh-thuis .zoekrij .binnen,html.lk-mand-kop-aan.sh-kop .zoekrij .binnen{padding-right:calc(max(16px,env(safe-area-inset-right,0px)) + 48px)}
+@media(max-width:359px){.onderbalk.lk-mand-vijf a,.onderbalk.lk-mand-vijf button{font-size:10px}}
