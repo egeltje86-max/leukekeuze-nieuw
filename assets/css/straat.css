@@ -581,3 +581,47 @@ html.donker .sh .pk-echt{color:#7FD3A2}
 @media (min-width:760px){.sh .cb-twee{max-width:560px;margin:18px auto 6px}}
 html.donker .sh .cb-route{background:#2A3858;border-color:#3A4A70}
 html.donker .sh .cb-route-goud{background:#F2CB74;border-color:#B8862E;color:#141A2A}
+
+
+/* NOVA - lokaal winkelmandje, geen eigen betaalpagina */
+.lk-mand-nav svg,.lk-mand-toe svg{width:20px;height:20px;flex:none}
+.lk-mand-nav{position:relative;min-width:44px;min-height:44px}
+.lk-mand-toe{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;width:100%;margin-top:7px;padding:8px 6px;border:1px solid #b99853;border-radius:10px;background:#fffaf0;color:#4e3a15;font:700 13px/1.2 Manrope,system-ui,sans-serif;cursor:pointer}
+.gi-acties:has(.lk-mand-toe),.gt-acties:has(.lk-mand-toe){flex-wrap:wrap}
+.gi-acties .lk-mand-toe,.gt-acties .lk-mand-toe{flex-basis:100%}
+.lk-mand-toe[data-mand-tekst^="In mandje"],.lk-mand-toe[data-mand-tekst^="Besteld"]{background:#e8f0e5;border-color:#78946b;color:#254722}
+.lk-mand-dialoog{box-sizing:border-box;width:min(680px,100%);height:min(820px,94dvh);max-width:100%;max-height:100dvh;margin:auto;padding:0;border:1px solid #d5bd85;border-radius:20px;background:#fffaf1;color:#141a2a;font:500 14px/1.45 Manrope,system-ui,sans-serif}
+.lk-mand-dialoog[open]{display:flex;flex-direction:column}
+.lk-mand-dialoog::backdrop{background:#141a2ab8}
+.lk-mand-kop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:#142035;color:#fff4dc;flex:none}
+.lk-mand-kop span{font-size:10px;letter-spacing:2px;color:#e0c48b}
+.lk-mand-kop h2{color:#fff4dc;font:700 24px/1.2 "Playfair Display",Georgia,serif;margin:4px 0 0}
+.lk-mand-dialoog button,.lk-mand-dialoog select,.lk-mand-bestel{min-height:44px;cursor:pointer}
+.lk-mand-x{min-width:44px;background:transparent;color:#fff;border:1px solid #d5bd85;border-radius:10px;font-size:26px}
+.lk-mand-inhoud{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 16px}
+.lk-mand-uitleg{margin:0 0 14px}
+.lk-mand-winkel{background:#fff;border:1px solid #e4d7bd;border-radius:14px;padding:12px;margin:0 0 12px}
+.lk-mand-winkel h3{margin:0 0 6px;font-size:18px;color:#141a2a}
+.lk-mand-regel{border-top:1px solid #e8dfd0;padding:12px 0}
+.lk-mand-product{display:flex;gap:10px;align-items:start}
+.lk-mand-product img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:8px;flex:none}
+.lk-mand-product>div{min-width:0}
+.lk-mand-productnaam{font-weight:800;color:#141a2a;overflow-wrap:anywhere}
+.lk-mand-product p,.lk-mand-klein{margin:3px 0;font-size:12px;color:#5a6070}
+.lk-mand-regelacties,.lk-mand-sub,.lk-mand-totaal{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lk-mand-regelacties{margin-top:8px}
+.lk-mand-regelacties select{margin-left:3px;border:1px solid #dac9a9;border-radius:8px;background:#fff;color:#141a2a;padding:3px}
+.lk-mand-regelacties button,.lk-mand-terug{border:0;background:transparent;color:#6b5425;font:700 13px Manrope,system-ui,sans-serif;text-decoration:underline}
+.lk-mand-bestelrij{margin-top:8px;display:grid;gap:6px}
+.lk-mand-bestel,.lk-mand-verder{display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#f3d387,#d5ab52);border:1px solid #b48c37;border-radius:10px;color:#141a2a;text-decoration:none;font-weight:800;padding:8px;width:100%;box-sizing:border-box}
+.lk-mand-vink{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px}
+.lk-mand-vink input{width:22px;height:22px;accent-color:#52794b}
+.lk-mand-klaar{background:#f3f7ef;border-radius:8px;padding:10px}
+.lk-mand-sub{font-size:12px;margin:0;color:#4e3a15}
+.lk-mand-sub strong{font-size:15px}
+.lk-mand-voet{padding:10px 16px max(10px,env(safe-area-inset-bottom));border-top:1px solid #e4d7bd;background:#fffaf1;flex:none;display:grid;gap:4px}
+.lk-mand-totaal strong{font-size:21px;white-space:nowrap}
+.lk-mand-leeg{text-align:center;padding:30px 8px}
+.lk-mand-leeg svg{width:52px;height:52px;color:#9a7938}
+.lk-mand-dialoog :focus-visible,.lk-mand-toe:focus-visible,.lk-mand-nav:focus-visible{outline:2px solid #9a7938;outline-offset:2px}
+@media(max-width:600px){.lk-mand-dialoog{width:100%;height:100dvh;max-height:100dvh;border-radius:0;margin:0;border:0}.lk-mand-kop{padding-top:max(12px,env(safe-area-inset-top))}.lk-mand-inhoud{padding:10px}.lk-mand-winkel{padding:9px}.lk-mand-regelacties{gap:4px}.lk-mand-regelacties button{padding:5px}.lk-mand-voet{padding-inline:12px}.onderbalk .lk-mand-nav{min-width:0}}
