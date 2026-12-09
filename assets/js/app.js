@@ -9504,6 +9504,10 @@
     return '<p class="gi-advies">' + (v ? '<span><b>Voor wie:</b> ' + esc(v) + '</span>' : '') + (n ? '<span><b>Liever niet als:</b> ' + esc(n) + '</span>' : '') + '</p>';
   }
   /* Gidsen 2.0: één cadeau als rij met foto, winkel, naam, de uitleg 'waarom' (uit de productgegevens), prijs en een knop. */
+  function gidsKoopKnop(p, naar) {
+    return (window.LK_KOOPKNOP !== false && p.shop && !p.voorbeeld && p.status === 'goedgekeurd' ?
+            '<a class="gi-knop kaart-koop" data-id="' + esc(p.id) + '" href="' + naar + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="Koop nu bij ' + esc(p.shop) + '">Koop nu ' + ic('rechts') + '</a>' : '');
+  }
   function gidsItem(p, i) {
     var fav = LK.isFavoriet(p.id), naar = '/p/' + esc(p.id);
     return '<article class="gidsitem">' +
@@ -9515,8 +9519,7 @@
         gidsAdvies(p) +
         '<div class="gi-onder"><span class="prijs">' + LK.euro(p.prijs) + (p.oudePrijs > p.prijs ? ' <s class="oud"><span class="sr-only">was </span>' + LK.euro(p.oudePrijs) + '</s>' : '') + '</span>' +
         '<div class="gi-acties">' +
-          (window.LK_KOOPKNOP !== false && p.shop && !p.voorbeeld && p.status === 'goedgekeurd' ?
-            '<a class="gi-knop kaart-koop" data-id="' + esc(p.id) + '" href="' + naar + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="Koop nu bij ' + esc(p.shop) + '">Koop nu ' + ic('rechts') + '</a>' : '') +
+          gidsKoopKnop(p, naar) +
           '<a class="gi-meer" href="' + naar + '/">Meer informatie</a></div></div>' +
       '</div></article>';
   }
@@ -9527,8 +9530,10 @@
     return '<aside class="gids-top" aria-label="Snel kiezen"><div class="gt-kop">' + (gidsFeest() ? gidsSticker('ster', 'gs-kop') : ic('ster')) + '<div><h2>Snel kiezen</h2><p>Weinig tijd? Dit zijn onze ' + (t.length === 3 ? 'drie' : t.length) + ' favorieten uit deze gids.</p></div></div>' +
       '<div class="gt-lijst">' + t.map(function (x, i) {
         var p = x[1];
-        return '<a class="gt-item" href="/p/' + esc(p.id) + '"><span class="gt-beeld">' + LK.productBeeld(p) + (i === 0 && gidsFeest() ? '<span class="gt-rozet" aria-hidden="true"><span>Top-<br>keuze</span></span>' : '') + '</span>' +
-          '<span class="gt-tekst"><em>' + esc(x[0]) + '</em><strong>' + esc(LK.zachtAf(p.titel)) + '</strong><span class="prijs">' + LK.euro(p.prijs) + '</span></span>' + ic('rechts') + '</a>';
+        var naar = '/p/' + esc(p.id);
+        return '<article class="gt-item"><a class="gt-link" href="' + naar + '/"><span class="gt-beeld">' + LK.productBeeld(p) + (i === 0 && gidsFeest() ? '<span class="gt-rozet" aria-hidden="true"><span>Top-<br>keuze</span></span>' : '') + '</span>' +
+          '<span class="gt-tekst"><em>' + esc(x[0]) + '</em><strong>' + esc(LK.zachtAf(p.titel)) + '</strong><span class="prijs">' + LK.euro(p.prijs) + '</span></span>' + ic('rechts') + '</a>' +
+          '<div class="gt-acties gi-acties">' + gidsKoopKnop(p, naar) + '<a class="gi-meer" href="' + naar + '/">Meer informatie</a></div></article>';
       }).join('') + '</div></aside>';
   }
   /* Veelgestelde vragen (veld 'faq': [vraag, antwoord]). Klapvakjes, plus FAQ-gegevens zodat Google ze kan tonen. */

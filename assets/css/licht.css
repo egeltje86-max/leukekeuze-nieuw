@@ -901,6 +901,15 @@ s.oud, s.pk-oud, .pk-oudrij { position: relative; }
 .gt-tekst strong { font: 700 14.5px/1.3 var(--f-ui); color: var(--tekst); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .gt-tekst .prijs { font-size: 15px; padding: 0; margin: 0; }
 .gt-item > svg { width: 18px; height: 18px; flex: none; color: var(--goud); }
+/* Snel kiezen: aparte product- en kooplinks. */
+.gt-item { flex-direction: column; align-items: stretch; min-width: 0; gap: 8px; }
+.gt-link { display: flex; align-items: center; gap: 12px; min-width: 0; width: 100%; color: inherit; text-decoration: none !important; }
+.gt-link > svg { width: 18px; height: 18px; flex: none; color: var(--goud); }
+.gt-acties { width: 100%; margin-top: auto; }
+.gt-acties > a { flex: 1 1 100%; }
+.gt-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (min-width: 760px) { .gt-link { flex-direction: column; align-items: flex-start; } .gt-link > svg { display: none; } }
+
 @media (min-width: 760px) { .gt-lijst { grid-template-columns: repeat(3, 1fr); } .gt-item { flex-direction: column; align-items: flex-start; padding: 10px; } .gt-beeld { width: 100%; height: auto; aspect-ratio: 1; flex-basis: auto; } .gt-item > svg { display: none; } }
 
 .gids-deel { padding-top: 6px; }
