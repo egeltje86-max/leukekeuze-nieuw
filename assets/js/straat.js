@@ -1447,3 +1447,163 @@
     if (doel) doel.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
   });
 })();
+
+
+/* NOVA 9-12-2026 - Winkelmandje (GO Marius).
+   Alleen een lokale bestellijst. Geen geld, accounts, bestellingen of persoonsgegevens
+   worden door LeukeKeuze verwerkt. Winkellinks blijven de bestaande kaart-koop-route.
+   Uitschakelen: window.LK_MANDJE = false. */
+(function () {
+  'use strict';
+  if (window.LK_MANDJE === false || window.LK_BOUW || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  var KEY = 'lk-mandje-v1', mand = [], d, fase = false, focusBron, stap = false, terug = false, gepland = false, bewaard = true;
+  var icoon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11.3l2.3-8H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function euro(n) { return Number(n).toLocaleString('nl-NL',{style:'currency',currency:'EUR'}); }
+  function idOk(id) { return typeof id==='string' && /^[a-zA-Z0-9_-]{1,140}$/.test(id); }
+  function foto(b) {
+    if(typeof b!=='string')return '';
+    if(/^https:\/\//i.test(b))return b;
+    if(/^\/?images\/[a-zA-Z0-9_./-]+$/.test(b) && b.indexOf('..')<0) return '/'+b.replace(/^\//,'').replace(/\.webp$/,'')+'.webp';
+    return '';
+  }
+  function lees() {
+    try {
+      var a=JSON.parse(localStorage.getItem(KEY)||'[]');
+      if(!Array.isArray(a))return [];
+      var seen=new Set();
+      return a.filter(function(x){if(!x||!idOk(x.id)||seen.has(x.id)||!Number.isFinite(x.prijs)||x.prijs<0)return false;seen.add(x.id);return true;}).slice(0,100).map(function(x){
+        return {id:x.id,titel:String(x.titel||'Cadeau').slice(0,300),shop:String(x.shop||'Winkel').slice(0,100),prijs:x.prijs,beeld:foto(x.beeld),n:Math.min(99,Math.max(1,Math.floor(Number(x.n)||1))),klaar:!!x.klaar,keuze:!!x.keuze};
+      });
+    } catch(e){bewaard=false;return [];}
+  }
+  function schrijf() {try{localStorage.setItem(KEY,JSON.stringify(mand));bewaard=true;}catch(e){bewaard=false;} bijwerken();}
+  function vind(id) {
+    if(!window.LK || !LK.vind || !window.LK_PRODUCTEN)return null;
+    // Do not trigger an unrelated page redraw for ids absent from the small page pack.
+    var mis=window.LK_DEEL_MIS, p=LK.vind(id); if(window.LK_DEEL)window.LK_DEEL_MIS=mis;
+    return p||null;
+  }
+  function mag(p) {return p && p.status==='goedgekeurd' && !p.voorbeeld && p.shop && Number.isFinite(p.prijs) && p.prijs>=0;}
+  function keuze(p) {return !!(p && (p.kleuren>1 || (p.varianten||[]).length>1 || (p.maten||[]).length || p.keuzeLabel || /elektrische-steps|elektrische-fietsen|op-brandstof/.test((p.vak||'')+' '+(p.sub||''))));}
+  function item(id){return mand.find(function(x){return x.id===id;});}
+  function actief(x){var p=vind(x.id);return {p:p,ok:mag(p),onbekend:!p && (!window.LK_PRODUCTEN||window.LK_DEEL),prijs:mag(p)?p.prijs:x.prijs,titel:mag(p)?p.titel:x.titel,shop:mag(p)?p.shop:x.shop,beeld:mag(p)?foto(p.beeld)||x.beeld:x.beeld,keuze:x.keuze||keuze(p)};}
+  function aantal(){return mand.reduce(function(n,x){return n+(x.klaar?0:x.n);},0);}
+  function knop(id) {
+    var b=document.createElement('button');b.type='button';b.className='lk-mand-toe';b.setAttribute('data-mand-toe',id);return b;
+  }
+  function zetKnop(b) {
+    var x=item(b.getAttribute('data-mand-toe')), t=x?(x.klaar?'Besteld ? mandje':'In mandje ? ? bekijken'):'In winkelmandje';
+    if(b.getAttribute('data-mand-tekst')!==t){b.setAttribute('data-mand-tekst',t);b.innerHTML=icoon+'<span>'+t+'</span>';b.setAttribute('aria-label',t);}
+  }
+  function plaats(root) {
+    if(!root)return;
+    root.querySelectorAll('a.kaart-koop[data-id]').forEach(function(a) {
+      if(a.closest('.lk-mand-dialoog'))return;
+      var id=a.getAttribute('data-id'), p=vind(id);
+      if(!mag(p)||!idOk(id))return;
+      var host=a.parentElement;
+      if(a.classList.contains('k-knop')) {
+        if(a.nextElementSibling && a.nextElementSibling.hasAttribute('data-mand-toe'))return;
+        a.after(knop(id)); return;
+      }
+      if(!host.querySelector(':scope > [data-mand-toe]'))host.appendChild(knop(id));
+    });
+    root.querySelectorAll('.product-info .product-acties').forEach(function(a){
+      var id=(location.pathname.match(/^\/p\/([^/]+)\/?$/)||[])[1];
+      if(!idOk(id)||!mag(vind(id))||!a.querySelector('a[data-winkel]'))return;
+      if(!a.nextElementSibling||!a.nextElementSibling.hasAttribute('data-mand-toe'))a.after(knop(id));
+    });
+  }
+  function bijwerken() {
+    document.querySelectorAll('[data-mand-teller]').forEach(function(e){var t=String(aantal());if(e.textContent!==t)e.textContent=t;e.hidden=aantal()===0;});
+    document.querySelectorAll('[data-mand-toe]').forEach(zetKnop);
+  }
+  function nav() {
+    var kop=document.querySelector('.header-rechts'), onder=document.querySelector('.onderbalk'), straat=document.querySelector('.header .binnen');
+    [kop,onder,straat].forEach(function(el,i){
+      if(!el||(i===2?el.querySelector(':scope > .lk-mand-straat'):el.querySelector('[data-mand-open]')))return;
+      var b=document.createElement('button');b.type='button';b.className=i===1?'lk-mand-nav':i===2?'icoonknop lk-mand-nav lk-mand-straat':'icoonknop lk-mand-nav';b.setAttribute('data-mand-open','');b.setAttribute('aria-label','Open winkelmandje');
+      b.innerHTML='<span>'+icoon+'</span>'+(i===1?'Mandje':'')+'<span class="teller" data-mand-teller hidden>0</span>';el.appendChild(b);
+      if(i===1)el.classList.add('lk-mand-vijf');
+      if(i===2)document.documentElement.classList.add('lk-mand-kop-aan');
+    });
+  }
+  function scan() {gepland=false;nav();plaats(document.getElementById('app'));plaats(document.querySelector('.k-blad'));bijwerken();}
+  function plan(){if(!gepland){gepland=true;requestAnimationFrame(scan);}}
+  function add(id,b) {
+    if(item(id)){open(b);return;}
+    var p=vind(id);if(!mag(p)||mand.length>=100){if(mand.length>=100)open(b);return;}
+    mand.push({id:id,titel:p.titel,shop:p.shop,prijs:p.prijs,beeld:foto(p.beeld),n:1,klaar:false,keuze:keuze(p)});schrijf();
+    var st=document.querySelector('.lk-mand-status');if(st)st.textContent=p.titel+' toegevoegd. Je kunt verder winkelen.';
+  }
+  function maak() {
+    d=document.createElement('dialog');d.className='lk-mand-dialoog';d.setAttribute('aria-labelledby','lk-mand-titel');
+    d.innerHTML='<div class="lk-mand-kop"><div><span>LEUKEKEUZE</span><h2 id="lk-mand-titel">Mijn winkelmandje</h2></div><button type="button" class="lk-mand-x" data-mand-sluit aria-label="Winkelmandje sluiten">?</button></div><div class="lk-mand-inhoud"></div><div class="lk-mand-voet"></div>';
+    document.body.appendChild(d);d.addEventListener('cancel',function(e){e.preventDefault();sluit();});
+  }
+  function regel(x) {
+    var a=actief(x), pad='/p/'+encodeURIComponent(x.id)+'/', id=esc(x.id), t=esc(a.titel), b=a.beeld;
+    var status=a.onbekend?'Actuele prijs nog niet geladen.':!a.ok?'Niet bevestigd beschikbaar. Bekijk de productpagina.':a.keuze?'Kleur of uitvoering kies je bij het bestellen.':'Prijs en voorraad kunnen bij de winkel wijzigen.';
+    var link=a.ok&&!a.keuze?'<a class="lk-mand-bestel kaart-koop" data-id="'+id+'" href="'+pad+'?naar=winkel" target="_blank" rel="sponsored nofollow noopener">Bestel bij '+esc(a.shop)+' ?</a>':'<a class="lk-mand-bestel lk-mand-omweg" href="'+pad+'" target="_blank" rel="noopener">Bekijk cadeau ?</a>';
+    return '<article class="lk-mand-regel'+(x.klaar?' lk-mand-klaar':'')+'"><div class="lk-mand-product">'+(b?'<img src="'+esc(b)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'<div><a class="lk-mand-productnaam" href="'+pad+'" target="_blank" rel="noopener">'+t+'</a><p>'+(!a.ok?'Laatst gezien: ':'')+euro(a.prijs)+' per stuk</p><p class="lk-mand-klein">'+esc(status)+'</p></div></div>'+
+      '<div class="lk-mand-regelacties"><label>Aantal <select data-mand-aantal="'+id+'" aria-label="Aantal '+t+'"'+(x.klaar?' disabled':'')+'>'+Array.from({length:99},function(_,i){var n=i+1;return '<option'+(x.n===n?' selected':'')+'>'+n+'</option>';}).join('')+'</select></label><strong>'+euro(a.prijs*x.n)+'</strong><button type="button" data-mand-weg="'+id+'" aria-label="Verwijder '+t+'">Verwijder</button></div>'+
+      (fase?'<div class="lk-mand-bestelrij">'+(x.klaar?'':link)+'<label class="lk-mand-vink"><input type="checkbox" data-mand-klaar="'+id+'"'+(x.klaar?' checked':'')+'> Zelf als besteld markeren</label></div>':x.klaar?'<p class="lk-mand-klein">Als besteld gemarkeerd.</p>':'')+'</article>';
+  }
+  function teken() {
+    if(!d)return;
+    var content=d.querySelector('.lk-mand-inhoud'), foot=d.querySelector('.lk-mand-voet'), scroll=content.scrollTop;
+    var groepen=new Map(), totaal=0, onbekend=false;
+    mand.forEach(function(x){var a=actief(x);if(!groepen.has(a.shop))groepen.set(a.shop,[]);groepen.get(a.shop).push(x);if(!x.klaar){totaal+=Math.round(a.prijs*100)*x.n;if(!a.ok)onbekend=true;}});
+    d.querySelector('h2').textContent=fase?'Je besteloverzicht':'Mijn winkelmandje';
+    var html='<p class="lk-mand-uitleg">'+(fase?'Open de winkel per cadeau. Voeg daar de artikelen toe en reken bij die winkel af. Kom terug naar dit overzicht en vink zelf af wat je hebt besteld.':'Verzamel al je cadeaus hier en winkel rustig verder. Je bestelt en betaalt later bij de aangesloten winkels.')+'</p>';
+    if(!bewaard)html+='<p role="status">Je browser kan dit mandje niet bewaren. Houd deze pagina open.</p>';
+    if(!mand.length)html+='<div class="lk-mand-leeg">'+icoon+'<h3>Je mandje is nog leeg</h3><p>Tik op In winkelmandje bij een cadeau dat je wilt bestellen.</p></div>';
+    groepen.forEach(function(a,shop){
+      var sub=a.reduce(function(n,x){return n+(x.klaar?0:Math.round(actief(x).prijs*100)*x.n);},0);
+      html+='<section class="lk-mand-winkel"><h3>'+esc(shop)+'</h3>'+a.map(regel).join('')+'<p class="lk-mand-sub">Nog te bestellen bij deze winkel <strong>'+euro(sub/100)+'</strong></p></section>';
+    });
+    content.innerHTML=html;content.scrollTop=scroll;
+    foot.innerHTML='<div class="lk-mand-totaal"><span>Nog te bestellen ? '+aantal()+' artikelen</span><strong>'+euro(totaal/100)+'</strong></div><p class="lk-mand-klein">'+(onbekend?'Sommige prijzen zijn laatst bekende prijzen. ':'')+'Exclusief eventuele verzendkosten. Je betaalt niet aan LeukeKeuze.</p>'+
+      (mand.length&&!fase&&aantal()?'<button class="lk-mand-verder" type="button" data-mand-bestellen>Verder naar bestellen ?</button>':'')+
+      (fase?'<button class="lk-mand-terug" type="button" data-mand-terug>Mandje aanpassen</button>':'')+
+      '<button class="lk-mand-terug" type="button" data-mand-sluit>Verder winkelen</button>';
+  }
+  function open(bron) {
+    if(!d)maak();if(d.open)return;
+    focusBron=bron;fase=false;teken();d.showModal();d.querySelector('[data-mand-sluit]').focus();
+    if(window.LK_DEEL&&window.LK_LAAD_VOL)window.LK_LAAD_VOL();
+    try{history.pushState(Object.assign({},history.state||{},{lkMand:1}),'',location.href);stap=true;}catch(e){}
+  }
+  function dicht(){if(!d||!d.open)return;d.close();if(focusBron&&focusBron.isConnected)focusBron.focus({preventScroll:true});focusBron=null;}
+  function sluit(){dicht();if(stap){stap=false;terug=true;history.back();}}
+  function verander(e) {
+    var el=e.target,id=el.getAttribute('data-mand-aantal')||el.getAttribute('data-mand-klaar'),x=item(id);if(!x)return;
+    if(el.hasAttribute('data-mand-aantal'))x.n=Math.max(1,Math.min(99,Number(el.value)||1));else x.klaar=el.checked;
+    schrijf();teken();
+    var nieuw=d.querySelector('['+(el.hasAttribute('data-mand-aantal')?'data-mand-aantal':'data-mand-klaar')+'="'+id+'"]');if(nieuw)nieuw.focus({preventScroll:true});
+  }
+  function start() {
+    mand=lees();var st=document.createElement('span');st.className='lk-mand-status sr-only';st.setAttribute('role','status');st.setAttribute('aria-live','polite');document.body.appendChild(st);
+    scan();
+    if(window.MutationObserver)new MutationObserver(function(records){if(records.some(function(r){var t=r.target;return t===document.body||(t.closest&&t.closest('#app,.k-blad,.header-rechts,.onderbalk'));}))plan();}).observe(document.body,{childList:true,subtree:true});
+    window.addEventListener('lk-producten',function(){plan();if(d&&d.open)teken();});
+    window.addEventListener('lk-volledig',function(){plan();if(d&&d.open)teken();});
+    window.addEventListener('lk-route',plan);
+    window.addEventListener('storage',function(e){if(e.key===KEY){mand=lees();bijwerken();if(d&&d.open)teken();}});
+    window.addEventListener('popstate',function(e){if(terug){terug=false;e.stopImmediatePropagation();return;}if(d&&d.open){stap=false;dicht();e.stopImmediatePropagation();}},true);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d&&d.open){e.preventDefault();e.stopImmediatePropagation();sluit();}},true);
+    document.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('button[data-mand-toe],button[data-mand-open],button[data-mand-sluit],button[data-mand-bestellen],button[data-mand-terug],button[data-mand-weg]');
+      if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+      if(b.hasAttribute('data-mand-toe'))add(b.getAttribute('data-mand-toe'),b);
+      else if(b.hasAttribute('data-mand-open'))open(b);
+      else if(b.hasAttribute('data-mand-sluit'))sluit();
+      else if(b.hasAttribute('data-mand-bestellen')){fase=true;teken();d.querySelector('h2').setAttribute('tabindex','-1');d.querySelector('h2').focus();}
+      else if(b.hasAttribute('data-mand-terug')){fase=false;teken();d.querySelector('[data-mand-bestellen]')?.focus();}
+      else if(b.hasAttribute('data-mand-weg')){mand=mand.filter(function(x){return x.id!==b.getAttribute('data-mand-weg');});schrijf();teken();d.querySelector('[data-mand-sluit]').focus();}
+    },true);
+    document.addEventListener('change',function(e){if(d&&d.open&&d.contains(e.target)&&(e.target.hasAttribute('data-mand-aantal')||e.target.hasAttribute('data-mand-klaar')))verander(e);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
