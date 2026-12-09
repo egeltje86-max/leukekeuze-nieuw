@@ -3512,3 +3512,15 @@ figure.zelf-foto figcaption{margin-top:8px;font-size:15px;color:#4A5160}
 .etl-home-alle{font-weight:800;color:#8F6620;min-height:44px;display:inline-flex;align-items:center}
 .etl-home-knop{margin:14px auto 0;display:flex;justify-content:center;align-items:center;max-width:420px;min-height:52px;border-radius:999px;background:#1F2B48;color:#fff!important;font:800 16px Manrope,sans-serif;text-decoration:none}
 .etl-home-knop:hover{background:#141A2A}
+
+/* 9-12-2026: directe acties bij Snel kiezen en Trends van nu. */
+.gt-item.gt-kaart, .gidskaart.trendkaart { flex-direction: column; align-items: stretch; gap: 10px; min-width: 0; }
+.gt-hoofd, .trend-inhoud { display: flex; align-items: center; gap: 12px; min-width: 0; color: inherit; text-decoration: none !important; }
+.gt-hoofd > span:last-child, .trend-inhoud > span:last-child { min-width: 0; }
+.gt-acties, .trend-acties { margin-top: auto; width: 100%; }
+.gt-acties a, .trend-acties a { flex: 1 1 auto; min-width: 0; }
+.gt-hoofd:focus-visible, .trend-inhoud:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (min-width: 760px) {
+  .gt-hoofd { flex-direction: column; align-items: stretch; }
+  .gt-acties a { flex: 1 1 100%; }
+}

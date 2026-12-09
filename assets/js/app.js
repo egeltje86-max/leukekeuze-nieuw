@@ -9485,12 +9485,19 @@
   function gidsSticker(n, kl) { return '<img class="gids-sticker ' + (kl || '') + '" src="/images/gidsen/sticker-' + n + '.webp" alt="" width="64" height="64" loading="lazy" decoding="async">'; }
   function gidsLijn(i) { return '<div class="gids-lijn" aria-hidden="true"><img src="/images/gidsen/lijn-' + (i % 2 ? 'confetti' : 'strik') + '.webp" alt="" width="548" height="58" loading="lazy" decoding="async"></div>'; }
   var GG_THEMA = { sinterklaas: 'sinterklaas', kerst: 'kerst', trends: 'blackfriday', kind: 'kind', persoon: 'haar', bedrag: 'bedrag', moment: 'moment', hobby: 'hobby' };
-  function gidsKaart(g) {
+  function gidsKaart(g, trend) {
     /* Kaartbeeld: het product in 'beeld' (met de hand gekozen), anders het eerste product uit de gids. */
     var eerste = (g.beeld && gidsVind(g.beeld)) || g.delen[0].ids.map(function (id) { return gidsVind(id); }).filter(Boolean)[0];
     if (eerste && eerste.drank && !g.drank) eerste = gidsZichtbaar(g)[0] || null; /* 15-11-2026: geen fles als plaatje van een gewone gids */
-    return '<a class="gidskaart" href="/gids/' + g.slug + '">' + '<span class="gidsbeeld">' + (eerste ? LK.productBeeld(eerste) : '') + '</span>' +
-      '<span><strong>' + esc(gidsTitel(g)) + '</strong><small>' + esc(gidsGetal(g, gidsKort(g))) + '</small></span></a>';
+    var inhoud = '<span class="gidsbeeld">' + (eerste ? LK.productBeeld(eerste) : '') + '</span>' +
+      '<span><strong>' + esc(gidsTitel(g)) + '</strong><small>' + esc(gidsGetal(g, gidsKort(g))) + '</small></span>';
+    if (trend !== true) return '<a class="gidskaart" href="/gids/' + g.slug + '">' + inhoud + '</a>';
+    var url = '/gids/' + g.slug + '/', eersteDeel = g.delen.findIndex(function (d) {
+      return (d.ids || []).some(function (id) { return gidsOk(g, gidsVind(id)); });
+    });
+    return '<article class="gidskaart trendkaart"><a class="trend-inhoud" href="' + url + '">' + inhoud + '</a>' +
+      '<div class="gi-acties trend-acties"><a class="gi-meer" href="' + url + '">Bekijk trend</a>' +
+      (eersteDeel >= 0 ? '<a class="gi-knop" href="' + url + '#deel-' + (eersteDeel + 1) + '">Shop deze trend ' + ic('rechts') + '</a>' : '') + '</div></article>';
   }
   /* GIDS ADVIES (26-11-2026, Operatie AI-vindbaarheid 001 van Nova, eis 'voor wie en eventuele nadelen'): onder de uitleg één korte regel uit
      het eigen cadeau-advies van de productpagina (correcties.json -> advies: voor / niet). Er wordt niets nieuw geschreven; zonder advies geen regel.
@@ -9527,8 +9534,13 @@
     return '<aside class="gids-top" aria-label="Snel kiezen"><div class="gt-kop">' + (gidsFeest() ? gidsSticker('ster', 'gs-kop') : ic('ster')) + '<div><h2>Snel kiezen</h2><p>Weinig tijd? Dit zijn onze ' + (t.length === 3 ? 'drie' : t.length) + ' favorieten uit deze gids.</p></div></div>' +
       '<div class="gt-lijst">' + t.map(function (x, i) {
         var p = x[1];
-        return '<a class="gt-item" href="/p/' + esc(p.id) + '"><span class="gt-beeld">' + LK.productBeeld(p) + (i === 0 && gidsFeest() ? '<span class="gt-rozet" aria-hidden="true"><span>Top-<br>keuze</span></span>' : '') + '</span>' +
-          '<span class="gt-tekst"><em>' + esc(x[0]) + '</em><strong>' + esc(LK.zachtAf(p.titel)) + '</strong><span class="prijs">' + LK.euro(p.prijs) + '</span></span>' + ic('rechts') + '</a>';
+        var naar = '/p/' + esc(p.id) + '/';
+        return '<article class="gt-item gt-kaart"><a class="gt-hoofd" href="' + naar + '"><span class="gt-beeld">' + LK.productBeeld(p) + (i === 0 && gidsFeest() ? '<span class="gt-rozet" aria-hidden="true"><span>Top-<br>keuze</span></span>' : '') + '</span>' +
+          '<span class="gt-tekst"><em>' + esc(x[0]) + '</em><strong>' + esc(LK.zachtAf(p.titel)) + '</strong><span class="prijs">' + LK.euro(p.prijs) + '</span></span></a>' +
+          '<div class="gi-acties gt-acties">' +
+          (window.LK_KOOPKNOP !== false && p.shop && !p.voorbeeld && p.status === 'goedgekeurd' ?
+            '<a class="gi-knop kaart-koop" data-id="' + esc(p.id) + '" href="' + naar + '?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="Koop nu bij ' + esc(p.shop) + '">Koop nu ' + ic('rechts') + '</a>' : '') +
+          '<a class="gi-meer" href="' + naar + '">Meer informatie</a></div></article>';
       }).join('') + '</div></aside>';
   }
   /* Veelgestelde vragen (veld 'faq': [vraag, antwoord]). Klapvakjes, plus FAQ-gegevens zodat Google ze kan tonen. */
@@ -9551,7 +9563,7 @@
       var gr = gidsGroepen();
       return paginakop({ titel: 'Cadeaugidsen', tekst: 'Per gelegenheid, persoon, leeftijd en bedrag de beste ideeën, met prijzen.', kruimel: [{ tekst: 'Cadeaugidsen' }] }) +
         '<div class="binnen gids-index"><nav class="chips vakjesrij omlopend springlinks gi-thema" aria-label="Soorten gidsen">' + gr.map(function (x) { return '<a class="chip" href="#gg-' + x.id + '">' + esc(x.naam) + ' <small>' + x.l.length + '</small></a>'; }).join('') + '</nav>' +
-        gr.map(function (x, gi) { return '<section class="sectie gg-groep" id="gg-' + x.id + '">' + (gidsFeest() && GG_THEMA[x.id] ? gidsKop(GG_THEMA[x.id], gi === 0) : '') + '<div class="sectie-kop"><div><h2>' + esc(x.naam) + '</h2>' + (x.zin ? '<p>' + esc(x.zin) + '</p>' : '') + '</div></div><div class="gidslijst">' + x.l.map(gidsKaart).join('') + '</div></section>'; }).join('') + '</div>';
+        gr.map(function (x, gi) { return '<section class="sectie gg-groep" id="gg-' + x.id + '">' + (gidsFeest() && GG_THEMA[x.id] ? gidsKop(GG_THEMA[x.id], gi === 0) : '') + '<div class="sectie-kop"><div><h2>' + esc(x.naam) + '</h2>' + (x.zin ? '<p>' + esc(x.zin) + '</p>' : '') + '</div></div><div class="gidslijst">' + x.l.map(function (g) { return gidsKaart(g, x.id === 'trends'); }).join('') + '</div></section>'; }).join('') + '</div>';
     }
     var g = GIDSEN.filter(function (x) { return x.slug === slug; })[0];
     if (!g) return nietGevonden();
