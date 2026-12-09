@@ -9514,7 +9514,10 @@
         (p.waarom ? '<p class="gi-waarom">' + esc(p.waarom) + '</p>' : '') +
         gidsAdvies(p) +
         '<div class="gi-onder"><span class="prijs">' + LK.euro(p.prijs) + (p.oudePrijs > p.prijs ? ' <s class="oud"><span class="sr-only">was </span>' + LK.euro(p.oudePrijs) + '</s>' : '') + '</span>' +
-        '<a class="gi-knop" href="' + naar + '">Bekijk' + ic('rechts') + '</a></div>' +
+        '<div class="gi-acties">' +
+          (window.LK_KOOPKNOP !== false && p.shop && !p.voorbeeld && p.status === 'goedgekeurd' ?
+            '<a class="gi-knop kaart-koop" data-id="' + esc(p.id) + '" href="' + naar + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="Koop nu bij ' + esc(p.shop) + '">Koop nu ' + ic('rechts') + '</a>' : '') +
+          '<a class="gi-meer" href="' + naar + '/">Meer informatie</a></div></div>' +
       '</div></article>';
   }
   /* Vak 'Snel kiezen': de 3 favorieten uit de gids (veld 'top' in GIDS_EXTRA: [label, product-id]). Uitverkocht = weggelaten. */
