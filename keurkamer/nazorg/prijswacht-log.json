@@ -621,5 +621,21 @@
 "twijfel": [],
 "opSite": 202,
 "seconden": 802
+},
+{
+"tijd": "2026-12-09T12:30",
+"deel": "0",
+"nagekeken": 3883,
+"gelezen": 2829,
+"klopt": 2728,
+"prijs": 75,
+"weg": 12,
+"groteSprong": 4,
+"twijfel": [
+"Favoshop",
+"Kado-versturen"
+],
+"opSite": 87,
+"seconden": 830
 }
 ]
