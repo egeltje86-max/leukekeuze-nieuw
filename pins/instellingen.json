@@ -16,5 +16,11 @@
   "sinterklaas": "Sinterklaas cadeaus",
   "kleurboeken": "Kleurboeken voor kinderen",
   "noodpakket": "Noodpakket & survival"
- }
+ },
+ "pauzeBorden": [
+  "sfeerverlichting"
+ ],
+ "voorrangBorden": [
+  "kerst"
+ ]
 }

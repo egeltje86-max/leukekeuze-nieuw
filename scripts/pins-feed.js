@@ -18,8 +18,13 @@ if (process.argv.includes('--vrijgeven') && ins.aan) {
     wacht = wacht.filter(p => !(p.id in st) || (st[p.id] === 'goedgekeurd' && !(pn[p.id] && pn[p.id].w)));
     if (wacht.length < voor) console.log('uit de wachtrij (niet meer te koop):', voor - wacht.length);
   } catch (e) { console.log('productcheck overgeslagen:', e.message); }
-  const nu = new Date(), n = Math.min(ins.perDag || 15, wacht.length);
-  wacht.splice(0, n).forEach((p, i) => klaar.push(Object.assign({}, p, { datum: new Date(nu.getTime() + i * 60000).toISOString() })));
+  // Tijdelijke bordpauze en seizoensvoorrang; bewaar ongekozen pins in hun oorspronkelijke volgorde.
+  const pauze = new Set(ins.pauzeBorden || []), prio = ins.voorrangBorden || [];
+  const rang = p => { const i = prio.indexOf(p.bord); return i < 0 ? prio.length : i; };
+  const gekozen = wacht.filter(p => !pauze.has(p.bord)).sort((a,b) => rang(a)-rang(b)).slice(0, ins.perDag || 15);
+  const set = new Set(gekozen), nu = new Date(), n = gekozen.length;
+  wacht = wacht.filter(p => !set.has(p));
+  gekozen.forEach((p, i) => klaar.push(Object.assign({}, p, { datum: new Date(nu.getTime() + i * 60000).toISOString() })));
   schrijf('wachtrij.json', wacht); schrijf('geplaatst.json', klaar);
   console.log('vrijgegeven:', n, '| nog in de wachtrij:', wacht.length);
 }
