@@ -652,5 +652,18 @@
 ],
 "opSite": 196,
 "seconden": 851
+},
+{
+"tijd": "2026-12-09T20:30",
+"deel": "2",
+"nagekeken": 3840,
+"gelezen": 2780,
+"klopt": 2562,
+"prijs": 205,
+"weg": 9,
+"groteSprong": 4,
+"twijfel": [],
+"opSite": 283,
+"seconden": 815
 }
 ]
