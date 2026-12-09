@@ -600,6 +600,7 @@ html.donker .gi-info h3 a{color:#eee7da}
 html.donker .gi-waarom{color:#c3c8d4}
 html.donker .gi-onder .prijs{color:#eee7da}
 html.donker .gi-knop{color:#141A2A!important;background:linear-gradient(180deg, #F2CB74 0%, #D9A848 100%);border:1px solid #b8862e}
+html.donker .gi-meer{border:1px solid rgba(255,255,255,0.152);color:#eee7da}
 html.donker .vinklijst li svg{color:#fff;background:#3e8e5e}
 html.donker .stappenlijst li::before{color:#141A2A;background:linear-gradient(180deg, #F2CB74, #D9A848)}
 html.donker .tekstpagina.gids-tip{background:#141c2f;border:1px solid rgba(184,134,46,0.35);border-left:5px solid #d9a848}
