@@ -1,6 +1,6 @@
 {
  "uitleg": "Producten die de dagelijkse controle zelf op uitverkocht zette (bol had geen aanbod meer, of de feed zei niet op voorraad). Staan ze weer leverbaar in een feed, dan zet de controle ze vanzelf terug op de site. Wat met de hand op uitverkocht of afgekeurd staat, komt hier nooit in.",
- "bijgewerkt": "2026-12-09",
+ "bijgewerkt": "2026-12-10",
  "producten": {
   "bol-9200000101182379": {
    "datum": "2026-11-21",
@@ -10202,6 +10202,159 @@
    "url": "https://grotekadoshop.nl/kado?tt=34778_1932305_516846_&r=https%3A%2F%2Fwww.grotekadoshop.nl%2Ftonecheer-monster-carnival-ledlicht-modelbouw-diy-knutselen",
    "winkelUrl": "https://grotekadoshop.nl/kado?tt=34778_1932305_516846_&r=https%3A%2F%2Fwww.grotekadoshop.nl%2Ftonecheer-monster-carnival-ledlicht-modelbouw-diy-knutselen",
    "titel": "Bouwpakket monsterkermis met ledlampjes"
+  },
+  "cadeau-f102403119": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Cadeau.nl",
+   "url": "https://www.cadeau.nl/kado/?tt=28442_1744030_516846_&r=https%3A%2F%2Fwww.cadeau.nl%2Fkoffieboon-bruisballen%2F%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.cadeau.nl/koffieboon-bruisballen/?utm_campaign=tt_feed_all",
+   "titel": "Bruisballen in de vorm van koffiebonen"
+  },
+  "dvzn-633422": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fdisney-stitch-icon-lamp%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/disney-stitch-icon-lamp",
+   "titel": "Stitch lamp"
+  },
+  "fitwin-384eb0fd69": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Fitwinkel",
+   "url": "https://rep2.fitwinkel.nl/c/?si=12318&li=1555148&wi=433339&pid=4b51e7cf2495e70c4ed93605b489f692&dl=products%2Fsklz-reaction-ball&ws=",
+   "winkelUrl": "https://www.fitwinkel.nl/products/sklz-reaction-ball",
+   "titel": "SKLZ Reaction Ball: stuitert alle kanten op"
+  },
+  "nature-1f69b87462": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Nature's Gift",
+   "url": "https://ds1.nl/c/?si=17750&li=1771150&wi=433339&pid=85e08fe2cd654782404d0d3496caaf29&dl=product%2Fgiftset-marie-stella-maris-giftset-signature-care-selection%2F&ws=",
+   "winkelUrl": "https://www.naturesgift.nl/product/giftset-marie-stella-maris-giftset-signature-care-selection/",
+   "titel": "Marie-Stella-Maris Signature Care Collection (Objets d'Amsterdam)"
+  },
+  "boekw-f97acb7544": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Boekenwereld.com",
+   "url": "https://www.boekenwereld.com/TT?tt=12322_2486848_516846_&r=https%3A%2F%2Fwww.boekenwereld.com%2Fnederlands-bijbelgenootschap-samenleesbijbel-9789089122339%3Fchannable%3D07f1c7736b75006973626e2d39373839303839313232333339ad",
+   "winkelUrl": "https://www.boekenwereld.com/nederlands-bijbelgenootschap-samenleesbijbel-9789089122339?channable=07f1c7736b75006973626e2d39373839303839313232333339ad",
+   "titel": "Samenleesbijbel"
+  },
+  "butche-8c2b99ab99": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Butchery",
+   "url": "https://jdt8.net/c/?si=17660&li=1787201&wi=433339&pid=069e3dfe6d39d12ec385a90a4cf42679&dl=vleespakket-populair.html&ws=",
+   "winkelUrl": "https://jdt8.net/c/?si=17660&li=1787201&wi=433339&pid=069e3dfe6d39d12ec385a90a4cf42679&dl=vleespakket-populair.html&ws=",
+   "titel": "Vleespakket Populair in cadeaudoos"
+  },
+  "dk-00016825": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Dille & Kamille",
+   "url": "https://lt45.net/c/?si=7059&li=1483700&wi=433339&pid=5120101b26283e0218a62981c0c4b573&dl=spel-bever-en-dam-hout-3-00016825.html%3Fchannable%3D01240b736b75003030303136383235a6&ws=",
+   "winkelUrl": "https://www.dille-kamille.nl/spel-bever-en-dam-hout-3-00016825.html",
+   "titel": "Spel Bever en dam (hout)"
+  },
+  "eufr-e6fb47daa9": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "eu.fragrance.com",
+   "url": "https://tc.tradetracker.net/?c=39204&m=2433689&a=516846&r=&u=https%3A%2F%2Feu.fragrance.com%2Fnl-nl%2Fproducts%2Fjp-gaultier-scandal-pour-homme-intense-edp-spray-50-ml-0393%3Futm_campaign%3D%257BaffiliateSiteName%257D%26utm_content%3D%26utm_source%3Dtradetracker_nl%26utm_medium%3Daffiliate%26utm_term%3D%26variant%3D56334696612225",
+   "winkelUrl": "https://eu.fragrance.com/nl-nl/products/jp-gaultier-scandal-pour-homme-intense-edp-spray-50-ml-0393?variant=56334696612225",
+   "titel": "Jean Paul Gaultier Scandal pour Homme Intense (50 ml)"
+  },
+  "pazzox-9f9c177bf1": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Pazzox",
+   "url": "https://www.pazzox.nl/onlineapotheek/?tt=37096_2222573_516846_&r=https%3A%2F%2Fwww.pazzox.nl%2Fnl%2Fapotheek%2Fbestellen%2Ffashy-warmwaterkruik-extra-zacht-oud-roze%2F%3Futm_source%3Dtradetracker",
+   "winkelUrl": "https://www.pazzox.nl/nl/apotheek/bestellen/fashy-warmwaterkruik-extra-zacht-oud-roze/?utm_source=tradetracker",
+   "titel": "Fashy extra zachte kruik (oudroze)"
+  },
+  "fashio-8692ba505d": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Fashionize",
+   "url": "https://partner.fashionize.nl/c?c=29428&m=2416400&a=516846&r=&u=https%3A%2F%2Fwww.fashionize.nl%2Foorbellen-chique-bruin-f577449%3Futm_source%3DTradetracker%26utm_medium%3DFeed",
+   "winkelUrl": "https://www.fashionize.nl/oorbellen-chique-bruin-f577449?utm_source=Tradetracker&utm_medium=Feed",
+   "titel": "Open druppel-oorbellen van bruine kraaltjes"
+  },
+  "favosh-9aaca972e1": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Favoshop",
+   "url": "https://deals.favoshop.nl/c?c=41225&m=2562877&a=516846&r=&u=https%3A%2F%2Ffavoshop.nl%2Fproduct%2Fmedisana-fs-300-voetenbad-163587%3Fchannable%3D099463696400363238393135",
+   "winkelUrl": "https://favoshop.nl/product/medisana-fs-300-voetenbad-163587?channable=099463696400363238393135",
+   "titel": "Medisana Voetenbad"
+  },
+  "grotek-3279192e76": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Grote Kadoshop",
+   "url": "https://grotekadoshop.nl/kado?tt=34778_1932305_516846_&r=https%3A%2F%2Fwww.grotekadoshop.nl%2Fchicago-vuurschaal-fireplace-staal-diameter-76cm-terrasverwarming-sfeerhaard-85013",
+   "winkelUrl": "https://www.grotekadoshop.nl/chicago-vuurschaal-fireplace-staal-diameter-76cm-terrasverwarming-sfeerhaard-85013",
+   "titel": "RedFire Chicago vuurschaal (76 cm)"
+  },
+  "grotek-85f790a06d": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Grote Kadoshop",
+   "url": "https://grotekadoshop.nl/kado?tt=34778_1932305_516846_&r=https%3A%2F%2Fwww.grotekadoshop.nl%2Fnew-york-puzzle-company-puzzel-kerstmarkt-1000-stukjes-377550",
+   "winkelUrl": "https://www.grotekadoshop.nl/new-york-puzzle-company-puzzel-kerstmarkt-1000-stukjes-377550",
+   "titel": "New York Puzzle Company Kerstmarkt (1000 stukjes)"
+  },
+  "grotek-e13678fdef": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Grote Kadoshop",
+   "url": "https://grotekadoshop.nl/kado?tt=34778_1932305_516846_&r=https%3A%2F%2Fwww.grotekadoshop.nl%2Fcutebee-miniatuurhuisje-blossom-florists-houten-3d-puzzel-diy-bouwpakket-volwassenen-modelbouw",
+   "winkelUrl": "https://www.grotekadoshop.nl/cutebee-miniatuurhuisje-blossom-florists-houten-3d-puzzel-diy-bouwpakket-volwassenen-modelbouw",
+   "titel": "CuteBee Miniatuurhuisje Blossom Florists"
+  },
+  "stroop-46a869304e": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: SoldOut",
+   "shop": "Stroopwafels.com",
+   "url": "https://jdt8.net/c/?si=17202&li=1747340&wi=433339&pid=610178936d2867c766c73504f4883776&dl=nl%2Fglutenvrije-stroopwafels-in-toefzak-26501-1&ws=",
+   "winkelUrl": "https://jdt8.net/c/?si=17202&li=1747340&wi=433339&pid=610178936d2867c766c73504f4883776&dl=nl%2Fglutenvrije-stroopwafels-in-toefzak-26501-1&ws=",
+   "titel": "Glutenvrije stroopwafels in toefzak"
+  },
+  "t2-boekenwereld-f2fbfbc0c9": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Boekenwereld.com",
+   "url": "https://www.boekenwereld.com/TT?tt=12322_2486848_516846_&r=https%3A%2F%2Fwww.boekenwereld.com%2Fjk-rowling-harry-potter-en-de-steen-der-wijzen-9789463361729%3Fchannable%3D07f1c7736b75006973626e2d3937383934363333363137323925",
+   "winkelUrl": "https://www.boekenwereld.com/TT?tt=12322_2486848_516846_&r=https%3A%2F%2Fwww.boekenwereld.com%2Fjk-rowling-harry-potter-en-de-steen-der-wijzen-9789463361729%3Fchannable%3D07f1c7736b75006973626e2d3937383934363333363137323925",
+   "titel": "Harry Potter en de Steen der Wijzen (hardcover)"
+  },
+  "zinzi-7a4d601439": {
+   "datum": "2026-12-10",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Zinzi",
+   "url": "https://lt45.net/c/?si=11108&li=1501824&wi=433339&pid=8eb4b973cdfebcc2fca4f82a71a5ab38&dl=7mm-zinzi-gold-plated-zilveren-oorknoppen-in-vliegervorm-zio2503g-zio2503g&ws=",
+   "winkelUrl": "https://lt45.net/c/?si=11108&li=1501824&wi=433339&pid=8eb4b973cdfebcc2fca4f82a71a5ab38&dl=7mm-zinzi-gold-plated-zilveren-oorknoppen-in-vliegervorm-zio2503g-zio2503g&ws=",
+   "titel": "Zinzi vergulde oorknopjes in vliegervorm (7 mm)"
   }
  }
 }

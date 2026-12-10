@@ -1703,6 +1703,30 @@ html.donker .sh .cb-route-goud{background:#F2CB74;border-color:#B8862E;color:#14
 html.donker .sh .cb-route:focus-visible{outline:3px solid #B8862E}
 html.donker.donker .sh .cb-route{background:#2A3858;border-color:#3A4A70}
 html.donker.donker .sh .cb-route-goud{background:#F2CB74;border-color:#B8862E;color:#141A2A}
+html.donker .lk-mand-toe{border:1px solid #b99853;background:#1c263c;color:#eee7da}
+html.donker .lk-mand-toe[data-mand-tekst^="In mandje"],html.donker .lk-mand-toe[data-mand-tekst^="Besteld"]{background:#232e47;border-color:#78946b;color:#eee7da}
+html.donker .lk-mand-dialoog{border:1px solid #d5bd85;background:#1c263c;color:#eee7da}
+html.donker .lk-mand-dialoog::backdrop{background:rgba(31,45,82,0.722)}
+html.donker .lk-mand-kop{background:#223659;color:#fff4dc}
+html.donker .lk-mand-kop span{color:#e0c48b}
+html.donker .lk-mand-kop h2{color:#fff4dc}
+html.donker .lk-mand-x{color:#ffffff;border:1px solid #d5bd85}
+html.donker .lk-mand-winkel{background:#1c263c;border:1px solid rgba(217,168,72,0.3)}
+html.donker .lk-mand-winkel h3{color:#eee7da}
+html.donker .lk-mand-regel{border-top:1px solid rgba(217,168,72,0.3)}
+html.donker .lk-mand-product img{background:#1c263c}
+html.donker .lk-mand-productnaam{color:#eee7da}
+html.donker .lk-mand-product p,html.donker .lk-mand-klein{color:#a3aaba}
+html.donker .lk-mand-regelacties select{border:1px solid rgba(217,168,72,0.3);background:#1c263c;color:#eee7da}
+html.donker .lk-mand-regelacties button,html.donker .lk-mand-terug{color:#e1cfaa}
+html.donker .lk-mand-bestel,html.donker .lk-mand-verder{background:linear-gradient(180deg,#f3d387,#d5ab52);border:1px solid #b48c37;color:#141a2a}
+html.donker .lk-mand-vink input{accent-color:#a3aaba}
+html.donker .lk-mand-klaar{background:#141c2f}
+html.donker .lk-mand-sub{color:#eee7da}
+html.donker .lk-mand-voet{border-top:1px solid rgba(217,168,72,0.3);background:#1c263c}
+html.donker .lk-mand-leeg svg{color:#d7bf90}
+html.donker .lk-mand-dialoog :focus-visible,html.donker .lk-mand-toe:focus-visible,html.donker .lk-mand-nav:focus-visible{outline:2px solid #9a7938}
+html.donker.lk-mand-kop-aan.sh-thuis .header .lk-mand-straat,html.donker.lk-mand-kop-aan.sh-kop .header .lk-mand-straat{color:#e7c893}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}
