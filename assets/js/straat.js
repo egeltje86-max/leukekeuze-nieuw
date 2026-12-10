@@ -1269,6 +1269,117 @@
   if (document.getElementById('app')) kijkApp(); else document.addEventListener('DOMContentLoaded', kijkApp);
   /* Het warme venster (zoals in de testversie). De knop is een gewone kaart-knop van de site (a.kaart-koop met data-id),
      dus app.js telt hem als klik/<winkel>/<id> en hij loopt via /p/<id>/?naar=winkel met dezelfde partnerlink als de productpagina. */
+
+  /* NOVA - Vergrootglas: alleen de echte productfoto, nooit een koopklik. */
+  var fotoDialoog = null, fotoStap = false, fotoTerug = false, fotoBron = null;
+  var fotoSchaal = 1, fotoX = 0, fotoY = 0, fotoPunten = new Map(), fotoGebaar = null;
+  function fotoKnoppen(root) {
+    if (!root || window.LK_VERGROOTGLAS === false || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+    root.querySelectorAll('.k-foto, .product-beeld:not(.galerij), .product-beeld.galerij .galerij-rij figure').forEach(function (vak) {
+      if (!vak.querySelector('img') || vak.querySelector('.lk-foto-vergroot')) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'lk-foto-vergroot';
+      b.setAttribute('aria-label', 'Vergroot productfoto');
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg><span>Vergroot</span>';
+      vak.appendChild(b);
+    });
+  }
+  function fotoMaak() {
+    var d = document.createElement('dialog'); d.className = 'lk-foto-dialoog'; d.setAttribute('aria-label', 'Productfoto vergroten');
+    d.innerHTML = '<div class="lk-foto-boven"><strong>Productfoto</strong><button type="button" data-foto-sluit aria-label="Foto sluiten">?</button></div><div class="lk-foto-vlak"><img alt="" draggable="false" referrerpolicy="no-referrer"></div><p class="lk-foto-melding" role="status" hidden></p><div class="lk-foto-onder"><button type="button" data-foto-min aria-label="Uitzoomen">?</button><button type="button" data-foto-reset aria-label="Originele weergave">100%</button><button type="button" data-foto-plus aria-label="Inzoomen">+</button></div><p class="lk-foto-tip">Vergroot met twee vingers of de plusknop. Sleep om details te bekijken.</p>';
+    document.body.appendChild(d); fotoDialoog = d;
+    var vlak = d.querySelector('.lk-foto-vlak'), img = vlak.querySelector('img');
+    function schaal(n, mx, my) {
+      n = Math.max(1, Math.min(4, n)); var f = n / fotoSchaal;
+      fotoX = mx - (mx - fotoX) * f; fotoY = my - (my - fotoY) * f;
+      fotoSchaal = n; fotoTeken();
+    }
+    function midden(e) { var r = vlak.getBoundingClientRect(); return {x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2}; }
+    function gebaar() {
+      var pts = Array.from(fotoPunten.values());
+      if (!pts.length) return null;
+      if (pts.length === 1) return { x:pts[0].x,y:pts[0].y,afstand:0 };
+      return { x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2,afstand:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y) };
+    }
+    vlak.addEventListener('pointerdown', function(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (fotoPunten.size >= 2) return;
+      fotoPunten.set(e.pointerId,midden(e)); fotoGebaar=gebaar();
+      try { vlak.setPointerCapture(e.pointerId); } catch(x) {}
+    });
+    vlak.addEventListener('pointermove', function(e) {
+      if (!fotoPunten.has(e.pointerId)) return;
+      fotoPunten.set(e.pointerId,midden(e)); var g=gebaar(), oud=fotoGebaar;
+      if (g && oud) {
+        if (g.afstand && oud.afstand) schaal(fotoSchaal*g.afstand/oud.afstand,oud.x,oud.y);
+        fotoX+=g.x-oud.x; fotoY+=g.y-oud.y; fotoTeken();
+      }
+      fotoGebaar=g;
+    });
+    function einde(e) { fotoPunten.delete(e.pointerId); fotoGebaar=gebaar(); }
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){vlak.addEventListener(n,einde);});
+    vlak.addEventListener('wheel',function(e){e.preventDefault();var m=midden(e);schaal(fotoSchaal*Math.exp(-e.deltaY*.002),m.x,m.y);},{passive:false});
+    vlak.addEventListener('dblclick',function(e){var m=midden(e);schaal(fotoSchaal>1?1:2,m.x,m.y);});
+    d.addEventListener('click',function(e){
+      if(e.target.closest('[data-foto-sluit]')) fotoSluiten();
+      else if(e.target.closest('[data-foto-plus]')) schaal(fotoSchaal*1.5,0,0);
+      else if(e.target.closest('[data-foto-min]')) schaal(fotoSchaal/1.5,0,0);
+      else if(e.target.closest('[data-foto-reset]')) schaal(1,0,0);
+    });
+    d.addEventListener('cancel',function(e){e.preventDefault();fotoSluiten();});
+    img.addEventListener('error',function(){d.querySelector('.lk-foto-melding').textContent='De productfoto kon niet worden geladen.';d.querySelector('.lk-foto-melding').hidden=false;});
+    img.addEventListener('load',function(){d.querySelector('.lk-foto-melding').hidden=true;});
+    window.addEventListener('resize',function(){if(d.open)fotoTeken();});
+  }
+  function fotoTeken() {
+    var d=fotoDialoog, vlak=d.querySelector('.lk-foto-vlak'), img=vlak.querySelector('img');
+    var bx=vlak.clientWidth*(fotoSchaal-1)/2, by=vlak.clientHeight*(fotoSchaal-1)/2;
+    fotoX=Math.max(-bx,Math.min(bx,fotoX)); fotoY=Math.max(-by,Math.min(by,fotoY));
+    img.style.transform='translate('+fotoX+'px,'+fotoY+'px) scale('+fotoSchaal+')';
+    d.querySelector('[data-foto-reset]').textContent=Math.round(fotoSchaal*100)+'%';
+    d.querySelector('[data-foto-min]').disabled=fotoSchaal<=1;
+    d.querySelector('[data-foto-plus]').disabled=fotoSchaal>=4;
+  }
+  function fotoOpenen(img, bron) {
+    if(!img || window.LK_VERGROOTGLAS===false || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+    if(!fotoDialoog)fotoMaak();
+    if(fotoDialoog.open)return;
+    var d=fotoDialoog, doel=d.querySelector('img');
+    var src=img.getAttribute('src') || img.currentSrc;
+    if(!src)return;
+    // Local originals are 640w; external photos keep their supplied URL.
+    if(!/^https?:\/\//i.test(src))src=src.replace(/-klein\.webp(?=$|\?)/,'.webp');
+    fotoBron=bron; fotoSchaal=1; fotoX=0; fotoY=0; fotoPunten.clear(); fotoGebaar=null;
+    doel.alt=img.alt||'Productfoto'; d.querySelector('.lk-foto-melding').hidden=true; doel.src=src;
+    d.showModal(); fotoTeken(); d.querySelector('[data-foto-sluit]').focus();
+    try {history.pushState(Object.assign({},history.state||{},{lkFoto:1}),'',location.href);fotoStap=true;} catch(e){}
+  }
+  function fotoDicht() {
+    if(!fotoDialoog||!fotoDialoog.open)return;
+    fotoDialoog.close();fotoPunten.clear();fotoGebaar=null;
+    if(fotoBron && fotoBron.isConnected)fotoBron.focus({preventScroll:true});fotoBron=null;
+  }
+  function fotoSluiten(){
+    fotoDicht();
+    if(fotoStap){fotoStap=false;fotoTerug=true;history.back();}
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target, b=t.closest&&t.closest('.lk-foto-vergroot');
+    var img=b?b.parentElement.querySelector('img'):t.matches&&t.matches('.k-foto img,.product-beeld img')?t:null;
+    if(!img||!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal||window.LK_VERGROOTGLAS===false)return;
+    if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    fotoOpenen(img,b||img.parentElement.querySelector('.lk-foto-vergroot'));
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&fotoDialoog&&fotoDialoog.open){e.preventDefault();e.stopImmediatePropagation();fotoSluiten();}
+  },true);
+  function fotoApp(){
+    var app=document.getElementById('app');if(!app)return;
+    fotoKnoppen(app);
+    if(window.MutationObserver)new MutationObserver(function(){fotoKnoppen(app);}).observe(app,{childList:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fotoApp);else fotoApp();
+
   var blad = null, bladStap = false;
   function icn(n) { return window.LK && window.LK.icoon ? window.LK.icoon(n) : ''; }
   function openBlad(id, kleur) {
@@ -1301,13 +1412,13 @@
     if (oud) {
       blad.innerHTML = '<div class="k-doos" role="dialog" aria-modal="true" aria-label="' + e2(p.titel) + '"><div class="k-greep"></div>' +
         '<button class="k-sluit" type="button" data-sluit-blad aria-label="Sluiten">' + icn('sluit') + '</button>' +
-        '<div class="k-foto"><img src="/' + e2(p.beeld) + '.webp" alt="' + e2(p.titel) + '"></div><h3>' + e2(p.titel) + '</h3>' + (window.LK.sterHtml ? window.LK.sterHtml(p, true) : '') + (uitleg ? '<p>' + e2(uitleg) + '</p>' : '') +
+        '<div class="k-foto">' + window.LK.productBeeld(p, true) + '</div><h3>' + e2(p.titel) + '</h3>' + (window.LK.sterHtml ? window.LK.sterHtml(p, true) : '') + (uitleg ? '<p>' + e2(uitleg) + '</p>' : '') +
         '<div class="k-onder"><span class="k-prijs">' + window.LK.euro(p.prijs) + '</span>' + hart + knop + '</div>' +
         '<p class="k-klein">De prijs kan bij de winkel net anders zijn. <a href="' + pp + '">Alles over dit cadeau</a></p></div>';
     } else {
       blad.innerHTML = '<div class="k-doos k5" role="dialog" aria-modal="true" aria-label="' + e2(p.titel) + '"><div class="k-greep"></div>' +
         '<button class="k-sluit" type="button" data-sluit-blad aria-label="Sluiten">' + icn('sluit') + '</button>' +
-        '<div class="k-kop"><div class="k-foto"><img src="/' + e2(p.beeld) + '.webp" alt="' + e2(p.titel) + '"></div><div class="k-info">' +
+        '<div class="k-kop"><div class="k-foto">' + window.LK.productBeeld(p, true) + '</div><div class="k-info">' +
         '<div class="k-winkel">' + e2(p.shop || '') + '</div><h3>' + e2(p.titel) + '</h3>' + (window.LK.sterHtml && window.LK.sterHtml(p) ? '<div class="k-ster">' + window.LK.sterHtml(p) + '</div>' : '') +
         '<div class="k-prijsrij"><span class="k-prijs">' + window.LK.euro(p.prijs) + '</span>' + hart + '</div></div></div>' +
         '<p class="k-uitleg"' + (uitleg ? '' : ' data-k-laadt') + '>' + (uitleg ? e2(uitleg) : 'Even kijken wat we over dit cadeau weten…') + '</p>' +
@@ -1316,6 +1427,7 @@
         lijktHierop(p) + '</div>';
       vulBlad(p);
     }
+    fotoKnoppen(blad);
     blad.hidden = false; zetSlot(true); var dz = blad.querySelector('.k-doos'); if (dz) dz.scrollTop = 0;
     /* eigen stap in de geschiedenis: de terugknop van de telefoon sluit eerst het venster */
     if (!bladStap) { try { history.pushState({ kblad: 1 }, '', location.href); bladStap = true; } catch (e) {} }
@@ -1386,6 +1498,8 @@
   /* Terugknop: dit luistert vóór app.js (straat.js laadt eerst). Sluit het venster, of laat een stap binnen de straat (#winkel-…) aan de straat,
      zodat app.js niet denkt dat je de site verlaat ('Tik nog een keer op terug …'). */
   window.addEventListener('popstate', function (e) {
+    if (fotoTerug) { fotoTerug=false; e.stopImmediatePropagation(); return; }
+    if (fotoDialoog && fotoDialoog.open) { fotoStap=false; fotoDicht(); e.stopImmediatePropagation(); return; }
     if (naSluit) { naSluit = false; e.stopImmediatePropagation(); window.scrollTo(0, slotY); return; }
     if (blad && !blad.hidden) { bladStap = false; verbergBlad(); e.stopImmediatePropagation(); return; }
     if (bladStap) { bladStap = false; e.stopImmediatePropagation(); return; }
