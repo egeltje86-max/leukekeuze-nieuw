@@ -637,16 +637,15 @@ html.lk-mand-kop-aan.sh-thuis .zoekrij .binnen,html.lk-mand-kop-aan.sh-kop .zoek
 /* NOVA - Vergrootglas, ook op mobiel. */
 .k-blad .k-foto,.product-beeld,.product-beeld .galerij-rij figure{position:relative}
 .k-blad .k-foto img,.product-beeld img{cursor:zoom-in}
-.lk-foto-vergroot{position:absolute;z-index:3;right:4px;bottom:4px;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:4px 8px;border:1px solid #c9ab72;border-radius:10px;background:#fffcf5;color:#352c1b;font:700 11px/1 Manrope,system-ui,sans-serif;cursor:zoom-in;box-shadow:0 2px 6px #0002}
-.lk-foto-vergroot svg{width:18px;height:18px;flex:none}
 .lk-foto-dialoog{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));border:0;background:#141a2a;color:#fff;font:500 14px/1.4 Manrope,system-ui,sans-serif}
 .lk-foto-dialoog[open]{display:flex;flex-direction:column;gap:10px}
 .lk-foto-dialoog::backdrop{background:#141a2a}
-.lk-foto-boven,.lk-foto-onder{display:flex;align-items:center;justify-content:center;gap:12px;flex:none}
-.lk-foto-boven{justify-content:space-between}
 .lk-foto-dialoog button{min-width:44px;min-height:44px;border:1px solid #d8be85;background:#fff9ed;color:#141a2a;border-radius:12px;padding:4px 14px;font:800 18px/1 Manrope,system-ui,sans-serif;cursor:pointer}
-.lk-foto-dialoog button:disabled{opacity:.5;cursor:default}
-.lk-foto-dialoog button:focus-visible,.lk-foto-vergroot:focus-visible{outline:3px solid #e8ba63;outline-offset:2px}
+.lk-foto-dialoog button:focus-visible,img[data-lk-foto-klik="1"]:focus-visible{outline:3px solid #e8ba63;outline-offset:2px}
 .lk-foto-vlak{flex:1;min-height:0;position:relative;overflow:hidden;background:#fff;touch-action:none;border-radius:10px;display:flex;align-items:center;justify-content:center}
 .lk-foto-vlak img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:center;user-select:none;pointer-events:none}
-.lk-foto-tip,.lk-foto-melding{text-align:center;margin:0;font-size:12px}
+.lk-foto-melding{text-align:center;margin:0;font-size:12px}
+
+/* Foto: alleen het sluitkruis, geen tekst of zoomknoppen. */
+.lk-foto-dialoog .lk-foto-sluit{position:absolute;z-index:2;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;box-shadow:0 2px 8px #0002}
+.lk-foto-dialoog .lk-foto-melding[hidden]{display:none}
