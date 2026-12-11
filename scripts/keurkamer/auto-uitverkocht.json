@@ -1,6 +1,6 @@
 {
  "uitleg": "Producten die de dagelijkse controle zelf op uitverkocht zette (bol had geen aanbod meer, of de feed zei niet op voorraad). Staan ze weer leverbaar in een feed, dan zet de controle ze vanzelf terug op de site. Wat met de hand op uitverkocht of afgekeurd staat, komt hier nooit in.",
- "bijgewerkt": "2026-12-10",
+ "bijgewerkt": "2026-12-11",
  "producten": {
   "bol-9200000101182379": {
    "datum": "2026-11-21",
@@ -10646,6 +10646,312 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fhario-v60-drip-assist-set%2F9300000044216118%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/hario-v60-drip-assist-set/9300000044216118/",
    "titel": "Hario V60 Drip Assist Set"
+  },
+  "cadeau-23f791e50f": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Cadeau.nl",
+   "url": "https://www.cadeau.nl/kado/?tt=28442_1744030_516846_&r=https%3A%2F%2Fwww.cadeau.nl%2Fhouten-dam-en-schaakspel%2F%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.cadeau.nl/kado/?tt=28442_1744030_516846_&r=https%3A%2F%2Fwww.cadeau.nl%2Fhouten-dam-en-schaakspel%2F%3Futm_campaign%3Dtt_feed_all",
+   "titel": "Houten dam- en schaakspel in één"
+  },
+  "eufr-cd4b00251b": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "eu.fragrance.com",
+   "url": "https://tc.tradetracker.net/?c=39204&m=2433689&a=516846&r=&u=https%3A%2F%2Feu.fragrance.com%2Fnl-nl%2Fproducts%2Floccitane-hand-care-set-150-ml-7661%3Futm_campaign%3D%257BaffiliateSiteName%257D%26utm_content%3D%26utm_source%3Dtradetracker_nl%26utm_medium%3Daffiliate%26utm_term%3D%26variant%3D56335260385665",
+   "winkelUrl": "https://eu.fragrance.com/nl-nl/products/loccitane-hand-care-set-150-ml-7661",
+   "titel": "L'Occitane Hand Care Set (2 x 75 ml)"
+  },
+  "fietsw-897b2e7dd6": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Fietsweb",
+   "url": "https://tc.tradetracker.net/?c=36006&m=2065533&a=516846&r=&u=https%3A%2F%2Ffietsweb.nl%2Fproducts%2Fhello-kitty-riethmuller-fleece-onesie-kostuum-volwassene-officiele-licentie-maat-l",
+   "winkelUrl": "https://fietsweb.nl/products/hello-kitty-riethmuller-fleece-onesie-kostuum-volwassene-officiele-licentie-maat-l",
+   "titel": "Hello Kitty-onesie voor volwassenen (fleece)"
+  },
+  "knufp-58e5742d80": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Knuffelparadijs",
+   "url": "https://partner.knuffelparadijs.nl/c?c=419&m=254011&a=516846&r=&u=https%3A%2F%2Fknuffelparadijs.nl%2Fproducts%2Fwarmies-warmte-magnetron-knuffel-wasbeer-bruin-wit-26-cm-pittenzak-opwarm-knuffel",
+   "winkelUrl": "https://knuffelparadijs.nl/products/warmies-warmte-magnetron-knuffel-wasbeer-bruin-wit-26-cm-pittenzak-opwarm-knuffel",
+   "titel": "Warmies warmteknuffel wasbeer (26 cm)"
+  },
+  "massa-a6d3d7888a": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: komt uit op https://www.massamarkt.nl/led-kaars-hert-crme-h17cm.html",
+   "shop": "Massamarkt",
+   "url": "https://www.massamarkt.nl/markt/?tt=24596_1013186_516846_&r=https%3A%2F%2Fwww.massamarkt.nl%2Fled-kaars-hert-creme-h17cm.html%3Fchannable%3D003a25736b750031353433343747%26cl2%3Dstandaard%26cl3%3Dkerst%26cl4%3Dno_offers%26utm_source%3DTradetracker%26utm_medium%3Dcpc%26utm_content%3D154347",
+   "winkelUrl": "https://www.massamarkt.nl/led-kaars-hert-creme-h17cm.html",
+   "titel": "Ledkaars met hert, crème (17 cm, Countryfield)"
+  },
+  "massa-da20a7c4ab": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: komt uit op https://www.massamarkt.nl/tafellamp-bol-led-draaiend-15cm-glas.html",
+   "shop": "Massamarkt",
+   "url": "https://www.massamarkt.nl/markt/?tt=24596_1013186_516846_&r=https%3A%2F%2Fwww.massamarkt.nl%2Ftafellamp-bol-led-draaiend-o15cm-glas.html%3Fchannable%3D003a25736b750031353535363466%26cl2%3Dstandaard%26cl3%3Dkerst%26cl4%3Doffline%26utm_source%3DTradetracker%26utm_medium%3Dcpc%26utm_content%3D155564",
+   "winkelUrl": "https://www.massamarkt.nl/tafellamp-bol-led-draaiend-o15cm-glas.html",
+   "titel": "Draaiende ledlamp: glazen bol met sterren (15 cm)"
+  },
+  "massa-9d937084d8": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: komt uit op https://www.massamarkt.nl/fun-vinger-ol-swing-fidgety-14cm-3ass.html",
+   "shop": "Massamarkt",
+   "url": "https://www.massamarkt.nl/markt/?tt=24596_1013186_516846_&r=https%3A%2F%2Fwww.massamarkt.nl%2Ffun-vinger-ole-swing-fidgety-14cm-3ass.html%3Fchannable%3D003a25736b750031353838313505%26cl2%3Dbudget%26cl3%3Dspeelgoed%26cl4%3D%26utm_source%3DTradetracker%26utm_medium%3Dcpc%26utm_content%3D158815",
+   "winkelUrl": "https://www.massamarkt.nl/fun-vinger-ole-swing-fidgety-14cm-3ass.html",
+   "titel": "Swing-fidget voor aan je vinger (14 cm)"
+  },
+  "massa-64351a22bb": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: komt uit op https://www.massamarkt.nl/gymtas-pokmon-pikachu-44x36x1cm-zwart.html",
+   "shop": "Massamarkt",
+   "url": "https://www.massamarkt.nl/markt/?tt=24596_1013186_516846_&r=https%3A%2F%2Fwww.massamarkt.nl%2Fgymtas-pokemon-pikachu-44x36x1cm-zwart.html%3Fchannable%3D003a25736b750031353031303946%26cl2%3Dstandaard%26cl3%3Dspeelgoed%26cl4%3Dloosing%26utm_source%3DTradetracker%26utm_medium%3Dcpc%26utm_content%3D150109",
+   "winkelUrl": "https://www.massamarkt.nl/gymtas-pokemon-pikachu-44x36x1cm-zwart.html",
+   "titel": "Pokémon-gymtas Pikachu (zwart)"
+  },
+  "beauty-60e1d47d77": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Beautyplaza.com",
+   "url": "https://partner.beautyplaza.com/c?c=40139&m=2494475&a=516846&r=&u=https%3A%2F%2Fwww.beautyplaza.com%2Fnl-nl%2Fp%2Feyes-the-necessary-eyeshadow-palette%2F109384%2F",
+   "winkelUrl": "https://www.beautyplaza.com/nl-nl/p/eyes-the-necessary-eyeshadow-palette/109384/",
+   "titel": "Ilia The Necessary oogschaduwpalet Warm Nude"
+  },
+  "dkam-82cccecfc7": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Dille & Kamille",
+   "url": "https://lt45.net/c/?si=7059&li=1483700&wi=433339&pid=a7ef9dad5aa8ea61f2aea98de970b58a&dl=koffiebonen-biologisch-lumaro-colombia-250-gram-00043614.html%3Fchannable%3D01240b736b7500303030343336313474&ws=",
+   "winkelUrl": "https://lt45.net/c/?si=7059&li=1483700&wi=433339&pid=a7ef9dad5aa8ea61f2aea98de970b58a&dl=koffiebonen-biologisch-lumaro-colombia-250-gram-00043614.html%3Fchannable%3D01240b736b7500303030343336313474&ws=",
+   "titel": "Koffiebonen, biologisch, Lumaro Colombia, 250 gram"
+  },
+  "k2g-252204": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (410)",
+   "shop": "Kaartje2go",
+   "url": "https://fr135.net/c/?si=19520&li=1837135&wi=433339&pid=b351ddd2dcc4096932ba56d0a1637a69&dl=kerstkaarten%2Fkaart%2Fkerstkaart-christelijk-sterren-gezegende-kerst-licht&ws=",
+   "winkelUrl": "https://www.kaartje2go.nl/kerstkaarten/kaart/kerstkaart-christelijk-sterren-gezegende-kerst-licht",
+   "titel": "Kerstkaart: gezegende kerst met sterren"
+  },
+  "cadeau-9d73d4d00b": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Cadeau.nl",
+   "url": "https://www.cadeau.nl/kado/?tt=28442_1744030_516846_&r=https%3A%2F%2Fwww.cadeau.nl%2Fdisney-stitch-icon-lamp%2F%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.cadeau.nl/disney-stitch-icon-lamp/?utm_campaign=tt_feed_all",
+   "titel": "Disney Stitch Icon Lamp"
+  },
+  "cg-cb21b41191": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "CoolGift",
+   "url": "https://www.coolgift.com/gadgets/?tt=2656_1728408_516846_&r=https%3A%2F%2Fwww.coolgift.com%2Fnl%2Fkleine-zwevende-wereldbol",
+   "winkelUrl": "https://www.coolgift.com/nl/kleine-zwevende-wereldbol",
+   "titel": "Kleine Zwevende Wereldbol"
+  },
+  "favosh-33dc490cf8": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Favoshop",
+   "url": "https://deals.favoshop.nl/c?c=41225&m=2562877&a=516846&r=&u=https%3A%2F%2Ffavoshop.nl%2Fproduct%2Fsinger-m2405-naaimachine-163699%3Fchannable%3D0994636964003633353530d1",
+   "winkelUrl": "https://favoshop.nl/product/singer-m2405-naaimachine-163699?channable=0994636964003633353530d1",
+   "titel": "Singer M2405 naaimachine"
+  },
+  "favosh-72b3e32ba2": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Favoshop",
+   "url": "https://deals.favoshop.nl/c?c=41225&m=2562877&a=516846&r=&u=https%3A%2F%2Ffavoshop.nl%2Fproduct%2Fsinger-lcd-c5605-naaimachine-163715%3Fchannable%3D0994636964003634303336f5",
+   "winkelUrl": "https://favoshop.nl/product/singer-lcd-c5605-naaimachine-163715?channable=0994636964003634303336f5",
+   "titel": "Singer C5605 naaimachine met lcd-scherm"
+  },
+  "k2g-260470": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (410)",
+   "shop": "Kaartje2go",
+   "url": "https://fr135.net/c/?si=19520&li=1837135&wi=433339&pid=dff1a8fd4d38b8e18ccbc539bab7c8db&dl=verjaardagskaarten%2Fkaart%2Fverjaardagskaart-met-stralende-zon-gezegende-verjaardag&ws=",
+   "winkelUrl": "https://www.kaartje2go.nl/verjaardagskaarten/kaart/verjaardagskaart-met-stralende-zon-gezegende-verjaardag",
+   "titel": "Verjaardagskaart met stralende zon gezegende verjaardag"
+  },
+  "joybuy-4c8667c90f": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: komt uit op https://www.joybuy.nl/error403?referrer=%2FlandingPage%2Fdp%2Fbeneunder-fd421-oversized-op",
+   "shop": "Joybuy",
+   "url": "https://glp8.net/c/?si=20823&li=1893166&wi=433339&pid=b9284a99fe94c8a0417cd2b93ed1f0ac&dl=c%2F1418078%2F3874152%2F32330%3Fprodsku%3D10519698%26u%3Dhttps%253A%252F%252Fwww.joybuy.nl%252FlandingPage%252Fdp%252Fbeneunder-fd421-oversized-opvouwbare-zonnebril-uv400%252F10519698%253FsiteCode%253DNL-Site%26intsrc%3DCATF_33029%26subId1%3D%25DCI%25%26SharedId%3D%25MEDIA_ID%25&ws=",
+   "winkelUrl": "https://www.joybuy.nl/landingPage/dp/beneunder-fd421-oversized-opvouwbare-zonnebril-uv400/10519698?siteCode=NL-Site",
+   "titel": "Beneunder oversized opvouwbare zonnebril"
+  },
+  "joybuy-bf62cd8b17": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: komt uit op https://www.joybuy.nl/error403?referrer=%2FlandingPage%2Fdp%2Feuropese-vrouw-figuur-kaars-",
+   "shop": "Joybuy",
+   "url": "https://glp8.net/c/?si=20823&li=1893166&wi=433339&pid=f1123e613dd22d3882765ec23d37bd43&dl=c%2F1418078%2F3874152%2F32330%3Fprodsku%3D100017730553472%26u%3Dhttps%253A%252F%252Fwww.joybuy.nl%252FlandingPage%252Fdp%252Feuropese-vrouw-figuur-kaars-wit-engelse%252F100017730553472%253FsiteCode%253DNL-Site%26intsrc%3DCATF_33029%26subId1%3D%25DCI%25%26SharedId%3D%25MEDIA_ID%25&ws=",
+   "winkelUrl": "https://www.joybuy.nl/landingPage/dp/europese-vrouw-figuur-kaars-wit-engelse/100017730553472",
+   "titel": "Kaars in de vorm van een beeldje, wit (geur peer en fresia)"
+  },
+  "joybuy-e4aca8885e": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: komt uit op https://www.joybuy.nl/error403?referrer=%2FlandingPage%2Fdp%2Fbeneunder-fd315cn101-cateye-",
+   "shop": "Joybuy",
+   "url": "https://glp8.net/c/?si=20823&li=1893166&wi=433339&pid=8e34086e8906b49ed57cb78be566bac7&dl=c%2F1418078%2F3874152%2F32330%3Fprodsku%3D10519860%26u%3Dhttps%253A%252F%252Fwww.joybuy.nl%252FlandingPage%252Fdp%252Fbeneunder-fd315cn101-cateye-opvouwbare-zonnebril-roze%252F10519860%253FsiteCode%253DNL-Site%26intsrc%3DCATF_33029%26subId1%3D%25DCI%25%26SharedId%3D%25MEDIA_ID%25&ws=",
+   "winkelUrl": "https://www.joybuy.nl/landingPage/dp/beneunder-fd315cn101-cateye-opvouwbare-zonnebril-roze/10519860?siteCode=NL-Site",
+   "titel": "Beneunder opvouwbare Cat-Eye zonnebril"
+  },
+  "lgt-94dcf75018": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Looking Good Today",
+   "url": "https://tc.tradetracker.net/?c=14306&m=1801395&a=516846&r=&u=https%3A%2F%2Fwww.lookinggoodtoday.com%2Fheren-armband-edelstaal-biker-chain-silver%3Fchannable%3D076d9e69640032343938307d",
+   "winkelUrl": "https://www.lookinggoodtoday.com/heren-armband-edelstaal-biker-chain-silver?channable=076d9e69640032343938307d",
+   "titel": "Stalen herenarmband Biker Chain (zilverkleurig)"
+  },
+  "massa-01b7d00436": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: komt uit op https://www.massamarkt.nl/horse-friends-kinderparaplu-70x60cm.html",
+   "shop": "Massamarkt",
+   "url": "https://www.massamarkt.nl/markt/?tt=24596_1013186_516846_&r=https%3A%2F%2Fwww.massamarkt.nl%2Fhorse-friends-kinderparaplu-o70x60cm.html%3Fchannable%3D003a25736b750031323931363435%26cl2%3Dbudget%26cl3%3Dzomer%26cl4%3Dzero_sales%26utm_source%3DTradetracker%26utm_medium%3Dcpc%26utm_content%3D129164",
+   "winkelUrl": "https://www.massamarkt.nl/horse-friends-kinderparaplu-o70x60cm.html",
+   "titel": "Horse Friends-kinderparaplu met paarden"
+  },
+  "massa-02f0c04e9b": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: komt uit op https://www.massamarkt.nl/geurkaars-in-champagneglas-5-5xh26-5cm.html?cl2=standaard&cl3=&c",
+   "shop": "Massamarkt",
+   "url": "https://www.massamarkt.nl/markt/?tt=24596_1013186_516846_&r=https%3A%2F%2Fwww.massamarkt.nl%2Fgeurkaars-in-champagneglas-o5-5xh26-5cm.html%3Fchannable%3D003a25736b750031353637323909%26cl2%3Dstandaard%26cl3%3D%26cl4%3Dno_offers%26utm_source%3DTradetracker%26utm_medium%3Dcpc%26utm_content%3D156729",
+   "winkelUrl": "https://www.massamarkt.nl/geurkaars-in-champagneglas-o5-5xh26-5cm.html?channable=003a25736b750031353637323909&cl2=standaard&cl3=&cl4=no_offers",
+   "titel": "Geurkaars in champagneglas"
+  },
+  "sissyb-46782ea178": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Sissy-Boy",
+   "url": "https://rkn3.net/c/?si=14446&li=1623085&wi=433339&pid=8303607eb2d2eb66a771434402546b3b&dl=jellycat-knuffel-taart-00055568-195.html&ws=",
+   "winkelUrl": "https://www.sissy-boy.com/jellycat-knuffel-taart-00055568-195.html",
+   "titel": "Jellycat Amuseable verjaardagstaart"
+  },
+  "beauty-a91eb1af2e": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Beautyplaza.com",
+   "url": "https://partner.beautyplaza.com/c?c=40139&m=2494475&a=516846&r=&u=https%3A%2F%2Fwww.beautyplaza.com%2Fnl-nl%2Fp%2Fmolton-brown-floral-spicy-eau-de-parfum-discovery-set%2F153694%2F",
+   "winkelUrl": "https://www.beautyplaza.com/nl-nl/p/molton-brown-floral-spicy-eau-de-parfum-discovery-set/153694/",
+   "titel": "Molton Brown proefset met vijf geuren, bloemig en kruidig"
+  },
+  "bell-e7473158e1": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Bellatio",
+   "url": "https://partner.bellatio-kerstversiering.nl/c?c=31217&m=1639683&a=516846&r=&u=https%3A%2F%2Fwww.bellatio-kerstversiering.nl%2Fproduct%2F10438406%2Fdecoratie-kerstboom-hout-led-verlichting-h54-cm-50-lampjes.html",
+   "winkelUrl": "https://www.bellatio-kerstversiering.nl/product/10438406/decoratie-kerstboom-hout-led-verlichting-h54-cm-50-lampjes.html",
+   "titel": "Houten kerstboom met 50 ledlampjes (54 cm)"
+  },
+  "dgsw-0c63aba962": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: niet op voorraad",
+   "shop": "De Grote Speelgoedwinkel",
+   "url": "https://www.degrotespeelgoedwinkel.nl/tradetracker/?tt=3055_2434431_516846_&r=https%3A%2F%2Fwww.degrotespeelgoedwinkel.nl%2Fspeelgoed%2Fpuzzelmap-met-handvat-500-1000-stukjes%2F%3Futm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3Dtradetracker",
+   "winkelUrl": "https://www.degrotespeelgoedwinkel.nl/speelgoed/puzzelmap-met-handvat-500-1000-stukjes/",
+   "titel": "Puzzelmap met handvat voor 500 tot 1000 stukjes"
+  },
+  "kado-a372280523": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Kado-versturen",
+   "url": "https://partner.kado-versturen.nl/c?c=13055&m=466600&a=516846&r=&u=https%3A%2F%2Fwww.kado-versturen.nl%2Fproduct%2F10472485%2Frotan-wandspiegel-oog-naturel-rotan-40-x-285-cm-bohemian-stijl.html",
+   "winkelUrl": "https://www.kado-versturen.nl/product/10472485/rotan-wandspiegel-oog-naturel-rotan-40-x-285-cm-bohemian-stijl.html",
+   "titel": "Rotan oogspiegel"
+  },
+  "kado-2d8fc5cd3c": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Kado-versturen",
+   "url": "https://partner.kado-versturen.nl/c?c=13055&m=466600&a=516846&r=&u=https%3A%2F%2Fwww.kado-versturen.nl%2Fproduct%2F10485697%2Fwandspiegel-set-marrakech-5x-stuks-ca-50-cm-goud-kunststof-oosterse-stijl.html",
+   "winkelUrl": "https://www.kado-versturen.nl/product/10485697/wandspiegel-set-marrakech-5x-stuks-ca-50-cm-goud-kunststof-oosterse-stijl.html",
+   "titel": "Marrakech spiegelset (5-delig)"
+  },
+  "kado-f7ea4ed6d3": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Kado-versturen",
+   "url": "https://partner.kado-versturen.nl/c?c=13055&m=466600&a=516846&r=&u=https%3A%2F%2Fwww.kado-versturen.nl%2Fproduct%2F10351264%2Fatmosphera-spiegel-druppel-29-x-21-cm-metaal-goudkleurig-wandspiegel.html",
+   "winkelUrl": "https://www.kado-versturen.nl/product/10351264/atmosphera-spiegel-druppel-29-x-21-cm-metaal-goudkleurig-wandspiegel.html",
+   "titel": "Gouden druppelspiegel (29 x 21 cm)"
+  },
+  "kado-b46c943c38": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Kado-versturen",
+   "url": "https://partner.kado-versturen.nl/c?c=13055&m=466600&a=516846&r=&u=https%3A%2F%2Fwww.kado-versturen.nl%2Fproduct%2F10465943%2Fwandspiegel-maan-natuur-frame-30-cm-kinderkamer-spiegels.html",
+   "winkelUrl": "https://www.kado-versturen.nl/product/10465943/wandspiegel-maan-natuur-frame-30-cm-kinderkamer-spiegels.html",
+   "titel": "Maanspiegel voor de kinderkamer"
+  },
+  "kerstl-f968900ea2": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Kerstland",
+   "url": "https://glp8.net/c/?si=22097&li=1972295&wi=433339&pid=b9cca43822bbb6265f3b03506aa7aecb&dl=mini-kerstboom-decoratief-wit-papier-153228312.html&ws=",
+   "winkelUrl": "https://glp8.net/c/?si=22097&li=1972295&wi=433339&pid=b9cca43822bbb6265f3b03506aa7aecb&dl=mini-kerstboom-decoratief-wit-papier-153228312.html&ws=",
+   "titel": "Papieren mini-kerstboompje (groen, 40 cm)"
+  },
+  "kerstland-51fae0ebdf": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: komt uit op https://www.kerstland.nl/kerstdecoratie/kerstfiguren/",
+   "shop": "Kerstland",
+   "url": "https://glp8.net/c/?si=22097&li=1972295&wi=433339&pid=ab59c15c6aa3e91ac838dc83503aa7db&dl=kerst-notenkraker-vurenhout-fsc-100-rood-kleur.html&ws=",
+   "winkelUrl": "https://glp8.net/c/?si=22097&li=1972295&wi=433339&pid=ab59c15c6aa3e91ac838dc83503aa7db&dl=kerst-notenkraker-vurenhout-fsc-100-rood-kleur.html&ws=",
+   "titel": "Decoris houten notenkraker, rood en goud (29 cm)"
+  },
+  "massa-6e441fd487": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: komt uit op https://www.massamarkt.nl/geurkaars-boba-tea-geel-7-7xh9-2cm.html?cl2=standaard&cl3=&cl4=n",
+   "shop": "Massamarkt",
+   "url": "https://www.massamarkt.nl/markt/?tt=24596_1013186_516846_&r=https%3A%2F%2Fwww.massamarkt.nl%2Fgeurkaars-boba-tea-geel-o7-7xh9-2cm.html%3Fchannable%3D003a25736b750031353637333384%26cl2%3Dstandaard%26cl3%3D%26cl4%3Dno_offers%26utm_source%3DTradetracker%26utm_medium%3Dcpc%26utm_content%3D156733",
+   "winkelUrl": "https://www.massamarkt.nl/geurkaars-boba-tea-geel-o7-7xh9-2cm.html?channable=003a25736b750031353637333384&cl2=standaard&cl3=&cl4=no_offers",
+   "titel": "Geurkaars bubble tea"
+  },
+  "myka-399b6a5c5f": {
+   "datum": "2026-12-11",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "MYKA",
+   "url": "https://bdt9.net/c/?si=18346&li=1803379&wi=433339&pid=96c45ec91c134af8359d010173ec7366&dl=nl%2Fproducts%2Fzwart-en-zilver-herenring-in-roestvrij-staal&ws=",
+   "winkelUrl": "https://bdt9.net/c/?si=18346&li=1803379&wi=433339&pid=96c45ec91c134af8359d010173ec7366&dl=nl%2Fproducts%2Fzwart-en-zilver-herenring-in-roestvrij-staal&ws=",
+   "titel": "MYKA herenring van zwart en zilverkleurig staal"
   }
  }
 }

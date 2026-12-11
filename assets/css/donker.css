@@ -1727,6 +1727,12 @@ html.donker .lk-mand-voet{border-top:1px solid rgba(217,168,72,0.3);background:#
 html.donker .lk-mand-leeg svg{color:#d7bf90}
 html.donker .lk-mand-dialoog :focus-visible,html.donker .lk-mand-toe:focus-visible,html.donker .lk-mand-nav:focus-visible{outline:2px solid #9a7938}
 html.donker.lk-mand-kop-aan.sh-thuis .header .lk-mand-straat,html.donker.lk-mand-kop-aan.sh-kop .header .lk-mand-straat{color:#e7c893}
+html.donker .lk-foto-dialoog{background:#1f2d52;color:#ffffff}
+html.donker .lk-foto-dialoog::backdrop{background:#1f2d52}
+html.donker .lk-foto-dialoog button{border:1px solid #d8be85;background:#141c2f;color:#eee7da}
+html.donker .lk-foto-dialoog button:focus-visible,html.donker img[data-lk-foto-klik="1"]:focus-visible{outline:3px solid #e8ba63}
+html.donker .lk-foto-vlak{background:#1c263c}
+html.donker .lk-foto-dialoog .lk-foto-sluit{box-shadow:0 2px 8px rgba(0,0,0,0.29)}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}
