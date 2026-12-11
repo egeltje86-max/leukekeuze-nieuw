@@ -723,5 +723,20 @@
 ],
 "opSite": 370,
 "seconden": 858
+},
+{
+"tijd": "2026-12-11T16:30",
+"deel": "1",
+"nagekeken": 3826,
+"gelezen": 2796,
+"klopt": 2586,
+"prijs": 190,
+"weg": 11,
+"groteSprong": 3,
+"twijfel": [
+"Kado-versturen"
+],
+"opSite": 376,
+"seconden": 772
 }
 ]
