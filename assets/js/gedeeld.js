@@ -651,10 +651,32 @@
     return { aan: function () { return AAN && !!window.LK_CADEAUZIEL; }, ids: ids, orde: orde, pagina: pagina, schap: schap, sleutel: sleutel };
   })();
 
+  /* Gebruik het bestaande GoatCounter-eindpunt en de uitsluitingen. De standaard-URL
+     bevat ook de paginazoekterm; die hoort niet in de winkelmandmeting. */
+  function telWinkelmand(pad, titel) {
+    if (window.LK_BOUW) return;
+    function stuur() {
+      try {
+        var gc = window.goatcounter;
+        if (!gc || !gc.url || !gc.filter || gc.filter()) return;
+        var adres = gc.url({ path: pad, title: titel, referrer: '', event: true, no_session: true });
+        if (!adres) return;
+        var url = new URL(adres, location.href);
+        url.searchParams.delete('q');
+        fetch(url, { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(function () {});
+      } catch (e) {}
+    }
+    if (window.goatcounter && window.goatcounter.url) stuur();
+    else {
+      var script = document.querySelector('script[data-goatcounter]');
+      if (script) script.addEventListener('load', stuur, { once: true });
+    }
+  }
+
   window.LK = {
     leesKeuringen: leesKeuringen, bewaarKeuringen: bewaarKeuringen, vergeetCache: vergeetCache,
     producten: producten, zichtbaar: zichtbaar, vind: vind, hoortBij: hoortBij, isNieuw: isNieuw,
-    favorieten: favorieten, isFavoriet: isFavoriet, wisselFavoriet: wisselFavoriet,
+    favorieten: favorieten, isFavoriet: isFavoriet, wisselFavoriet: wisselFavoriet, telWinkelmand: telWinkelmand,
     esc: esc, euro: euro, icoon: icoon, productBeeld: productBeeld, productKaart: productKaart, sterHtml: sterHtml, zachtAf: zachtAf, nova: NOVA, cz: CZ, lampErin: lampErin, fanLamp: fanLamp, nieuwErin: nieuwErin, etalage: ET
   };
 })();

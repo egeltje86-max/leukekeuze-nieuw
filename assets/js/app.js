@@ -10247,10 +10247,11 @@
     }
     function schoon(t) { return String(t || '').replace(/[\/?#]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60); }
     /* Klik naar een winkel ('Bekijk bij bol', winkeltegel, product uit 'Zoek in alle winkels', 'Dit cadeau geven'): als 'gebeurtenis' tellen.
-       klik/<winkel>/<product>  = welk product bij welke winkel (zoals eerst)
+       klik/<mandje|rechtstreeks>/<winkel>/<product> = één koopklik, met de route voor de winkelmandmeting
        bron/<deel van de site>/<netwerk>/<winkel> = via welk deel van de site, naar welk netwerk en welke winkel (nieuw 02-11-2026) */
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest('a[rel~="sponsored"]'); if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    function telWinkelklik(e) {
+      if (e.defaultPrevented || (e.type === 'auxclick' && e.button !== 1)) return;
+      var a = e.target.closest && e.target.closest('a[rel~="sponsored"][href]'); if (!a) return;
       var pad = '', titel = '', winkel = '', prod = null;
       var kaart = a.closest('.product-info, .product-plak');
       var ck = a.closest('.cadeaukaart');
@@ -10262,9 +10263,22 @@
       else if (a.classList.contains('kaart-koop') && LK.vind(a.getAttribute('data-id'))) { prod = LK.vind(a.getAttribute('data-id')); winkel = prod.shop; pad = 'klik/' + prod.shop + '/' + prod.id; titel = 'Knop op de kaart: ' + prod.titel; }
       else if (a.hasAttribute('data-rijm-cadeau') && LK.vind(a.getAttribute('data-rijm-cadeau'))) { prod = LK.vind(a.getAttribute('data-rijm-cadeau')); winkel = prod.shop; pad = 'klik/' + prod.shop + '/' + prod.id; titel = 'Rijmmachine: ' + prod.titel; }
       else if (ck) { var pid = ((ck.querySelector('a.beeld') || {}).getAttribute ? ck.querySelector('a.beeld').getAttribute('href') : '').replace(/^\/p\/|\/$/g, ''); var q = pid && LK.vind(pid); prod = q || null; winkel = q ? q.shop : schoon((ck.querySelector('.shop') || {}).textContent); pad = 'klik/' + winkel + '/' + (q ? q.id : 'lijst'); titel = 'Verlanglijstje: ' + (q ? q.titel : winkel); }
-      else { try { winkel = new URL(a.href).hostname.replace(/^www\./, ''); } catch (x) { winkel = 'onbekend'; } pad = 'klik/overig/' + winkel; titel = 'Andere winkellink: ' + winkel; }
-      if (!pad) return;
-      try { window.goatcounter.count({ path: pad, title: titel.slice(0, 120), event: true }); } catch (x) {}
+      if (!pad) {
+        /* De koopknop op een vooraf gebouwde productpagina werkt al voordat de productlijst geladen is. */
+        try { winkel = new URL(a.href).hostname.replace(/^www\./, ''); } catch (x) { winkel = 'onbekend'; }
+        pad = /^[a-zA-Z0-9_-]+$/.test(id || '') ? 'klik/' + winkel + '/' + id : 'klik/overig/' + winkel;
+        titel = 'Winkellink: ' + winkel;
+      }
+      var vanuitMand = a.matches('.lk-mand-bestel') && a.closest('.lk-mand-dialoog');
+      if (!vanuitMand && kaart && a.hasAttribute('data-winkel') && /^\/p\/[^/]+\/?$/.test(location.pathname)) {
+        vanuitMand = new URLSearchParams(location.search).get('van') === 'mandje';
+      }
+      var koopklik = vanuitMand || a.matches('[data-winkel], .kaart-koop, .geef, [data-rijm-cadeau]') || a.closest('.awkaart');
+      if (koopklik) LK.telWinkelmand?.('klik/' + (vanuitMand ? 'mandje/' : 'rechtstreeks/') + pad.slice(5), titel.slice(0, 120));
+      if (e.type !== 'click' || !window.goatcounter || !window.goatcounter.count) return;
+      if (!koopklik) {
+        try { window.goatcounter.count({ path: pad, title: titel.slice(0, 120), event: true }); } catch (x) {}
+      }
       var net = a.classList.contains('kaart-koop') ? 'kaartknop' : netwerk(a.href); /* kaartknop: de link loopt via onze productpagina */
       /* Daisycon staat op pauze: dan gaat de knop rechtstreeks naar de winkel en verdienen we (nog) niets. Apart tonen. */
       if (net === 'zonder partnerlink' && prod && netwerk(prod.url) === 'Daisycon') net = 'Daisycon-pauze';
@@ -10272,7 +10286,9 @@
       try { window.goatcounter.count({ path: bron.slice(0, 180), title: 'Via ' + herkomst + ' naar ' + (winkel || 'winkel') + ' (' + net + ')', event: true }); } catch (x) {}
       /* Handboek P0: via welke bron kwam deze bezoeker binnen (chatgpt, google, direct ...). Telt dezelfde klik als klik/, dus nooit optellen. */
       try { window.goatcounter.count({ path: ('via/' + binnenVia + '/' + (winkel || 'onbekend')).slice(0, 180), title: 'Binnengekomen via ' + binnenVia + ', klik naar ' + (winkel || 'winkel'), event: true }); } catch (x) {}
-    }, true);
+    }
+    document.addEventListener('click', telWinkelklik, true);
+    document.addEventListener('auxclick', telWinkelklik, true);
     /* Stap 1 homepage (6-11-2026): klikken per blok op de homepage tellen, zodat we over een paar weken zien welke blokken werken.
        home/<blok>/<doel> (blok = intro, voor-wie, favorieten, ...; doel = product-id of het adres waar de klik heen gaat). */
     document.addEventListener('click', function (e) {

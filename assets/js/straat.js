@@ -1647,6 +1647,7 @@
     if(item(id)){open(b);return;}
     var p=vind(id);if(!mag(p)||mand.length>=100){if(mand.length>=100)open(b);return;}
     mand.push({id:id,titel:p.titel,shop:p.shop,prijs:p.prijs,beeld:foto(p.beeld),n:1,klaar:false,keuze:keuze(p)});schrijf();
+    window.LK?.telWinkelmand?.('mandje/toevoegen', 'Product toegevoegd aan het mandje');
     var st=document.querySelector('.lk-mand-status');if(st)st.textContent=p.titel+' toegevoegd. Je kunt verder winkelen.';
   }
   function maak() {
@@ -1657,7 +1658,7 @@
   function regel(x) {
     var a=actief(x), pad='/p/'+encodeURIComponent(x.id)+'/', id=esc(x.id), t=esc(a.titel), b=a.beeld;
     var status=a.onbekend?'Actuele prijs nog niet geladen.':!a.ok?'Niet bevestigd beschikbaar. Bekijk de productpagina.':a.keuze?'Kleur of uitvoering kies je bij het bestellen.':'Prijs en voorraad kunnen bij de winkel wijzigen.';
-    var link=a.ok&&!a.keuze?'<a class="lk-mand-bestel kaart-koop" data-id="'+id+'" href="'+pad+'?naar=winkel" target="_blank" rel="sponsored nofollow noopener">Bestel bij '+esc(a.shop)+' ?</a>':'<a class="lk-mand-bestel lk-mand-omweg" href="'+pad+'" target="_blank" rel="noopener">Bekijk cadeau ?</a>';
+    var link=a.ok&&!a.keuze?'<a class="lk-mand-bestel kaart-koop" data-id="'+id+'" href="'+pad+'?naar=winkel" target="_blank" rel="sponsored nofollow noopener">Bestel bij '+esc(a.shop)+' ?</a>':'<a class="lk-mand-bestel lk-mand-omweg" href="'+pad+'?van=mandje" target="_blank" rel="noopener">Bekijk cadeau ?</a>';
     return '<article class="lk-mand-regel'+(x.klaar?' lk-mand-klaar':'')+'"><div class="lk-mand-product">'+(b?'<img src="'+esc(b)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'<div><a class="lk-mand-productnaam" href="'+pad+'" target="_blank" rel="noopener">'+t+'</a><p>'+(!a.ok?'Laatst gezien: ':'')+euro(a.prijs)+' per stuk</p><p class="lk-mand-klein">'+esc(status)+'</p></div></div>'+
       '<div class="lk-mand-regelacties"><label>Aantal <select data-mand-aantal="'+id+'" aria-label="Aantal '+t+'"'+(x.klaar?' disabled':'')+'>'+Array.from({length:99},function(_,i){var n=i+1;return '<option'+(x.n===n?' selected':'')+'>'+n+'</option>';}).join('')+'</select></label><strong>'+euro(a.prijs*x.n)+'</strong><button type="button" data-mand-weg="'+id+'" aria-label="Verwijder '+t+'">Verwijder</button></div>'+
       (fase?'<div class="lk-mand-bestelrij">'+(x.klaar?'':link)+'<label class="lk-mand-vink"><input type="checkbox" data-mand-klaar="'+id+'"'+(x.klaar?' checked':'')+'> Zelf als besteld markeren</label></div>':x.klaar?'<p class="lk-mand-klein">Als besteld gemarkeerd.</p>':'')+'</article>';
@@ -1684,6 +1685,7 @@
   function open(bron) {
     if(!d)maak();if(d.open)return;
     focusBron=bron;fase=false;teken();d.showModal();d.querySelector('[data-mand-sluit]').focus();
+    window.LK?.telWinkelmand?.('mandje/openen', 'Winkelmandje geopend');
     if(window.LK_DEEL&&window.LK_LAAD_VOL)window.LK_LAAD_VOL();
     try{history.pushState(Object.assign({},history.state||{},{lkMand:1}),'',location.href);stap=true;}catch(e){}
   }
@@ -1711,9 +1713,16 @@
       if(b.hasAttribute('data-mand-toe'))add(b.getAttribute('data-mand-toe'),b);
       else if(b.hasAttribute('data-mand-open'))open(b);
       else if(b.hasAttribute('data-mand-sluit'))sluit();
-      else if(b.hasAttribute('data-mand-bestellen')){fase=true;teken();d.querySelector('h2').setAttribute('tabindex','-1');d.querySelector('h2').focus();}
+      else if(b.hasAttribute('data-mand-bestellen')&&!fase&&aantal()){
+        fase=true;teken();d.querySelector('h2').setAttribute('tabindex','-1');d.querySelector('h2').focus();
+        window.LK?.telWinkelmand?.('mandje/bestellen', 'Verder naar bestellen');
+      }
       else if(b.hasAttribute('data-mand-terug')){fase=false;teken();d.querySelector('[data-mand-bestellen]')?.focus();}
-      else if(b.hasAttribute('data-mand-weg')){mand=mand.filter(function(x){return x.id!==b.getAttribute('data-mand-weg');});schrijf();teken();d.querySelector('[data-mand-sluit]').focus();}
+      else if(b.hasAttribute('data-mand-weg')){
+        var id=b.getAttribute('data-mand-weg');if(!item(id))return;
+        mand=mand.filter(function(x){return x.id!==id;});schrijf();teken();d.querySelector('[data-mand-sluit]').focus();
+        window.LK?.telWinkelmand?.('mandje/verwijderen', 'Product verwijderd uit het mandje');
+      }
     },true);
     document.addEventListener('change',function(e){if(d&&d.open&&d.contains(e.target)&&(e.target.hasAttribute('data-mand-aantal')||e.target.hasAttribute('data-mand-klaar')))verander(e);});
   }
