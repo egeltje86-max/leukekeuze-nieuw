@@ -651,3 +651,17 @@ html.lk-mand-kop-aan.sh-thuis .zoekrij .binnen,html.lk-mand-kop-aan.sh-kop .zoek
 /* Foto: alleen het sluitkruis, geen tekst of zoomknoppen. */
 .lk-foto-dialoog .lk-foto-sluit{position:absolute;z-index:2;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;box-shadow:0 2px 8px #0002}
 .lk-foto-dialoog .lk-foto-melding[hidden]{display:none}
+
+/* EERSTE INDRUK (11-12-2026): regel 'waarom LeukeKeuze' bovenaan de homepage */
+.cb-waarom{list-style:none;margin:10px 0 8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:#FFFCF7;border:1px solid #E5D7BE;border-radius:16px;font-size:14px;line-height:1.35;color:#141A2A}
+.cb-waarom li{display:flex;align-items:center;gap:8px;min-width:0}
+.cb-waarom svg{width:16px;height:16px;flex:0 0 16px;color:#8F6620}
+.cb-waarom b{font-weight:700}
+@media (min-width:760px){.cb-waarom{flex-direction:row;justify-content:center;gap:24px;flex-wrap:wrap}}
+/* EERSTE INDRUK (11-12-2026): homepage korter op de telefoon */
+.snel-dicht>details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 16px;background:#FFFCF7;border:1px solid #E5D7BE;border-radius:14px;font-weight:700;color:#141A2A}
+.snel-dicht>details>summary::-webkit-details-marker{display:none}
+.snel-dicht>details>summary::after{content:"+";font-size:22px;color:#8F6620}
+.snel-dicht>details[open]>summary::after{content:"–"}
+.snel-dicht>details[open]>summary{margin-bottom:12px}
+@media (max-width:759px){.etl-home .etl-grid>*:nth-child(n+5){display:none}}

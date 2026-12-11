@@ -1435,6 +1435,14 @@ html.donker .etl-home-kop h2{color:#eee7da}
 html.donker .etl-home-alle{color:#e7c893}
 html.donker .etl-home-knop{background:#223259;color:#ffffff!important}
 html.donker .etl-home-knop:hover{background:#1f2d52}
+html.donker .zoek-gids{background:#1c263c;border:1px solid rgba(217,168,72,0.3);border-left:4px solid #b8862e;color:#eee7da}
+html.donker .zoek-gids .zg-ic{background:#f2cb74;color:#1F2B48}
+html.donker .zoek-gids .zg-t small{color:#e7c893}
+html.donker .zoek-gids .zg-t span{color:#c3c8d4}
+html.donker .zoek-gids .zg-pijl{color:#e7c893}
+html.donker .zoek-gids:hover{border-color:#b8862e}
+html.donker .advies-kort{background:#1c263c;border:1px solid rgba(217,168,72,0.3);color:#eee7da}
+html.donker .advies-kort svg{color:#e7c893}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}
@@ -1733,6 +1741,10 @@ html.donker .lk-foto-dialoog button{border:1px solid #d8be85;background:#141c2f;
 html.donker .lk-foto-dialoog button:focus-visible,html.donker img[data-lk-foto-klik="1"]:focus-visible{outline:3px solid #e8ba63}
 html.donker .lk-foto-vlak{background:#1c263c}
 html.donker .lk-foto-dialoog .lk-foto-sluit{box-shadow:0 2px 8px rgba(0,0,0,0.29)}
+html.donker .cb-waarom{background:#1c263c;border:1px solid rgba(217,168,72,0.3);color:#eee7da}
+html.donker .cb-waarom svg{color:#e7c893}
+html.donker .snel-dicht>details>summary{background:#1c263c;border:1px solid rgba(217,168,72,0.3);color:#eee7da}
+html.donker .snel-dicht>details>summary::after{color:#e7c893}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}

@@ -615,7 +615,9 @@
     var cats = window.LK_CATEGORIEEN || [], gels = window.LK_GELEGENHEDEN || [], cols = window.LK_COLLECTIES || [], verb = window.LK_COLLECTIE_VERBORGEN || [];
     var naamCat = function (s) { var c = cats.filter(function (x) { return x.slug === s; })[0]; return c ? (c.kort || c.naam) : s; };
     var g = GEL_VOLG.map(function (s) { return gels.filter(function (x) { return x.slug === s; })[0]; }).filter(function (x) { return x && inSeizoen(x.seizoen); });
-    return '<section class="snel" aria-label="Meteen naar een afdeling, gelegenheid of collectie"><h2>Liever meteen naar een afdeling?</h2><div class="kies-wie">' +
+    /* EERSTE INDRUK (11-12-2026): de categorieën staan al bovenaan; dit overzicht is ingeklapt (was 1.600 px op de telefoon). Uit: window.LK_SNEL_DICHT = false */
+    var dicht = window.LK_SNEL_DICHT !== false;
+    return '<section class="snel' + (dicht ? ' snel-dicht' : '') + '" aria-label="Meteen naar een afdeling, gelegenheid of collectie">' + (dicht ? '<details><summary>Alle afdelingen, gelegenheden en collecties</summary>' : '') + '<h2>Liever meteen naar een afdeling?</h2><div class="kies-wie">' +
       AFD.map(function (s) { return rondje(pad('c/' + s), novaRond('cat-' + s), naamCat(s)); }).join('') +
       rondje(pad('categorieen'), novaRond('h-alle-categorieen'), 'Alle producten') +
       '</div><h2>Of zoek op gelegenheid</h2><div class="kies-wie">' +
@@ -624,7 +626,7 @@
       COL.filter(function (c) { var x = cols.filter(function (y) { return y.slug === c[0]; })[0]; return x && verb.indexOf(c[0]) === -1 && inSeizoen(x.seizoen); })
         .map(function (c) { return rondje(pad('collectie/' + c[0]), novaRond(c[2]), c[1]); }).join('') +
       '</div><h2>Handig</h2><div class="kies-wie">' +
-      HANDIG.filter(function (x) { return inSeizoen(x[3]); }).map(function (x) { return rondje(x[0], novaRond(x[2]), x[1], x[4]); }).join('') + '</div></section>';
+      HANDIG.filter(function (x) { return inSeizoen(x[3]); }).map(function (x) { return rondje(x[0], novaRond(x[2]), x[1], x[4]); }).join('') + '</div>' + (dicht ? '</details>' : '') + '</section>';
   }
 
   /* ===== KRAAMPJES (testversie 22-11-2026, alleen met ?proef=kraampjes; uit: ?proef=kraampjes-uit) =====
@@ -1677,7 +1679,7 @@
       html+='<section class="lk-mand-winkel"><h3>'+esc(shop)+'</h3>'+a.map(regel).join('')+'<p class="lk-mand-sub">Nog te bestellen bij deze winkel <strong>'+euro(sub/100)+'</strong></p></section>';
     });
     content.innerHTML=html;content.scrollTop=scroll;
-    foot.innerHTML='<div class="lk-mand-totaal"><span>Nog te bestellen ? '+aantal()+' artikelen</span><strong>'+euro(totaal/100)+'</strong></div><p class="lk-mand-klein">'+(onbekend?'Sommige prijzen zijn laatst bekende prijzen. ':'')+'Exclusief eventuele verzendkosten. Je betaalt niet aan LeukeKeuze.</p>'+
+    foot.innerHTML='<div class="lk-mand-totaal"><span>Nog te bestellen: '+aantal()+(aantal()===1?' artikel':' artikelen')+'</span><strong>'+euro(totaal/100)+'</strong></div><p class="lk-mand-klein">'+(onbekend?'Sommige prijzen zijn laatst bekende prijzen. ':'')+'Exclusief eventuele verzendkosten. Je betaalt niet aan LeukeKeuze.</p>'+
       (mand.length&&!fase&&aantal()?'<button class="lk-mand-verder" type="button" data-mand-bestellen>Verder naar bestellen</button>':'')+
       (fase?'<button class="lk-mand-terug" type="button" data-mand-terug>Mandje aanpassen</button>':'')+
       '<button class="lk-mand-terug" type="button" data-mand-sluit>Verder winkelen</button>';
