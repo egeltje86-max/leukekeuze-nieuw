@@ -4203,7 +4203,7 @@
           '<div class="sectie-kop"><div><h2>' + (lijst.length ? 'Meer in onze winkels' : 'Wel te koop bij onze partnerwinkels') + '</h2><p class="uitleg">Uit onze partnerwinkels. Deze producten hebben wij niet zelf gekeurd; je koopt ze bij de winkel zelf.</p></div></div>' +
           '<div class="aw-inhoud"><p class="aw-laden">Even zoeken in alle winkels…</p></div>' +
           /* 11-11-2026 (Marius: 'als je naar Atelier Rebul zoekt wil ik niet naar bol doorgestuurd worden'): bij dit merk geen knop naar bol; het loopt alleen via Parfumania. */
-          (/rebul/i.test(q.q) ? '' : '<div class="aw-bol"><a class="knop knop-rand" href="' + esc(bolZoek(q.q)) + '" target="_blank" rel="sponsored nofollow noopener">Zoek ook op bol naar “' + esc(q.q) + '” ' + ic('pijl') + '</a></div>') +
+          (/rebul/i.test(q.q) ? '' : '<div class="aw-bol"><button type="button" class="knop knop-rand" data-bolzoek="' + esc(q.q) + '">Zoek ook op bol naar “' + esc(q.q) + '” ' + ic('pijl') + '</button></div>') +
         '</section>' : '');
     return paginakop({ titel: titel, kruimel: [{ tekst: 'Zoeken' }] }) +
       '<div class="binnen">' +
@@ -4224,7 +4224,7 @@
         gridMeer(lijst, leegBlok(q.q ? 'Geen cadeaus gevonden voor “' + esc(q.q) + '”' : 'Niets gevonden', q.q ? 'Probeer een ander woord in het zoekvak, kijk bij de categorieën of laat de Keuzehulp kiezen. Hierboven zie je wat onze partnerwinkels wel hebben.' : 'Probeer een ander woord, een ander budget, of laat de Keuzehulp kiezen.',
           '<a class="knop knop-rand" href="/categorieen">Bekijk de categorieën</a> <a class="knop knop-goud" href="/vonk">Probeer de Keuzehulp</a>'), q.q ? 8 : 24) +
         /* 22-11-2026 (Marius: 'waarom kan ik er dan meer dan 700 zien'; 'ja is goed'): 'Meer in onze winkels' alleen als we zelf minder dan 12 cadeaus hebben, en dan hooguit 12, zonder pakken en dubbele. */
-        (q.q && lijst.length >= 12 && !/rebul/i.test(q.q) ? '<div class="aw-bol"><a class="knop knop-rand" href="' + esc(bolZoek(q.q)) + '" target="_blank" rel="sponsored nofollow noopener">Zoek ook op bol naar “' + esc(q.q) + '” ' + ic('pijl') + '</a></div>' : '') +
+        (q.q && lijst.length >= 12 && !/rebul/i.test(q.q) ? '<div class="aw-bol"><button type="button" class="knop knop-rand" data-bolzoek="' + esc(q.q) + '">Zoek ook op bol naar “' + esc(q.q) + '” ' + ic('pijl') + '</button></div>' : '') +
         (lijst.length ? awSectie : '') +
       '</div>';
   }
@@ -4306,6 +4306,14 @@
       '<div class="aw-inhoud"><p class="aw-laden">Even kijken in alle winkels…</p></div></section>';
   }
   /* Zoekresultaten op bol.com via de bol-partnerlink van LeukeKeuze. */
+  /* 11-12-2026: 'Zoek ook op bol' is een knop, geen gewone link. Op 25-11 telde bol 95 kliks zonder product-id terwijl er die dag
+     maar 92 bezoekers waren: iets volgde de link automatisch. Alleen een echte klik opent bol (en telt in GoatCounter). */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-bolzoek]'); if (!b) return;
+    e.preventDefault(); var q = b.getAttribute('data-bolzoek') || '';
+    try { window.open(bolZoek(q), '_blank', 'noopener'); } catch (er) { location.href = bolZoek(q); }
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'klik/bol/zoek', title: q, event: true }); } catch (er) {}
+  });
   function bolZoek(q) {
     return 'https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=' + encodeURIComponent('https://www.bol.com/nl/nl/s/?searchtext=' + encodeURIComponent(q));
   }
