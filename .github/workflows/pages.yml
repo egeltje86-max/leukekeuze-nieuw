@@ -43,6 +43,8 @@ jobs:
           # 9-11-2026: ook de interne keurkamer-gegevens (ca. 50 MB) niet; de site en de Keurkamer-app gebruiken die niet.
           # 11-12-2026: foto's van afgekeurde en oude producten die nergens meer gebruikt worden niet meeuploaden (ca. 270 MB).
           node scripts/upload-dun.js _site
+          ( cd "$RUNNER_TEMP" && npm i --silent --no-save terser@5.31.6 >/dev/null 2>&1 ) || echo 'terser niet geinstalleerd'
+          NODE_PATH="$RUNNER_TEMP/node_modules" node scripts/verklein.js _site || echo 'verklein mislukt, paginas blijven zoals ze zijn'
           du -sh _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

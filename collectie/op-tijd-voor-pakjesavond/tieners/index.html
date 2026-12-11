@@ -37,7 +37,7 @@
   <link rel="preload" as="script" href="assets/js/app.js?v=87791521103570" fetchpriority="high">
   <link rel="preload" as="script" href="assets/js/data.js?v=42700145162470" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/stijl.css?v=182094462006151">
-  <link rel="stylesheet" href="assets/css/licht.css?v=166808458541637">
+  <link rel="stylesheet" href="assets/css/licht.css?v=104550595891281">
   <link rel="stylesheet" href="assets/css/straat.css?v=274707467604376">
   <!-- Snelheid (31-10-2026): de grote productlijst laadt los van de pagina (async, lage prioriteit): de tekst en foto's staan al in de HTML.
        app.js start pas als de lijst er is (seintje 'lk-producten' aan het eind van het bestand). -->
@@ -70,7 +70,7 @@
       if (!d || !d.p) return; N = d.p; var laat = alles();
       if (laat && window.LK_HERTEKEN) window.LK_HERTEKEN();
       if (document.readyState === 'loading') addEventListener('DOMContentLoaded', scherm); else scherm(); }).catch(function () {}); } catch (x) {} })();</script>
-  <script>(function () { var s = "assets/js/producten-site.js?v=279631949663830", t = "assets/js/topkeuze.js?v=169021839342844";
+  <script>(function () { var s = "assets/js/producten-site.js?v=87814909975687", t = "assets/js/topkeuze.js?v=169021839342844";
     function zet(src, prio, klaar, mis) { var e = document.createElement('script'); e.src = src; e.async = true; if (prio) e.setAttribute('fetchpriority', prio); if (klaar) e.onload = klaar; if (mis) e.onerror = mis; document.head.appendChild(e); }
     function laad() { if (laad.k) return; laad.k = 1; zet(s, 'low'); zet(t, 'low', function () { try { window.dispatchEvent(new Event('lk-top')); } catch (x) {} }); }
     window.LK_LAAD_VOL = laad;
