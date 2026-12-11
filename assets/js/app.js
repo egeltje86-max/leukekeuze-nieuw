@@ -7059,6 +7059,9 @@
     var label = function (lijst, id) { var x = lijst.find(function (o) { return o.id === id; }); return x ? x.label : id; };
 
     function vraag(titel, opties, sleutel) {
+      /* 7-12-2026: na pakjesavond (6-12 t/m 14-10) geen Sinterklaas als feest. */
+      if (sleutel === 'moment') { var nu0 = new Date(), md0 = (nu0.getMonth() + 1) * 100 + nu0.getDate();
+        if (md0 > 1205 || md0 < 1015) opties = opties.filter(function (o) { return o.id !== 'sinterklaas'; }); }
       if (VONKF) return vfVraag(titel, opties, sleutel);
       return '<div class="vonk-vraag"><h2>' + titel + '</h2><div class="keuzes">' + opties.map(function (o) {
         var nq = Object.assign({}, q); nq[sleutel] = o.id; delete nq.mix;
