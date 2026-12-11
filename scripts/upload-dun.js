@@ -31,3 +31,13 @@ for (const f of fs.readdirSync(map)) {
   const p = path.join(map, f); b += fs.statSync(p).size; fs.unlinkSync(p); n++;
 }
 console.log('upload-dun: ' + n + " foto's die nergens meer gebruikt worden niet meegeüpload (" + Math.round(b / 1e6) + ' MB)');
+// 11-12-2026: pin-plaatjes die in geen enkele Pinterest-feed (pins/*.xml) meer staan, hoeven niet mee.
+// Pinterest bewaart een eigen kopie zodra een pin geplaatst is; wat nog in de wachtrij staat komt mee bij de push van de pins-taak.
+try {
+  const pd = path.join(site, 'pins'), img = path.join(pd, 'img'), nodig = new Set();
+  fs.readdirSync(pd).filter(f => f.endsWith('.xml')).forEach(f => { (fs.readFileSync(path.join(pd, f), 'utf8').match(/pins\/img\/[^"<\s?]+/g) || []).forEach(x => nodig.add(x.slice(9))); });
+  if (nodig.size > 50) { let pn = 0, pb = 0;
+    for (const f of fs.readdirSync(img)) { if (nodig.has(f)) continue; const p = path.join(img, f); pb += fs.statSync(p).size; fs.unlinkSync(p); pn++; }
+    console.log('upload-dun: ' + pn + ' pin-plaatjes buiten de feeds niet meegeüpload (' + Math.round(pb / 1e6) + ' MB)'); }
+  else console.log('upload-dun: pins overgeslagen (te weinig in de feeds: ' + nodig.size + ')');
+} catch (e) { console.log('upload-dun: pins overgeslagen (' + e.message + ')'); }
