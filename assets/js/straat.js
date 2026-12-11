@@ -1651,7 +1651,7 @@
   }
   function maak() {
     d=document.createElement('dialog');d.className='lk-mand-dialoog';d.setAttribute('aria-labelledby','lk-mand-titel');
-    d.innerHTML='<div class="lk-mand-kop"><div><span>LEUKEKEUZE</span><h2 id="lk-mand-titel">Mijn winkelmandje</h2></div><button type="button" class="lk-mand-x" data-mand-sluit aria-label="Winkelmandje sluiten">?</button></div><div class="lk-mand-inhoud"></div><div class="lk-mand-voet"></div>';
+    d.innerHTML='<div class="lk-mand-kop"><div><span>LEUKEKEUZE</span><h2 id="lk-mand-titel">Mijn winkelmandje</h2></div><button type="button" class="lk-mand-x" data-mand-sluit aria-label="Winkelmandje sluiten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="lk-mand-inhoud"></div><div class="lk-mand-voet"></div>';
     document.body.appendChild(d);d.addEventListener('cancel',function(e){e.preventDefault();sluit();});
   }
   function regel(x) {
