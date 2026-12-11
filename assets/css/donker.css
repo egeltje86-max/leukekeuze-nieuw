@@ -1704,7 +1704,7 @@ html.donker .sh .cb-route:focus-visible{outline:3px solid #B8862E}
 html.donker.donker .sh .cb-route{background:#2A3858;border-color:#3A4A70}
 html.donker.donker .sh .cb-route-goud{background:#F2CB74;border-color:#B8862E;color:#141A2A}
 html.donker .lk-mand-toe{border:1px solid #b99853;background:#1c263c;color:#eee7da}
-html.donker .lk-mand-toe[data-mand-tekst^="In mandje"],html.donker .lk-mand-toe[data-mand-tekst^="Besteld"]{background:#232e47;border-color:#78946b;color:#eee7da}
+html.donker .lk-mand-toe[data-mand-tekst="Bekijk mandje"],html.donker .lk-mand-toe[data-mand-tekst^="Besteld"]{background:#232e47;border-color:#78946b;color:#eee7da}
 html.donker .lk-mand-dialoog{border:1px solid #d5bd85;background:#1c263c;color:#eee7da}
 html.donker .lk-mand-dialoog::backdrop{background:rgba(31,45,82,0.722)}
 html.donker .lk-mand-kop{background:#223659;color:#fff4dc}

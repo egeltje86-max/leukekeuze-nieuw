@@ -1605,7 +1605,7 @@
     var b=document.createElement('button');b.type='button';b.className='lk-mand-toe';b.setAttribute('data-mand-toe',id);return b;
   }
   function zetKnop(b) {
-    var x=item(b.getAttribute('data-mand-toe')), t=x?(x.klaar?'Besteld ? mandje':'In mandje ? ? bekijken'):'In winkelmandje';
+    var x=item(b.getAttribute('data-mand-toe')), t=x?(x.klaar?'Besteld':'Bekijk mandje'):'In mandje';
     if(b.getAttribute('data-mand-tekst')!==t){b.setAttribute('data-mand-tekst',t);b.innerHTML=icoon+'<span>'+t+'</span>';b.setAttribute('aria-label',t);}
   }
   function plaats(root) {
@@ -1678,7 +1678,7 @@
     });
     content.innerHTML=html;content.scrollTop=scroll;
     foot.innerHTML='<div class="lk-mand-totaal"><span>Nog te bestellen ? '+aantal()+' artikelen</span><strong>'+euro(totaal/100)+'</strong></div><p class="lk-mand-klein">'+(onbekend?'Sommige prijzen zijn laatst bekende prijzen. ':'')+'Exclusief eventuele verzendkosten. Je betaalt niet aan LeukeKeuze.</p>'+
-      (mand.length&&!fase&&aantal()?'<button class="lk-mand-verder" type="button" data-mand-bestellen>Verder naar bestellen ?</button>':'')+
+      (mand.length&&!fase&&aantal()?'<button class="lk-mand-verder" type="button" data-mand-bestellen>Verder naar bestellen</button>':'')+
       (fase?'<button class="lk-mand-terug" type="button" data-mand-terug>Mandje aanpassen</button>':'')+
       '<button class="lk-mand-terug" type="button" data-mand-sluit>Verder winkelen</button>';
   }

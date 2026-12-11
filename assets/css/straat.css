@@ -589,7 +589,7 @@ html.donker .sh .cb-route-goud{background:#F2CB74;border-color:#B8862E;color:#14
 .lk-mand-toe{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;width:100%;margin-top:7px;padding:8px 6px;border:1px solid #b99853;border-radius:10px;background:#fffaf0;color:#4e3a15;font:700 13px/1.2 Manrope,system-ui,sans-serif;cursor:pointer}
 .gi-acties:has(.lk-mand-toe),.gt-acties:has(.lk-mand-toe){flex-wrap:wrap}
 .gi-acties .lk-mand-toe,.gt-acties .lk-mand-toe{flex-basis:100%}
-.lk-mand-toe[data-mand-tekst^="In mandje"],.lk-mand-toe[data-mand-tekst^="Besteld"]{background:#e8f0e5;border-color:#78946b;color:#254722}
+.lk-mand-toe[data-mand-tekst="Bekijk mandje"],.lk-mand-toe[data-mand-tekst^="Besteld"]{background:#e8f0e5;border-color:#78946b;color:#254722}
 .lk-mand-dialoog{box-sizing:border-box;width:min(680px,100%);height:min(820px,94dvh);max-width:100%;max-height:100dvh;margin:auto;padding:0;border:1px solid #d5bd85;border-radius:20px;background:#fffaf1;color:#141a2a;font:500 14px/1.45 Manrope,system-ui,sans-serif}
 .lk-mand-dialoog[open]{display:flex;flex-direction:column}
 .lk-mand-dialoog::backdrop{background:#141a2ab8}
@@ -633,6 +633,8 @@ html.lk-mand-kop-aan.sh-thuis .zoekrij .binnen,html.lk-mand-kop-aan.sh-kop .zoek
 @media(max-width:359px){.onderbalk.lk-mand-vijf a,.onderbalk.lk-mand-vijf button{font-size:10px}}
 
 .prodkaart .lk-mand-toe{position:relative;z-index:2}
+.lk-mand-toe span{min-width:0;text-align:center;overflow-wrap:normal}
+@media(max-width:600px){.prodkaart .lk-mand-toe{gap:4px;padding-inline:5px;font-size:12px}.prodkaart .lk-mand-toe svg{width:17px;height:17px}}
 
 /* NOVA - Vergrootglas, ook op mobiel. */
 .k-blad .k-foto,.product-beeld,.product-beeld .galerij-rij figure{position:relative}
