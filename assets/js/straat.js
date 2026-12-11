@@ -309,7 +309,7 @@
           var voor = l.filter(function (p) { return pIdx[p.id] !== undefined; }).sort(function (x, y) { return pIdx[x.id] - pIdx[y.id]; });
           l = spreid(voor.concat(l.filter(function (p) { return pIdx[p.id] === undefined; })));
         }
-        if (window.LK.cz) l = window.LK.cz.schap(l, w.id, g.naam); /* CADEAUZIEL (24-11-2026): de volgorde van Nova in deze afdeling */
+        if (window.LK.cz) l = window.LK.cz.schap(l, w.id, g.naam); if (window.LK_ADVENT_ACHTER && !/advent/i.test(g.naam || "")) l = window.LK_ADVENT_ACHTER(l); /* CADEAUZIEL (24-11-2026): de volgorde van Nova in deze afdeling */
         if (l.length < 2) return;
         gangen.push({ g: g, lijst: l });
         l.forEach(function (p) { alle[p.id] = p; });
@@ -385,6 +385,7 @@
         return p && (!max || p.prijs <= max) && (!set || set[p.id]) && !p.drank && !K.drank(p) && !GROF.test(p.titel) && p.prijs >= 3 && (!etC || NV.filter([p], etC).length) ? p : null;
       });
     }
+    if (window.LK_ADVENT_ACHTER) et = window.LK_ADVENT_ACHTER(et); /* 11-12-2026: adventskalenders na 3 december achteraan (app.js) */
     /* ETALAGE HOMEPAGE (2-12-2026, Marius: 'haal dit weg, dit heb ik niet gekozen; we bieden geen beste aan; doe dan de biercheque en dat tegeltje'):
        zonder gekozen persoon staan in de etalage alleen de biercheques en het Delfts blauwe fototegeltje van Make Me Famous (Sinterklaas-cheque tot en met 5 december).
        Ze zijn met de hand gekozen, dus de drankregel van de etalage geldt hier niet. Terug naar de oude etalage: window.LK_HOME_ETALAGE_HAND = false. */
@@ -1660,7 +1661,7 @@
   function regel(x) {
     var a=actief(x), pad='/p/'+encodeURIComponent(x.id)+'/', id=esc(x.id), t=esc(a.titel), b=a.beeld;
     var status=a.onbekend?'Actuele prijs nog niet geladen.':!a.ok?'Niet bevestigd beschikbaar. Bekijk de productpagina.':a.keuze?'Kleur of uitvoering kies je bij het bestellen.':'Prijs en voorraad kunnen bij de winkel wijzigen.';
-    var link=a.ok&&!a.keuze?'<a class="lk-mand-bestel kaart-koop" data-id="'+id+'" href="'+pad+'?naar=winkel" target="_blank" rel="sponsored nofollow noopener">Bestel bij '+esc(a.shop)+' ?</a>':'<a class="lk-mand-bestel lk-mand-omweg" href="'+pad+'?van=mandje" target="_blank" rel="noopener">Bekijk cadeau ?</a>';
+    var link=a.ok&&!a.keuze?'<a class="lk-mand-bestel kaart-koop" data-id="'+id+'" href="'+pad+'?naar=winkel" target="_blank" rel="sponsored nofollow noopener">Bestel bij '+esc(a.shop)+' →</a>':'<a class="lk-mand-bestel lk-mand-omweg" href="'+pad+'?van=mandje" target="_blank" rel="noopener">Bekijk cadeau →</a>';
     return '<article class="lk-mand-regel'+(x.klaar?' lk-mand-klaar':'')+'"><div class="lk-mand-product">'+(b?'<img src="'+esc(b)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'<div><a class="lk-mand-productnaam" href="'+pad+'" target="_blank" rel="noopener">'+t+'</a><p>'+(!a.ok?'Laatst gezien: ':'')+euro(a.prijs)+' per stuk</p><p class="lk-mand-klein">'+esc(status)+'</p></div></div>'+
       '<div class="lk-mand-regelacties"><label>Aantal <select data-mand-aantal="'+id+'" aria-label="Aantal '+t+'"'+(x.klaar?' disabled':'')+'>'+Array.from({length:99},function(_,i){var n=i+1;return '<option'+(x.n===n?' selected':'')+'>'+n+'</option>';}).join('')+'</select></label><strong>'+euro(a.prijs*x.n)+'</strong><button type="button" data-mand-weg="'+id+'" aria-label="Verwijder '+t+'">Verwijder</button></div>'+
       (fase?'<div class="lk-mand-bestelrij">'+(x.klaar?'':link)+'<label class="lk-mand-vink"><input type="checkbox" data-mand-klaar="'+id+'"'+(x.klaar?' checked':'')+'> Zelf als besteld markeren</label></div>':x.klaar?'<p class="lk-mand-klein">Als besteld gemarkeerd.</p>':'')+'</article>';

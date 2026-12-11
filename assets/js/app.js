@@ -751,6 +751,16 @@
     var NV = window.LK && window.LK.nova, nc = NV && NV.aan() && NV.ctx(sleutel);
     return nc ? NV.filter(l, nc) : l;
   }
+  /* 11-12-2026 (grote controle): een adventskalender is na 3 december geen goed cadeau meer (hij begint op 1 december).
+     Vanaf 4 december tot 1 november staat hij in 'Aanbevolen' achteraan en komt hij niet in de Keuzehulp, behalve waar iemand
+     er zelf om vraagt (zoekwoord of pagina met 'advent'). Uit: window.LK_ADVENT_LAAT = false. */
+  function adventLaat() { if (window.LK_ADVENT_LAAT === false) return false; var n = new Date(), md = (n.getMonth() + 1) * 100 + n.getDate(); return md >= 1204 || md < 1101; }
+  function isAdvent(p) { return /advent/i.test(p.titel || '') || /adventskalender/.test(p.vak || p.sub || ''); }
+  function adventAchter(l, sleutel) {
+    if (!adventLaat() || /advent/i.test(String(sleutel || '') + ' ' + location.pathname + ' ' + decodeURIComponent(location.search))) return l;
+    var voor = [], na = []; l.forEach(function (p) { (isAdvent(p) ? na : voor).push(p); }); return na.length ? voor.concat(na) : l;
+  }
+  window.LK_ADVENT_ACHTER = function (l) { return adventAchter(l, ''); };
   function sorteer(lijst, hoe, sleutel) {
     var l = kmUit(lijst.slice(), sleutel);
     /* DARK NOVA · CADEAU-INDELING (proef 24-11-2026, standaard UIT; zie gedeeld.js): toelating vóór de volgorde, daarna spreiding in de eerste 12.
@@ -763,7 +773,7 @@
       if (LK.nieuwErin) r = LK.nieuwErin(r); /* NIEUW UIT DE KEURKAMER (29-11-2026, zie gedeeld.js) */
       if (LK.lampErin) r = LK.lampErin(r); /* FANLAMPJES HOGER (proef 26-11-2026, zie gedeeld.js) */
       if (LK.etalage && LK.etalage.aan()) r = LK.etalage.lijst(r, sleutel); /* ETALAGEKEURMEESTER (proef 29-11-2026, zie gedeeld.js) */
-      return r;
+      return adventAchter(r, sleutel);
     }
     if (hoe === 'prijs-op') l.sort(function (a, b) { return a.prijs - b.prijs; });
     else if (hoe === 'prijs-af') l.sort(function (a, b) { return b.prijs - a.prijs; });
@@ -4649,6 +4659,7 @@
     var alle = LK.zichtbaar().filter(function (p) { return hobby === 'christelijk' ? p.cat === 'christelijk' : nietChristelijk(p); }).filter(function (p) {
       return q.voor === 'iedereen' || hobby === 'dieren' || (watW.length && !hobby) || p.cat !== 'dieren'; /* 6-11: 'vader die vist' (hobby sport) geeft geen aquarium- of vogelspullen */
     }).filter(function (p) { return binnenPrijs(p, q.budget); });   /* budget is heilig */
+    if (adventLaat() && !/advent/i.test((q.zin || '') + ' ' + (q.wat || ''))) alle = alle.filter(function (p) { return !isAdvent(p); }); /* 11-12-2026: geen adventskalender na 3 december */
     /* 15-11-2026: drank alleen als de bezoeker erom vraagt (interesse 'Een lekker drankje' of een woord als 'whisky'), zie geenDrank. */
     if (hobby !== 'drankje' && !drankGevraagd(q.wat)) alle = geenDrank(alle);
     /* Getypt woord (bijv. 'lego' of 'vissen'): streng, alleen echte treffers (wens van Marius, 01-11-2026). */
