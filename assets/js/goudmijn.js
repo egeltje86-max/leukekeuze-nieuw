@@ -54,7 +54,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', homeStrip); else homeStrip();
   /* De app tekent pagina's opnieuw zonder herladen. Alleen #app volgen, en alleen op de homepage iets doen. */
   var timer = null, app = document.getElementById('app');
-  if (app) new MutationObserver(function () { if (location.pathname !== '/') return; clearTimeout(timer); timer = setTimeout(homeStrip, 250); })
+  if (app) new MutationObserver(function () { if (location.pathname !== '/') return; homeStrip(); /* 12-12-2026: meteen, niet na 250 ms: dat gaf een verspringende pagina (CLS 0,21) */ })
     .observe(app, { childList: true });
   window.LK_GOUDMIJN_API = { fase: kerstFase, start: homeStrip };
 })();
