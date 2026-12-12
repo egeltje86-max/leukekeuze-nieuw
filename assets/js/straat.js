@@ -391,7 +391,7 @@
        Ze zijn met de hand gekozen, dus de drankregel van de etalage geldt hier niet. Terug naar de oude etalage: window.LK_HOME_ETALAGE_HAND = false. */
     if (!pr.slug && window.LK_HOME_ETALAGE_HAND !== false) {
       /* 22:10 (Marius: 'doe gouden snaai en auto erbij'): ook de Gouden Snaai-lamp en de Lamborghini-race, allebei verkocht */
-      var hand = (inSeizoen(['10-15', '12-05']) ? ['bierch-0325fb0395'] : []).concat(['dvzn-995816', 'mmf-63b16f5c97', 'dk-9393c6d57b', 'bierch-39dea6c2d9', 'bierch-64e888b69d']);
+      var hand = (inSeizoen(['10-15', '12-05']) ? ['bierch-0325fb0395'] : []).concat(['dvzn-746890', 'mmf-63b16f5c97', 'dk-9393c6d57b', 'bierch-39dea6c2d9', 'bierch-64e888b69d']);
       et = hand.map(function (id) { return K.PER[id]; }).filter(function (p) { return p && (!max || p.prijs <= max); });
     }
     var uit = { pr: pr, max: max, open: open, dicht: dicht, totaal: Object.keys(alleUit).length, etalage: et };
@@ -798,7 +798,7 @@
     'cadeau-voor-man':['Cadeau voor een man','dvzn-63fc8fc0bd'],
     'cadeau-voor-vrouw':['Cadeau voor een vrouw','parfum-45dbbae7b4'],
     'afscheidscadeau-collega':['Afscheidscadeau voor een collega','amz-9465708399'],
-    'kerstcadeau-ideeen':['Kerstcadeau ideeën','dvzn-995816'],
+    'kerstcadeau-ideeen':['Kerstcadeau ideeën','dvzn-746890'],
     'cadeau-16-jaar':['Cadeau 16 jaar','dvzn-87965e50f5'],
     'cadeau-voor-schoonouders':['Cadeau voor je schoonvader of schoonmoeder','cl-12413'],
     'cadeau-25-euro':['Cadeau van 25 euro','dvzn-82c9fc5824'],
@@ -830,7 +830,7 @@
     'cadeau-kind-12-jaar':['Cadeau voor een kind van 12 jaar','cl-hitster'],
     'kerstcadeau-tiener':['Kerstcadeau voor een tiener','tt-dvzn-d0fc92f962'],
     'noodpakket-checklist':['Noodpakket samenstellen','bol-9300000184877600'],
-    'sinterklaascadeau-ideeen':['Sinterklaascadeau ideeën','dvzn-995816'],
+    'sinterklaascadeau-ideeen':['Sinterklaascadeau ideeën','dvzn-746890'],
     'sinterklaas-onder-10':['Sinterklaascadeaus onder de €10','bol-9300000157956217'],
     'speelgoed-van-het-jaar-2026':['Speelgoed van het Jaar 2026','bol-9300000246863962'],
     'sinterklaas-voor-volwassenen':['Sinterklaascadeaus voor volwassenen','cl-jvh-sint'],

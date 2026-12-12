@@ -486,6 +486,9 @@
       [/spaarpot/, 's:spaarpot'], [/harry-potter|harry potter/, 'f:harrypotter'], [/pokemon/, 'f:pokemon'], [/minecraft/, 'f:minecraft'], [/\/lego/, 'f:lego'], [/hello-kitty/, 'f:hellokitty'],
       [/one-piece|anime/, 'f:onepiece f:anime'], [/star-wars/, 'f:starwars'], [/kpop/, 'f:kpop'], [/disney|stitch/, 'f:disney f:stitch']];
     var ALLEDAAGS = /haarmasker|shampoo|conditioner|screenprotector|beschermglas|vogelvoer|zonnebloempitten|pindakaas voor vogels|spice mix|specerijenmix|kruidenmix|hydrofiel|luiers?\b|batterij|batterijen|oplader|laadkabel|\bkabel\b|telefoonhoes|hoesje|tandpasta|deodorant|wasmiddel|keukenrol|bakpapier|vuilniszak|vaatdoek|theedoek|hondenvoer|kattenvoer|zalmsticks|kauwstaaf|kauwbot|navulling|navulpak|refill|vervangkop|reserve(onderdeel|kop)|haarklem|haarelastiek|wattenschijf|zakdoek/i;
+    /* 12-12-2026 (ordening, Marius 'go'): van november tot en met februari zomerspullen niet bij de eerste 12 van een lijst (wel in hun eigen vakje). */
+    var ZOMER = /picknick|barbecue|\bbbq\b|zwembad|waterpistool|waterspeelgoed|watergun|\bsup\b|sup-?board|stand ?up paddle|strandlaken|strandtent|strandspeelgoed|zonnebrand|parasol|ventilator|zonne-?energie|\bsolar\b|tuinsproeier|waterglijbaan|zomerjurk|slippers|zwemband|luchtbed|opblaasboot/i;
+    function winter() { var m = new Date().getMonth() + 1; return m >= 11 || m <= 2; }
     function alledaags(t) { return ALLEDAAGS.test(t) || (/haarborstel/i.test(t) && !/mason pearson|christophe robin|aveda|\bghd\b|tangle teezer/i.test(t)); }
     function smal(p, c) { /* cadeau voor een smallere vraag dan de pagina */
       var t = p.titel || '';
@@ -494,6 +497,7 @@
       if (/^\/gelegenheid\/beterschap/.test(c.pad) && c.pad.indexOf('kinderen') === -1 && /ziekenhuis/i.test(t) && /kinderboek|prentenboek|\bboek/i.test(t)) return 1;
       if (/^\/gelegenheid\/jubileum/.test(c.pad) && /wedding planner|weddingplanner|trouwboekje|bruiloft (te )?plannen|gastenboek/i.test(t)) return 1;
       if (/\b(30|40|50|60|65|70|75|80) jaar\b|\babraham\b|\bsarah\b/i.test(t) && !/vanaf (30|40|50|60|65|70|75|80) jaar/i.test(t) && !/jaar|abraham|sarah|kroonjaar/.test(c.pad)) return 1; /* kroonjaar alleen vooraan waar het om dat jaar gaat */
+      if (/^\/c\/spellen-puzzels\/?$/.test(c.pad) && p.groep === 'pokemon-verzamelkaarten') return 1; /* 12-12-2026 (ordening): Pokémon-kaarten niet vooraan in de algemene spellenlijst, wel op hun eigen pagina */
       if (/^\/c\/spellen-puzzels\/?$/.test(c.pad) && (/\b(lamp|lampje|poster|mok|beker|t-shirt|hoodie|rugzak|tas)\b|lampje\b|lamp\b/i.test(t))) return 1;
       return 0;
     }
@@ -509,7 +513,7 @@
       var t = String(pad == null ? location.pathname + location.search : pad), i = t.indexOf('?'), pd = (i === -1 ? t : t.slice(0, i)).replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/';
       var d = pd.split('/').filter(Boolean), vrij = {};
       ONDERWERP.forEach(function (o) { if (o[0].test(pd)) o[1].split(' ').forEach(function (k) { vrij[k] = 1; }); });
-      return { pad: pd, vak: d[0] === 'c' && d.length >= 4, vrij: vrij, q: i === -1 ? '' : t.slice(i + 1) };
+      return { pad: pd, vak: d[0] === 'c' && d.length >= 4, afd: d[0] === 'c' && d.length === 2 && d[1] !== 'cadeaus', cat: d[0] === 'c' && d.length <= 3 && d[1] !== 'cadeaus', vrij: vrij, q: i === -1 ? '' : t.slice(i + 1) };
     }
     /* FANLAMP (3-12-2026, werklijst klanttest C37): een lampje van een game, film of serie telt ook als 'fanlamp'. Op Verlichting geldt de grens voor
        lampen niet (de pagina gaat over lampen), maar die voor fanlampen wel: hooguit 2 in de eerste 6 en nooit twee naast elkaar, zodat ook gewone
@@ -520,7 +524,8 @@
       if (!l || l.length < 4) return l;
       n = Math.min(n, l.length);
       var kop = l.slice(0, n), rest = l.slice(n), vrij = Object.assign({}, c.vrij);
-      var info = kop.map(function (p, i) { return { p: p, i: i, s: soortVan(p), f: franVan(p), m: merkVan(p), w: woordenVan(p), laag: !c.vak && (alledaags(p.titel || '') || smal(p, c)) }; });
+      var wnt = winter();
+      var info = kop.map(function (p, i) { return { p: p, i: i, s: soortVan(p), f: franVan(p), m: merkVan(p), w: woordenVan(p), laag: !c.vak && (alledaags(p.titel || '') || smal(p, c) || (wnt && ZOMER.test(p.titel || ''))) }; });
       /* gaat de lijst zelf over één soort of figuur (60% of meer)? dan geen grens daarvoor */
       var tel = {}; info.forEach(function (x) { ['s:' + x.s, 'f:' + x.f, 'm:' + x.m, x.s === 'lamp' && x.f ? 's:fanlamp' : ''].forEach(function (k) { if (k && !/:$/.test(k)) tel[k] = (tel[k] || 0) + 1; }); });
       Object.keys(tel).forEach(function (k) { if (tel[k] >= kop.length * 0.6) vrij[k] = 1; });
@@ -530,12 +535,20 @@
          'Pizzasnijder in de vorm van', 1 in de eerste 12). Overal in de eerste 24 hooguit 4 van één soort, figuur of merk. Er gaat niets weg: wat te veel is
          schuift net achter plek 24. Niet op categoriepagina's (daar mag één merk of winkel overheersen) en niet op de pagina van een winkel. */
       var breed = !kort && (!/^\/c\//.test(c.pad) || /^\/c\/cadeaus(\/|$)/.test(c.pad)) && !/(^|&)winkel=/.test(c.q || '');
-      function extra(x) { if (!breed) return []; var k = []; if (x.p.shop && !vrij['w:' + x.p.shop]) k.push('w:' + x.p.shop); if (x.n) k.push('n:' + x.n); return k; }
+      /* 12-12-2026 (ordening, Marius 'go'): ook op een afdeling en een groep (niet op een vakje) hooguit 4 van één winkel in de eerste 12 (7 in de eerste 24),
+         op brede lijsten hooguit 3 (6). Op een afdeling bovendien hooguit 2 uit dezelfde groep in de eerste 6 en 3 in de eerste 12 (5 in de eerste 24),
+         zodat bijvoorbeeld Wonen niet vooral lampen en kaarsen toont en bij Spellen & puzzels ook puzzels vooraan staan.
+         Een winkel of groep die 60% of meer van de lijst is, telt niet. Uit: window.LK_ORDENING_SPREID = false. */
+      var spreid = window.LK_ORDENING_SPREID !== false, wcap = spreid ? (breed || (!kort && c.cat && !/(^|&)winkel=/.test(c.q || ''))) : breed, gcap = spreid && !kort && c.afd;
+      function extra(x) { var k = []; if (wcap && x.p.shop && !vrij['w:' + x.p.shop]) k.push('w:' + x.p.shop); if (breed && x.n) k.push('n:' + x.n); if (gcap && x.p.groep && !vrij['g:' + x.p.groep]) k.push('g:' + x.p.groep); return k; }
       info.forEach(function (x) { x.n = x.w.length >= 3 ? woordenVan(x.p).slice(0, 2).join(' ') : ''; });
-      if (breed) { var tw = {}; info.forEach(function (x) { if (x.p.shop) tw[x.p.shop] = (tw[x.p.shop] || 0) + 1; }); Object.keys(tw).forEach(function (k) { if (tw[k] >= kop.length * 0.6) vrij['w:' + k] = 1; }); }
+      if (wcap || gcap) { var tw = {}; info.forEach(function (x) { if (x.p.shop) tw['w:' + x.p.shop] = (tw['w:' + x.p.shop] || 0) + 1; if (x.p.groep) tw['g:' + x.p.groep] = (tw['g:' + x.p.groep] || 0) + 1; }); Object.keys(tw).forEach(function (k) { if (tw[k] >= kop.length * 0.6) vrij[k] = 1; }); }
       var pool = info.filter(function (x) { return !x.laag; }), laag = info.filter(function (x) { return x.laag; }), uit = [], cnt = {};
       function grens(i) { return i < g1 ? 2 : i < g2 ? 3 : i < g3 ? 4 : 1e9; }
-      function grensX(k, i) { if (i >= g3) return 1e9; return k.charAt(0) === 'w' ? (i < g2 ? 5 : 8) : (i < g2 ? 1 : 2); }
+      function grensX(k, i) { if (i >= g3) return 1e9; var t = k.charAt(0);
+        if (t === 'w') return spreid ? (breed ? (i < g2 ? 3 : 6) : (i < g2 ? 4 : 7)) : (i < g2 ? 5 : 8);
+        if (t === 'g') return i < g1 ? 2 : i < g2 ? 3 : 5;
+        return i < g2 ? 1 : 2; }
       function past(x, i) {
         var ks = sleutels(x, vrij), v = uit[i - 1];
         if (v && i < g2) { var vk = sleutels(v, vrij); for (var a = 0; a < ks.length; a++) if (vk.indexOf(ks[a]) !== -1) return false; }

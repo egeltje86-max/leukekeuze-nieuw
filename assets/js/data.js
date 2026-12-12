@@ -65,7 +65,7 @@ window.LK_INSTELLINGEN = {
        De adventskalender na 1 december wisselen (stap 9: favorieten per seizoen). */
     /* 15-11-2026 (Marius koos zelf, ERBIJ-lijst keuze/erbij-favorieten-1): lampjes die branden, een book nook, de Useless Box en Yara Moi. Oude zes: cl-rit-advent, bol-9300000285253019, bol-9300000163354878, cl-instax12, bol-9300000131876375, cl-emberton3. */
     /* 12-12-2026 (Marius: 'harry potter lamp mag weg, vervang voor lambo'): Zweinstein-lamp -> Lamborghini-race. */
-    ids: ['dvzn-995816', 'bol-9300000240443530', 'cg-useless-box', 'dk-9393c6d57b', 'dvzn-8cd9a3bdbb', 'grotek-7165b1437f'] },
+    ids: ['dvzn-746890', 'bol-9300000240443530', 'cg-useless-box', 'dk-9393c6d57b', 'dvzn-8cd9a3bdbb', 'grotek-7165b1437f'] },
   /* Stap 2 indeling (6-11-2026, GO Marius): het seizoensblok op de homepage: één grote kaart en twee kleine, op datum (deel 7 van het plan).
      De eerste kaart van een periode is de grote. Datums zijn maand-dag; het jaar maakt niet uit. */
   seizoen: {
