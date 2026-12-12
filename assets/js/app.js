@@ -1996,6 +1996,8 @@
           '</div>' +
         '</div></div>' +
       '</section>' +
+      /* FASE 1 (12-12-2026, Muse): de belofte meteen onder de kop, met Keuzehulp en lootjes binnen één tik */
+      (window.LK_BELOFTE === false ? '' : '<div class="binnen hk-belofte"><p class="cb-belofte">Het juiste cadeau, zonder keuzestress. Wij zeggen ook wat je níet moet geven.</p><div class="hk-belofte-links"><a href="/vonk/">' + ic('vonk') + ' Help mij kiezen</a><a href="/lootjes-trekken/">' + ic('cadeau') + ' Lootjes trekken</a></div></div>') +
 
       '<div class="binnen">' +
         /* 1b. Sint-rijmmachine (7-11-2026, wens Marius: net onder de banner), alleen tot en met 5 december. */
@@ -3573,7 +3575,7 @@
     zetTitel(pTitel);
     var fav = LK.isFavoriet(p.id);
     var knop = (p.url && !p.voorbeeld)
-      ? '<a class="knop knop-goud" data-winkel href="' + esc(winkelLink(p)) + '" target="_blank" rel="sponsored nofollow noopener" aria-label="Koop nu bij ' + esc(p.shop) + '">Koop nu ' + ic('pijl') + '</a>' /* 2-12-2026 (Marius): 'Koop nu', was 'Bekijk bij <winkel>' */
+      ? '<a class="knop knop-goud" data-winkel href="' + esc(winkelLink(p)) + '" target="_blank" rel="sponsored nofollow noopener" aria-label="' + esc(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Koop nu ' + ic('pijl') + '</a>' /* 2-12-2026 (Marius): 'Koop nu', was 'Bekijk bij <winkel>' */
       : (!heeftDetails(p) && !p.voorbeeld ? '<span class="knop knop-goud uit" aria-disabled="true">Koop nu…</span>'
       : '<span class="knop knop-goud uit" aria-disabled="true">Voorbeeld – nog geen winkellink</span>');
 
@@ -3615,7 +3617,7 @@
           '<p class="prijsnoot' + (prijsOud(p) ? ' oud' : '') + '">' + (prijsOud(p) ? ((p.gecontroleerd || p.sinds) ? 'Prijs van ' + datumNL(p.gecontroleerd || p.sinds) + ', kan' : 'De prijs kan') + ' inmiddels veranderd zijn. <strong>Bekijk de actuele prijs bij ' + esc(p.shop) + '.</strong>' : 'Prijs gecontroleerd op ' + datumNL(p.gecontroleerd || p.sinds) + '. De actuele prijs zie je bij de winkel.') + '</p>' +
           /* Mobiel: als de knop uit beeld is gescrold, blijft onderin een smalle balk met prijs en knop staan. */
           (p.url && !p.voorbeeld ? '<div class="product-plak" data-plak aria-hidden="true"><div class="binnen"><span class="prijs" data-variant-prijs>' + LK.euro(p.prijs) + '</span>' +
-            '<a class="knop knop-goud" data-winkel href="' + esc(winkelLink(p)) + '" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-label="Koop nu bij ' + esc(p.shop) + '">Koop nu ' + ic('pijl') + '</a></div></div>' : '') +
+            '<a class="knop knop-goud" data-winkel href="' + esc(winkelLink(p)) + '" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-label="' + esc(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Koop nu ' + ic('pijl') + '</a></div></div>' : '') +
           winkelSter(p) + bezorgBlok(p) + /* WINKELHULP 18-11-2026 */
           gedichtKnop(p) + /* KOOPGEDRAG 18-11-2026 */
           (p.waarom ? '<div class="waarom"><h2>' + ic('ster') + 'Waarom wij dit kozen</h2><p>' + esc(p.waarom) + '</p></div>' : '') +
@@ -4483,7 +4485,7 @@
             '<div class="info"><span class="shop">' + esc(x.w) + '</span><h3><a href="' + esc(x.l) + '" target="_blank" rel="sponsored nofollow noopener">' + esc(x.t) + '</a></h3>' +
             '<div class="prijs">' + LK.euro(x.p) + '</div></div>' +
             /* WINKELZOEK (6-12-2026): meteen kopen via onze partnerlink */
-            '<div class="kaart-voet"><a class="kaart-koop" href="' + esc(x.l) + '" target="_blank" rel="sponsored nofollow noopener" aria-label="Koop nu bij ' + esc(x.w) + '">Koop nu ' + ic('pijl') + '</a></div></article>';
+            '<div class="kaart-voet"><a class="kaart-koop" href="' + esc(x.l) + '" target="_blank" rel="sponsored nofollow noopener" aria-label="' + esc(LK.koopLabel(x.t, x.w, x.p)) + '">Koop nu ' + ic('pijl') + '</a></div></article>';
         }).join('');
         doel.innerHTML = !hits.length ? '<div class="leeg"><strong>Ook in onze winkels niets gevonden</strong>Probeer een ander of korter woord.</div>' :
           '<div class="werkbalk">' + prijsChips + /* 9-11-2026 (Marius): "ze hoeven geen winkel te kiezen", dus geen winkelknoppen meer */ '<div class="werkbalk-onder"><span class="aantal">' + l.length + (l.length === 1 ? ' product' : ' producten') + '</span>' + sorteer + '</div></div>' +
@@ -4749,7 +4751,7 @@
     /* 27-11-2026 (keuze Marius: 'Categorieën weer bovenaan'): de 15 categorieën staan weer bovenaan de homepage, de straat eronder.
        Cijfers 13-19 nov tegen 22-26 nov: bezoeken aan categoriepagina's van 29 naar 17 per dag, kliks vanaf de homepage van 0,7 naar 0 per dag. */
     /* 3-12-2026 (werklijst S03, klanttest): twee duidelijke routes boven de categorieën: zelf zoeken of de Keuzehulp. Uit: window.LK_TWEE_ROUTES = false */
-    var tweeRoutes = function () { return window.LK_TWEE_ROUTES === false ? '' : '<div class="cb-twee" data-tel="homeroute"><button type="button" class="cb-route" data-zoek-focus>' + ic('zoek') + '<span>Zoek een cadeau</span></button><a class="cb-route cb-route-goud" href="/vonk/">' + ic('vonk') + '<span>Help mij kiezen</span></a></div>'; };
+    var tweeRoutes = function () { return window.LK_TWEE_ROUTES === false ? '' : '<p class="cb-belofte">Het juiste cadeau, zonder keuzestress. Wij zeggen ook wat je níet moet geven.</p><div class="cb-twee" data-tel="homeroute"><button type="button" class="cb-route" data-zoek-focus>' + ic('zoek') + '<span>Zoek een cadeau</span></button><a class="cb-route cb-route-goud" href="/vonk/">' + ic('vonk') + '<span>Help mij kiezen</span></a></div><a class="cb-lootlink" href="/lootjes-trekken/" data-tel="homeroute-lootjes">Lootjes getrokken? Trek ze hier gratis, met tips per budget ›</a>'; }; /* FASE 1 (12-12-2026, Muse): belofte en lootjes binnen één tik */
     window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + waaromRegel() + '<div class="cb-blok cb-beleef-top">' + belevenisBalk() + '</div>' + tweeRoutes() + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
     window.LK_STRAAT_NA_KIES = opHome(function () { var r = rijmBlok('home'); return laatstBekekenStraat() + (r ? '<div class="cb-rijm">' + r + '</div>' : '') + '<div class="cb-blok cb-seizoen">' + seizoenBlok(bfBordAan()) + '</div>'; });
     /* Wat met de straat van de homepage was verdwenen en goed werkte (Marius 22-11-2026: 'blijven opletten dat er geen dingen verloren gaan die goed zijn'):
@@ -4960,6 +4962,7 @@
     '.rz-staptitel{display:block;font:800 17px/1.25 var(--f-ui);color:#101a33;margin:4px 0 2px}.rz-stapsub{margin:0 0 9px;font-size:13.5px;color:#4f4a5e}' +
     '.rz-stapin .rz-vb{margin-top:8px}.rz-stapsub+.rz-vb{margin-top:0}' +
     '.rz-stap .rz-vb button{font:600 15px/1 var(--f-ui);padding:11px 18px;min-height:42px;border-radius:999px;border:1.5px solid #e2c88f;background:linear-gradient(180deg,#fffdf7,#f9eed6);color:#1d2236;box-shadow:inset 0 1px 0 #fff,0 2px 0 rgba(201,151,63,.22)}' +
+    '.rz-stap .rz-vb button{max-width:100%;white-space:normal;line-height:1.2;text-align:left}' + /* 12-12-2026: lange keuze paste niet op 320px */
     '.rz-stap .rz-vb button[aria-pressed=true]{background:linear-gradient(180deg,#1d2a4b,#0b1225);color:#ffe39b;border-color:#c99740}' +
     '.rz-zelf,.rz-twee input,.rz-twee select{width:100%;min-height:46px;background:#fff;border:1.5px solid #e2d6bf;border-radius:14px;padding:9px 14px;color:#202336;font:16px/1.4 var(--f-ui);box-shadow:inset 0 1px 2px rgba(40,30,10,.04)}' +
     '.rz-zelf{margin-top:8px;min-height:42px;font-size:15px;background:#fffdf9;border-style:dashed}.rz-zelf:not(:placeholder-shown){border-style:solid;background:#fff}' +
@@ -6270,7 +6273,7 @@
     return '<article class="nw-kaart"><a class="nw-foto" href="/p/' + p.id + '/" tabindex="-1" aria-hidden="true"><img src="images/nachtje-weg/' + p.id + '.webp" alt="" loading="lazy" decoding="async" width="900" height="600"><span class="nw-label">' + esc(r[1]) + '</span></a>' +
       '<div class="nw-tekst"><h3><a href="/p/' + p.id + '/">' + esc(p.titel) + '</a></h3>' +
       '<p class="nw-prijs">' + (vipio ? 'vanaf ' : '') + nwEuro(p.prijs) + ' <small>' + (vipio ? 'per nacht' : 'cadeaubon') + '</small></p>' +
-      '<a class="kaart-koop nw-knop" data-id="' + p.id + '" href="/p/' + p.id + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="Koop nu bij ' + esc(p.shop) + '">Koop nu</a><span class="nw-bij">bij ' + esc(p.shop) + '</span></div></article>';
+      '<a class="kaart-koop nw-knop" data-id="' + p.id + '" href="/p/' + p.id + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="' + esc(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Koop nu</a><span class="nw-bij">bij ' + esc(p.shop) + '</span></div></article>';
   }
   /* Smalle balk bovenaan Belevenissen (zelfde stijl als de belevenissenbalk op de homepage) */
   function nwBalk() {
@@ -9569,6 +9572,21 @@
   /* GIDS ADVIES (26-11-2026, Operatie AI-vindbaarheid 001 van Nova, eis 'voor wie en eventuele nadelen'): onder de uitleg één korte regel uit
      het eigen cadeau-advies van de productpagina (correcties.json -> advies: voor / niet). Er wordt niets nieuw geschreven; zonder advies geen regel.
      Uit: window.LK_GIDS_ADVIES = false. */
+  /* FASE 1 (12-12-2026, onderzoek Muse): hergebruikte teksten met de verkeerde gelegenheid in gidsen. Buiten 15-10 t/m 5-12 geen 'in de schoen' en geen
+     verwijzing naar schoencadeautjes of Sint-gidsen (behalve in die gidsen zelf); in kerstgidsen noemt 'voor Moederdag of een verjaardag' ook Kerst. Uit: window.LK_GIDS_SEIZOEN = false */
+  function gidsSeizoen(h, slug) {
+    if (window.LK_GIDS_SEIZOEN === false) return h;
+    var d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate(), s = String(slug || '');
+    if ((md < 1015 || md > 1205) && !/sint|schoen|surprise|pakjes/.test(s)) {
+      h = h.replace(/Op zoek naar iets voor in de schoen\?[^<]*<a [^>]*>[^<]*<\/a>\.?\s*/g, '')
+        .replace(/ en <a href="\/collectie\/schoencadeautjes">Schoencadeautjes<\/a>/g, '')
+        .replace(/<a href="\/(gids\/(schoencadeautjes|sinterklaas[^"]*|sint-[^"]*|surprise[^"]*)|collectie\/schoencadeautjes)">[^<]*<\/a>/g, '')
+        .replace(/,\s*(ook |of )?(voor )?in de schoen( of [a-z ]+)?/g, '')
+        .replace(/ (ook |of )?(voor )?in de schoen\./g, '.');
+    }
+    if (/kerst/.test(s)) h = h.replace(/voor Moederdag of (een|haar) verjaardag/g, 'voor Kerst, Moederdag of $1 verjaardag');
+    return h;
+  }
   function gidsAdvies(p) {
     if (window.LK_GIDS_ADVIES === false) return '';
     var a = p.advies || (window.LK_GIDS_ADVIES_DATA && window.LK_GIDS_ADVIES_DATA[p.id] && { voor: window.LK_GIDS_ADVIES_DATA[p.id][0], niet: window.LK_GIDS_ADVIES_DATA[p.id][1] });
@@ -9590,7 +9608,7 @@
         '<div class="gi-onder"><span class="prijs">' + LK.euro(p.prijs) + (p.oudePrijs > p.prijs ? ' <s class="oud"><span class="sr-only">was </span>' + LK.euro(p.oudePrijs) + '</s>' : '') + '</span>' +
         '<div class="gi-acties">' +
           (window.LK_KOOPKNOP !== false && p.shop && !p.voorbeeld && p.status === 'goedgekeurd' ?
-            '<a class="gi-knop kaart-koop" data-id="' + esc(p.id) + '" href="' + naar + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="Koop nu bij ' + esc(p.shop) + '">Koop nu ' + ic('rechts') + '</a>' : '') +
+            '<a class="gi-knop kaart-koop" data-id="' + esc(p.id) + '" href="' + naar + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="' + esc(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Koop nu ' + ic('rechts') + '</a>' : '') +
           '<a class="gi-meer" href="' + naar + '/">Meer informatie</a></div></div>' +
       '</div></article>';
   }
@@ -9690,7 +9708,7 @@
       (verwant.length ? '<nav class="lees-ook" aria-label="Cadeaugidsen">' + ic('vonk') + '<span>Lees ook:</span>' + verwant.map(function (x) { return '<a href="/gids/' + x.slug + '">' + esc(x.titel.split(':')[0]) + '</a>'; }).join('') + '</nav>' : '') +
       tekstLinks('Verder kijken', (vakLink ? [['Alle ' + vakLink[0].toLowerCase(), vakLink[1]]] : []).concat([['Alle cadeaugidsen', '/gids']])) +
       '</div>';
-    return h;
+    return gidsSeizoen(h, slug); /* FASE 1 (12-12-2026, Muse): geen schoen buiten het Sint-seizoen, kerstgidsen noemen Kerst */
   }
 
   /* Stap 1 indeling (6-11-2026): een verdwaalde bezoeker krijgt de zoekbalk en de vier ingangen. */

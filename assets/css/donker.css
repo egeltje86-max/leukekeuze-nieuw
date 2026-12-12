@@ -1443,6 +1443,15 @@ html.donker .zoek-gids .zg-pijl{color:#e7c893}
 html.donker .zoek-gids:hover{border-color:#b8862e}
 html.donker .advies-kort{background:#1c263c;border:1px solid rgba(217,168,72,0.3);color:#eee7da}
 html.donker .advies-kort svg{color:#e7c893}
+html.donker .tt-datum b{color:#e7c893}
+html.donker .wzk-puzzel.oplos.met-geheim .wzk-c:not(.w){color:#e7c893}
+html.donker .cb-belofte{color:#eee7da}
+html.donker .cb-lootlink{color:#e7c893}
+html.donker.donker .cb-belofte{color:#eee7da}
+html.donker.donker .cb-lootlink{color:#f2cb74}
+html.donker .hk-belofte-links a{border:1.5px solid rgba(217,168,72,0.3);background:#1c263c;color:#eee7da}
+html.donker .hk-belofte-links a svg{color:#e7c893}
+html.donker.donker .hk-belofte-links a{background:#223359;border-color:rgba(217,168,72,0.3);color:#eee7da}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}

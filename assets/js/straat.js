@@ -1406,7 +1406,7 @@
     var geenKnop = /elektrische-steps|elektrische-fietsen|op-brandstof/.test((p.vak || '') + ' ' + (p.sub || ''));
     var oud = window.LK_VENSTER_OUD === true;
     var knop = geenKnop ? '<a class="k-knop" href="' + pp + '">Bekijk dit cadeau ' + icn('pijl') + '</a>'
-      : '<a class="k-knop kaart-koop" data-id="' + e2(p.id) + '" href="' + pp + '?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="Koop nu bij ' + e2(p.shop || 'de winkel') + '">Koop nu ' + icn('pijl') + '</a>';
+      : '<a class="k-knop kaart-koop" data-id="' + e2(p.id) + '" href="' + pp + '?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="' + e2(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Koop nu ' + icn('pijl') + '</a>';
     blad.style.setProperty('--k', kleur || '#8F6620'); blad.style.setProperty('--kd', 'color-mix(in srgb,' + (kleur || '#8F6620') + ' 72%,#000)');
     var hart = '<button class="hartje k-hart" type="button" data-fav="' + e2(p.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Haal van je verlanglijstje' : 'Zet op je verlanglijstje') + '">' + icn('hart') + '</button>';
     var uitleg = p.waarom || p.kort || '';
