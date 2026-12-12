@@ -2255,15 +2255,18 @@
     { shop: 'Ditverzinjeniet', slug: 'ditverzinjeniet', beeld: 'dvzn-96ba2b1949', tekst: 'Grappige en vreemde cadeaus die je nergens anders ziet.' },
     { shop: 'Dille & Kamille', slug: 'dille-kamille', beeld: 'dk-00044934', tekst: 'Natuurlijke spullen voor keuken, huis en tuin.' },
     { shop: 'HEMA', slug: 'hema', beeld: 'hema-efaa95f521', tekst: 'Leuke cadeaus voor weinig geld.' },
-    { shop: 'TopRC', slug: 'toprc', beeld: 'toprc-6fdb8431da', top: '/c/hobby/rc-auto-s', tekst: 'Bestuurbare auto\'s: elektrisch en op brandstof, voor beginners en voor hobbyisten.' },
-    /* 12-11-2026 (wens Marius): nieuwe partner iScooter. */
-    { shop: 'iScooter', slug: 'iscooter', beeld: 'iscoot-6e61870fe5', tekst: 'Elektrische steps en fietsen, ook voor kinderen. De steps zijn voor eigen terrein.' },
+    /* 12-12-2026 (Marius: 'Topwinkels mag je veranderen'): TopRC, iScooter en CoolGift eruit (nog geen verkoop via ons), Doenkado, bol en Make Me Famous erin. */
+    { shop: 'Doenkado', slug: 'doenkado', beeld: 'dk-9393c6d57b', tekst: 'Belevenissen als cadeau: racen, vliegen, proeven. Komt als bon, dus altijd op tijd.' },
+    { shop: 'bol', slug: 'bol', beeld: 'bol-9300000250399375', tekst: 'Van spellen tot lekkers: bijna alles, snel in huis.' },
     { shop: 'LEGO', slug: 'lego', beeld: 'lego-40460', tekst: 'Bouwsets voor kinderen en voor grote mensen.' },
-    { shop: 'CoolGift', slug: 'coolgift', beeld: 'cg-chocolade-game-controller', tekst: 'Grappige en originele cadeaus voor jong en oud.' },
+    { shop: 'Make Me Famous', slug: 'make-me-famous', beeld: 'mmf-63b16f5c97', tekst: 'Tegeltjes en cadeaus met je eigen foto of tekst, gemaakt in Nederland.' },
     { shop: 'De Grote Speelgoedwinkel', slug: 'de-grote-speelgoedwinkel', beeld: 'cl-sq-stitch20', tekst: 'Speelgoed, knuffels en de hypes van nu voor kinderen.' }
   ];
   /* Winkels die niet (meer) bij de topwinkels staan, maar wel een eigen tekst of top hebben op /zoek?winkel=<naam>. */
   var WINKEL_OOK = [
+    { shop: 'TopRC', slug: 'toprc', top: '/c/hobby/rc-auto-s', tekst: 'Bestuurbare auto\'s: elektrisch en op brandstof, voor beginners en voor hobbyisten.' },
+    { shop: 'iScooter', slug: 'iscooter', tekst: 'Elektrische steps en fietsen, ook voor kinderen. De steps zijn voor eigen terrein.' },
+    { shop: 'CoolGift', slug: 'coolgift', tekst: 'Grappige en originele cadeaus voor jong en oud.' },
     { shop: 'Parfumania', naam: 'Atelier Rebul', slug: 'atelier-rebul', tekst: 'Geuren en verzorging uit Istanbul, sinds 1895: geurstokjes, geurkaarsen en cadeausets. Te koop bij Parfumania.' },
     { shop: 'Decantalo', slug: 'decantalo', tekst: 'Mooie flessen: whisky, gin, wijn en bubbels (18+).' }
   ];
