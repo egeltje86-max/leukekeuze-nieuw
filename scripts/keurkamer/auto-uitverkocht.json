@@ -1,6 +1,6 @@
 {
  "uitleg": "Producten die de dagelijkse controle zelf op uitverkocht zette (bol had geen aanbod meer, of de feed zei niet op voorraad). Staan ze weer leverbaar in een feed, dan zet de controle ze vanzelf terug op de site. Wat met de hand op uitverkocht of afgekeurd staat, komt hier nooit in.",
- "bijgewerkt": "2026-12-11",
+ "bijgewerkt": "2026-12-12",
  "producten": {
   "bol-9200000101182379": {
    "datum": "2026-11-21",
@@ -10661,6 +10661,249 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fkpop-demon-hunters-kpop-demon-hunters-het-officiele-posterboek%2F9300000361908103%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/kpop-demon-hunters-kpop-demon-hunters-het-officiele-posterboek/9300000361908103/",
    "titel": "KPop Demon Hunters posterboek"
+  },
+  "cg-geitenyoga-partyspel": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "CoolGift",
+   "url": "https://www.coolgift.com/gadgets/?tt=2656_1728408_516846_&r=https%3A%2F%2Fwww.coolgift.com%2Fnl%2Fgeitenyoga-partyspel",
+   "winkelUrl": "https://www.coolgift.com/nl/geitenyoga-partyspel",
+   "titel": "Geitenyoga: het partyspel"
+  },
+  "cl-svinando-cioccolata": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Svinando",
+   "url": "https://aff.svinando.be/c/?si=22015&li=1930420&wi=433339&pid=1e19eabff2a496455bec60a80714c89c&dl=domori-preparato-per-cioccolata-calda-da-6-bustine&ws=",
+   "winkelUrl": "https://www.svinando.nl/domori-preparato-per-cioccolata-calda-da-6-bustine",
+   "titel": "Italiaanse warme chocolade (6 zakjes)"
+  },
+  "dgsw-02d6187fa3": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: niet op voorraad",
+   "shop": "De Grote Speelgoedwinkel",
+   "url": "https://www.degrotespeelgoedwinkel.nl/tradetracker/?tt=3055_2434431_516846_&r=https%3A%2F%2Fwww.degrotespeelgoedwinkel.nl%2Flittle-dutch%2Flittle-dutch-knuffel-hert-fairy-garden%2F%3Futm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3Dtradetracker",
+   "winkelUrl": "https://www.degrotespeelgoedwinkel.nl/little-dutch/little-dutch-knuffel-hert-fairy-garden/",
+   "titel": "Little Dutch knuffel hert Fairy Garden"
+  },
+  "dgsw-6bfb65947f": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: niet op voorraad",
+   "shop": "De Grote Speelgoedwinkel",
+   "url": "https://www.degrotespeelgoedwinkel.nl/tradetracker/?tt=3055_2434431_516846_&r=https%3A%2F%2Fwww.degrotespeelgoedwinkel.nl%2Ftienerpoppen%2Foverige-tienerpoppen%2Fk-pop-demon-hunters-zingende-zoey%2F%3Futm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3Dtradetracker",
+   "winkelUrl": "https://www.degrotespeelgoedwinkel.nl/tienerpoppen/overige-tienerpoppen/k-pop-demon-hunters-zingende-zoey/?utm_source=tradetracker&utm_medium=affiliate&utm_campaign=tradetracker",
+   "titel": "KPop Demon Hunters zingende pop Zoey"
+  },
+  "eufr-d2eee1ee80": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "eu.fragrance.com",
+   "url": "https://tc.tradetracker.net/?c=39204&m=2433689&a=516846&r=&u=https%3A%2F%2Feu.fragrance.com%2Fnl-nl%2Fproducts%2Fkerastase-chronologiste-oil-75-ml-9813%3Futm_campaign%3D%257BaffiliateSiteName%257D%26utm_content%3D%26utm_source%3Dtradetracker_nl%26utm_medium%3Daffiliate%26utm_term%3D%26variant%3D56334362771841",
+   "winkelUrl": "https://eu.fragrance.com/nl-nl/products/kerastase-chronologiste-oil-75-ml-9813",
+   "titel": "Kérastase Chronologiste haarolie (75 ml)"
+  },
+  "eufr-33f397f05d": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "eu.fragrance.com",
+   "url": "https://tc.tradetracker.net/?c=39204&m=2433689&a=516846&r=&u=https%3A%2F%2Feu.fragrance.com%2Fnl-nl%2Fproducts%2Frituals-homme-small-giftset-240-ml-2120%3Futm_campaign%3D%257BaffiliateSiteName%257D%26utm_content%3D%26utm_source%3Dtradetracker_nl%26utm_medium%3Daffiliate%26utm_term%3D%26variant%3D56334918451585",
+   "winkelUrl": "https://eu.fragrance.com/nl-nl/products/rituals-homme-small-giftset-240-ml-2120?utm_campaign={affiliateSiteName}&utm_content=&utm_source=tradetracker_nl&utm_medium=affiliate&utm_term=&variant=56334918451585",
+   "titel": "Rituals Homme Small Giftset 240 ml"
+  },
+  "knufp-69c511d2d1": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Knuffelparadijs",
+   "url": "https://partner.knuffelparadijs.nl/c?c=419&m=254011&a=516846&r=&u=https%3A%2F%2Fknuffelparadijs.nl%2Fproducts%2Fwarmies-warmte-magnetron-knuffel-schaap-wit-33-cm-pittenzak-opwarm-knuffel",
+   "winkelUrl": "https://knuffelparadijs.nl/products/warmies-warmte-magnetron-knuffel-schaap-wit-33-cm-pittenzak-opwarm-knuffel",
+   "titel": "Warmies warmteknuffel schaap (33 cm, lavendel)"
+  },
+  "butche-479dfe8570": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Butchery",
+   "url": "https://jdt8.net/c/?si=17660&li=1787201&wi=433339&pid=f7df61564ffd7693653e2c1dc86d0944&dl=borrelbox-deluxe-8-personen.html&ws=",
+   "winkelUrl": "https://jdt8.net/c/?si=17660&li=1787201&wi=433339&pid=f7df61564ffd7693653e2c1dc86d0944&dl=borrelbox-deluxe-8-personen.html&ws=",
+   "titel": "Borrelbox deluxe (16 personen)"
+  },
+  "dealdo-399d9cfab3": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Dealdonkey",
+   "url": "https://tc.tradetracker.net/?c=13767&m=1045073&a=516846&r=&u=https%3A%2F%2Fwww.dealdonkey.com%2Fnexxt-luxe-zijde-slaapmasker-comfortabel-and-verduisterend",
+   "winkelUrl": "https://www.dealdonkey.com/nexxt-luxe-zijde-slaapmasker-comfortabel-and-verduisterend",
+   "titel": "Nexxt slaapmasker van zijde (donkerblauw)"
+  },
+  "dkam-6d15d5786e": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Dille & Kamille",
+   "url": "https://lt45.net/c/?si=7059&li=1483700&wi=433339&pid=2f36d7bc72e633ec2c5d9c3c6bba254f&dl=kruidenolijfolie-met-citroen-en-tijm-250-ml-00017280.html%3Fchannable%3D01240b736b75003030303137323830c2&ws=",
+   "winkelUrl": "https://lt45.net/c/?si=7059&li=1483700&wi=433339&pid=2f36d7bc72e633ec2c5d9c3c6bba254f&dl=kruidenolijfolie-met-citroen-en-tijm-250-ml-00017280.html%3Fchannable%3D01240b736b75003030303137323830c2&ws=",
+   "titel": "Kruidenolijfolie met citroen en tijm, 250 ml"
+  },
+  "surpro-f1ac81dce9": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Surprose",
+   "url": "https://tc.tradetracker.net/?c=32362&m=1955243&a=516846&r=&u=https%3A%2F%2Fwww.surprose.nl%2Frozenboeket-romy-lindt-hart",
+   "winkelUrl": "https://www.surprose.nl/rozenboeket-romy-lindt-hart",
+   "titel": "Rozenboeket Romy met Lindt-hart"
+  },
+  "surpro-e9c19da3cf": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Surprose",
+   "url": "https://tc.tradetracker.net/?c=32362&m=1955243&a=516846&r=&u=https%3A%2F%2Fwww.surprose.nl%2Fdrie-rode-rozen-inclusief-glasvaas-en-lindt-pralines",
+   "winkelUrl": "https://www.surprose.nl/drie-rode-rozen-inclusief-glasvaas-en-lindt-pralines",
+   "titel": "Drie rode rozen met vaas en Lindt hart"
+  },
+  "topdri-5fbcebaf2b": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Topdrinks",
+   "url": "https://www.topdrinks.nl/drinks/?tt=35131_1979469_516846_&r=https%3A%2F%2Fwww.topdrinks.nl%2Fmr-black-cold-brew-coffee-liqueur-70cl%3Fchannable%3D0327f26964003231393272",
+   "winkelUrl": "https://www.topdrinks.nl/mr-black-cold-brew-coffee-liqueur-70cl?channable=0327f26964003231393272",
+   "titel": "Mr Black koffielikeur (70 cl)"
+  },
+  "grotek-4c708695af": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Grote Kadoshop",
+   "url": "https://grotekadoshop.nl/kado?tt=34778_1932305_516846_&r=https%3A%2F%2Fwww.grotekadoshop.nl%2Fcatalog%2Fproduct%2Fview%2Fid%2F7539590%2Fs%2Fxi-2014097%2F",
+   "winkelUrl": "https://www.grotekadoshop.nl/catalog/product/view/id/7539590/s/xi-2014097/",
+   "titel": "Cubic Fun 3D-puzzel Hollands huisje: winterbakkerij met licht"
+  },
+  "stroop-6d48c24ba9": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Stroopwafels.com",
+   "url": "https://jdt8.net/c/?si=17202&li=1747340&wi=433339&pid=14e430d8cc85610d29582f25684727bd&dl=nl%2Fdaelmans-stroopwafels-18x2-per-twee-verpakt-24089&ws=",
+   "winkelUrl": "https://jdt8.net/c/?si=17202&li=1747340&wi=433339&pid=14e430d8cc85610d29582f25684727bd&dl=nl%2Fdaelmans-stroopwafels-18x2-per-twee-verpakt-24089&ws=",
+   "titel": "Daelmans stroopwafels, 18 pakjes van 2"
+  },
+  "tt-dvzn-0e8649b12a": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Ftomaat-deurmat%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Ftomaat-deurmat%3Futm_campaign%3Dtt_feed_all",
+   "titel": "Deurmat in de vorm van een tomaat"
+  },
+  "vevor-ea099053f2": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "VEVOR",
+   "url": "https://tc.tradetracker.net/?c=38624&m=2378086&a=516846&r=&u=https%3A%2F%2Fwww.vevor.nl%2Fhouten-dart-kabinet-set-c_13495%2Fvevor-dartkastenset-officieel-formaat-dartbord-mdf-darts-45x3-8cm-led-p_010199631784",
+   "winkelUrl": "https://www.vevor.nl/houten-dart-kabinet-set-c_13495/vevor-dartkastenset-officieel-formaat-dartbord-mdf-darts-45x3-8cm-led-p_010199631784",
+   "titel": "VEVOR dartbord met kast"
+  },
+  "babysl-f4e7ad0c00": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Babyslofje-online.nl",
+   "url": "https://deals.babyslofje-online.nl/c?c=35402&m=2011062&a=516846&r=&u=https%3A%2F%2Fbabyslofje-online.nl%2Fproducts%2Fen-fant-katoenen-babyslofjes-rib-bridal-rose%3Fvariant%3D40319425478745",
+   "winkelUrl": "https://babyslofje-online.nl/products/en-fant-katoenen-babyslofjes-rib-bridal-rose?variant=40319425478745",
+   "titel": "En Fant katoenen babyslofjes (roze)"
+  },
+  "beauty-940c6c70fe": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Beautyplaza.com",
+   "url": "https://partner.beautyplaza.com/c?c=40139&m=2494475&a=516846&r=&u=https%3A%2F%2Fwww.beautyplaza.com%2Fnl-nl%2Fp%2Fshaving-soap-sandalwood-wooden-bowl%2F25657%2F",
+   "winkelUrl": "https://www.beautyplaza.com/nl-nl/p/shaving-soap-sandalwood-wooden-bowl/25657/",
+   "titel": "Taylor of Old Bond Street scheerzeep sandelhout in houten kom"
+  },
+  "beauty-4340937284": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Beautyplaza.com",
+   "url": "https://partner.beautyplaza.com/c?c=40139&m=2494475&a=516846&r=&u=https%3A%2F%2Fwww.beautyplaza.com%2Fnl-nl%2Fp%2Fmalin-goetz-skincare-go-set%2F347570%2F",
+   "winkelUrl": "https://www.beautyplaza.com/nl-nl/p/malin-goetz-skincare-go-set/347570/",
+   "titel": "Malin + Goetz huidverzorgingsset Skincare + Go"
+  },
+  "cadeau-9b65a711d5": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Cadeau.nl",
+   "url": "https://www.cadeau.nl/kado/?tt=28442_1744030_516846_&r=https%3A%2F%2Fwww.cadeau.nl%2Fnintendo-super-mario-piranha-plant-lamp%2F%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.cadeau.nl/kado/?tt=28442_1744030_516846_&r=https%3A%2F%2Fwww.cadeau.nl%2Fnintendo-super-mario-piranha-plant-lamp%2F%3Futm_campaign%3Dtt_feed_all",
+   "titel": "Piranha Plant-lamp om te buigen (Super Mario)"
+  },
+  "dgsw-13c7b44d83": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: niet op voorraad",
+   "shop": "De Grote Speelgoedwinkel",
+   "url": "https://www.degrotespeelgoedwinkel.nl/tradetracker/?tt=3055_2434431_516846_&r=https%3A%2F%2Fwww.degrotespeelgoedwinkel.nl%2Fmeisjes%2Flol-surprise%2Flol-surprise-mermaids%2F%3Futm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3Dtradetracker",
+   "winkelUrl": "https://www.degrotespeelgoedwinkel.nl/tradetracker/?tt=3055_2434431_516846_&r=https%3A%2F%2Fwww.degrotespeelgoedwinkel.nl%2Fmeisjes%2Flol-surprise%2Flol-surprise-mermaids%2F%3Futm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3Dtradetracker",
+   "titel": "L.O.L. Surprise Mermaids"
+  },
+  "dvzn-3583f90c36": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fnintendo-super-mario-piranha-plant-lamp%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/nintendo-super-mario-piranha-plant-lamp",
+   "titel": "Super Mario Piranha Plant-lamp (buigbaar)"
+  },
+  "expert-4cbb7c23da": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Expert",
+   "url": "https://www.expert.nl/tt/?tt=5515_254727_516846_&r=https%3A%2F%2Fwww.expert.nl%2Fninja-pizza-oven-oo101eu-372633547%3Fchannable%3D00bc04696400333732363333353437b4",
+   "winkelUrl": "https://www.expert.nl/ninja-pizza-oven-oo101eu-372633547?channable=00bc04696400333732363333353437b4",
+   "titel": "Ninja-pizzaoven (zwart)"
+  },
+  "eufr-aaaa8d67f0": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "eu.fragrance.com",
+   "url": "https://tc.tradetracker.net/?c=39204&m=2433689&a=516846&r=&u=https%3A%2F%2Feu.fragrance.com%2Fnl-nl%2Fproducts%2Fsol-de-janeiro-cheirosa-76-perfume-mist-90-ml-2378%3Futm_campaign%3D%257BaffiliateSiteName%257D%26utm_content%3D%26utm_source%3Dtradetracker_nl%26utm_medium%3Daffiliate%26utm_term%3D%26variant%3D56334738588033",
+   "winkelUrl": "https://eu.fragrance.com/nl-nl/products/sol-de-janeiro-cheirosa-76-perfume-mist-90-ml-2378?variant=56334738588033",
+   "titel": "Sol de Janeiro Cheirosa 76 perfume mist (90 ml)"
+  },
+  "stroop-ceb8bebc71": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: SoldOut",
+   "shop": "Stroopwafels.com",
+   "url": "https://jdt8.net/c/?si=17202&li=1747340&wi=433339&pid=833f36bd85d2e38aed8606af90a03376&dl=nl%2Fdaelmans-stroopwafels-in-hexa-toren-24095-1&ws=",
+   "winkelUrl": "https://jdt8.net/c/?si=17202&li=1747340&wi=433339&pid=833f36bd85d2e38aed8606af90a03376&dl=nl%2Fdaelmans-stroopwafels-in-hexa-toren-24095-1&ws=",
+   "titel": "Daelmans stroopwafels in Hexa-toren (3 doosjes)"
+  },
+  "t4r-d44e0cc165": {
+   "datum": "2026-12-12",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Top4Running",
+   "url": "https://glp8.net/c/?si=20692&li=1889353&wi=433339&pid=9c1c8c85d0c21d55940b31baf5708fb2&dl=p%2Funder-armour-ua-double-canopy-golf-umbrella-uaajq013-001%3Fsize%3Dosfa&ws=",
+   "winkelUrl": "https://www.top4running.nl/p/under-armour-ua-double-canopy-golf-umbrella-uaajq013-001",
+   "titel": "Under Armour golfparaplu met dubbel doek, zwart"
   }
  }
 }
