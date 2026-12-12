@@ -309,7 +309,7 @@
           var voor = l.filter(function (p) { return pIdx[p.id] !== undefined; }).sort(function (x, y) { return pIdx[x.id] - pIdx[y.id]; });
           l = spreid(voor.concat(l.filter(function (p) { return pIdx[p.id] === undefined; })));
         }
-        if (window.LK.cz) l = window.LK.cz.schap(l, w.id, g.naam); if (window.LK_ADVENT_ACHTER && !/advent/i.test(g.naam || "")) l = window.LK_ADVENT_ACHTER(l); /* CADEAUZIEL (24-11-2026): de volgorde van Nova in deze afdeling */
+        if (window.LK.cz) l = window.LK.cz.schap(l, w.id, g.naam); if (window.LK_ADVENT_ACHTER && !/advent/i.test(g.naam || "")) l = window.LK_ADVENT_ACHTER(l, w.id); /* CADEAUZIEL (24-11-2026): de volgorde van Nova in deze afdeling */
         if (l.length < 2) return;
         gangen.push({ g: g, lijst: l });
         l.forEach(function (p) { alle[p.id] = p; });
