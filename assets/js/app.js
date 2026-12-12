@@ -776,6 +776,7 @@
       if (LK.nieuwErin) r = LK.nieuwErin(r); /* NIEUW UIT DE KEURKAMER (29-11-2026, zie gedeeld.js) */
       if (LK.lampErin) r = LK.lampErin(r); /* FANLAMPJES HOGER (proef 26-11-2026, zie gedeeld.js) */
       if (LK.etalage && LK.etalage.aan()) r = LK.etalage.lijst(r, sleutel); /* ETALAGEKEURMEESTER (proef 29-11-2026, zie gedeeld.js) */
+      if (LK.mmfKerst) r = LK.mmfKerst(r, sleutel); /* MAKE ME FAMOUS KERST (tot 16-12-2026, zie gedeeld.js) */
       return adventAchter(r, sleutel);
     }
     if (hoe === 'prijs-op') l.sort(function (a, b) { return a.prijs - b.prijs; });

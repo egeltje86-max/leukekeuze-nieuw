@@ -629,6 +629,23 @@
   var NK_AAN = (function () { try { var q = location.search; if (/[?&]proef=nieuw-uit(&|$)/.test(q)) sessionStorage.setItem('lknk', '0'); else if (/[?&]proef=nieuw(&|$)/.test(q)) sessionStorage.removeItem('lknk');
     return window.LK_NIEUW_ERIN !== false && sessionStorage.getItem('lknk') !== '0'; } catch (e) { return window.LK_NIEUW_ERIN !== false; } })() && Date.now() < Date.parse('2026-12-21T00:00:00+01:00');
   var NK_PLEK = [1, 4, 7, 9, 12, 15, 20, 23];
+  /* MAKE ME FAMOUS KERST (12-12-2026, 'ja' van Marius): tot en met 16 december (laatste besteldag voor kerst bij Make Me Famous, 20% commissie)
+     staan vijf fotocadeaus van Make Me Famous op plek 4, 9, 14, 19 en 24 van de kerstlijst. Alleen op /c/cadeaus/kerst zonder persoon, en alleen als ze te koop zijn.
+     Na 16 december gebeurt er vanzelf niets meer. Uit: window.LK_MMF_KERST = false */
+  var MMF_KERST = ['mmf-63b16f5c97', 'mmf-653f045041', 'mmf-2e43c6cacf', 'mmf-3fee13102a', 'mmf-80a3b8bec4'];
+  function mmfKerst(l, pad) {
+    if (window.LK_MMF_KERST === false || !l || l.length < 10) return l;
+    var nu = new Date(); if (nu > new Date(2026, 11, 16, 23, 59, 59)) return l;
+    var p0 = String(pad || location.pathname); if (!/^\/?c\/cadeaus\/kerst\/?$/.test(p0.split('?')[0]) || /[?&]voor=/.test(location.search)) return l;
+    var alle = (window.LK && LK.zichtbaar) ? LK.zichtbaar() : [];
+    var byId = {}; alle.forEach(function (p) { byId[p.id] = p; });
+    var in_ = MMF_KERST.map(function (id) { return byId[id]; }).filter(function (p) { return p && p.status === 'goedgekeurd'; });
+    if (!in_.length) return l;
+    var weg = {}; in_.forEach(function (p) { weg[p.id] = 1; });
+    var r = l.filter(function (p) { return !weg[p.id]; });
+    [3, 8, 13, 18, 23].forEach(function (plek, i) { if (in_[i]) r.splice(Math.min(plek, r.length), 0, in_[i]); });
+    return r;
+  }
   function nieuwErin(l) {
     if (!NK_AAN || ET.aan() || !l || l.length < 6) return l; /* ETALAGEKEURMEESTER (proef): geen automatische voorrang voor nieuw */
     var r = l.slice();
@@ -665,7 +682,7 @@
       if (!voor.length) return l;
       return voor.concat(l.filter(function (p) { return !g[p.id]; }));
     }
-    function pagina(l, pad) { var r = orde(l, ids(pad)); return ET.aan() ? ET.lijst(r, pad) : lampErin(nieuwErin(r)); } /* ETALAGEKEURMEESTER (proef) */
+    function pagina(l, pad) { var r = orde(l, ids(pad)); return mmfKerst(ET.aan() ? ET.lijst(r, pad) : lampErin(nieuwErin(r)), pad); } /* ETALAGEKEURMEESTER (proef) */
     function schap(l, winkel, naam) { var D = window.LK_CADEAUZIEL, b = AAN && D && D.s && D.s[winkel] ? orde(l, D.s[winkel][naam]) : l; return ET.aan() ? ET.rij(b, location.pathname, 16) : lampErin(nieuwErin(b)); } /* ETALAGEKEURMEESTER (proef) */
     return { aan: function () { return AAN && !!window.LK_CADEAUZIEL; }, ids: ids, orde: orde, pagina: pagina, schap: schap, sleutel: sleutel };
   })();
@@ -697,7 +714,7 @@
     leesKeuringen: leesKeuringen, bewaarKeuringen: bewaarKeuringen, vergeetCache: vergeetCache,
     producten: producten, zichtbaar: zichtbaar, vind: vind, hoortBij: hoortBij, isNieuw: isNieuw,
     favorieten: favorieten, isFavoriet: isFavoriet, wisselFavoriet: wisselFavoriet, telWinkelmand: telWinkelmand,
-    esc: esc, euro: euro, icoon: icoon, productBeeld: productBeeld, productKaart: productKaart, sterHtml: sterHtml, zachtAf: zachtAf, nova: NOVA, cz: CZ, lampErin: lampErin, fanLamp: fanLamp, nieuwErin: nieuwErin, etalage: ET
+    mmfKerst: mmfKerst, esc: esc, euro: euro, icoon: icoon, productBeeld: productBeeld, productKaart: productKaart, sterHtml: sterHtml, zachtAf: zachtAf, nova: NOVA, cz: CZ, lampErin: lampErin, fanLamp: fanLamp, nieuwErin: nieuwErin, etalage: ET
   };
 })();
 
