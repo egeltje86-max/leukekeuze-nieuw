@@ -25,8 +25,9 @@ window.LK_INSTELLINGEN = {
   /* Populair: wat Nederlanders het meest zoeken (OpenSEO, okt 2026) en waar wij genoeg producten voor hebben.
      Sinterklaas en Kerst vooraan zolang het seizoen is. Rituals (368.000) en airfryers (90.500) komen erbij zodra die vakjes gevuld zijn. */
   populair: [
-    { label: 'Sinterklaas', naar: '/c/cadeaus/sinterklaas' },
     { label: 'Kerst', naar: '/c/cadeaus/kerst' },
+    { label: 'Lootjes trekken', naar: '/lootjes-trekken/' },
+    { label: 'Kerst onder € 25', naar: '/c/cadeaus/kerst?prijs=r0-25' },
     { label: 'LEGO', naar: '/c/speelgoed/lego' },
     { label: 'Gaming', naar: '/c/elektronica/gaming' },
     { label: 'Darts', naar: '/c/sport-outdoor/darts' },
