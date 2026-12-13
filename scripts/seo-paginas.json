@@ -461,5 +461,9 @@
  "/collectie/op-tijd-voor-kerst/": {
   "titel": "Nog op tijd voor kerst: kerstcadeaus die snel in huis zijn",
   "omschrijving": "Laat met je kerstcadeau? Alleen kerstcadeaus van winkels die zelf zeggen dat je bestelling morgen in huis is, met hun eigen bestelgrens erbij."
+ },
+ "/collectie/last-minute-kerstcadeau/": {
+  "titel": "Last minute kerstcadeau: belevenis of cadeaubon per mail",
+  "omschrijving": "Te laat voor een pakje? Belevenissen en cadeaubonnen die per mail komen, ook op kerstavond. Racen, vliegen, rondvaarten, workshops en de digitale Biercheque."
  }
 }

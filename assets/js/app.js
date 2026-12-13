@@ -628,7 +628,7 @@
   var KM_G = { bedankt: 'bedankt', 'afscheid-pensioen': 'afscheid', verjaardag: 'verjaardag', jubileum: 'jubileum', housewarming: 'housewarming', beterschap: 'beterschap',
     geslaagd: 'geslaagd', 'juf-meester': 'juf', moederdag: 'moederdag', vaderdag: 'vaderdag', uitdeelcadeautjes: 'uitdelen' };
   var KM_SUB = { bedankje: 'bedankt', 'afscheid-pensioen': 'afscheid', lootjes: 'lootjes' };
-  var KM_COL = { 'grappige-cadeaus': 'grappig', 'kleine-cadeautjes': 'lootjes', schoencadeautjes: 'schoen', 'op-tijd-voor-pakjesavond': 'sinterklaas', 'op-tijd-voor-kerst': 'kerst' };
+  var KM_COL = { 'grappige-cadeaus': 'grappig', 'kleine-cadeautjes': 'lootjes', schoencadeautjes: 'schoen', 'op-tijd-voor-pakjesavond': 'sinterklaas', 'op-tijd-voor-kerst': 'kerst', 'last-minute-kerstcadeau': 'kerst' };
   var KM_CAD = { kerst: 'kerst', sinterklaas: 'sinterklaas', 'sint-onder-10': 'sinterklaas', 'sint-onder-15': 'sinterklaas', 'onder-10': 'lootjes', 'onder-15': 'lootjes', grappig: 'grappig', schoencadeautjes: 'schoen', valentijn: 'valentijn' };
   var KM_CADP = { collega: 'collega', 'voor-kinderen': 'kinderen', 'voor-haar': 'haar', 'voor-hem': 'hem', 'opa-oma': 'opa-oma', 'baby-kraam': 'baby', schoencadeautjes: 'kinderen' };
   var KM_P = { hem: 1, haar: 1, kinderen: 1, tieners: 1, 'opa-oma': 1, collega: 1, baby: 1 };
@@ -1135,7 +1135,7 @@
   /* 18-11-2026 (GO Marius, voorstel 2): van 1 t/m 5 december vooraan op de Sinterklaaspagina een tegel naar 'Nog op tijd voor pakjesavond'. */
   (function () { var md = new Date().toISOString().slice(5, 10); if (md >= '12-01' && md <= '12-05' && SLIM['/c/cadeaus/sinterklaas']) SLIM['/c/cadeaus/sinterklaas'].vast.unshift(['optijd', 'Nog op tijd', '/collectie/op-tijd-voor-pakjesavond', '🚚', 'images/sub/rond/col-op-tijd-voor-pakjesavond-klein.webp']); })();
   /* 13-12-2026: van 6 t/m 24 december vooraan op de Kerstpagina een tegel naar 'Nog op tijd voor kerst'. */
-  (function () { var md = new Date().toISOString().slice(5, 10); if (md >= '12-06' && md <= '12-24' && SLIM['/c/cadeaus/kerst']) SLIM['/c/cadeaus/kerst'].vast.unshift(['optijd', 'Nog op tijd', '/collectie/op-tijd-voor-kerst', '🚚', 'images/sub/rond/gel-kerst-klein.webp']); })();
+  (function () { var md = new Date().toISOString().slice(5, 10); if (md >= '12-06' && md <= '12-24' && SLIM['/c/cadeaus/kerst']) SLIM['/c/cadeaus/kerst'].vast.unshift(['optijd', 'Nog op tijd', '/collectie/op-tijd-voor-kerst', '🚚', 'images/sub/rond/gel-kerst-klein.webp']); if (md >= '12-13' && md <= '12-24' && SLIM['/c/cadeaus/kerst']) SLIM['/c/cadeaus/kerst'].vast.splice(1, 0, ['permail', 'Per mail', '/collectie/last-minute-kerstcadeau', '✉️', 'images/sub/sub-belevenissen-avontuur-snelheid-klein.webp']); })();
   /* NOVA-001: een bestaand beeld bij een knop zonder eigen icoon: de foto van een gekozen product uit dat onderwerp (geen nieuwe beelden). */
   function beeldUit(lijst) { return rondBeeld(null, (lijst || []).slice().sort(function (a, b) { return (b.wil || 0) - (a.wil || 0); })); }
   function padBeeld(naar) {
@@ -1749,6 +1749,11 @@
     if (alle.length < 6) return '';
     var van = alle.reduce(function (m, p) { return Math.min(m, p.prijs); }, 1e9);
     var eu = '€' + (van % 1 ? van.toFixed(2).replace('.', ',') : String(van));
+    var mdB = new Date().toISOString().slice(5, 10), laatB = mdB >= '12-13' && mdB <= '12-24' && window.LK_BELEVENIS_LAAT !== false; /* 13-12-2026: tot kerst naar Per mail: komt altijd op tijd */
+    if (laatB) return '<a class="bh-balk" href="/collectie/last-minute-kerstcadeau" data-tel="belevenissen-balk-laat">' +
+      '<img src="images/producten/dk-9393c6d57b-klein.webp" alt="" decoding="async" width="400" height="400">' +
+      '<span class="bh-balk-tekst"><small>Te laat voor een pakje?</small><strong>Geef een belevenis per mail</strong><span>Komt altijd op tijd, ook op kerstavond · vanaf ' + eu + '</span></span>' +
+      '<span class="bh-balk-pijl" aria-hidden="true">›</span></a>';
     return '<a class="bh-balk" href="/c/belevenissen" data-tel="belevenissen-balk">' +
       '<img src="images/producten/dk-9393c6d57b-klein.webp" alt="" decoding="async" width="400" height="400">' +
       '<span class="bh-balk-tekst"><small>Belevenissen voor Kerst</small><strong>Geef een belevenis</strong><span>Racen, vliegen, duiken · vanaf ' + eu + ' · de bon komt per mail</span></span>' +
@@ -9535,7 +9540,7 @@
     if (nu <= '2026-12-03' && !kerstGids && !liefde) r.push('Pakjesavond is op zaterdag 5 december. Bestel liefst uiterlijk donderdag 3 december; ben je laat, kijk dan bij <a href="/collectie/op-tijd-voor-pakjesavond">Nog op tijd voor pakjesavond</a>.');
     else if (nu === '2026-12-04' && !kerstGids && !liefde) r.push('Pakjesavond is morgen. Bestel je vandaag, kijk dan bij <a href="/collectie/op-tijd-voor-pakjesavond">Nog op tijd voor pakjesavond</a> welke winkels zeggen dat het morgen in huis is. Een cadeaubon of belevenis die je per mail krijgt, komt altijd op tijd.');
     else if (nu === '2026-12-05' && !kerstGids && !liefde) r.push('Vandaag is het pakjesavond. Wat je nu bestelt, komt niet meer op tijd. Wel op tijd: een cadeaubon of belevenis die je per mail krijgt, en een gedicht uit de <a href="/sint-rijmmachine/">Sint-rijmmachine</a>.');
-    if (nu <= '2026-12-24' && (kerstGids || nu > '2026-12-05') && !liefde) r.push('Kerst is op vrijdag 25 en zaterdag 26 december. Bestel ruim op tijd: rond kerst bezorgen winkels vaak een dag later. Laat? Kijk bij <a href="/collectie/op-tijd-voor-kerst">Nog op tijd voor kerst</a>.');
+    if (nu <= '2026-12-24' && (kerstGids || nu > '2026-12-05') && !liefde) r.push('Kerst is op vrijdag 25 en zaterdag 26 december. Bestel ruim op tijd: rond kerst bezorgen winkels vaak een dag later. Laat? Kijk bij <a href="/collectie/op-tijd-voor-kerst">Nog op tijd voor kerst</a> of geef iets <a href="/collectie/last-minute-kerstcadeau">dat per mail komt</a>.');
     if (!r.length) return '';
     return '<aside class="gids-nu" aria-label="Goed om te weten">' + (gidsFeest() ? gidsSticker('cadeau', 'gs-nu') : ic('klok')) + '<div><strong>Goed om te weten</strong>' + r.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div></aside>';
   }
@@ -10676,6 +10681,7 @@
      3. VONK alleen bij een echte vraag: een bedrag, een leeftijd, of een persoon/moment samen met iets anders ('oma max 25', 'lego 8 jaar').
      Test: scratchpad zoek2/route.js (typ, Enter, waar kom je uit). Uit: window.LK_ZOEK2 = false. */
   var ZOEK_DIRECT = [
+    ['/collectie/last-minute-kerstcadeau', 'cadeaubon per mail|belevenis per mail|cadeau per mail|digitaal cadeau|digitale cadeaubon|e-voucher|evoucher|te laat cadeau|kerstcadeau per mail'],
     ['/collectie/op-tijd-voor-kerst', 'op tijd voor kerst|kerst op tijd|kerstcadeau op tijd|last minute kerst|last minute kerstcadeau|nog op tijd|snel in huis|morgen in huis|last minute cadeau|lastminute cadeau'],
     ['/collectie/op-tijd-voor-pakjesavond', 'op tijd voor pakjesavond|last minute sinterklaas'],
     ['/collectie/schoencadeautjes', 'schoencadeau|schoencadeautje|schoen cadeau|schoen cadeautje|schoen kado|schoenkado|schoenkadootje|cadeautje voor in de schoen|cadeau voor in de schoen|cadeautjes voor in de schoen|iets voor in de schoen|voor in de schoen|in de schoen|schoen zetten|schoentje zetten|schoentje|schoen vullen'],
