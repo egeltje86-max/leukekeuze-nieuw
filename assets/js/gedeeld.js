@@ -299,7 +299,7 @@
     if (window.LK_KOOPKNOP === false || p.voorbeeld || !p.shop || (p.status && p.status !== 'goedgekeurd')) return '';
     /* 14-11-2026 (Marius: 'zet gewoon die knop erop bij drank'): drank krijgt de knop ook; de winkel controleert zelf de leeftijd. */
     if (/elektrische-steps|elektrische-fietsen|op-brandstof/.test((p.vak || '') + ' ' + (p.sub || ''))) return '';
-    return '<div class="kaart-voet"><a class="kaart-koop" data-id="' + esc(p.id) + '" href="/p/' + esc(p.id) + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="' + esc(koopLabel(p.titel, p.shop, p.prijs)) + '">Koop nu ' + icoon('pijl') + '</a></div>'; /* 2-12-2026 (Marius koos 'Koop nu →'; was 'Bekijk bij <winkel>') */
+    return '<div class="kaart-voet"><a class="kaart-koop" data-id="' + esc(p.id) + '" href="/p/' + esc(p.id) + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="' + esc(koopLabel(p.titel, p.shop, p.prijs)) + '">Bekijk bij ' + esc(p.shop) + ' ' + icoon('pijl') + '</a></div>'; /* 13-12-2026 (Marius: 'misschien moet bekijk er weer staan net als vroeger'): weer 'Bekijk bij <winkel>'; sinds 'Koop nu' (2-12) klikten veel minder mensen door */ /* 2-12-2026 (Marius koos 'Koop nu →'; was 'Bekijk bij <winkel>') */
   }
   /* Alleen als de eerste zin kort genoeg is om heel te tonen; anders liever niets dan een afgekapte zin. */
   /* Favorieten tonen altijd een korte reden. In de nieuwe opzet van de Voor wie-pagina's (WIJZER) elke kaart die er een heeft: p.kort (etalage) of de eerste zin van 'waarom'. */
