@@ -1772,6 +1772,15 @@ html.donker .sh .top5-knop{background:#b8862e;color:#fff}
 html.donker.donker .sh .top5 h2,html.donker.donker .sh .top5-tekst h3 a,html.donker.donker .sh .top5-prijs{color:#eee7da}
 html.donker.donker .sh .top5-kaart{background:#223359;border-color:#3a4560}
 html.donker.donker .sh .top5-waarom{color:#cfc6b6}
+@media (max-width:699px){
+html.donker:not(.ws-hoog) .sh.ult .binnen-kop .tel{color:var(--kd,#ead2a7)}
+}
+html.donker .aff-noot{color:#a3aaba}
+html.donker.donker .aff-noot{color:#969ba6}
+html.donker .sh .binnen-kop.ws-kerst .pui{background:url(/images/straat/kerst-slinger.webp) top center/min(100%,820px) auto no-repeat,linear-gradient(180deg,#141c2f,#1c263c)!important}
+html.donker.donker .sh .binnen-kop.ws-kerst .pui{background:url(/images/straat/kerst-slinger.webp) top center/min(100%,820px) auto no-repeat,linear-gradient(180deg,#141c2f,#1c263c)!important}
+html.donker.donker .sh .binnen-kop.ws-kerst h1{color:#eee7da}
+html.donker.donker .sh .binnen-kop.ws-kerst p{color:#c3c8d4}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}

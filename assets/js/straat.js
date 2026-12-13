@@ -392,7 +392,10 @@
     if (!pr.slug && window.LK_HOME_ETALAGE_HAND !== false) {
       /* 22:10 (Marius: 'doe gouden snaai en auto erbij'): ook de Gouden Snaai-lamp en de Lamborghini-race, allebei verkocht */
       var hand = (inSeizoen(['10-15', '12-05']) ? ['bierch-0325fb0395'] : []).concat(['dvzn-746890', 'mmf-63b16f5c97', 'dk-9393c6d57b', 'bierch-39dea6c2d9', 'bierch-64e888b69d']);
-      et = hand.map(function (id) { return K.PER[id]; }).filter(function (p) { return p && (!max || p.prijs <= max); });
+      var handL = hand.map(function (id) { return K.PER[id]; }).filter(function (p) { return p && (!max || p.prijs <= max); });
+      /* 13-12-2026 (visuele inspectie: 'Tot € 15' gaf maar 2 tips): met een bedrag vullen de gewone tips onder dat bedrag aan */
+      if (max && handL.length < 8) { var inH = {}; handL.forEach(function (p) { inH[p.id] = 1; }); handL = handL.concat(et.filter(function (p) { return !inH[p.id] && p.prijs <= max; })).slice(0, Math.max(8, handL.length)); }
+      et = handL;
     }
     var uit = { pr: pr, max: max, open: open, dicht: dicht, totaal: Object.keys(alleUit).length, etalage: et };
     CACHE[sleutel] = uit; return uit;
@@ -969,11 +972,15 @@
     var k = w ? w.k : (o.kleur || WS_KLEUR);
     var ik = w ? '<span class="ik"><picture><source media="(min-width:700px)" srcset="' + nb(w.id) + 'interieur-' + w.id + '.webp"><img src="' + nb(w.id) + 'interieur-' + w.id + '-telefoon.webp" alt=""></picture>' +
         '<img class="embleem" src="' + novaRond('winkel-' + w.id) + '" alt=""></span>'
-      : '<span class="ik ik-leeg">' + (o.rond ? '<img class="embleem" src="' + o.rond + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</span>';
+      : (function () { var lp = location.pathname, r = /last-minute-kerstcadeau/.test(lp) ? '/images/straat/kerst-envelop.webp' : /op-tijd-voor-kerst/.test(lp) ? '/images/straat/kerst-pakjes.webp' : o.rond || (/kerst/.test(lp) ? '/images/sub/rond/gel-kerst.webp' : ''); /* 13-12-2026: embleem uit het ontwerp van Marius */ return '<span class="ik ik-leeg">' + (r ? '<img class="embleem" src="' + r + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</span>'; })();
     var label = (w && (!o.label || /^(Gelegenheid|Collectie)$/.test(o.label))) ? w.naam : (o.label || '');
-    return '<section class="binnen-kop gevel nova ws-kop' + (w ? '' : ' ws-licht') + '" style="--k:' + k + '"><span class="luifel"></span>' + ik +
+    var kerstKop = window.LK_KERST_KOP !== false && /kerst|last-minute/.test(location.pathname) && new Date() < new Date(2026, 11, 27); /* 13-12-2026 (ontwerp Marius): dennentakken, lampjes en kerstbal in de kop van de kerstpagina's */
+    return '<section class="binnen-kop gevel nova ws-kop' + (w ? '' : ' ws-licht') + (kerstKop ? ' ws-kerst' : '') + '" style="--k:' + k + '"><span class="luifel"></span>' + ik +
       '<div class="pui">' + (label ? '<p class="in-winkel">' + esc(label) + '</p>' : '') + '<h1>' + esc(o.h1) + '</h1>' +
-      (o.tekst ? '<p>' + esc(String(o.tekst).replace(/\s*(Kies|Klik|Tik) (hieronder|een|op)[^.!?]*[.!?]/g, '').trim()) + '</p>' : '') +
+      (o.tekst ? (function () { /* 13-12-2026 (visuele inspectie: intro eindigde op de telefoon met 'games en..'): op de telefoon alleen de eerste zin, de rest op de computer */
+        var t = String(o.tekst).replace(/\s*(Kies|Klik|Tik) (hieronder|een|op)[^.!?]*[.!?]/g, '').trim(), m = t.match(/^[^.!?]{10,}?[.!?](\s|$)/);
+        return m && m[0].length < t.length ? '<p>' + esc(m[0].trim()) + '<span class="ws-rest"> ' + esc(t.slice(m[0].length).trim()) + '</span></p>' : '<p>' + esc(t) + '</p>';
+      })() : '') +
       '<p class="tel">' + (o.totaal > 150 ? 'Uitgezocht om te geven' : getal(o.totaal) + ' cadeaus') + (o.van < 1e9 ? ' · vanaf ' + euro(o.van) : '') + '</p>' + /* 24-11-2026 (Nova): '3.201 cadeaus' voelt als een supermarkt, niet als een boutique */
       (w && w.let ? '<p class="let">' + esc(w.let) + '</p>' : '') +
       (w && w.extra && o.extra !== false ? '<div class="sh-extra">' + w.extra.map(function (e) { return '<a href="' + e[1] + '">' + (e[2] ? '<img src="' + novaRond(e[2]) + '" alt="">' : '') + esc(e[0]) + '</a>'; }).join('') + '</div>' : '') +
@@ -1036,6 +1043,18 @@
         });
       }
     }
+    /* 13-12-2026 (visuele inspectie): de soorten tellen samen op tot 'Alle …': wat in geen soort past, staat in 'Overige cadeaus' */
+    if (!o.eenLijst && !o.plat && window.LK_OVERIG !== false) {
+      var inSoort = {}, nSoort = 0; gangen.forEach(function (x) { if (!x.top) { nSoort++; x.lijst.forEach(function (p) { inSoort[p.id] = 1; }); } });
+      var rest = lijst.filter(function (p) { return !inSoort[p.id]; });
+      if (nSoort && rest.length) { var og = { naam: 'Overige cadeaus', lijst: rest, ic: o.rond || '', overig: true }, ti = gangen.length && gangen[gangen.length - 1].top ? gangen.length - 1 : gangen.length; gangen.splice(ti, 0, og); }
+    }
+    /* 13-12-2026 (visuele inspectie: 'sieraden van € 550 en € 750 horen niet vooraan in een kerstlijst'): buiten de sieradenhoek staan sieraden en horloges boven € 200 achteraan hun soort */
+    if (!/^\/c\/mode-sieraden/.test(location.pathname)) gangen = gangen.map(function (x) {
+      var duur = function (p) { return p.afd === 'mode-sieraden' && p.prijs > 200 && /sieraden|horloge/.test((p.groep || '') + ' ' + (p.vak || '')); };
+      if (!x.lijst.some(duur)) return x;
+      return Object.assign({}, x, { lijst: x.lijst.filter(function (p) { return !duur(p); }).concat(x.lijst.filter(duur)) });
+    });
     if (o.balk && (!gangen.length || (gangen.length === 1 && gangen[0].top))) gangen = [{ naam: 'Alle cadeaus', lijst: lijst, ic: o.rond || '', een: true }]; /* ULTIEM: weinig cadeaus over met een keuze: één lijst */
     if (!gangen.length || (gangen.length === 1 && gangen[0].top)) return '';
     var nvW = window.LK && window.LK.nova && window.LK.nova.aan() ? window.LK.nova : null, nvC = nvW && nvW.ctx(location.pathname + location.search);
@@ -1454,7 +1473,7 @@
         '<div class="k-prijsrij"><span class="k-prijs">' + window.LK.euro(p.prijs) + '</span>' + hart + '</div></div></div>' +
         '<p class="k-uitleg"' + (uitleg ? '' : ' data-k-laadt') + '>' + (uitleg ? e2(uitleg) : 'Even kijken wat we over dit cadeau weten…') + '</p>' +
         '<p class="k-voorwie" hidden></p>' + knop +
-        '<p class="k-klein">Je koopt bij ' + e2(p.shop || 'de winkel') + '. De prijs kan daar net anders zijn. <a href="' + pp + '">Meer over dit cadeau ›</a></p>' +
+        '<p class="k-klein">Je koopt bij ' + e2(p.shop || 'de winkel') + '. Via deze knop krijgen wij soms een kleine vergoeding; jij betaalt niets extra. <a href="' + pp + '">Meer over dit cadeau ›</a></p>' +
         lijktHierop(p) + '</div>';
       vulBlad(p);
     }
@@ -1600,7 +1619,8 @@
    Uitschakelen: window.LK_MANDJE = false. */
 (function () {
   'use strict';
-  if (window.LK_MANDJE === false || window.LK_BOUW || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  /* 13-12-2026 (Marius: 'mandje weghalen'): het mandje staat uit; het hartje (lijstje) blijft. Weer aan: window.LK_MANDJE = true. */
+  if (window.LK_MANDJE !== true || window.LK_BOUW || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   var KEY = 'lk-mandje-v1', mand = [], d, fase = false, focusBron, stap = false, terug = false, gepland = false, bewaard = true;
   var icoon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11.3l2.3-8H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }

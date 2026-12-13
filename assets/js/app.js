@@ -3620,7 +3620,7 @@
           /* Stap 5 indeling (6-11-2026, plan deel 8): de knop direct onder de prijs, binnen het eerste scherm; kleur en maat eronder. */
           '<div class="product-acties" data-acties>' + knop +
             '<button class="hartknop" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Haal van je verlanglijstje' : 'Zet op je verlanglijstje') + '">' + ic('hart') + '</button>' +
-          '</div>' + adviesKort(p) + inAppTip(p) +
+          '</div>' + (p.url && !p.voorbeeld && window.LK_AFF_REGEL !== false ? '<p class="aff-noot">Je koopt bij ' + esc(p.shop) + '. Via deze knop krijgen wij soms een kleine vergoeding; jij betaalt niets extra.</p>' : '') /* 13-12-2026 (visuele inspectie): eerlijk bij de knop */ + adviesKort(p) + inAppTip(p) +
           kleurKeuze(p) + maatKeuze(p) +
           /* Eerlijke prijs (8-11-2026, Fable P0-4): de controledatum staat er altijd bij; is die ouder dan 7 dagen, dan is de prijs 'circa' en verwijzen we duidelijk naar de winkel. */
           '<p class="prijsnoot' + (prijsOud(p) ? ' oud' : '') + '">' + (prijsOud(p) ? ((p.gecontroleerd || p.sinds) ? 'Prijs van ' + datumNL(p.gecontroleerd || p.sinds) + ', kan' : 'De prijs kan') + ' inmiddels veranderd zijn. <strong>Bekijk de actuele prijs bij ' + esc(p.shop) + '.</strong>' : 'Prijs gecontroleerd op ' + datumNL(p.gecontroleerd || p.sinds) + '. De actuele prijs zie je bij de winkel.') + '</p>' +
@@ -6398,7 +6398,12 @@
     if (!ETL_HOME) return '';
     var d = etlData(); if (!d || !d.home) return '';
     var reden = {}; d.etalages.forEach(function (et) { (et.items || []).forEach(function (r) { reden[r[0]] = r[1]; }); });
-    var lijst = d.home.map(etlTe).filter(Boolean); if (lijst.length < 4) return '';
+    var lijst = d.home.map(etlTe).filter(Boolean);
+    /* 13-12-2026 (visuele inspectie: 'Tot € 15 lekt'): met een bedrag op de homepage (#tot-15) alleen etalage-cadeaus binnen dat bedrag */
+    var maxE = +((location.hash.match(/tot-(\d+)/) || [])[1] || 0);
+    if (maxE) { var gezienE = {}; lijst = lijst.concat([].concat.apply([], d.etalages.map(function (et) { return (et.items || []).map(function (r) { return etlTe(r[0]); }); })).filter(Boolean))
+      .filter(function (p) { if (gezienE[p.id] || p.prijs > maxE) return false; gezienE[p.id] = 1; return true; }); }
+    if (lijst.length < 4) return '';
     var K = window.LK_ETALAGE_GEWOON !== true && window.LK_STRAAT_HOME && window.LK_STRAAT_HOME.kaart ? window.LK_STRAAT_HOME.kaart : null;
     return '<section class="etl-home" aria-labelledby="etl-home-kop"><div class="etl-home-kop"><div><small>De etalage van deze week</small><h2 id="etl-home-kop">Rondkijken zonder te zoeken</h2></div>' +
       '<a class="etl-home-alle" href="/etalage/">Alle 5 etalages ›</a></div>' +

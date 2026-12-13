@@ -687,3 +687,54 @@ html.donker .sh .top5-kaart { background: #1C263C; border-color: #3a4560; }
 html.donker .sh .top5-waarom { color: #CFC6B6; }
 /* ETALAGE OP DE HOMEPAGE (13-12-2026): zelfde kaartjes als de straat, ruimte onder de rij */
 .sh .etl-home .etl-schap{margin-top:4px}
+/* ===== EERSTE SCHERM (13-12-2026, visuele inspectie, GO Marius: 'de rest mag in 1 bouw, maak het extra mooi'). Op de telefoon een lage, nette
+   winkelkop: smalle luifel, embleem links naast de titel, geen foto van lege schappen, alleen de eerste zin van de intro. Zo staan de cadeaus
+   (of 'Onze 5 keuzes') meteen in beeld. Op de computer blijft alles zoals het was. Uit: zet de klasse ws-hoog op html. ===== */
+@media (max-width:699px){
+  html:not(.ws-hoog) .sh.ult .binnen-kop.nova{position:relative;margin-top:2px}
+  html:not(.ws-hoog) .sh.ult .binnen-kop.nova .luifel{height:12px;border-radius:12px 12px 0 0}
+  html:not(.ws-hoog) .sh.ult .binnen-kop.nova .luifel::after{height:7px;bottom:-7px;background-size:26px 7px}
+  html:not(.ws-hoog) .sh.ult .binnen-kop.nova .ik{position:static;height:0;border:0;overflow:visible;background:none}
+  html:not(.ws-hoog) .sh.ult .binnen-kop.nova .ik picture{display:none}
+  html:not(.ws-hoog) .sh.ult .binnen-kop.nova .embleem{left:12px;top:26px;bottom:auto;transform:none;width:56px;height:56px;z-index:2}
+  html:not(.ws-hoog) .sh.ult .binnen-kop.nova .pui{padding:14px 14px 12px 82px;min-height:88px;gap:2px;border-radius:0 0 14px 14px;align-items:flex-start}
+  html:not(.ws-hoog) .sh.ult .binnen-kop.nova .ik-leeg + .pui{padding-left:14px}
+  html:not(.ws-hoog) .sh.ult .binnen-kop.nova .ik-leeg:has(.embleem) + .pui{padding-left:82px}
+  html:not(.ws-hoog) .sh.ult .binnen-kop h1,html:not(.ws-hoog) .sh.ult .binnen-kop p{text-align:left}
+  html:not(.ws-hoog) .sh.ult .binnen-kop.nova h1{font-size:clamp(21px,5.8vw,26px);line-height:1.15}
+  html:not(.ws-hoog) .sh.ult .binnen-kop .in-winkel{font-size:11px;letter-spacing:.09em}
+  html:not(.ws-hoog) .sh.ult .binnen-kop .pui>p:not(.in-winkel):not(.tel):not(.let){display:block;-webkit-line-clamp:unset;overflow:visible;font-size:13.5px;line-height:1.35}
+  html:not(.ws-hoog) .sh.ult .binnen-kop .ws-rest{display:none}
+  html:not(.ws-hoog) .sh.ult .binnen-kop .tel{font-size:12.5px;font-weight:700;color:var(--kd,#6B4E1A)}
+  html:not(.ws-hoog) .sh.ult>.sh-binnen>.terug{min-height:36px}
+  html:not(.ws-hoog) .ult-balk{margin-top:8px}
+  /* Onze 5 keuzes: compacte kaarten, twee per scherm */
+  .sh .top5{margin:10px 0 18px}
+  .sh .top5 h2{font-size:20px;margin-bottom:8px}
+  .sh .top5 ol{gap:10px}
+  .sh .top5-kaart{grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px;border-radius:14px}
+  .sh .top5-tekst h3{font-size:15px;margin-bottom:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sh .top5-waarom{font-size:13.5px;line-height:1.4;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .sh .top5-prijs{font-size:16px;margin-bottom:6px}
+  .sh .top5-knop{width:100%;justify-content:center;padding:0 10px;font-size:14px;box-sizing:border-box}
+  .sh .top5-knop{white-space:normal;text-align:center}
+  /* De knop 'naar boven' lag op de telefoon over tekst en knoppen; de onderbalk heeft Home al */
+  .naarboven{display:none!important}
+}
+/* Naam en winkel niet afkappen waar het kan */
+.pk-t{-webkit-line-clamp:3}
+.pk-w{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+/* Eerlijk bij de knop op de productpagina */
+.aff-noot{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:#5F667A}
+html.donker .aff-noot{color:#a3aaba}
+/* ===== KERSTKOP (13-12-2026, ontwerp Marius): op de kerstpagina's dennentakken, lampjes en een gouden kerstbal bovenin de kop (één strook, geen extra hoogte
+   voor tekst). Tot en met 26 december. Uit: window.LK_KERST_KOP = false. ===== */
+.sh .binnen-kop.ws-kerst .pui{background:url(/images/straat/kerst-slinger.webp) top center/min(100%,820px) auto no-repeat,linear-gradient(180deg,#FBF1E2,#FFFCF7)!important;padding-top:calc(min(13.2%,108px) + 8px)}
+@media (max-width:699px){
+  html:not(.ws-hoog) .sh.ult .binnen-kop.nova.ws-kerst .pui{padding-top:calc(13.2% + 6px)}
+  html:not(.ws-hoog) .sh.ult .binnen-kop.nova.ws-kerst .embleem{top:calc(18px + 0.132 * (100vw - 40px))}
+}
+html.donker .sh .binnen-kop.ws-kerst .pui{background:url(/images/straat/kerst-slinger.webp) top center/min(100%,820px) auto no-repeat,linear-gradient(180deg,#FBF1E2,#FFFCF7)!important}
+html.donker .sh .binnen-kop.ws-kerst h1{color:#141A2A}
+html.donker .sh .binnen-kop.ws-kerst p{color:#3A4052}
+@media (max-width:699px){html:not(.ws-hoog) .sh.ult .binnen-kop.nova .ik-leeg:has(.embleem[style*="none"]) + .pui{padding-left:14px}}
