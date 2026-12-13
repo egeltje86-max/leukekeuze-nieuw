@@ -1754,6 +1754,17 @@ html.donker .cb-waarom{background:#1c263c;border:1px solid rgba(217,168,72,0.3);
 html.donker .cb-waarom svg{color:#e7c893}
 html.donker .snel-dicht>details>summary{background:#1c263c;border:1px solid rgba(217,168,72,0.3);color:#eee7da}
 html.donker .snel-dicht>details>summary::after{color:#e7c893}
+html.donker .sh .top5 h2{color:#eee7da}
+html.donker .sh .top5-kaart{background:#1c263c;border:1px solid rgba(217,168,72,0.3);box-shadow:0 2px 10px rgba(0,0,0,0.158)}
+html.donker .sh .top5-beeld{background:#1c263c}
+html.donker .sh .top5-nr{background:#223259;color:#f2cb74}
+html.donker .sh .top5-tekst h3 a{color:#eee7da}
+html.donker .sh .top5-waarom{color:#c3c8d4}
+html.donker .sh .top5-prijs{color:#eee7da}
+html.donker .sh .top5-knop{background:#b8862e;color:#fff}
+html.donker.donker .sh .top5 h2,html.donker.donker .sh .top5-tekst h3 a,html.donker.donker .sh .top5-prijs{color:#eee7da}
+html.donker.donker .sh .top5-kaart{background:#223359;border-color:#3a4560}
+html.donker.donker .sh .top5-waarom{color:#cfc6b6}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}

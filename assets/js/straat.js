@@ -1047,6 +1047,7 @@
       winkelKop({ label: o.label, h1: o.h1 + (o.h1Erbij || ''), tekst: o.tekst, rond: o.rond, kleur: o.kleur, totaal: o.totaal || lijst.length, van: van, extra: o.extra }, w);
     if (o.balk) h += o.balk; /* ULTIEM (30-11-2026): Voor wie, Bedrag en Volgorde, blijft staan als je scrolt (app.js ultBalk) */
     if (o.boven) h += '<div class="ws-boven">' + o.boven + '</div>';
+    h += top5(lijst);
     if (o.voor && o.voor.length && !o.balk) h += wegwijzer('Voor wie', o.voor.map(function (x) { return '<a href="' + x.naar + '"' + (x.aan ? ' aria-current="page" class="ws-aan"' : '') + '>' + esc(x.naam) + '</a>'; }));
     if (o.buren && o.buren.length) h += wegwijzer(o.kopDelen || 'Soorten', o.buren.map(function (x) { return '<a href="' + x.naar + '"' + (x.aan ? ' aria-current="page" class="ws-aan"' : '') + '>' + esc(x.naam) + (x.n ? ' <small>' + x.n + '</small>' : '') + '</a>'; }));
     else {
@@ -1068,6 +1069,30 @@
     if (o.alles) h += '<p class="alles-lijst"><a href="' + o.alles + '">Alle ' + getal(o.totaal || lijst.length) + ' cadeaus in één lijst, met sorteren en filteren ›</a></p>';
     h += '<a class="terug" href="/">‹ Terug naar de Cadeaustraat</a>';
     return '<div class="sh ws' + (o.balk ? ' ult' : '') + '"><div class="sh-binnen" style="--k:' + (w ? w.k : (o.kleur || WS_KLEUR)) + '">' + h + '</div></div>';
+  }
+  /* ONZE 5 KEUZES (13-12-2026, voorstel Muse, GO Marius): op de pagina's waar bezoekers via ChatGPT binnenkomen eerst vijf grote cadeaus
+     met een zin waarom en de knop 'Bekijk bij <winkel>'. Kiezen uit 5 is makkelijker dan uit honderden. Uit de volgorde van de pagina zelf
+     (vaste top eerst), elk uit een ander vakje, met een eigen reden (kort of waarom), onder de € 40 (geen dure dingen vooraan).
+     Alleen op het kale adres (geen keuze in de balk). Uit: window.LK_TOP5 = false. Telling: klik zoals elke knop (kaart-koop met data-id). */
+  var TOP5 = { '/voor/tieners/gaming-gadgets': 'Onze 5 keuzes voor gamers', '/c/cadeaus/grappig': 'Onze 5 grappigste keuzes', '/collectie/grappige-cadeaus': 'Onze 5 grappigste keuzes', '/collectie/originele-cadeaus': 'Onze 5 originele keuzes', '/voor/tieners': 'Onze 5 keuzes voor tieners', '/voor/tieners/kamer': 'Onze 5 keuzes voor de tienerkamer' };
+  function top5(lijst) {
+    if (window.LK_TOP5 === false || location.search) return '';
+    var kop = TOP5[location.pathname.replace(/\/$/, '')]; if (!kop) return '';
+    var gekozen = [], vak = {};
+    function reden(p) { var t = String(p.kort || p.waarom || '').trim(); if (!t) return ''; var m = t.match(/^[^.!?]{12,140}[.!?]/); return m ? m[0] : (t.length > 140 ? t.slice(0, 137).replace(/\s+\S*$/, '') + '…' : t); }
+    for (var i = 0; i < lijst.length && gekozen.length < 5; i++) {
+      var p = lijst[i], v = p.vak || p.sub || p.groep || p.id;
+      if (!p.prijs || p.prijs > 40 || p.shop === 'Amazon' /* prijs niet dagelijks na te kijken */ || vak[v] || !reden(p) || /elektrische-steps|elektrische-fietsen|op-brandstof/.test((p.vak || '') + ' ' + (p.sub || ''))) continue;
+      vak[v] = 1; gekozen.push(p);
+    }
+    if (gekozen.length < 5) return '';
+    var e2 = window.LK.esc;
+    return '<section class="top5" aria-label="' + e2(kop) + '"><h2>' + e2(kop) + '</h2><ol>' + gekozen.map(function (p, n) {
+      return '<li class="top5-kaart"><a class="top5-beeld" href="/p/' + e2(p.id) + '/" tabindex="-1" aria-hidden="true">' + (window.LK.productBeeld ? window.LK.productBeeld(p) : '') + '<span class="top5-nr">' + (n + 1) + '</span></a>' +
+        '<div class="top5-tekst"><h3><a href="/p/' + e2(p.id) + '/">' + e2(p.titel) + '</a></h3><p class="top5-waarom"><b>Waarom:</b> ' + e2(reden(p)) + '</p>' +
+        '<p class="top5-prijs">' + window.LK.euro(p.prijs) + '</p>' +
+        '<a class="kaart-koop top5-knop" data-id="' + e2(p.id) + '" href="/p/' + e2(p.id) + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="' + e2(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Bekijk bij ' + e2(p.shop) + ' ' + icn('pijl') + '</a></div></li>';
+    }).join('') + '</ol></section>';
   }
   /* ULTIEM: met deze keuze geen cadeaus op deze pagina. De balk blijft staan, met de kruisjes om een keuze weg te halen. */
   function ultLeeg(o, w) {
@@ -1455,7 +1480,7 @@
       if (u && info.uitleg && (u.hasAttribute('data-k-laadt') || info.uitleg.length > u.textContent.length)) { u.textContent = info.uitleg; u.removeAttribute('data-k-laadt'); }
       else if (u && u.hasAttribute('data-k-laadt')) { u.textContent = 'Meer over dit cadeau lees je op de pagina van het cadeau en bij de winkel.'; u.removeAttribute('data-k-laadt'); }
       var vw = doos.querySelector('.k-voorwie');
-      if (vw && info.voor) { vw.innerHTML = '<b>Voor wie:</b> ' + window.LK.esc(info.voor); vw.hidden = false; }
+      if (vw && (info.voor || info.niet)) { vw.innerHTML = (info.voor ? '<b>Voor wie:</b> ' + window.LK.esc(info.voor) : '') + (info.niet && window.LK_VENSTER_NIET !== false ? (info.voor ? '<br>' : '') + '<b>Liever niet als:</b> ' + window.LK.esc(info.niet) : ''); vw.hidden = false; } /* 13-12-2026: ook de afrader (Liever niet als), uit: window.LK_VENSTER_NIET = false */
       var k = doos.querySelector('a.kaart-koop');
       if (k && info.link) k.href = info.link;
     }
@@ -1466,7 +1491,7 @@
       if (t) {
         var d = new DOMParser().parseFromString(t, 'text/html');
         var w = d.querySelector('#app .waarom p'); if (w) info.uitleg = w.textContent.trim();
-        d.querySelectorAll('#app .advies dt').forEach(function (dt) { if (/voor wie/i.test(dt.textContent) && dt.nextElementSibling) info.voor = dt.nextElementSibling.textContent.trim(); });
+        d.querySelectorAll('#app .advies dt').forEach(function (dt) { if (/voor wie/i.test(dt.textContent) && dt.nextElementSibling) info.voor = dt.nextElementSibling.textContent.trim(); if (/liever niet/i.test(dt.textContent) && dt.nextElementSibling) info.niet = dt.nextElementSibling.textContent.trim(); });
         var a = d.querySelector('#app a[data-winkel][href^="http"]'); if (a) info.link = a.getAttribute('href');
       }
       BLAD_INFO[p.id] = info; zet(info);
