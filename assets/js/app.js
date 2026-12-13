@@ -6393,9 +6393,11 @@
     var d = etlData(); if (!d || !d.home) return '';
     var reden = {}; d.etalages.forEach(function (et) { (et.items || []).forEach(function (r) { reden[r[0]] = r[1]; }); });
     var lijst = d.home.map(etlTe).filter(Boolean); if (lijst.length < 4) return '';
+    var K = window.LK_ETALAGE_GEWOON !== true && window.LK_STRAAT_HOME && window.LK_STRAAT_HOME.kaart ? window.LK_STRAAT_HOME.kaart : null;
     return '<section class="etl-home" aria-labelledby="etl-home-kop"><div class="etl-home-kop"><div><small>De etalage van deze week</small><h2 id="etl-home-kop">Rondkijken zonder te zoeken</h2></div>' +
       '<a class="etl-home-alle" href="/etalage/">Alle 5 etalages ›</a></div>' +
-      '<div class="prodgrid etl-grid">' + lijst.map(function (p) { return etlKaart(p, reden[p.id] || '', 'home'); }).join('') + '</div>' +
+      (K ? '<div class="sh-schap etl-schap">' + lijst.slice(0, 4).map(K).join('') + '</div>' /* 13-12-2026 (Marius: 'bij de ene wel Bekijk bij en In mandje en de andere niet, maak het netter'): op de homepage dezelfde kaartjes als de straat erboven; tik = het venster met uitleg, knop en mandje */
+        : '<div class="prodgrid etl-grid">' + lijst.map(function (p) { return etlKaart(p, reden[p.id] || '', 'home'); }).join('') + '</div>') +
       '<a class="etl-home-knop" href="/etalage/">Kijk verder in de etalage</a></section>';
   }
   window.LK_ETALAGE_HOME = etalageHomeBlok;

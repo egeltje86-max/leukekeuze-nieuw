@@ -3565,3 +3565,7 @@ html.donker .hk-belofte-links a { background: #1C263C; border-color: rgba(217,16
 .zoek .zoek-tips .zt-chips a svg { width: 18px; height: 18px; flex: none; color: #8F6620; }
 html.donker .zoek .zoek-tips .zt-bovenrij { background: #1c263c; color: #eee7da; }
 html.donker .zoek .zoek-tips button.zt-dicht { color: #eee7da; }
+/* KNOP NETTER (13-12-2026, Marius: 'maak het netter'): lange winkelnaam op een eigen regel, afgekapt met ... in plaats van drie regels en een pijl erbuiten */
+.prodkaart .kaart-koop .kk-t{min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.prodkaart .kaart-koop .kk-w{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+.prodkaart .kaart-koop{padding-left:12px;padding-right:12px}

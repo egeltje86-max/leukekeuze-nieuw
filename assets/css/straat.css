@@ -685,3 +685,5 @@ html.lk-mand-kop-aan.sh-thuis .zoekrij .binnen,html.lk-mand-kop-aan.sh-kop .zoek
 html.donker .sh .top5 h2, html.donker .sh .top5-tekst h3 a, html.donker .sh .top5-prijs { color: #EEE7DA; }
 html.donker .sh .top5-kaart { background: #1C263C; border-color: #3a4560; }
 html.donker .sh .top5-waarom { color: #CFC6B6; }
+/* ETALAGE OP DE HOMEPAGE (13-12-2026): zelfde kaartjes als de straat, ruimte onder de rij */
+.sh .etl-home .etl-schap{margin-top:4px}
