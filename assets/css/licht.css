@@ -3569,3 +3569,6 @@ html.donker .zoek .zoek-tips button.zt-dicht { color: #eee7da; }
 .prodkaart .kaart-koop .kk-t{min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.15}
 .prodkaart .kaart-koop .kk-w{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
 .prodkaart .kaart-koop{padding-left:12px;padding-right:12px}
+/* 13-12-2026 (nachtcontrole): lange winkelnamen in de knop van een gids stonden 5 tot 11 px buiten het kader */
+.gi-knop{max-width:100%;min-width:0;white-space:normal;text-align:center;line-height:1.2}
+.gi-acties .gi-knop{flex:0 1 auto}

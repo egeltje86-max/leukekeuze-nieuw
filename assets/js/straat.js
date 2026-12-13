@@ -1083,7 +1083,7 @@
     if (o.voor && o.voor.length && !o.balk) h += wegwijzer('Voor wie', o.voor.map(function (x) { return '<a href="' + x.naar + '"' + (x.aan ? ' aria-current="page" class="ws-aan"' : '') + '>' + esc(x.naam) + '</a>'; }));
     if (o.buren && o.buren.length) h += wegwijzer(o.kopDelen || 'Soorten', o.buren.map(function (x) { return '<a href="' + x.naar + '"' + (x.aan ? ' aria-current="page" class="ws-aan"' : '') + '>' + esc(x.naam) + (x.n ? ' <small>' + x.n + '</small>' : '') + '</a>'; }));
     else {
-      var gs = gangen.map(function (x, n) { return x.top ? '' : '<a href="' + (x.naar || '#') + '" data-sh-gang="' + n + '">' + esc(x.naam) + ' <small>' + x.lijst.length + '</small></a>'; }).filter(Boolean);
+      var gs = gangen.map(function (x, n) { return x.top ? '' : '<a href="' + (x.naar || location.pathname + '#gang-' + n) + '" data-sh-gang="' + n + '">' + esc(x.naam) + ' <small>' + x.lijst.length + '</small></a>'; }).filter(Boolean);
       if (gs.length > 1) h += wegwijzer(o.kopDelen || 'Soorten', gs);
     }
     var max = o.eenLijst || o.plat ? 1e9 : MAX_IN_GANG, perKeer = o.eenLijst || o.plat ? 12 : PER_KEER, nr = 0;
