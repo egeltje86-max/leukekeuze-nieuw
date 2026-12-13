@@ -3819,7 +3819,7 @@
   /* Korte woorden (4 letters) alleen bij twee omgedraaide letters ('lgeo' → lego), langere bij elke kleine tikfout. */
   function lijkt(w, x) {
     if (!x) return false;
-    if (w.length >= 5) return bijna(w, x) || (x.length > w.length && bijna(w, x.slice(0, w.length)));
+    if (w.length >= 5) return bijna(w, x) || (w.length >= 7 && x.length > w.length && bijna(w, x.slice(0, w.length))); /* 13-12-2026 (Marius: 'vodka' vond een koptelefoon van Volkano, want 'volka' lijkt op 'vodka'): het begin van een langer woord alleen bij zoekwoorden vanaf 7 letters */
     if (w.length !== 4 || x.length !== 4) return false;
     for (var i = 0; i < 3; i++) if (w.slice(0, i) + w[i + 1] + w[i] + w.slice(i + 2) === x) return true;
     return false;
@@ -3829,7 +3829,7 @@
   /* Zoekbalk slimmer (5-11-2026, GO Marius): Engelse woorden en woorden die erop lijken ('teapot' vindt theepotten,
      'kokmes' vindt koksmessen). Een woord met '|' betekent: een van deze woorden is goed. */
   var ZINALT = { 'oorbellen maken': 'sieraden-maken', 'sieraden maken': 'sieraden-maken', 'kettingen maken': 'sieraden-maken', 'armbandjes maken': 'sieraden-maken' };
-  var ALT = { teapot: 'theepot|teapot', tea: 'thee', mug: 'mok|beker', cup: 'mok|beker|kop', kokme: 'koksmes|keukenmes|messenset|koksme', kokmes: 'koksmes|keukenmes|messenset', koksme: 'koksmes|keukenmes|messenset', keukenme: 'keukenmes|koksmes|messenset',
+  var ALT = { vodka: 'vodka|wodka', wodka: 'wodka|vodka', teapot: 'theepot|teapot', tea: 'thee', mug: 'mok|beker', cup: 'mok|beker|kop', kokme: 'koksmes|keukenmes|messenset|koksme', kokmes: 'koksmes|keukenmes|messenset', koksme: 'koksmes|keukenmes|messenset', keukenme: 'keukenmes|koksmes|messenset',
     knife: 'mes|messen', zakme: 'zakmes|multitool', zakmes: 'zakmes|multitool', scarf: 'sjaal', candle: 'kaars', watch: 'horloge', earring: 'oorbel', necklace: 'ketting', bracelet: 'armband', ring: 'ring',
     bag: 'tas', backpack: 'rugzak', wallet: 'portemonnee', headphone: 'koptelefoon', earbud: 'oordop|oordopjes', perfume: 'parfum', puzzle: 'puzzel', toy: 'speelgoed', book: 'boek', sock: 'sokken|sok',
     blanket: 'plaid|deken', deken: 'deken|plaid', plaid: 'plaid|deken', slipper: 'slof|pantoffel', sloffen: 'slof|pantoffel', slof: 'slof|pantoffel', pantoffel: 'pantoffel|slof', sweater: 'trui', jumper: 'trui',
