@@ -1074,12 +1074,17 @@
      met een zin waarom en de knop 'Bekijk bij <winkel>'. Kiezen uit 5 is makkelijker dan uit honderden. Uit de volgorde van de pagina zelf
      (vaste top eerst), elk uit een ander vakje, met een eigen reden (kort of waarom), onder de € 40 (geen dure dingen vooraan).
      Alleen op het kale adres (geen keuze in de balk). Uit: window.LK_TOP5 = false. Telling: klik zoals elke knop (kaart-koop met data-id). */
-  var TOP5 = { '/voor/tieners/gaming-gadgets': 'Onze 5 keuzes voor gamers', '/c/cadeaus/grappig': 'Onze 5 grappigste keuzes', '/collectie/grappige-cadeaus': 'Onze 5 grappigste keuzes', '/collectie/originele-cadeaus': 'Onze 5 originele keuzes', '/voor/tieners': 'Onze 5 keuzes voor tieners', '/voor/tieners/kamer': 'Onze 5 keuzes voor de tienerkamer' };
+  var TOP5 = { '/voor/tieners/gaming-gadgets': 'Onze 5 keuzes voor gamers', '/c/cadeaus/grappig': 'Onze 5 grappigste keuzes', '/collectie/grappige-cadeaus': 'Onze 5 grappigste keuzes', '/collectie/originele-cadeaus': 'Onze 5 originele keuzes', '/voor/tieners': 'Onze 5 keuzes voor tieners', '/voor/tieners/kamer': 'Onze 5 keuzes voor de tienerkamer', '/collectie/op-tijd-voor-kerst': 'Onze 5 keuzes die nog op tijd komen' };
+  var TOP5_IDS = { '/collectie/op-tijd-voor-kerst': ['dvzn-647292', 'cadeau-fbccab6a9f', 'parfum-b45c759251', 'yoursu-0ed9dfed31', 'dvzn-347250', 'cadeau-c71203ef5d'] };
+  var TOP5_REDEN = { 'parfum-b45c759251': 'Een geurkaars van Ipuro (270 gram) met de geur Shooting Star, sfeervol voor een winteravond.', 'yoursu-0ed9dfed31': 'Vijf repen Tony\'s Chocolonely met naam en foto op de verpakking. YourSurprise verstuurt ook dit soort cadeaus voor 16:00 nog dezelfde dag.' };
   function top5(lijst) {
     if (window.LK_TOP5 === false || location.search) return '';
     var kop = TOP5[location.pathname.replace(/\/$/, '')]; if (!kop) return '';
     var gekozen = [], vak = {};
-    function reden(p) { var t = String(p.kort || p.waarom || '').trim(); if (!t) return ''; var m = t.match(/^[^.!?]{12,140}[.!?]/); return m ? m[0] : (t.length > 140 ? t.slice(0, 137).replace(/\s+\S*$/, '') + '…' : t); }
+    /* 13-12-2026 (opdracht Marius/Muse): op 'Nog op tijd voor kerst' vijf met de hand gekozen cadeaus van vijf snelle winkels; staat er een niet meer in de lijst, dan vult de gewone keuze aan. */
+    var hand = TOP5_IDS[location.pathname.replace(/\/$/, '')];
+    if (hand) { var inL = {}; lijst.forEach(function (x) { inL[x.id] = x; }); lijst = hand.map(function (id) { return inL[id]; }).filter(Boolean).concat(lijst); }
+    function reden(p) { var t = String(p.kort || p.waarom || TOP5_REDEN[p.id] || '').trim(); if (!t) return ''; var m = t.match(/^[^.!?]{12,140}[.!?]/); return m ? m[0] : (t.length > 140 ? t.slice(0, 137).replace(/\s+\S*$/, '') + '…' : t); }
     for (var i = 0; i < lijst.length && gekozen.length < 5; i++) {
       var p = lijst[i], v = p.vak || p.sub || p.groep || p.id;
       if (!p.prijs || p.prijs > 40 || p.shop === 'Amazon' /* prijs niet dagelijks na te kijken */ || vak[v] || !reden(p) || /elektrische-steps|elektrische-fietsen|op-brandstof/.test((p.vak || '') + ' ' + (p.sub || ''))) continue;
