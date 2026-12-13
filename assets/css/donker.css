@@ -1452,6 +1452,13 @@ html.donker.donker .cb-lootlink{color:#f2cb74}
 html.donker .hk-belofte-links a{border:1.5px solid rgba(217,168,72,0.3);background:#1c263c;color:#eee7da}
 html.donker .hk-belofte-links a svg{color:#e7c893}
 html.donker.donker .hk-belofte-links a{background:#223359;border-color:rgba(217,168,72,0.3);color:#eee7da}
+html.donker .zoek .zoek-tips .zt-bovenrij{background:#1c263c;color:#c3c8d4}
+html.donker .zoek .zoek-tips button.zt-dicht{color:#c3c8d4}
+html.donker .zoek .zoek-tips button.zt-wis{color:#e7c893}
+html.donker .zoek .zoek-tips .zt-chips a{border:1px solid rgba(217,168,72,0.3);background:#1c263c;color:#eee7da}
+html.donker .zoek .zoek-tips .zt-chips a svg{color:#e7c893}
+html.donker.donker .zoek .zoek-tips .zt-bovenrij{background:#223359;color:#eee7da}
+html.donker.donker .zoek .zoek-tips button.zt-dicht{color:#eee7da}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}

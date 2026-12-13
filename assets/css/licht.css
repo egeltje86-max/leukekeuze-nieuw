@@ -3551,3 +3551,17 @@ html.donker .cb-lootlink { color: #F2CB74; }
 .hk-belofte-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #E5D7BE; background: #FFFCF7; color: #0A1020; font: 700 14.5px/1 var(--f-ui, Manrope, system-ui, sans-serif); text-decoration: none; }
 .hk-belofte-links a svg { width: 18px; height: 18px; color: #8F6620; }
 html.donker .hk-belofte-links a { background: #1C263C; border-color: rgba(217,168,72,.3); color: #EEE7DA; }
+
+/* ZOEKTIPS NETTER (13-12-2026, Marius: 'maak dit netter'): twee gelijke kolommen met een rond plaatje, Wissen als gewone link, een sluitknop */
+.zoek .zoek-tips .zt-bovenrij { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 0 16px; background: #fff; font: 700 13px/1.2 Manrope, system-ui, sans-serif; color: #3A4052; }
+.zoek .zoek-tips button.zt-dicht, .zoek .zoek-tips button.zt-wis { background: none; box-shadow: none; border: 0; border-radius: 8px; transform: none; filter: none; width: auto; height: auto; }
+.zoek .zoek-tips button.zt-dicht { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; color: #3A4052; }
+.zoek .zoek-tips button.zt-dicht svg { width: 22px; height: 22px; }
+.zoek .zoek-tips button.zt-wis { min-height: 44px; padding: 0 6px; color: #8F6620; font: 700 13px/1 Manrope, system-ui, sans-serif; text-decoration: underline; letter-spacing: 0; text-transform: none; }
+.zoek .zoek-tips .zt-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 6px 12px 14px; }
+.zoek .zoek-tips .zt-chips a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 10px; border-radius: 14px; border: 1px solid #E5D7BE; background: #FFFCF7; color: #141A2A; font: 700 15px/1.2 Manrope, system-ui, sans-serif; text-decoration: none; min-width: 0; }
+.zoek .zoek-tips .zt-chips a span { min-width: 0; overflow-wrap: normal; hyphens: none; }
+.zoek .zoek-tips .zt-chips a img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; }
+.zoek .zoek-tips .zt-chips a svg { width: 18px; height: 18px; flex: none; color: #8F6620; }
+html.donker .zoek .zoek-tips .zt-bovenrij { background: #1c263c; color: #eee7da; }
+html.donker .zoek .zoek-tips button.zt-dicht { color: #eee7da; }

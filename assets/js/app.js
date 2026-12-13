@@ -10622,10 +10622,11 @@
   });
   /* ===== ULTIEM ZOEKEN (30-11-2026): tik je in een leeg zoekvak, dan meteen 'Laatst gezocht' (alleen op dit apparaat) en 'Veel gekozen'.
      Zo hoef je vaak niet eens te typen. Laatst gezocht staat in localStorage (lk-recent), nergens anders; 'Wissen' haalt het weg. */
-  var ZOEK_POP = [['/c/cadeaus/kerst/', 'Kerstcadeaus', ''], ['/c/cadeaus/sinterklaas/', 'Sinterklaas', '12-05'], ['/lootjes-trekken/', 'Lootjes trekken', ''],
-    ['/c/cadeaus/onder-15/', 'Onder € 15', ''], ['/collectie/grappige-cadeaus/', 'Grappig', ''], ['/voor/haar/', 'Voor haar', ''], ['/voor/hem/', 'Voor hem', ''],
-    ['/voor/kinderen/', 'Kinderen', ''], ['/voor/tieners/', 'Tieners', ''], ['/zoek?q=lego', 'LEGO', ''], ['/zoek?q=pokemon', 'Pokémon', ''], ['/zoek?q=knuffel', 'Knuffels', ''],
-    ['/collectie/persoonlijke-cadeaus/', 'Met naam', ''], ['/nachtje-weg/', 'Nachtje weg', '']];
+  /* 13-12-2026 (Marius: 'maak dit netter'): elke keuze met een rond plaatje, twee gelijke kolommen. */
+  var ZOEK_POP = [['/c/cadeaus/kerst/', 'Kerst', '', 'images/sub/rond/gel-kerst-klein.webp'], ['/c/cadeaus/sinterklaas/', 'Sinterklaas', '12-05', 'images/sub/rond/gel-sinterklaas-klein.webp'], ['/lootjes-trekken/', 'Lootjes trekken', '', 'images/sub/rond/h-lootjes-trekken-klein.webp'],
+    ['/c/cadeaus/onder-15/', 'Onder € 15', '', 'images/sub/rond/col-kleine-cadeautjes-klein.webp'], ['/collectie/grappige-cadeaus/', 'Grappig', '', 'images/sub/rond/col-grappige-cadeaus-klein.webp'], ['/voor/haar/', 'Voor haar', '', 'images/sub/rond/voor-haar-klein.webp'], ['/voor/hem/', 'Voor hem', '', 'images/sub/rond/voor-hem-klein.webp'],
+    ['/voor/kinderen/', 'Kinderen', '', 'images/sub/rond/voor-kinderen-klein.webp'], ['/voor/tieners/', 'Tieners', '', 'images/sub/rond/voor-tieners-klein.webp'], ['/zoek?q=lego', 'LEGO', '', 'images/sub/iconen/icoon-speelgoed-bouwen-lego-klein.webp'], ['/zoek?q=pokemon', 'Pokémon', '', 'images/sub/sub-speelgoed-pokemon-verzamelkaarten-w-klein.webp'], ['/zoek?q=knuffel', 'Knuffels', '', 'images/sub/iconen/icoon-speelgoed-poppen-knuffels-knuffels-klein.webp'],
+    ['/collectie/persoonlijke-cadeaus/', 'Met naam', '', 'images/sub/rond/col-persoonlijke-cadeaus-klein.webp'], ['/nachtje-weg/', 'Nachtje weg', '', 'images/sub/iconen/icoon-belevenissen-uitjes-natuur-overnachten-klein.webp']];
   function recentLees() { try { var r = JSON.parse(localStorage.getItem('lk-recent') || '[]'); return Array.isArray(r) ? r.filter(function (x) { return typeof x === 'string' && x.length > 1 && x.length <= 60; }).slice(0, 6) : []; } catch (e) { return []; } }
   function recentBewaar(q) {
     q = String(q || '').trim().replace(/\s+/g, ' '); if (q.length < 2 || q.length > 60) return;
@@ -10633,10 +10634,11 @@
   }
   function toonLeeg(f) {
     var r = recentLees(), nu = new Date().toISOString().slice(5, 10), html = '';
+    html += '<div class="zt-bovenrij"><span>Zoek of kies</span><button type="button" class="zt-dicht" data-zt-dicht aria-label="Sluiten">' + ic('sluit') + '</button></div>'; /* 13-12-2026: sluitknop, zodat je niet per ongeluk de site verlaat */
     if (r.length) html += '<div class="zt-kop zt-kop-rij">Laatst gezocht <button type="button" class="zt-wis" data-zt-wis>Wissen</button></div><div class="zt-chips">' +
       r.map(function (x) { return '<a href="' + esc(maakAdres('/zoek', { q: x })) + '" data-zt-recent>' + ic('klok') + esc(x) + '</a>'; }).join('') + '</div>';
     html += '<div class="zt-kop">Veel gekozen</div><div class="zt-chips">' + ZOEK_POP.filter(function (x) { return !x[2] || nu <= x[2]; })
-      .map(function (x) { return '<a href="' + x[0] + '">' + esc(x[1]) + '</a>'; }).join('') + '</div>';
+      .map(function (x) { return '<a href="' + x[0] + '">' + (x[3] ? '<img src="/' + x[3] + '" alt="" width="32" height="32" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '') + '<span>' + esc(x[1]) + '</span></a>'; }).join('') + '</div>';
     var t = f.querySelector('.zoek-tips');
     if (!t) { t = document.createElement('div'); t.className = 'zoek-tips'; t.setAttribute('role', 'listbox'); f.appendChild(t); }
     t.innerHTML = html;
@@ -10647,6 +10649,8 @@
     if (f && !e.target.value.trim()) toonLeeg(f);
   });
   document.addEventListener('click', function (e) {
+    var dicht = e.target.closest && e.target.closest('[data-zt-dicht]');
+    if (dicht) { e.preventDefault(); var fd = dicht.closest('[data-zoek]'); var inp = fd && fd.querySelector('input'); sluitTips(fd); if (inp) inp.blur(); return; }
     var w = e.target.closest && e.target.closest('[data-zt-wis]');
     if (!w) return;
     e.preventDefault();
