@@ -9299,7 +9299,7 @@
       ['Wat koop je voor onder de 25 euro voor Kerst?', 'Iets lekkers in een mooie verpakking, iets gezelligs voor in huis, of een puzzel of spel voor de kerstdagen. Alles in deze gids blijft onder de 25 euro.'],
       ['Wat geef je iemand die je niet goed kent?', 'Iets dat op gaat: koffie, thee of chocolade. Dat valt bijna altijd goed en past in elk huis.'],
       ['Wanneer moet ik kerstcadeaus bestellen?', 'Liefst begin december. Vlak voor Kerst is het druk bij de bezorgers en zijn populaire cadeaus soms uitverkocht.']] },
-    'kerstcadeau-collega': { top: [['Onze topkeuze', 'dvzn-4652542799'], ['Klein bedankje', 'hema-8eff9a5ada'], ['Met het hele team', 'dvzn-814850']], faq: [
+    'kerstcadeau-collega': { top: [['Onze topkeuze', 'gt-lexon-usb-lamp'], ['Klein bedankje', 'hema-8eff9a5ada'], ['Met het hele team', 'dvzn-814850']], faq: [
       ['Hoeveel geef je uit aan een kerstcadeau voor een collega?', 'Voor een losse collega is 5 tot 15 euro gebruikelijk. Geef je met het team, dan legt iedereen een paar euro in en kun je samen iets groters kiezen.'],
       ['Wat geef je een collega die je niet goed kent?', 'Iets dat op gaat of dat iedereen gebruikt: lekkers, een lampje of een plantje voor op het bureau. Niet te persoonlijk, wel attent.'],
       ['Mag een kerstcadeau voor een collega grappig zijn?', 'Als je elkaar een beetje kent wel. Houd het vriendelijk, zodat iedereen erom kan lachen.']] },
