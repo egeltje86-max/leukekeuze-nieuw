@@ -12523,6 +12523,7 @@
 /p/coppens-c7ae7bc019/
 /p/coppens-cbd5ff5621/
 /p/coppens-cda1939913/
+/p/coppens-d024f1354a/
 /p/coppens-d3ae5e9e5a/
 /p/coppens-d662a64c01/
 /p/coppens-d773eb8616/
@@ -19347,7 +19348,9 @@
 /p/sfeerl-1ffb80b51a/
 /p/sfeerl-bd783196a9/
 /p/sfeerl-cba7d68f8f/
+/p/shelby-069e53c74e/
 /p/shelby-237b7f7f23/
+/p/shelby-554d495544/
 /p/shoesb-4024d4ab63/
 /p/shoesb-440e5ca055/
 /p/shoesb-f7d79573b9/
