@@ -635,7 +635,7 @@
   var MMF_KERST = ['mmf-63b16f5c97', 'mmf-653f045041', 'mmf-2e43c6cacf', 'mmf-3fee13102a', 'mmf-80a3b8bec4'];
   function mmfKerst(l, pad) {
     if (window.LK_MMF_KERST === false || !l || l.length < 10) return l;
-    var nu = new Date(); if (nu > new Date(2026, 11, 16, 23, 59, 59)) return l;
+    var nu = new Date(); if (nu > new Date(2026, 11, 18, 23, 59, 59) /* 13-12-2026 Marius: tot en met vrijdag 18 december */) return l;
     var p0 = String(pad || location.pathname); if (!/^\/?c\/cadeaus\/kerst\/?$/.test(p0.split('?')[0]) || /[?&]voor=/.test(location.search)) return l;
     var alle = (window.LK && LK.zichtbaar) ? LK.zichtbaar() : [];
     var byId = {}; alle.forEach(function (p) { byId[p.id] = p; });
