@@ -899,6 +899,13 @@
 /collectie/kleine-cadeautjes/opa-oma/
 /collectie/kleine-cadeautjes/tieners/
 /collectie/kortingscodes/
+/collectie/op-tijd-voor-kerst/
+/collectie/op-tijd-voor-kerst/collega/
+/collectie/op-tijd-voor-kerst/haar/
+/collectie/op-tijd-voor-kerst/hem/
+/collectie/op-tijd-voor-kerst/kinderen/
+/collectie/op-tijd-voor-kerst/opa-oma/
+/collectie/op-tijd-voor-kerst/tieners/
 /collectie/op-tijd-voor-pakjesavond/
 /collectie/op-tijd-voor-pakjesavond/collega/
 /collectie/op-tijd-voor-pakjesavond/haar/

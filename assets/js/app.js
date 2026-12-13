@@ -339,7 +339,7 @@
   var WINKELHULP = (function () { if (window.LK_WINKELHULP === false) return false; try { if (/[?&]proef=winkelhulp-uit(&|$)/.test(location.search)) localStorage.setItem('lkwinkelhulp', '0'); else if (/[?&]proef=winkelhulp(&|$)/.test(location.search)) localStorage.removeItem('lkwinkelhulp'); return localStorage.getItem('lkwinkelhulp') !== '0'; } catch (e) { return true; } })();
   var BEZORG_DATUM = '18 november 2026'; /* 20-11-2026: per winkel 'datum' als die later opnieuw is nagekeken (controlroom\verzend-zoek.py). */
   var BEZORG_INFO = {
-    'Ditverzinjeniet': { datum: '20 november 2026', gratis: 60, snel: 'Snelle verzending vanuit Nederland', kosten: 'Gratis verzending vanaf € 60', retour: 'Tot 365 dagen retour (€ 2,99 per retour)', naamNiet: 'Met naam of eigen tekst kun je niet retourneren' },
+    'Ditverzinjeniet': { datum: '13 december 2026', gratis: 60, morgen: true, snel: 'Vandaag besteld, morgen gelachen (zegt Ditverzinjeniet zelf)', kosten: 'Gratis verzending vanaf € 60', retour: 'Tot 365 dagen retour (€ 2,99 per retour)', naamNiet: 'Met naam of eigen tekst kun je niet retourneren' },
     'Cadeau.nl': { datum: '3 december 2026', gratis: 60, morgen: true, snel: 'Voor 22:45 besteld, morgen in huis', kosten: 'Verzenden vanaf € 4,99, gratis vanaf € 60', retour: 'Tot 365 dagen retour (€ 2,99 per retour)' },
     'De Grote Speelgoedwinkel': { datum: '3 december 2026', morgen: true, snel: 'Op werkdagen voor 17:00 besteld: dezelfde dag verzonden, meestal morgen in huis', kosten: 'Brievenbuspakje € 4,95, gewoon pakket € 6,49', retour: '14 dagen bedenktijd' },
     'CoolGift': { datum: '24 november 2026', gratis: 49, morgen: true, snel: 'Op voorraad en voor 21:55 besteld: morgen in huis (met naam of foto: 3 tot 9 werkdagen)', verzend: 4.95, kosten: 'Verzenden € 4,95, gratis vanaf € 49', retour: 'Tot 90 dagen ruilen of retour' },
@@ -350,6 +350,7 @@
     'LEGO': { datum: '24 november 2026', gratis: 55, snel: 'Bezorging duurt 2 tot 3 werkdagen', verzend: 5.95, kosten: 'Bezorgen € 5,95, gratis vanaf € 55', retour: 'Gratis retour; besteld tussen 1 november en 24 december: tot 90 dagen' },
     'Boekenwereld.com': { datum: '3 december 2026', gratis: 19.95, morgen: true, snel: 'Voor 22:00 besteld, (over)morgen in huis', verzend: 2.95, kosten: 'Verzenden € 2,95, gratis vanaf € 19,95' },
     'Grote Kadoshop': { datum: '20 november 2026', retour: '14 dagen bedenktijd, terugsturen op eigen kosten' },
+    'YourSurprise': { datum: '13 december 2026', morgen: true, snel: 'Voor 16:00 besteld, vandaag verzonden (ook met naam of foto)' },
     'Parfumania': { datum: '3 december 2026', morgen: true, snel: 'Vandaag besteld, morgen in huis (voorwaarden bij Parfumania)', retour: '30 dagen retour' },
     'Countrylifestyle': { datum: '20 november 2026', retour: '14 dagen retour' },
     /* 2-12-2026: van makemefamous.nl (productpagina). 'actie' = regel met einddatum; verdwijnt vanzelf. Kerstdatum 16/18 december kwam van Make Me Famous zelf (bericht via TradeTracker, 2-12). */
@@ -627,7 +628,7 @@
   var KM_G = { bedankt: 'bedankt', 'afscheid-pensioen': 'afscheid', verjaardag: 'verjaardag', jubileum: 'jubileum', housewarming: 'housewarming', beterschap: 'beterschap',
     geslaagd: 'geslaagd', 'juf-meester': 'juf', moederdag: 'moederdag', vaderdag: 'vaderdag', uitdeelcadeautjes: 'uitdelen' };
   var KM_SUB = { bedankje: 'bedankt', 'afscheid-pensioen': 'afscheid', lootjes: 'lootjes' };
-  var KM_COL = { 'grappige-cadeaus': 'grappig', 'kleine-cadeautjes': 'lootjes', schoencadeautjes: 'schoen', 'op-tijd-voor-pakjesavond': 'sinterklaas' };
+  var KM_COL = { 'grappige-cadeaus': 'grappig', 'kleine-cadeautjes': 'lootjes', schoencadeautjes: 'schoen', 'op-tijd-voor-pakjesavond': 'sinterklaas', 'op-tijd-voor-kerst': 'kerst' };
   var KM_CAD = { kerst: 'kerst', sinterklaas: 'sinterklaas', 'sint-onder-10': 'sinterklaas', 'sint-onder-15': 'sinterklaas', 'onder-10': 'lootjes', 'onder-15': 'lootjes', grappig: 'grappig', schoencadeautjes: 'schoen', valentijn: 'valentijn' };
   var KM_CADP = { collega: 'collega', 'voor-kinderen': 'kinderen', 'voor-haar': 'haar', 'voor-hem': 'hem', 'opa-oma': 'opa-oma', 'baby-kraam': 'baby', schoencadeautjes: 'kinderen' };
   var KM_P = { hem: 1, haar: 1, kinderen: 1, tieners: 1, 'opa-oma': 1, collega: 1, baby: 1 };
@@ -1133,6 +1134,8 @@
   };
   /* 18-11-2026 (GO Marius, voorstel 2): van 1 t/m 5 december vooraan op de Sinterklaaspagina een tegel naar 'Nog op tijd voor pakjesavond'. */
   (function () { var md = new Date().toISOString().slice(5, 10); if (md >= '12-01' && md <= '12-05' && SLIM['/c/cadeaus/sinterklaas']) SLIM['/c/cadeaus/sinterklaas'].vast.unshift(['optijd', 'Nog op tijd', '/collectie/op-tijd-voor-pakjesavond', '🚚', 'images/sub/rond/col-op-tijd-voor-pakjesavond-klein.webp']); })();
+  /* 13-12-2026: van 6 t/m 24 december vooraan op de Kerstpagina een tegel naar 'Nog op tijd voor kerst'. */
+  (function () { var md = new Date().toISOString().slice(5, 10); if (md >= '12-06' && md <= '12-24' && SLIM['/c/cadeaus/kerst']) SLIM['/c/cadeaus/kerst'].vast.unshift(['optijd', 'Nog op tijd', '/collectie/op-tijd-voor-kerst', '🚚', 'images/sub/rond/gel-kerst-klein.webp']); })();
   /* NOVA-001: een bestaand beeld bij een knop zonder eigen icoon: de foto van een gekozen product uit dat onderwerp (geen nieuwe beelden). */
   function beeldUit(lijst) { return rondBeeld(null, (lijst || []).slice().sort(function (a, b) { return (b.wil || 0) - (a.wil || 0); })); }
   function padBeeld(naar) {
@@ -3070,7 +3073,7 @@
       if (g.labels && !(p.voor || []).some(function (v) { return g.labels.indexOf(v) !== -1; })) return false;
       if (g.kind && !kindCadeau(p)) return false; /* 11-11-2026: een collectie met alleen kindercadeaus (Schoencadeautjes) */
       if (g.winkels && g.winkels.indexOf(p.shop) === -1) return false; /* 18-11-2026: alleen winkels die zelf 'morgen in huis' zeggen (Nog op tijd voor pakjesavond) */
-      if (g.winkels && /met (je |eigen )?(naam|foto|tekst)|gegraveerd|graveren|gepersonaliseerd|personaliseer|eigen foto|naamketting|naambord|namen|portret van je|je eigen/i.test(p.titel || '') || (g.winkels && /^cg-pers/.test(p.id))) return false; /* 24-11-2026: met naam of foto duurt langer (CoolGift: 3 tot 9 werkdagen) */
+      if (g.winkels && !(g.naamOk && g.naamOk.indexOf(p.shop) !== -1) && /met (je |eigen )?(naam|foto|tekst)|gegraveerd|graveren|gepersonaliseerd|personaliseer|eigen foto|naamketting|naambord|namen|portret van je|je eigen/i.test(p.titel || '') || (g.winkels && /^cg-pers/.test(p.id))) return false; /* 24-11-2026: met naam of foto duurt langer (CoolGift: 3 tot 9 werkdagen) */
       if (g.moment && (p.moment || []).indexOf(g.moment) === -1) return false;
       /* Uitdeelverpakkingen (tag 'uitdelen') kosten per stuk weinig, ook al is de hele doos duurder dan de maximale prijs. */
       if (g.maxPrijs && !(p.tags || []).includes('uitdelen') && !(typeof p.prijs === 'number' && p.prijs <= g.maxPrijs)) return false;
@@ -9528,7 +9531,7 @@
     if (nu <= '2026-12-03' && !kerstGids && !liefde) r.push('Pakjesavond is op zaterdag 5 december. Bestel liefst uiterlijk donderdag 3 december; ben je laat, kijk dan bij <a href="/collectie/op-tijd-voor-pakjesavond">Nog op tijd voor pakjesavond</a>.');
     else if (nu === '2026-12-04' && !kerstGids && !liefde) r.push('Pakjesavond is morgen. Bestel je vandaag, kijk dan bij <a href="/collectie/op-tijd-voor-pakjesavond">Nog op tijd voor pakjesavond</a> welke winkels zeggen dat het morgen in huis is. Een cadeaubon of belevenis die je per mail krijgt, komt altijd op tijd.');
     else if (nu === '2026-12-05' && !kerstGids && !liefde) r.push('Vandaag is het pakjesavond. Wat je nu bestelt, komt niet meer op tijd. Wel op tijd: een cadeaubon of belevenis die je per mail krijgt, en een gedicht uit de <a href="/sint-rijmmachine/">Sint-rijmmachine</a>.');
-    if (nu <= '2026-12-24' && (kerstGids || nu > '2026-12-05') && !liefde) r.push('Kerst is op vrijdag 25 en zaterdag 26 december. Bestel ruim op tijd: rond kerst bezorgen winkels vaak een dag later.');
+    if (nu <= '2026-12-24' && (kerstGids || nu > '2026-12-05') && !liefde) r.push('Kerst is op vrijdag 25 en zaterdag 26 december. Bestel ruim op tijd: rond kerst bezorgen winkels vaak een dag later. Laat? Kijk bij <a href="/collectie/op-tijd-voor-kerst">Nog op tijd voor kerst</a>.');
     if (!r.length) return '';
     return '<aside class="gids-nu" aria-label="Goed om te weten">' + (gidsFeest() ? gidsSticker('cadeau', 'gs-nu') : ic('klok')) + '<div><strong>Goed om te weten</strong>' + r.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div></aside>';
   }
@@ -10665,7 +10668,8 @@
      3. VONK alleen bij een echte vraag: een bedrag, een leeftijd, of een persoon/moment samen met iets anders ('oma max 25', 'lego 8 jaar').
      Test: scratchpad zoek2/route.js (typ, Enter, waar kom je uit). Uit: window.LK_ZOEK2 = false. */
   var ZOEK_DIRECT = [
-    ['/collectie/op-tijd-voor-pakjesavond', 'op tijd voor pakjesavond|nog op tijd|snel in huis|morgen in huis|last minute sinterklaas|last minute cadeau|lastminute cadeau'],
+    ['/collectie/op-tijd-voor-kerst', 'op tijd voor kerst|kerst op tijd|kerstcadeau op tijd|last minute kerst|last minute kerstcadeau|nog op tijd|snel in huis|morgen in huis|last minute cadeau|lastminute cadeau'],
+    ['/collectie/op-tijd-voor-pakjesavond', 'op tijd voor pakjesavond|last minute sinterklaas'],
     ['/collectie/schoencadeautjes', 'schoencadeau|schoencadeautje|schoen cadeau|schoen cadeautje|schoen kado|schoenkado|schoenkadootje|cadeautje voor in de schoen|cadeau voor in de schoen|cadeautjes voor in de schoen|iets voor in de schoen|voor in de schoen|in de schoen|schoen zetten|schoentje zetten|schoentje|schoen vullen'],
     ['/lootjes-trekken', 'lootjes trekken|lootje trekken|lootjestrekken|lootjes|lootje|loten trekken|loting|lootjes maken|namen trekken|secret santa|lootjes app'],
     ['/sint-rijmmachine', 'sinterklaasgedicht|sinterklaas gedicht|sintgedicht|sint gedicht|gedicht|gedichten|gedichtje|rijm|rijmpje|rijmen|rijmmachine|gedicht maken|gedicht schrijven|sinterklaasrijm'],

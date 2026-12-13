@@ -1063,6 +1063,18 @@ window.LK_COLLECTIES = [
     zoek: 'op tijd pakjesavond snel in huis morgen in huis last minute sinterklaas',
     winkels: ['Cadeau.nl', 'De Grote Speelgoedwinkel', 'Boekenwereld.com', 'Parfumania', 'CoolGift'], moment: 'sinterklaas', vakken: LK_ALLE_GROEPEN, seizoen: ['12-01', '12-05'], lijstKop: 'Alle cadeaus die snel in huis zijn',
     uit: /kerst|christmas|halloween|pasen|paas/i },
+  /* Nog op tijd voor kerst (13-12-2026, keuze Claude, Marius: 'ik dacht dat jij dat zou weten'): alleen kerstcadeaus van winkels die zelf op hun site zeggen
+     dat je bestelling snel in huis is (nagekeken 13-12-2026: cadeau.nl, parfumania.nl, ditverzinjeniet.nl, yoursurprise.nl, boekenwereld.com, degrotespeelgoedwinkel.nl).
+     Geen winkel zonder eigen belofte (HEMA, Dille & Kamille, LEGO, bol: geen datum gevonden). De tekst verandert per dag (blok onderaan data.js). */
+  { slug: 'op-tijd-voor-kerst', naam: 'Nog op tijd voor kerst', kicker: 'Snel in huis', beeld: 'images/sub/sub-cadeaus-kerst-2026b.webp', seoTitel: 'Nog op tijd voor kerst: kerstcadeaus die snel in huis zijn',
+    tekst: 'Laat met je kerstcadeau? Hier staan alleen kerstcadeaus van winkels die zelf zeggen dat je bestelling snel in huis is: Cadeau.nl (voor 22:45 besteld, morgen in huis), Parfumania (vandaag besteld, morgen in huis), Ditverzinjeniet (vandaag besteld, morgen gelachen), YourSurprise (voor 16:00 besteld, vandaag verzonden, ook met naam of foto), Boekenwereld.com (voor 22:00 besteld, (over)morgen in huis) en De Grote Speelgoedwinkel (op werkdagen dezelfde dag verzonden). Met je eigen foto? Bij CoolGift bestel je vóór 16 december, bij Make Me Famous uiterlijk vrijdag 18 december. Kerst is vrijdag 25 december: bestel liefst uiterlijk maandag 21 december, want rond kerst kan een pakket een dag later komen.',
+    zoek: 'op tijd kerst snel in huis morgen in huis last minute kerstcadeau kerstcadeau op tijd',
+    winkels: ['Cadeau.nl', 'Parfumania', 'Ditverzinjeniet', 'YourSurprise', 'Boekenwereld.com', 'De Grote Speelgoedwinkel'], naamOk: ['YourSurprise'], moment: 'kerst', vakken: LK_ALLE_GROEPEN, seizoen: ['12-06', '12-24'], lijstKop: 'Alle kerstcadeaus die snel in huis zijn',
+    uit: /sinterklaas|\bsint\b|pakjesavond|schoen|chocoladeletter|pepernot|kruidnot|halloween|pasen|paas/i,
+    faq: [['Tot wanneer kan ik bestellen voor kerst?', 'Dat verschilt per winkel. Cadeau.nl zegt: voor 22:45 besteld, morgen in huis. Parfumania: vandaag besteld, morgen in huis. YourSurprise verstuurt voor 16:00 dezelfde dag. Kerst is vrijdag 25 december; bestel liefst uiterlijk maandag 21 december, want rond kerst kan een pakket een dag later komen.'],
+      ['Kan ik nog een cadeau met foto of naam bestellen?', 'Ja, maar let op de datum. YourSurprise verstuurt ook gepersonaliseerde cadeaus voor 16:00 dezelfde dag. CoolGift zegt: met foto erop bestel je vóór 16 december. Make Me Famous: bestel uiterlijk vrijdag 18 december.'],
+      ['En bij bol, HEMA en LEGO?', 'Die winkels noemen geen vaste laatste besteldag voor kerst, en hun cadeaus staan hier daarom niet. Wat ze zelf zeggen (nagekeken op 13 december): bol bezorgt wat bol zelf verstuurt meestal morgen als je voor 23:59 bestelt; bij andere verkopers op bol kan het langer duren. HEMA bezorgt binnen 1 tot 3 werkdagen. LEGO bezorgt standaard in 2 tot 3 werkdagen, met express in 1 tot 2 werkdagen. Onze inschatting: bij HEMA en LEGO bestel je veilig uiterlijk vrijdag 18 december, bij bol uiterlijk dinsdag 22 december. De bezorgdatum op de productpagina van de winkel is altijd leidend.'],
+      ['Wat als ik echt te laat ben?', 'Een cadeaubon of belevenis die je per mail krijgt, komt altijd op tijd. Kijk bij Belevenissen. Een lieve tekst voor op de kaart vind je bij onze kerstwensen.']] },
   { slug: 'kleine-cadeautjes', naam: 'Kleine cadeautjes', kicker: 'Klein maar fijn', beeld: 'images/sub/sub-cadeaus-sint-onder-15-2026b.webp', seoTitel: 'Kleine cadeautjes – leuke cadeaus tot €10 of €25',
     tekst: 'Leuke kleine cadeautjes voor weinig geld. Kies hieronder je budget.', maxPrijs: 25, /* 20-11-2026 (Marius: 'Kleine cadeautjes maximaal € 25'; was 50) */ uit: LK_GEEN_FEEST, vakken: LK_ALLE_GROEPEN },
   { slug: 'originele-cadeaus', naam: 'Originele cadeaus', kicker: 'Net even anders', beeld: 'images/sub/sub-elektronica-slimme-gadgets.webp', seoTitel: 'Originele cadeaus – unieke en bijzondere cadeau-ideeën',
@@ -1906,6 +1918,28 @@ window.LK_ZG_NAMEN = {"001_beauty-en-verzorging": "Beauty & verzorging", "002_bo
     c.kicker = 'Vandaag pakjesavond';
   } else if (md > '12-05' || md < '10-15') {
     c.tekst = 'Pakjesavond is voorbij. Deze winkels zeggen zelf dat je bestelling snel in huis is: Cadeau.nl, De Grote Speelgoedwinkel, Boekenwereld.com, Parfumania en CoolGift. Zoek je een kerstcadeau, kijk dan bij Kerst.';
+    c.kicker = 'Snel in huis';
+  }
+})();
+
+
+
+/* 13-12-2026: 'Nog op tijd voor kerst' zegt per dag eerlijk wat nog kan (zoals bij pakjesavond). In de browser telt de datum van de bezoeker. */
+(function () {
+  var c = (window.LK_COLLECTIES || []).filter(function (x) { return x.slug === 'op-tijd-voor-kerst'; })[0];
+  if (!c) return;
+  var d = new Date(), md = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  if (md >= '12-19' && md <= '12-21') {
+    c.tekst = 'Kerst is vrijdag 25 december. Deze winkels zeggen zelf dat je bestelling snel in huis is: Cadeau.nl (voor 22:45 besteld, morgen in huis), Parfumania (vandaag besteld, morgen in huis), Ditverzinjeniet (vandaag besteld, morgen gelachen), YourSurprise (voor 16:00 besteld, vandaag verzonden, ook met naam of foto), Boekenwereld.com (voor 22:00 besteld, (over)morgen in huis) en De Grote Speelgoedwinkel (op werkdagen dezelfde dag verzonden). Bestel liefst uiterlijk maandag 21 december: rond kerst kan een pakket een dag later komen.';
+  } else if (md === '12-22' || md === '12-23') {
+    c.winkels = ['Cadeau.nl', 'Parfumania', 'Ditverzinjeniet', 'YourSurprise'];
+    c.tekst = 'Het is bijna kerst. Bestel je vandaag, kijk dan bij de winkel of ze nog op tijd bezorgen: bij drukte kan een pakket een dag later komen. Cadeau.nl zegt: voor 22:45 besteld, morgen in huis. Parfumania: vandaag besteld, morgen in huis. Ditverzinjeniet: vandaag besteld, morgen gelachen. YourSurprise: voor 16:00 besteld, vandaag verzonden. Te krap? Een cadeaubon of belevenis die je per mail krijgt, komt altijd op tijd.';
+    c.kicker = 'Laatste kans';
+  } else if (md === '12-24') {
+    c.tekst = 'Vandaag is het kerstavond. Wat je nu bestelt, komt niet meer op tijd voor kerst. Wel op tijd: een cadeaubon of belevenis die je meteen per mail krijgt, een lieve tekst bij onze kerstwensen en kleurplaten om te printen. Geef je later een cadeau? Dan kun je hieronder nog kiezen.';
+    c.kicker = 'Vandaag kerstavond';
+  } else if (md > '12-24' || md < '10-15') {
+    c.tekst = 'Kerst is voorbij. Deze winkels zeggen zelf dat je bestelling snel in huis is: Cadeau.nl, Parfumania, Ditverzinjeniet, YourSurprise, Boekenwereld.com en De Grote Speelgoedwinkel.';
     c.kicker = 'Snel in huis';
   }
 })();
