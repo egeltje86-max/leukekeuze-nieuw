@@ -902,6 +902,8 @@
 /collectie/last-minute-kerstcadeau/
 /collectie/last-minute-kerstcadeau/haar/
 /collectie/last-minute-kerstcadeau/hem/
+/collectie/last-minute-kerstcadeau/kinderen/
+/collectie/last-minute-kerstcadeau/opa-oma/
 /collectie/last-minute-kerstcadeau/tieners/
 /collectie/op-tijd-voor-kerst/
 /collectie/op-tijd-voor-kerst/collega/
