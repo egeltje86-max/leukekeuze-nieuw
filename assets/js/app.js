@@ -356,6 +356,7 @@
     /* 2-12-2026: van makemefamous.nl (productpagina). 'actie' = regel met einddatum; verdwijnt vanzelf. Kerstdatum 16/18 december kwam van Make Me Famous zelf (bericht via TradeTracker, 2-12). */
     'Make Me Famous': { datum: '2 december 2026', gratis: 45, snel: 'Op bestelling gemaakt in Nederland, levertijd 2 tot 4 werkdagen', verzend: 4.5, kosten: 'Verzenden € 4,50, gratis vanaf € 45', retour: 'Gepersonaliseerde tegeltjes kun je niet retourneren; komt het beschadigd aan, dan krijg je gratis een nieuw', actie: [['Op tijd onder de kerstboom: bestel uiterlijk vrijdag 18 december (zegt Make Me Famous op hun eigen site, nagekeken 13 december)', '2026-12-18'], ['Cadeauverpakking gratis tot en met 16 december (je pakt zelf in)', '2026-12-16']] }
   };
+  window.LK_BEZORG_INFO = BEZORG_INFO; /* 13-12-2026: ook voor 'Onze 5 keuzes' in straat.js */
   function euroKort(n) { return '€ ' + (Math.round(n * 100) % 100 ? Number(n).toFixed(2).replace('.', ',') : String(Math.round(n))); }
   /* GOOGLE-HERSTEL (19-11-2026, GO Marius): eigen cadeau-advies op productpagina's die Google eerder goed liet zien.
      Velden (correcties.json -> advies[id]): voor, niet, alt (product-ids of een pad), meer ([naam, pad]). Alleen feiten uit de feed of de winkel.
@@ -3326,7 +3327,8 @@
       var wsVerz = window.LK_STRAAT_LIJST.html({ lijst: g.korting || ultSort ? lijst : LK.cz.pagina(lijst, pad),
         balk: ULT ? ultBalk({ pad: pad, q: { prijs: q.prijs, sort: ultSort }, tel: TEL, voor: wsVoor, aantal: lijst.length }) : '', plat: ULT && !!ultSort, h1: pv ? g.naam + ' voor ' + voorNaam : g.naam, tekst: g.tekst || '', voor: wsVoor, boven: wsBoven, naEtalage: pv ? '' : mandjesBlok(g) + (g.slug === 'black-friday' ? bfWinkelsBlok('ws') : ''), kleur: g.kleur,
         label: pv ? g.naam : (isGel ? 'Gelegenheid' : 'Collectie'), sleutels: [hoofdPad.slice(1)], rondNaam: (isGel ? 'gel-' : 'col-') + g.slug,
-        terug: pv ? [hoofdPad + '/', 'Terug naar ' + g.naam] : ['/', 'Naar de Cadeaustraat'], alles: pad + '/?alles=1' });
+        terug: pv ? [hoofdPad + '/', 'Terug naar ' + g.naam] : ['/', 'Naar de Cadeaustraat'], alles: pad + '/?alles=1',
+        onder: !pv && g.faq && g.faq.length && window.LK_GIDSFAQ ? window.LK_GIDSFAQ(g) : '' /* 13-12-2026 (inspectie 2): de vragen zichtbaar onderaan */ });
       if (wsVerz) return wsVerz;
     }
     /* 3.0: 'Aanbevolen' regelt mix() zelf (beste eerst, gemixt) */
@@ -3619,8 +3621,8 @@
           verzendRegel(p) + /* VERZENDREGEL 3-12-2026 */
           /* Stap 5 indeling (6-11-2026, plan deel 8): de knop direct onder de prijs, binnen het eerste scherm; kleur en maat eronder. */
           '<div class="product-acties" data-acties>' + knop +
-            '<button class="hartknop" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Haal van je verlanglijstje' : 'Zet op je verlanglijstje') + '">' + ic('hart') + '</button>' +
-          '</div>' + (p.url && !p.voorbeeld && window.LK_AFF_REGEL !== false ? '<p class="aff-noot">Je koopt bij ' + esc(p.shop) + '. Via deze knop krijgen wij soms een kleine vergoeding; jij betaalt niets extra.</p>' : '') /* 13-12-2026 (visuele inspectie): eerlijk bij de knop */ + adviesKort(p) + inAppTip(p) +
+            '<button class="hartknop" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Haal van je verlanglijstje' : 'Zet op je verlanglijstje') + '">' + ic('hart') + '<span class="bw-t">Bewaren</span></button>' +
+          '</div>' + (p.url && !p.voorbeeld && window.LK_AFF_REGEL === true /* 13-12-2026 (Marius: 'mensen weten dat wel'): uit; de uitleg staat in de voettekst en bij Hoe werkt het */ ? '<p class="aff-noot">Je koopt bij ' + esc(p.shop) + '. Via deze knop krijgen wij soms een kleine vergoeding; jij betaalt niets extra.</p>' : '') /* 13-12-2026 (visuele inspectie): eerlijk bij de knop */ + adviesKort(p) + inAppTip(p) +
           kleurKeuze(p) + maatKeuze(p) +
           /* Eerlijke prijs (8-11-2026, Fable P0-4): de controledatum staat er altijd bij; is die ouder dan 7 dagen, dan is de prijs 'circa' en verwijzen we duidelijk naar de winkel. */
           '<p class="prijsnoot' + (prijsOud(p) ? ' oud' : '') + '">' + (prijsOud(p) ? ((p.gecontroleerd || p.sinds) ? 'Prijs van ' + datumNL(p.gecontroleerd || p.sinds) + ', kan' : 'De prijs kan') + ' inmiddels veranderd zijn. <strong>Bekijk de actuele prijs bij ' + esc(p.shop) + '.</strong>' : 'Prijs gecontroleerd op ' + datumNL(p.gecontroleerd || p.sinds) + '. De actuele prijs zie je bij de winkel.') + '</p>' +
@@ -4760,7 +4762,7 @@
     /* 27-11-2026 (keuze Marius: 'Categorieën weer bovenaan'): de 15 categorieën staan weer bovenaan de homepage, de straat eronder.
        Cijfers 13-19 nov tegen 22-26 nov: bezoeken aan categoriepagina's van 29 naar 17 per dag, kliks vanaf de homepage van 0,7 naar 0 per dag. */
     /* 3-12-2026 (werklijst S03, klanttest): twee duidelijke routes boven de categorieën: zelf zoeken of de Keuzehulp. Uit: window.LK_TWEE_ROUTES = false */
-    var tweeRoutes = function () { return window.LK_TWEE_ROUTES === false ? '' : '<p class="cb-belofte">Het juiste cadeau, zonder keuzestress. Wij zeggen ook wat je níet moet geven.</p><div class="cb-twee" data-tel="homeroute"><button type="button" class="cb-route" data-zoek-focus>' + ic('zoek') + '<span>Zoek een cadeau</span></button><a class="cb-route cb-route-goud" href="/vonk/">' + ic('vonk') + '<span>Help mij kiezen</span></a></div><a class="cb-lootlink" href="/lootjes-trekken/" data-tel="homeroute-lootjes">Lootjes getrokken? Trek ze hier gratis, met tips per budget ›</a>'; }; /* FASE 1 (12-12-2026, Muse): belofte en lootjes binnen één tik */
+    var tweeRoutes = function () { return window.LK_TWEE_ROUTES === false ? '' : '<p class="cb-belofte">Het juiste cadeau, zonder keuzestress. Wij zeggen ook wat je níet moet geven.</p><div class="cb-twee cb-een" data-tel="homeroute"><a class="cb-route cb-route-goud" href="/vonk/">' + ic('vonk') + '<span>Help mij kiezen</span></a></div><a class="cb-lootlink" href="/lootjes-trekken/" data-tel="homeroute-lootjes">Lootjes getrokken? Trek ze hier gratis, met tips per budget ›</a>'; }; /* FASE 1 (12-12-2026, Muse): belofte en lootjes binnen één tik */
     window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + waaromRegel() + '<div class="cb-blok cb-beleef-top">' + belevenisBalk() + '</div>' + tweeRoutes() + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
     window.LK_STRAAT_NA_KIES = opHome(function () { var r = rijmBlok('home'); return laatstBekekenStraat() + (r ? '<div class="cb-rijm">' + r + '</div>' : '') + '<div class="cb-blok cb-seizoen">' + seizoenBlok(bfBordAan()) + '</div>'; });
     /* Wat met de straat van de homepage was verdwenen en goed werkte (Marius 22-11-2026: 'blijven opletten dat er geen dingen verloren gaan die goed zijn'):
@@ -6690,7 +6692,7 @@
     window.LK_SEO = 'Lootjes trekken voor Sinterklaas of kerst: gratis, zonder account en zonder e-mail. Vul de namen in, stuur iedereen zijn eigen linkje via WhatsApp en zie meteen cadeautips binnen het budget.';
     var budget = LOOT_BUDGET.map(function (b) { return '<label><input type="radio" name="budget" value="' + b[0] + '"' + (b[0] === 15 ? ' checked' : '') + '><span>' + b[1] + '</span></label>'; }).join('');
     /* 16-11-2026 (Marius: 'maak het lootjes trekken mooier, niet teveel veranderen'): feest en bedrag als gelijke vakjes op één rij, drie geruststellende labels in de kop. */
-    var moment = [['s', '🎁', 'Sinterklaas'], ['k', '🎄', 'Kerst'], ['a', '🎉', 'Iets anders']].map(function (m) { return '<label><input type="radio" name="moment" value="' + m[0] + '"' + (m[0] === lootStdMoment() ? ' checked' : '') + '><span><i aria-hidden="true">' + m[1] + '</i>' + m[2] + '</span></label>'; }).join('');
+    var moment = [['s', '🎁', 'Sinterklaas'], ['k', '🎄', 'Kerst'], ['a', '🎉', 'Iets anders']].filter(function (m) { var md = new Date().toISOString().slice(5, 10); return m[0] !== 's' || md < '12-06'; }) /* 13-12-2026: geen Sinterklaas na pakjesavond */.map(function (m) { return '<label><input type="radio" name="moment" value="' + m[0] + '"' + (m[0] === lootStdMoment() ? ' checked' : '') + '><span><i aria-hidden="true">' + m[1] + '</i>' + m[2] + '</span></label>'; }).join('');
     var naamVeld = function (i) { return '<div class="lt-naam"><span class="lt-nr">' + (i + 1) + '</span><input type="text" name="naam" maxlength="25" autocomplete="off" placeholder="Naam" aria-label="Naam ' + (i + 1) + '"></div>'; };
     return paginakop({ titel: 'Lootjes trekken', tekst: 'Gratis en eerlijk: niemand ziet wie wie heeft, ook de organisator niet.', kruimel: [{ tekst: 'Lootjes trekken' }], donker: true, klasse: 'lt-kop',
         naHtml: '<ul class="lt-vertrouw"><li>✓ Gratis</li><li>✓ Zonder account</li><li>✓ Via WhatsApp</li></ul>' }) +

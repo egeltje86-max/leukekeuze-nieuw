@@ -710,7 +710,7 @@
        van de homepage. Wie iemand anders wil kiezen, vindt de keuze onder de winkels ('andere keuze' springt erheen). */
     var kh = opt.voor ? 'h1' : 'h2';
     var kop = '<section class="straat-kop" id="straat-kop"><' + kh + '>' + esc(st.pr.wie ? naam : 'Alle winkels') + (st.max ? ' <span>' + esc(tekstBedrag(st.max)) + '</span>' : '') + '</' + kh + '>' +
-      '<p class="stand"><b>' + st.open.length + ' winkels open</b>' + (st.totaal > 150 ? '' : '<span class="st-sep" aria-hidden="true">·</span>' + getal(st.totaal) + ' cadeaus') +
+      '<p class="stand"><b>' + st.open.length + ' winkels met cadeaus' + (st.pr && st.pr.wie ? ' voor deze keuze' : '') + '</b>' + (st.totaal > 150 ? '' : '<span class="st-sep" aria-hidden="true">·</span>' + getal(st.totaal) + ' cadeaus') +
       (keuze ? '<span class="st-sep" aria-hidden="true">·</span><button type="button" class="link" data-sh-naar-kies>andere keuze</button><span class="st-sep" aria-hidden="true">·</span><a href="#straat" data-sh-kies>alles tonen</a>' : '') + '</p></section>'; /* 30-11-2026: netjes op één lijn, met puntjes ertussen (flex in straat.css, 'NETJES') */
     /* ULTIEM (30-11-2026): op /voor/haar staan de bedragen meteen onder de kop (eerst alleen onderaan, en die gingen naar de homepage) */
     var geld = opt.voor && opt.slug && window.LK_ULT_AAN ? '<nav class="ult-geld" aria-label="Bedrag"><span>Bedrag</span><div>' + BEDRAG.map(function (b) {
@@ -965,7 +965,7 @@
       if (!idx[k]) { var sb = subVan(p.afd, p.groep); if (!sb) return; idx[k] = { naam: sb.naam, naar: '/c/' + k + '/', ic: groepIcoon(p.afd, p.groep), lijst: [], los: true }; uit.push(idx[k]); }
       idx[k].lijst.push(p);
     });
-    return uit.filter(function (x) { return x.lijst.length >= 4; }).slice(0, 18);
+    return uit.filter(function (x) { return x.lijst.length >= 3; }).slice(0, 30); /* 13-12-2026 (inspectie 2): meer soorten, kleinere restbak (was: minstens 4, hooguit 18) */
   }
   var WS_KLEUR = '#8F6620';
   function winkelKop(o, w) {
@@ -1033,7 +1033,14 @@
       /* 6-12-2026 (Marius: 'onze tips zijn niet beter, zet die onderaan; ze moeten eerst de echte cadeaus zien'): op Kerst eerst de soorten
          (Kerst, kerstspullen ...), 'Onze tips' onderaan. Uit: window.LK_TIPS_ONDER = false. */
       var tipsOnder = window.LK_TIPS_ONDER !== false && gangen.length > 1 && gangen[0].top; /* 6-12-2026 ('ja andere ook'): op alle winkelpagina's */
-      if (tipsOnder) gangen.push(gangen.shift());
+      if (tipsOnder) {
+        var tipG = gangen.shift(), alGezien = {};
+        gangen.forEach(function (x) { x.lijst.slice(0, PER_KEER).forEach(function (p) { alGezien[p.id] = 1; }); });
+        /* 13-12-2026 (inspectie 2: 'exacte duplicaten in Onze tips'): wat al bovenaan een soort staat, staat niet nog eens in Onze tips */
+        var nieuweTips = tipG.lijst.filter(function (p) { return !alGezien[p.id]; }).concat(lijst.filter(function (p) { return !alGezien[p.id] && tipG.lijst.indexOf(p) === -1; }));
+        var gzTip = {}; tipG = Object.assign({}, tipG, { lijst: nieuweTips.filter(function (p) { if (gzTip[p.id]) return false; gzTip[p.id] = 1; return true; }).slice(0, MAX_IN_GANG) });
+        if (tipG.lijst.length >= 4) gangen.push(tipG);
+      }
       else if (gangen.length && gangen[0].top) {
         var inEt = {}; gangen[0].lijst.forEach(function (p) { inEt[p.id] = 1; });
         gangen = gangen.map(function (x) {
@@ -1049,6 +1056,12 @@
       var rest = lijst.filter(function (p) { return !inSoort[p.id]; });
       if (nSoort && rest.length) { var og = { naam: 'Overige cadeaus', lijst: rest, ic: o.rond || '', overig: true }, ti = gangen.length && gangen[gangen.length - 1].top ? gangen.length - 1 : gangen.length; gangen.splice(ti, 0, og); }
     }
+    /* 13-12-2026 (inspectie 2: 'Hello Kitty en Nijntje bovenin gaming tieners'): op Voor tieners staat kinderspul achteraan zijn soort */
+    if (/^\/voor\/tieners/.test(location.pathname)) gangen = gangen.map(function (x) {
+      var kids = /gaming/.test(location.pathname) ? /nijntje|\bkinder|\bkids\b|peuter|\bbaby|hello kitty/i : /nijntje|\bkinder|\bkids\b|peuter|\bbaby/i;
+      if (!x.lijst.some(function (p) { return kids.test(p.titel); })) return x;
+      return Object.assign({}, x, { lijst: x.lijst.filter(function (p) { return !kids.test(p.titel); }).concat(x.lijst.filter(function (p) { return kids.test(p.titel); })) });
+    });
     /* 13-12-2026 (visuele inspectie: 'sieraden van € 550 en € 750 horen niet vooraan in een kerstlijst'): buiten de sieradenhoek staan sieraden en horloges boven € 200 achteraan hun soort */
     if (!/^\/c\/mode-sieraden/.test(location.pathname)) gangen = gangen.map(function (x) {
       var duur = function (p) { return p.afd === 'mode-sieraden' && p.prijs > 200 && /sieraden|horloge/.test((p.groep || '') + ' ' + (p.vak || '')); };
@@ -1103,6 +1116,8 @@
     /* 13-12-2026 (opdracht Marius/Muse): op 'Nog op tijd voor kerst' vijf met de hand gekozen cadeaus van vijf snelle winkels; staat er een niet meer in de lijst, dan vult de gewone keuze aan. */
     var hand = TOP5_IDS[location.pathname.replace(/\/$/, '')];
     if (hand) { var inL = {}; lijst.forEach(function (x) { inL[x.id] = x; }); lijst = hand.map(function (id) { return inL[id]; }).filter(Boolean).concat(lijst); }
+    /* 13-12-2026 (inspectie 2): op 'Nog op tijd' per keuze wat de winkel zelf over de bezorging zegt (BEZORG_INFO in app.js, met datum) */
+    function bz(p) { var b = hand && window.LK_BEZORG_INFO && window.LK_BEZORG_INFO[p.shop]; return b && b.snel ? 'Bezorging: ' + b.snel + (b.datum ? ' (nagekeken ' + b.datum.replace(/ 2026$/, '') + ')' : '') : ''; }
     function reden(p) { var t = String(p.kort || p.waarom || TOP5_REDEN[p.id] || '').trim(); if (!t) return ''; var m = t.match(/^[^.!?]{12,140}[.!?]/); return m ? m[0] : (t.length > 140 ? t.slice(0, 137).replace(/\s+\S*$/, '') + '…' : t); }
     for (var i = 0; i < lijst.length && gekozen.length < 5; i++) {
       var p = lijst[i], v = p.vak || p.sub || p.groep || p.id;
@@ -1114,9 +1129,11 @@
     return '<section class="top5" aria-label="' + e2(kop) + '"><h2>' + e2(kop) + '</h2><ol>' + gekozen.map(function (p, n) {
       return '<li class="top5-kaart"><a class="top5-beeld" href="/p/' + e2(p.id) + '/" tabindex="-1" aria-hidden="true">' + (window.LK.productBeeld ? window.LK.productBeeld(p) : '') + '<span class="top5-nr">' + (n + 1) + '</span></a>' +
         '<div class="top5-tekst"><h3><a href="/p/' + e2(p.id) + '/">' + e2(p.titel) + '</a></h3><p class="top5-waarom"><b>Waarom:</b> ' + e2(reden(p)) + '</p>' +
-        '<p class="top5-prijs">' + window.LK.euro(p.prijs) + '</p>' +
-        '<a class="kaart-koop top5-knop" data-id="' + e2(p.id) + '" href="/p/' + e2(p.id) + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="' + e2(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Bekijk bij ' + e2(p.shop) + ' ' + icn('pijl') + '</a></div></li>';
-    }).join('') + '</ol></section>';
+        '<div class="top5-prijsrij"><p class="top5-prijs">' + window.LK.euro(p.prijs) + '</p>' +
+        '<button class="hartje top5-bewaar" type="button" data-fav="' + e2(p.id) + '" aria-pressed="' + (LK.isFavoriet && LK.isFavoriet(p.id) ? 'true' : 'false') + '" aria-label="Zet op je verlanglijstje">' + icn('hart') + '<span class="bw-t">Bewaren</span></button></div>' +
+        (bz(p) ? '<p class="top5-bezorg">' + e2(bz(p)) + '</p>' : '') +
+        '<div class="top5-acties"><a class="kaart-koop top5-knop" data-id="' + e2(p.id) + '" href="/p/' + e2(p.id) + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="' + e2(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Bekijk bij ' + e2(p.shop) + ' ' + icn('pijl') + '</a></div></div></li>';
+    }).join('') + '</ol>' + (TOP5_IDS[location.pathname.replace(/\/$/, '')] ? '<p class="top5-noot">Bezorging zoals de winkel het zelf zegt; de bezorgdatum bij de winkel is leidend.</p>' : '') + '</section>';
   }
   /* ULTIEM: met deze keuze geen cadeaus op deze pagina. De balk blijft staan, met de kruisjes om een keuze weg te halen. */
   function ultLeeg(o, w) {
@@ -1457,7 +1474,7 @@
     var knop = geenKnop ? '<a class="k-knop" href="' + pp + '">Bekijk dit cadeau ' + icn('pijl') + '</a>'
       : '<a class="k-knop kaart-koop" data-id="' + e2(p.id) + '" href="' + pp + '?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="' + e2(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Bekijk bij ' + e2(p.shop) + ' ' + icn('pijl') + '</a>';
     blad.style.setProperty('--k', kleur || '#8F6620'); blad.style.setProperty('--kd', 'color-mix(in srgb,' + (kleur || '#8F6620') + ' 72%,#000)');
-    var hart = '<button class="hartje k-hart" type="button" data-fav="' + e2(p.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Haal van je verlanglijstje' : 'Zet op je verlanglijstje') + '">' + icn('hart') + '</button>';
+    var hart = '<button class="hartje k-hart" type="button" data-fav="' + e2(p.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Haal van je verlanglijstje' : 'Zet op je verlanglijstje') + '">' + icn('hart') + '<span class="bw-t">Bewaren</span></button>'; /* 13-12-2026: het hartje heeft een woord (inspectie 2) */
     var uitleg = p.waarom || p.kort || '';
     if (oud) {
       blad.innerHTML = '<div class="k-doos" role="dialog" aria-modal="true" aria-label="' + e2(p.titel) + '"><div class="k-greep"></div>' +
@@ -1473,7 +1490,7 @@
         '<div class="k-prijsrij"><span class="k-prijs">' + window.LK.euro(p.prijs) + '</span>' + hart + '</div></div></div>' +
         '<p class="k-uitleg"' + (uitleg ? '' : ' data-k-laadt') + '>' + (uitleg ? e2(uitleg) : 'Even kijken wat we over dit cadeau weten…') + '</p>' +
         '<p class="k-voorwie" hidden></p>' + knop +
-        '<p class="k-klein">Je koopt bij ' + e2(p.shop || 'de winkel') + '. Via deze knop krijgen wij soms een kleine vergoeding; jij betaalt niets extra. <a href="' + pp + '">Meer over dit cadeau ›</a></p>' +
+        '<p class="k-klein">Je koopt bij ' + e2(p.shop || 'de winkel') + '. De prijs kan daar net anders zijn. <a href="' + pp + '">Meer over dit cadeau ›</a></p>' +
         lijktHierop(p) + '</div>';
       vulBlad(p);
     }

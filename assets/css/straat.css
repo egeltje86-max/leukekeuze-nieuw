@@ -738,3 +738,49 @@ html.donker .sh .binnen-kop.ws-kerst .pui{background:url(/images/straat/kerst-sl
 html.donker .sh .binnen-kop.ws-kerst h1{color:#141A2A}
 html.donker .sh .binnen-kop.ws-kerst p{color:#3A4052}
 @media (max-width:699px){html:not(.ws-hoog) .sh.ult .binnen-kop.nova .ik-leeg:has(.embleem[style*="none"]) + .pui{padding-left:14px}}
+/* ===== RONDE 2 (13-12-2026, tweede inspectie): eerder cadeaus in beeld, 'Bewaren' bij het hartje, bezorging per keuze ===== */
+/* Aftelbalk op één regel */
+.aftel3{height:40px}
+.aftel3 .a3{flex-direction:row;gap:6px}
+.aftel3 .a3-getal{height:22px;min-width:26px;font-size:16px}
+.aftel3 .a3 > :not(.a3-r){font-size:13px;line-height:1}
+@media (max-width:699px){
+  html:not(.ws-hoog) .sh.ult .plattegrond{margin-top:8px}
+  html:not(.ws-hoog) .sh.ult .plattegrond>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  html:not(.ws-hoog) .sh.ult .wegwijzer a{min-height:40px;font-size:14px;padding:0 13px}
+  html:not(.ws-hoog) .sh.ult .gang-kop{margin-bottom:8px;gap:8px}
+  html:not(.ws-hoog) .sh.ult .gang-kop img{width:36px;height:36px}
+  html:not(.ws-hoog) .sh.ult .gang-kop h2{font-size:19px}
+  html:not(.ws-hoog) .sh.ult .gang-kop small{font-size:10.5px}
+  html:not(.ws-hoog) .ult-balk{padding-top:6px;padding-bottom:6px}
+  /* De onderbalk mag de laatste kaart of knop niet afsnijden */
+  .sh.ws{padding-bottom:24px}
+}
+/* Bewaren bij het hartje */
+.bw-t{font:700 13px/1 Manrope,system-ui,sans-serif}
+.k-hart{width:auto!important;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:22px}
+.product-acties .hartknop{width:auto;min-width:54px;border-radius:27px;padding:0 14px;display:inline-flex;align-items:center;gap:6px}
+@media (max-width:359px){.product-acties .hartknop .bw-t{display:none}.product-acties .hartknop{padding:0}}
+.sh .top5-acties{display:flex;gap:8px;align-items:stretch}
+.sh .top5-acties .top5-knop{flex:1 1 auto;width:auto}
+.sh .top5-bewaar{position:static;flex:none;display:inline-flex;align-items:center;gap:5px;min-height:44px;min-width:44px;padding:0 12px;border-radius:22px;border:1px solid #E5D7BE;background:#FFFCF7;color:#8F6620}
+.sh .top5-bewaar svg{width:18px;height:18px}
+.sh .top5-bewaar[aria-pressed="true"] svg{fill:currentColor}
+@media (max-width:389px){.sh .top5-bewaar .bw-t{display:none}}
+.sh .top5-bezorg{font:600 12.5px/1.35 Manrope,system-ui,sans-serif;color:#2F5D3A;margin:0 0 6px}
+.sh .top5-noot{font-size:12.5px;line-height:1.4;color:#5F667A;margin:10px 2px 0}
+.cb-een{grid-template-columns:1fr!important}
+html.donker .sh .top5-bewaar{background:#1c263c;border-color:#b99853;color:#e1cfaa}
+html.donker .sh .top5-bezorg{color:#9fd0a8}
+html.donker .sh .top5-noot{color:#a3aaba}
+.sh .top5-prijsrij{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.sh .top5-prijsrij .top5-prijs{margin:0}
+.sh .top5-bewaar{min-height:40px;padding:0 10px}
+@media (max-width:389px){.sh .top5-bewaar .bw-t{display:inline}}
+.sh .top5-acties .top5-knop{width:100%}
+@media (max-width:699px){
+  html:not(.ws-hoog) .sh.ult .gang-kop small{display:none}
+  html:not(.ws-hoog) .sh.ult .gang{padding-top:10px}
+}
+.sh .top5-bewaar{width:auto!important;height:auto!important;position:static!important;box-shadow:none!important;flex:none}
+.sh .top5-bewaar svg{display:block;stroke:currentColor;fill:none;color:#8F6620}

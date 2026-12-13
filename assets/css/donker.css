@@ -1781,6 +1781,13 @@ html.donker .sh .binnen-kop.ws-kerst .pui{background:url(/images/straat/kerst-sl
 html.donker.donker .sh .binnen-kop.ws-kerst .pui{background:url(/images/straat/kerst-slinger.webp) top center/min(100%,820px) auto no-repeat,linear-gradient(180deg,#141c2f,#1c263c)!important}
 html.donker.donker .sh .binnen-kop.ws-kerst h1{color:#eee7da}
 html.donker.donker .sh .binnen-kop.ws-kerst p{color:#c3c8d4}
+html.donker .sh .top5-bewaar{border:1px solid rgba(217,168,72,0.3);background:#1c263c;color:#e7c893}
+html.donker .sh .top5-bezorg{color:#bcd2c1}
+html.donker .sh .top5-noot{color:#a3aaba}
+html.donker.donker .sh .top5-bewaar{background:#223359;border-color:#b99853;color:#e1cfaa}
+html.donker.donker .sh .top5-bezorg{color:#9fd0a8}
+html.donker.donker .sh .top5-noot{color:#969ba6}
+html.donker .sh .top5-bewaar svg{color:#e7c893}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}
