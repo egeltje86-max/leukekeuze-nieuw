@@ -899,6 +899,10 @@
 /collectie/kleine-cadeautjes/opa-oma/
 /collectie/kleine-cadeautjes/tieners/
 /collectie/kortingscodes/
+/collectie/last-minute-kerstcadeau/
+/collectie/last-minute-kerstcadeau/haar/
+/collectie/last-minute-kerstcadeau/hem/
+/collectie/last-minute-kerstcadeau/tieners/
 /collectie/op-tijd-voor-kerst/
 /collectie/op-tijd-voor-kerst/collega/
 /collectie/op-tijd-voor-kerst/haar/
