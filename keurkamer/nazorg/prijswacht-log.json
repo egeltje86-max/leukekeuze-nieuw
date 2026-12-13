@@ -1,18 +1,5 @@
 [
 {
-"tijd": "2026-11-23T16:30",
-"deel": "1",
-"nagekeken": 3410,
-"gelezen": 2408,
-"klopt": 2256,
-"prijs": 131,
-"weg": 20,
-"groteSprong": 1,
-"twijfel": [],
-"opSite": 196,
-"seconden": 766
-},
-{
 "tijd": "2026-11-23T20:30",
 "deel": "2",
 "nagekeken": 3476,
@@ -811,5 +798,18 @@
 ],
 "opSite": 367,
 "seconden": 800
+},
+{
+"tijd": "2026-12-13T20:30",
+"deel": "2",
+"nagekeken": 3799,
+"gelezen": 2762,
+"klopt": 2539,
+"prijs": 209,
+"weg": 11,
+"groteSprong": 3,
+"twijfel": [],
+"opSite": 382,
+"seconden": 826
 }
 ]
