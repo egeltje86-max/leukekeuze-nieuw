@@ -1,6 +1,6 @@
 {
  "uitleg": "Producten die de dagelijkse controle zelf op uitverkocht zette (bol had geen aanbod meer, of de feed zei niet op voorraad). Staan ze weer leverbaar in een feed, dan zet de controle ze vanzelf terug op de site. Wat met de hand op uitverkocht of afgekeurd staat, komt hier nooit in.",
- "bijgewerkt": "2026-12-13",
+ "bijgewerkt": "2026-12-14",
  "producten": {
   "bol-9200000101182379": {
    "datum": "2026-11-21",
@@ -11514,6 +11514,195 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flilliputiens-stoffen-fotoalbum-jeanne-de-kat-het-fotoalbum-heeft-10-vakjes-waar-je-de-mooiste-foto-s-goed-beschermd-in-kunt-bewaren-afmeting-14-x-18-cm-geschikt-vanaf-9-maanden%2F9300000238899407%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/lilliputiens-stoffen-fotoalbum-jeanne-de-kat-het-fotoalbum-heeft-10-vakjes-waar-je-de-mooiste-foto-s-goed-beschermd-in-kunt-bewaren-afmeting-14-x-18-cm-geschikt-vanaf-9-maanden/9300000238899407/",
    "titel": "Lilliputiens stoffen fotoalbum Jeanne de kat"
+  },
+  "cadeau-0a6bd54cbe": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Cadeau.nl",
+   "url": "https://www.cadeau.nl/kado/?tt=28442_1744030_516846_&r=https%3A%2F%2Fwww.cadeau.nl%2Fmok-tea-rex%2F%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.cadeau.nl/mok-tea-rex/",
+   "titel": "Mok Tea-Rex"
+  },
+  "dvzn-4652542799": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fglazen-bollampje-met-kat%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/glazen-bollampje-met-kat",
+   "titel": "Glazen bollampje met kat"
+  },
+  "dvzn-680444": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fpopcornmaker-ready-to-pop%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/popcornmaker-ready-to-pop",
+   "titel": "Popcornmachine Ready to pop (zonder olie)"
+  },
+  "eufr-887e573360": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "eu.fragrance.com",
+   "url": "https://tc.tradetracker.net/?c=39204&m=2433689&a=516846&r=&u=https%3A%2F%2Feu.fragrance.com%2Fnl-nl%2Fproducts%2Fmontblanc-lady-emblem-eau-de-parfum-spray-10%3Futm_campaign%3D%257BaffiliateSiteName%257D%26utm_content%3D%26utm_source%3Dtradetracker_nl%26utm_medium%3Daffiliate%26utm_term%3D%26variant%3D56335955034497",
+   "winkelUrl": "https://eu.fragrance.com/nl-nl/products/montblanc-lady-emblem-eau-de-parfum-spray-10?variant=56335955034497",
+   "titel": "Montblanc Lady Emblem eau de parfum (75 ml)"
+  },
+  "myka-11001463428": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "MYKA",
+   "url": "https://bdt9.net/c/?si=18346&li=1803379&wi=433339&pid=97ddde12bd33e40e5d8f85efd80ca64c&dl=nl%2Fproducts%2Fbianca-druppel-ketting-met-0-20-ct-diamant-in-925-zilver&ws=",
+   "winkelUrl": "https://www.myka.com/nl/products/bianca-druppel-ketting-met-0-20-ct-diamant-in-925-zilver",
+   "titel": "Ketting met druppel-diamant van 0,20 karaat"
+  },
+  "sissyb-ee6f9bbc24": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Sissy-Boy",
+   "url": "https://rkn3.net/c/?si=14446&li=1623085&wi=433339&pid=a9f9a5867e8679b7e8b43eac821eb65a&dl=multicolour-aardbeientaart-kaars-00064201-195.html&ws=",
+   "winkelUrl": "https://www.sissy-boy.com/multicolour-aardbeientaart-kaars-00064201-195.html",
+   "titel": "Kaars in de vorm van een aardbeientaartje"
+  },
+  "trendm-7d10a12abb": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Trendmax",
+   "url": "https://partner.trendmax.nl/c?c=903&m=254025&a=516846&r=&u=https%3A%2F%2Fwww.trendmax.nl%2Fproduct%2F10316942%2Fpantoffels-sloffen-luipaard-print-dames-beige-maat-41-42-dieren-sloffen-hoog-kopen.html",
+   "winkelUrl": "https://www.trendmax.nl/product/10316942/pantoffels-sloffen-luipaard-print-dames-beige-maat-41-42-dieren-sloffen-hoog-kopen.html",
+   "titel": "Hoge damessloffen met luipaardprint (beige)"
+  },
+  "beauty-c1bfcd00f0": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Beautyplaza.com",
+   "url": "https://partner.beautyplaza.com/c?c=40139&m=2494475&a=516846&r=&u=https%3A%2F%2Fwww.beautyplaza.com%2Fnl-nl%2Fp%2Floccitane-hand-cream-trio-xmas%2F344116%2F",
+   "winkelUrl": "https://www.beautyplaza.com/nl-nl/p/loccitane-hand-cream-trio-xmas/344116/",
+   "titel": "L'Occitane kerstset met drie handcrèmes"
+  },
+  "bgs-c4cb0d2ff9": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Boardgameshop",
+   "url": "https://boardgameshop.nl/goodtimes/?tt=40488_2520696_516846_&r=https%3A%2F%2Fboardgameshop.nl%2Fproduct%2Ftranquility-nl%2F%3Futm_source%3DTradeTracker%26utm_campaign%3Daffiliate%26utm_medium%3Dcps%26utm_term%3Dadtribes",
+   "winkelUrl": "https://boardgameshop.nl/goodtimes/?tt=40488_2520696_516846_&r=https%3A%2F%2Fboardgameshop.nl%2Fproduct%2Ftranquility-nl%2F%3Futm_source%3DTradeTracker%26utm_campaign%3Daffiliate%26utm_medium%3Dcps%26utm_term%3Dadtribes",
+   "titel": "Tranquility (samenwerkspel met kaarten)"
+  },
+  "grotek-91e602731f": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Grote Kadoshop",
+   "url": "https://grotekadoshop.nl/kado?tt=34778_1932305_516846_&r=https%3A%2F%2Fwww.grotekadoshop.nl%2Fharry-potter-potion-class-3d-houten-puzzel-bouwpakket-modelbouw",
+   "winkelUrl": "https://www.grotekadoshop.nl/harry-potter-potion-class-3d-houten-puzzel-bouwpakket-modelbouw",
+   "titel": "Harry Potter toverdrankenles, 3D-puzzel van hout (87 stukjes)"
+  },
+  "yoursu-2c0d1377ca": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: SoldOut",
+   "shop": "YourSurprise",
+   "url": "https://www.yoursurprise.nl/tradetracker?tt=546_250583_516846_&r=https%3A%2F%2Fwww.yoursurprise.nl%2Fchocolade-en-snoep%2Fchocolade-cadeau%2Fadventskalenders-chocolade%2Fadventskalender-toblerone%3Fartikelcode%3D398012%3Fartikelcode%3D398012%26utm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3D398012",
+   "winkelUrl": "https://www.yoursurprise.nl/chocolade-en-snoep/chocolade-cadeau/adventskalenders-chocolade/adventskalender-toblerone?artikelcode=398012?artikelcode=398012&utm_source=tradetracker&utm_medium=affiliate&utm_campaign=398012",
+   "titel": "Toblerone-adventskalender met eigen ontwerp"
+  },
+  "cadeau-bc19984bae": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Cadeau.nl",
+   "url": "https://www.cadeau.nl/kado/?tt=28442_1744030_516846_&r=https%3A%2F%2Fwww.cadeau.nl%2Fbiljartbal-flesopener%2F%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.cadeau.nl/biljartbal-flesopener/?utm_campaign=tt_feed_all",
+   "titel": "Biljartbal Flesopener"
+  },
+  "dgsw-ff734cbabb": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: niet op voorraad",
+   "shop": "De Grote Speelgoedwinkel",
+   "url": "https://www.degrotespeelgoedwinkel.nl/tradetracker/?tt=3055_2434431_516846_&r=https%3A%2F%2Fwww.degrotespeelgoedwinkel.nl%2Flego-speelgoed%2Flego-harry-potter%2Flego-76448-harry-potter-felix-de-feniks-van-perkamentus%2F%3Futm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3Dtradetracker",
+   "winkelUrl": "https://www.degrotespeelgoedwinkel.nl/lego-speelgoed/lego-harry-potter/lego-76448-harry-potter-felix-de-feniks-van-perkamentus/",
+   "titel": "LEGO Harry Potter Felix de feniks van Perkamentus (76448)"
+  },
+  "dkam-2e300be433": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Dille & Kamille",
+   "url": "https://lt45.net/c/?si=7059&li=1483700&wi=433339&pid=d7ed43118f3ae4a7264806013915cd57&dl=cantuccini-tradizionale-180-gram-00041054.html%3Fchannable%3D01240b736b7500303030343130353434&ws=",
+   "winkelUrl": "https://www.dille-kamille.nl/cantuccini-tradizionale-180-gram-00041054.html",
+   "titel": "Cantuccini met amandel, klassiek (180 g)"
+  },
+  "dkam-95f2b3b03f": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Dille & Kamille",
+   "url": "https://lt45.net/c/?si=7059&li=1483700&wi=433339&pid=45b5f4785fc1e6864df22a24a27f3d5c&dl=honing-amandel-110-gram-00013172.html%3Fchannable%3D01240b736b7500303030313331373203&ws=",
+   "winkelUrl": "https://lt45.net/c/?si=7059&li=1483700&wi=433339&pid=45b5f4785fc1e6864df22a24a27f3d5c&dl=honing-amandel-110-gram-00013172.html%3Fchannable%3D01240b736b7500303030313331373203&ws=",
+   "titel": "Honing, amandel, 110 gram"
+  },
+  "dkam-96bb5d1c35": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Dille & Kamille",
+   "url": "https://lt45.net/c/?si=7059&li=1483700&wi=433339&pid=e48879232f75eb72430826efa8c4cde6&dl=cantuccini-pistacchio-cioccolato-180-gram-00044343.html%3Fchannable%3D01240b736b7500303030343433343313&ws=",
+   "winkelUrl": "https://www.dille-kamille.nl/cantuccini-pistacchio-cioccolato-180-gram-00044343.html",
+   "titel": "Cantuccini met pistache en chocolade (180 g)"
+  },
+  "dgsw-3c6681a645": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: niet op voorraad",
+   "shop": "De Grote Speelgoedwinkel",
+   "url": "https://www.degrotespeelgoedwinkel.nl/tradetracker/?tt=3055_2434431_516846_&r=https%3A%2F%2Fwww.degrotespeelgoedwinkel.nl%2Fhasbro%2Ftransformers%2Ftransformers-beast-alliance-mode-mode-bumblebee%2F%3Futm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3Dtradetracker",
+   "winkelUrl": "https://www.degrotespeelgoedwinkel.nl/hasbro/transformers/transformers-beast-alliance-mode-mode-bumblebee/",
+   "titel": "Transformers Beast Alliance Bumblebee"
+  },
+  "dgsw-f1a193a65c": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: niet op voorraad",
+   "shop": "De Grote Speelgoedwinkel",
+   "url": "https://www.degrotespeelgoedwinkel.nl/tradetracker/?tt=3055_2434431_516846_&r=https%3A%2F%2Fwww.degrotespeelgoedwinkel.nl%2Fgezelschapsspellen%2Fleeftijd-8-jaar-en-ouder%2Fdiversen%2Fspel-selecta-woordmix%2F%3Futm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3Dtradetracker",
+   "winkelUrl": "https://www.degrotespeelgoedwinkel.nl/gezelschapsspellen/leeftijd-8-jaar-en-ouder/diversen/spel-selecta-woordmix/?utm_source=tradetracker&utm_medium=affiliate&utm_campaign=tradetracker",
+   "titel": "Spel Selecta Woordmix"
+  },
+  "fiftie-4ef135026c": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Fiftiesstore",
+   "url": "https://www.fiftiesstore.nl/retro/?tt=16663_2168887_516846_&r=https%3A%2F%2Fwww.fiftiesstore.nl%2Fvinyl-groove-12-lp-wooden-storage-crate-with-wheels.html%3Fchannable%3D01917969640037353136367d",
+   "winkelUrl": "https://www.fiftiesstore.nl/vinyl-groove-12-lp-wooden-storage-crate-with-wheels.html?channable=01917969640037353136367d",
+   "titel": "Vinyl Groove houten platenkrat op wieltjes"
+  },
+  "hema-588aa906c6": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "HEMA",
+   "url": "https://partner.hema.nl/c?c=25436&m=1096437&a=516846&r=&u=https%3A%2F%2Fwww.hema.nl%2Fkind%2Fmeisjeskleding%2Ftruien%2Fsiepie-en-takkie-kindertrui-grofgebreid-noors-ecru-30876717ECRU.html",
+   "winkelUrl": "https://www.hema.nl/kind/meisjeskleding/truien/siepie-en-takkie-kindertrui-grofgebreid-noors-ecru-30876717ECRU.html",
+   "titel": "HEMA Siepie en Takkie grofgebreide kindertrui (Noors, paars-geel)"
+  },
+  "vevor-b10ab687e3": {
+   "datum": "2026-12-14",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "VEVOR",
+   "url": "https://tc.tradetracker.net/?c=38624&m=2378086&a=516846&r=&u=https%3A%2F%2Fwww.vevor.nl%2Fdoen-alsof-speelgoed-c_13489%2Fvevor-kinderwerkbank-houten-62-delige-speelgereedschappen-bouwgereedschappen-vanaf-3-jaar-p_010451941915",
+   "winkelUrl": "https://www.vevor.nl/doen-alsof-speelgoed-c_13489/vevor-kinderwerkbank-houten-62-delige-speelgereedschappen-bouwgereedschappen-vanaf-3-jaar-p_010451941915",
+   "titel": "VEVOR houten kinderwerkbank (62 delen)"
   }
  }
 }
