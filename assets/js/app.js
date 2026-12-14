@@ -3404,7 +3404,53 @@
     if (!g || !g.vakken) return nietGevonden();
     return verzameling(g, '/gelegenheid/' + g.slug, { tekst: 'Gelegenheden', naar: '/gelegenheid' }, q, voorSlug);
   }
+  function florisPagina() {
+    zetTitel('Het Worstenimperium van Floris');
+    var selecties = FLORIS_IDS, bron = LK.zichtbaar(), geldig = {}, gezien = {};
+    if(window.LK_PAS_PRIJZEN) window.LK_PAS_PRIJZEN.lijst(bron);
+    bron.forEach(function(p){ if(p.status==='goedgekeurd' && p.prijs>0) geldig[p.id]=p; });
+    var groepen = Object.keys(selecties).map(function(k){
+      return selecties[k].map(function(id){if(!gezien[id] && geldig[id]){gezien[id]=true;return geldig[id]}}).filter(Boolean);
+    });
+    var alle=[].concat.apply([],groepen), week=alle[Math.floor((Date.now()-Date.UTC(2026,11,14))/604800000+70000)%alle.length];
+    var pad='/images/worstenkoning/';
+    function beeld(n){return '<img loading="lazy" src="'+pad+n+'.webp" alt="">'}
+    function naar(id,t){return '<button type="button" data-floris="'+id+'">'+esc(t)+'</button>'}
+    function rij(n,t,tekst,items){
+      return '<section class="fr-rij" id="fr-'+n+'"><div class="fr-intro">'+(n==='grill'?'':beeld(n))+'<div><h2>'+t+'</h2><p>'+tekst+'</p></div></div>'+
+      (items.length?'<div class="prodgrid">'+items.map(function(p){return '<div id="fr-'+p.id+'">'+LK.productKaart(p)+'</div>'}).join('')+'</div>':'<p>Op dit moment is er geen worst in deze rubriek beschikbaar.</p>')+'</section>'
+    }
+    return '<div class="fr-hof"><a class="fr-pad" href="/c/eten-drinken/">‹ Eten &amp; drinken</a>'+
+    '<h1><span style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Het Worstenimperium van Floris — Voor de echte fijnproever.</span><img fetchpriority="high" src="'+pad+'floris.webp" width="1600" height="800" alt=""></h1>'+
+    '<nav aria-label="Aan tafel bij Floris">'+naar('holland','Holland')+naar('italie','Italië')+naar('spanje','Spanje')+naar('grill','Grillworsten')+naar('borrel','Borrelcadeaus')+'</nav>'+
+    (week?'<section class="fr-week">'+beeld('embleem')+'<div><h2>Worst van de Week</h2>'+naar(week.id,week.titel+'  →')+'</div></section>':'')+
+    rij('holland','Hollandse droge worsten','Een plank, een scherp mes en een flinke lepel grove mosterd.',groepen[0])+
+    rij('italie','Italiaanse specialiteiten','Snijd de salami flinterdun. Zet er olijven en een mandje focaccia naast.',groepen[1])+
+    rij('spanje','Spaanse specialiteiten','Serveer chorizo met geroosterde amandelen en brood met tomaat.',groepen[2])+
+    (groepen[3].length?rij('grill','Grillworsten','Voor een warme ronde aan tafel.',groepen[3]):'<section class="fr-grill" id="fr-grill"><h2>Grillworsten</h2><p>Er is nu geen grillworst in de collectie.</p></section>')+
+    '<section class="fr-gift" id="fr-borrel">'+beeld('borrel')+'<div><h2>Koninklijke borrelcadeaus</h2><p>Stel zelf een proefplank samen. Kies twee worsten, wikkel ze in mooi papier en schrijf op een kaartje wie de laatste plak krijgt.</p>'+
+    groepen.slice(0,3).map(function(g){return g.length?naar(g[0].id,g[0].titel+' →'):''}).join('')+
+    '<small>Los verkrijgbaar. De mand en accessoires zijn sfeerbeelden.</small></div></section></div>';
+  }
+  var FLORIS_IDS = {"holland": ["butche-0587763fb6", "butche-4c8a2d2069"], "italie": ["butche-e792cca97d", "butche-3fe79af8b5", "butche-366655d186", "butche-956e95482a"], "spanje": ["butche-d8a9316a2f", "butche-1dac56b55d"], "grill": []};
+  function florisIngang(){
+    var pad=location.pathname.replace(/\/$/,''), product=pad.split('/')[2], app=document.getElementById('app');
+    var cat=['/c/eten-drinken','/c/eten-drinken/lekkernijen','/c/eten-drinken/lekkernijen/kaas-worst'].indexOf(pad)>=0;
+    if(!app || (!cat && (pad.indexOf('/p/')!==0 || !Object.keys(FLORIS_IDS).some(function(k){return FLORIS_IDS[k].indexOf(product)>=0}))))return;
+    if(app.querySelector('.fr-ingang'))return;
+    var plek=app.querySelector(cat?'.prodgrid,.sh-rij,.sh-vak,.sh-sectie,.keuze-raster,.sectie':'.product-acties');
+    if(!cat && !plek)return;
+    (plek||app).insertAdjacentHTML(cat?(plek?'beforebegin':'afterbegin'):'afterend','<a class="fr-ingang" href="/collectie/worstenkoning/"><img src="/images/worstenkoning/embleem.webp" alt=""><span>Het Worstenimperium van Floris</span> →</a>');
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-floris]'); if(!b)return;
+    var v=document.getElementById('fr-'+b.dataset.floris); if(v){v.tabIndex=-1;v.focus({preventScroll:true});v.scrollIntoView({block:'start'});}
+  });
+  document.addEventListener('DOMContentLoaded',florisIngang);
+  window.addEventListener('lk-producten',function(){setTimeout(florisIngang,0)});
+
   function collectie(slug, q, voorSlug) {
+    if(slug==='worstenkoning')return florisPagina();
     var g = window.LK_COLLECTIE(slug);
     if (!g) return nietGevonden();
     /* 8-11-2026 (onderzoek): de keuze voor wie (/collectie/grappige-cadeaus/haar) werd niet doorgegeven, dus die pagina toonde alles. */
@@ -10092,6 +10138,7 @@
           if (!mOk) console.error('MORPH-VERSCHIL op ' + location.pathname + location.search + ' bij onderdeel ' + mI + ' van ' + mA.length); }
       } catch (e) { if (window.LK_MORPH_TEST) console.error('MORPH-FOUT ' + (e && e.message)); app.innerHTML = html; }
     } else app.innerHTML = html;
+    florisIngang();
     document.body.classList.remove('plak-open');
     document.body.classList.toggle('pag-product', d[0] === 'p'); /* 8-11-2026: compacter eerste scherm op productpagina's (telefoon) */
     var doelN4 = NOVA4 && (d[0] === 'voor' || d[0] === 'gelegenheid'); /* NOVA-004: alleen uiterlijk */

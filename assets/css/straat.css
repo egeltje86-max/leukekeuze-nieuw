@@ -804,3 +804,47 @@ html.donker .sh .top5-noot{color:#a3aaba}
     grid-template-columns:94px minmax(0,1fr);
   }
 }
+
+.fr-hof{width:min(1060px,94%);margin:0 auto 54px;color:#291912}
+.fr-hof .fr-pad{display:inline-block;padding:10px 0;color:inherit;font-size:14px}
+.fr-hof h1{margin:0;line-height:0}
+.fr-hof h1 img{display:block;width:100%;height:auto;border-radius:16px 16px 0 0}
+.fr-hof nav,.fr-week,.fr-ingang,.fr-grill{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.fr-hof nav{background:#210f09;padding:6px;border-bottom:1px solid #bc9557}
+.fr-hof button{font:700 15px Manrope,sans-serif;background:none;border:none;color:#ffe1a6;cursor:pointer;padding:10px 16px}
+.fr-hof button:hover,.fr-ingang:hover span{text-decoration:underline}
+.fr-hof h2,.fr-ingang span{font:700 clamp(23px,2.4vw,32px)/1.18 'Playfair Display',Georgia,serif;color:inherit;margin:0}
+.fr-week,.fr-ingang,.fr-gift,.fr-intro{background:linear-gradient(115deg,#31080f,#6a1425,#32070f);color:#fff3dc}
+.fr-week{gap:20px;padding:12px;border-radius:0 0 16px 16px}
+.fr-week img{width:91px}
+.fr-week button,.fr-gift button{display:block;text-align:left;padding:7px 0}
+.fr-rij,.fr-gift{display:grid;grid-template-columns:1fr 1.65fr;gap:22px;margin:32px 0}
+.fr-hof [id]{scroll-margin-top:125px;min-width:0}
+.fr-hof .prodgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+.fr-hof .prodkaart{height:100%;width:100%;margin:0}
+.fr-intro,.fr-gift{border-radius:16px;overflow:hidden}
+.fr-intro{display:flex;flex-direction:column;background:#28150f}
+.fr-intro img{min-height:180px;height:0;flex:1;object-fit:cover;width:100%}
+.fr-hof .fr-intro div,.fr-gift div{padding:24px}
+.fr-hof section:not(.prodgrid) p:not(.prodkaart *){font-size:15px;line-height:1.55;margin:10px 0 0;color:inherit}
+.fr-grill{gap:14px;padding:22px 10px;border-block:1px solid #bd9758}
+.fr-gift{grid-template-columns:1fr 1fr;gap:0}
+.fr-gift img{height:100%;width:100%;object-fit:cover}
+.fr-gift small{display:block;margin-top:12px}
+.fr-ingang{border-radius:12px;margin:16px auto;width:min(96%,1020px);padding:10px;gap:12px;text-decoration:none!important;color:#ffe6b4!important;flex-wrap:nowrap;grid-column:1/-1}
+.fr-ingang img{width:60px}.fr-ingang span{font-size:21px}
+.donker .fr-hof{color:#fff3dc}
+@media(max-width:760px){
+.fr-rij,.fr-gift{display:block;margin:20px 0}
+.fr-hof nav button{padding:8px;font-size:13px}
+.fr-week{gap:10px;flex-wrap:nowrap}.fr-week img{width:58px}.fr-week button{font-size:14px}
+.fr-hof h2{font-size:22px}
+.fr-intro{position:relative;margin-bottom:12px}
+.fr-intro img{position:absolute;height:100%}
+.fr-hof .fr-intro div{position:relative;background:linear-gradient(85deg,#140903ef,#14090393);padding:16px}
+.fr-hof .prodgrid{gap:8px}
+.fr-gift img{height:200px}
+.fr-grill{gap:0;text-align:center}
+.fr-ingang span{font-size:17px}
+}
+@media(max-width:355px){.fr-hof .prodgrid{grid-template-columns:1fr}}
