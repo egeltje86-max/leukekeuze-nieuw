@@ -354,7 +354,7 @@
     'Parfumania': { datum: '3 december 2026', morgen: true, snel: 'Vandaag besteld, morgen in huis (voorwaarden bij Parfumania)', retour: '30 dagen retour' },
     'Countrylifestyle': { datum: '20 november 2026', retour: '14 dagen retour' },
     /* 2-12-2026: van makemefamous.nl (productpagina). 'actie' = regel met einddatum; verdwijnt vanzelf. Kerstdatum 16/18 december kwam van Make Me Famous zelf (bericht via TradeTracker, 2-12). */
-    'Make Me Famous': { datum: '2 december 2026', gratis: 45, snel: 'Op bestelling gemaakt in Nederland, levertijd 2 tot 4 werkdagen', verzend: 4.5, kosten: 'Verzenden € 4,50, gratis vanaf € 45', retour: 'Gepersonaliseerde tegeltjes kun je niet retourneren; komt het beschadigd aan, dan krijg je gratis een nieuw', actie: [['Op tijd onder de kerstboom: bestel uiterlijk vrijdag 18 december (zegt Make Me Famous op hun eigen site, nagekeken 13 december)', '2026-12-18'], ['Cadeauverpakking gratis tot en met 16 december (je pakt zelf in)', '2026-12-16']] }
+    'Make Me Famous': { datum: '2 december 2026', gratis: 45, snel: 'Op bestelling gemaakt in Nederland, levertijd 2 tot 4 werkdagen', verzend: 4.5, kosten: 'Verzenden € 4,50, gratis vanaf € 45', retour: 'Gepersonaliseerde tegeltjes kun je niet retourneren; komt het beschadigd aan, dan krijg je gratis een nieuw', actie: [['Controleer de kerstlevering per artikel. Gegraveerd glas heeft een eerdere deadline. Kies zo nodig spoed.', '2026-12-18'], ['Cadeauverpakking gratis tot en met 16 december (je pakt zelf in)', '2026-12-16']] }
   };
   window.LK_BEZORG_INFO = BEZORG_INFO; /* 13-12-2026: ook voor 'Onze 5 keuzes' in straat.js */
   function euroKort(n) { return '€ ' + (Math.round(n * 100) % 100 ? Number(n).toFixed(2).replace('.', ',') : String(Math.round(n))); }
@@ -1753,7 +1753,7 @@
     var mdB = new Date().toISOString().slice(5, 10), laatB = mdB >= '12-13' && mdB <= '12-24' && window.LK_BELEVENIS_LAAT !== false; /* 13-12-2026: tot kerst naar Per mail: komt altijd op tijd */
     if (laatB) return '<a class="bh-balk" href="/collectie/last-minute-kerstcadeau" data-tel="belevenissen-balk-laat">' +
       '<img src="images/producten/dk-9393c6d57b-klein.webp" alt="" decoding="async" width="400" height="400">' +
-      '<span class="bh-balk-tekst"><small>Te laat voor een pakje?</small><strong>Geef een belevenis per mail</strong><span>Komt altijd op tijd, ook op kerstavond · vanaf ' + eu + '</span></span>' +
+      '<span class="bh-balk-tekst"><strong>Geef een belevenis per mail</strong><span>Kies voor digitale levering</span></span>' +
       '<span class="bh-balk-pijl" aria-hidden="true">›</span></a>';
     return '<a class="bh-balk" href="/c/belevenissen" data-tel="belevenissen-balk">' +
       '<img src="images/producten/dk-9393c6d57b-klein.webp" alt="" decoding="async" width="400" height="400">' +
@@ -2268,7 +2268,7 @@
     { shop: 'Dille & Kamille', slug: 'dille-kamille', beeld: 'dk-00044934', tekst: 'Natuurlijke spullen voor keuken, huis en tuin.' },
     { shop: 'HEMA', slug: 'hema', beeld: 'hema-efaa95f521', tekst: 'Leuke cadeaus voor weinig geld.' },
     /* 12-12-2026 (Marius: 'Topwinkels mag je veranderen'): TopRC, iScooter en CoolGift eruit (nog geen verkoop via ons), Doenkado, bol en Make Me Famous erin. */
-    { shop: 'Doenkado', slug: 'doenkado', beeld: 'dk-9393c6d57b', tekst: 'Belevenissen als cadeau: racen, vliegen, proeven. Komt als bon, dus altijd op tijd.' },
+    { shop: 'Doenkado', slug: 'doenkado', beeld: 'dk-9393c6d57b', tekst: 'Belevenissen als cadeau: racen, vliegen, proeven. Ook als digitale bon.' },
     { shop: 'bol', slug: 'bol', beeld: 'bol-9300000250399375', tekst: 'Van spellen tot lekkers: bijna alles, snel in huis.' },
     { shop: 'LEGO', slug: 'lego', beeld: 'lego-40460', tekst: 'Bouwsets voor kinderen en voor grote mensen.' },
     { shop: 'Make Me Famous', slug: 'make-me-famous', beeld: 'mmf-63b16f5c97', tekst: 'Tegeltjes en cadeaus met je eigen foto of tekst, gemaakt in Nederland.' },
@@ -4763,7 +4763,7 @@
        Cijfers 13-19 nov tegen 22-26 nov: bezoeken aan categoriepagina's van 29 naar 17 per dag, kliks vanaf de homepage van 0,7 naar 0 per dag. */
     /* 3-12-2026 (werklijst S03, klanttest): twee duidelijke routes boven de categorieën: zelf zoeken of de Keuzehulp. Uit: window.LK_TWEE_ROUTES = false */
     var tweeRoutes = function () { return window.LK_TWEE_ROUTES === false ? '' : '<p class="cb-belofte">Het juiste cadeau, zonder keuzestress. Wij zeggen ook wat je níet moet geven.</p><div class="cb-twee cb-een" data-tel="homeroute"><a class="cb-route cb-route-goud" href="/vonk/">' + ic('vonk') + '<span>Help mij kiezen</span></a></div><a class="cb-lootlink" href="/lootjes-trekken/" data-tel="homeroute-lootjes">Lootjes getrokken? Trek ze hier gratis, met tips per budget ›</a>'; }; /* FASE 1 (12-12-2026, Muse): belofte en lootjes binnen één tik */
-    window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + waaromRegel() + '<div class="cb-blok cb-beleef-top">' + belevenisBalk() + '</div>' + tweeRoutes() + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
+    window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + waaromRegel() + '<div class="cb-blok cb-beleef-top">' + belevenisBalk() + '</div>' + tweeRoutes() + (window.LK_RECENT ? window.LK_RECENT() : '') + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
     window.LK_STRAAT_NA_KIES = opHome(function () { var r = rijmBlok('home'); return laatstBekekenStraat() + (r ? '<div class="cb-rijm">' + r + '</div>' : '') + '<div class="cb-blok cb-seizoen">' + seizoenBlok(bfBordAan()) + '</div>'; });
     /* Wat met de straat van de homepage was verdwenen en goed werkte (Marius 22-11-2026: 'blijven opletten dat er geen dingen verloren gaan die goed zijn'):
        het blok Belevenissen met de Lamborghini-race (best verdienende cadeau), de topwinkels, de eigen kleurboeken en 'zo werkt het'. */
@@ -6661,7 +6661,8 @@
     var m = LOOT_MOMENT[mo] || LOOT_MOMENT.s, tips = lootTips(b, mo, 'start-' + mo + b).slice(0, 8);
     if (tips.length < 4) return '';
     return '<div class="sectie-kop"><div><h2>Cadeautips tot ' + lootEuro(b) + (mo === 'a' ? '' : ' voor ' + esc(m[0])) + '</h2><p>Alvast ideeën voor wie straks een lootje trekt. Kies hierboven een ander feest of bedrag, dan veranderen ze mee.</p></div></div>' +
-      grid(tips) + (window.LK_GOUDMIJN === false ? '' : '<button type="button" class="knop knop-rand gm-andere" data-gm-start-andere>Andere algemene cadeautips</button>') + '<p class="lt-terug"><a class="knop knop-rand" href="' + m[2] + '?prijs=r0-' + b + '">Meer cadeaus tot ' + lootEuro(b) + '</a></p>';
+      grid(tips) + (window.LK_GOUDMIJN === false ? '' : '<button type="button" class="knop knop-rand gm-andere" data-gm-start-andere>Andere algemene cadeautips</button>') + '<p class="lt-terug"><a class="knop knop-rand" href="' + m[2] + '?prijs=r0-' + b + '">Meer cadeaus tot ' + lootEuro(b) + '</a>' +
+      (mo === 'k' && Number(b) >= 15 ? ' <a class="knop knop-rand" href="/collectie/last-minute-kerstcadeau/?prijs=r0-' + Number(b) + '">Per e-mail tot ' + lootEuro(b) + '</a>' : '') + '</p>';
   }
 
   /* Goudmijn V2.1 (Nova, nagekeken door Claude 12-12-2026): alleen de algemene starttips vernieuwen, zonder herhaling. Nooit het verlanglijstje of de uitslag vervangen. */
@@ -7121,8 +7122,14 @@
   });
 
   var VONK_LAATST = null;
+  function winkelVrij(tips, product) {
+    var winkel = String(product.shop || '').trim().toLowerCase();
+    return tips.filter(function (tip) {
+      return String(tip.shop || '').trim().toLowerCase() === winkel;
+    }).length < 2;
+  }
   function vonkKeus(p, w) {
-    return '<div class="vonk-keus" data-vonk-keus="' + esc(p.id) + '">' + LK.productKaart(p) + (w ? '<p class="vonk-waarom">' + ic('vonk') + '<span>' + esc(w) + '</span></p>' : '') +
+    return '<div class="vonk-keus" data-vonk-keus="' + esc(p.id) + '">' + LK.productKaart(p, { keuzehulp: true }) + (w ? '<p class="vonk-waarom">' + ic('vonk') + '<span>' + esc(w) + '</span></p>' : '') +
       '<div class="vonk-keus-acties"><button type="button" class="vonk-mini" data-vonk-weg="' + esc(p.id) + '">Niet leuk</button><button type="button" class="vonk-mini" data-vonk-goedkoper="' + esc(p.id) + '">Goedkoper</button></div></div>';
   }
   /* 'Niet leuk' / 'Goedkoper': wissel alleen dat ene voorstel, de rest blijft staan en het scherm springt niet. */
@@ -7130,7 +7137,8 @@
     var b = e.target.closest('[data-vonk-weg],[data-vonk-goedkoper]'); if (!b || !VONK_LAATST) return;
     var V2 = VONK_LAATST, id = b.getAttribute('data-vonk-weg') || b.getAttribute('data-vonk-goedkoper'), goedkoper = b.hasAttribute('data-vonk-goedkoper');
     var oud = V2.zes.filter(function (p) { return p.id === id; })[0]; var kaart = b.closest('[data-vonk-keus]'); if (!oud || !kaart) return;
-    var kandidaten = V2.rest.filter(function (p) { return V2.zes.indexOf(p) === -1; });
+    var over = V2.zes.filter(function (tip) { return tip !== oud; });
+    var kandidaten = V2.rest.filter(function (p) { return V2.zes.indexOf(p) === -1 && winkelVrij(over, p); });
     if (goedkoper) { var g = kandidaten.filter(function (p) { return p.prijs < oud.prijs * 0.8; }); var gv = g.filter(function (p) { return p.vak && p.vak === oud.vak; }); kandidaten = gv.length ? gv.concat(g.filter(function (p) { return gv.indexOf(p) === -1; })) : g; }
     var nieuw = kandidaten[0];
     if (!nieuw) { var m = kaart.querySelector('.vonk-keus-acties'); if (m) m.innerHTML = '<span class="vonk-mini-noot">' + (goedkoper ? 'Niets goedkopers gevonden binnen je keuzes.' : 'Geen ander voorstel meer.') + '</span>'; return; }
@@ -7141,6 +7149,9 @@
     var g2 = document.querySelector('[data-meer-grid]'); if (g2) { var weg = g2.querySelector('[data-fav="' + nieuw.id.replace(/"/g, '') + '"]'); var pk = weg && weg.closest('.prodkaart'); if (pk) pk.remove(); }
   });
   function vonk(q) {
+    if (/^\d{1,4}-\d{1,4}$/.test(q.budget) && !PRIJZEN.some(function (band) { return band.id === q.budget; })) {
+      q = Object.assign({}, q, { budget: 'r' + q.budget });
+    }
     zetTitel('Keuzehulp: in 3 vragen een cadeau');
     var V = window.LK_VONK;
     var kind = q.voor === 'kind', lft = kind ? VONK_LEEFTIJD.filter(function (x) { return x.id === q.leeftijd; })[0] : null;
@@ -7319,6 +7330,10 @@
         alles = samen;
       }
       /* De 6 VONK-keuzes: liefst nog niet eerder getoond in dit bezoek. Zelfde vraag = zelfde 6 (ook na 'terug'). */
+      var grens = prijsFilter(q.budget);
+      alles = alles.filter(function (p) {
+        return Number.isFinite(p.prijs) && p.prijs >= grens.min && p.prijs <= grens.max;
+      });
       var sleutel = [q.voor, q.leeftijd || '', q.moment, q.budget, hobby, q.wat || '', q.soort || '', q.mix || '', q.g || '', ook, q.ookwat || ''].join('|');
       var geh = vonkGeheugen(); geh.gezien = geh.gezien || []; geh.per = geh.per || {};
       if ((geh.nietLeuk || []).length && !q.zes) { var nl2 = geh.nietLeuk; alles = alles.filter(function (p) { return nl2.indexOf(p.id) === -1; }); } /* 8-11-2026: wat je 'niet leuk' vond komt dit bezoek niet terug */
@@ -7341,6 +7356,15 @@
         });
         if (zes.length < 6) zes = zes.concat(alles.filter(function (p) { return zes.indexOf(p) === -1; }).slice(0, 6 - zes.length));
         geh.soort = geh.soort || {}; zes.forEach(function (p) { if (gekozenSoort[p.id]) geh.soort[p.id] = gekozenSoort[p.id]; });
+      }
+      // Ook gedeelde en eerder bewaarde tips opnieuw toetsen.
+      var tipsBinnenBudget = [];
+      zes.concat(alles).some(function (p) {
+        if (tipsBinnenBudget.indexOf(p) === -1 && winkelVrij(tipsBinnenBudget, p)) tipsBinnenBudget.push(p);
+        return tipsBinnenBudget.length === 6;
+      });
+      zes = tipsBinnenBudget;
+      if (!q.zes) {
         geh.per[sleutel] = zes.map(function (p) { return p.id; });
         geh.gezien = geh.gezien.concat(geh.per[sleutel]).slice(-300);
         vonkGeheugen(geh);
@@ -7362,7 +7386,7 @@
         if (iz) r.push(iz);
         var gs = (geh.soort || {})[p.id] || ['origineel', 'persoonlijk', 'luxe', 'praktisch'].filter(function (x) { return (p.soort || []).indexOf(x) !== -1; })[0] || '';
         if (gs && SOORTNAAM[gs]) r.push(SOORTNAAM[gs]);
-        if (p.favoriet || p.populair) r.push('Onze favoriet');
+        
         var ka = lft && kindLeeftijd(p); if (ka) r.push(ka[1] >= 99 ? 'Vanaf ' + ka[0] + ' jaar' : ka[0] + '–' + ka[1] + ' jaar');
         var vn = vakNaam(p); if (vn) r.push(vn);
         if (q.voor !== 'iedereen' && !ka && echt(p) === 0) r.push('Gekozen voor ' + label(V.voor, q.voor).toLowerCase());
@@ -10476,6 +10500,8 @@
       var id = t.getAttribute('data-fav'), aan = LK.wisselFavoriet(id);
       $$('[data-fav="' + id + '"]').forEach(function (b) {
         b.setAttribute('aria-pressed', String(aan));
+        var tekst = b.querySelector('.bw-t');
+        if (tekst) tekst.textContent = aan ? 'Bewaard' : 'Bewaren';
         b.setAttribute('aria-label', aan ? 'Haal van je verlanglijstje' : 'Zet op je verlanglijstje');
       });
       werkTellersBij();

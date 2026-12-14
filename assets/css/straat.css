@@ -784,3 +784,23 @@ html.donker .sh .top5-noot{color:#a3aaba}
 }
 .sh .top5-bewaar{width:auto!important;height:auto!important;position:static!important;box-shadow:none!important;flex:none}
 .sh .top5-bewaar svg{display:block;stroke:currentColor;fill:none;color:#8F6620}
+
+@media (max-width: 600px) {
+  #app .sh > .top5[aria-label="Recent verkocht"] ol { display:flex; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:6px; }
+  #app .sh > .top5[aria-label="Recent verkocht"] li { flex:0 0 94%; scroll-snap-align:start; }
+  #app .sh .cb-beleef-top { margin-block: 4px; padding-block: 0; }
+  #app .sh .cb-belofte, #app .sh .cb-twee { margin-block: 6px; }
+  #app .ws .ws-kop:has(~ .top5) { padding-block: 4px; min-height: 0; }
+  #app .sh .top5 { margin-block: 8px; padding-block: 4px; }
+  #app .sh .top5 h2 { margin-block: 4px; }
+}
+#app .top5 .top5-bewaar { min-height: 44px; padding-inline: 8px; }
+#app .top5 .top5-bewaar:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+@media (min-width:390px) and (max-width:430px) and (min-height:844px) {
+  #app .sh .top5[aria-label="Recent verkocht"] .top5-kaart,
+  #app .sh .top5[aria-label="Uitgelicht voor kerst"] .top5-kaart,
+  #app .sh .top5[aria-label="Cadeau per e-mail"] .top5-kaart {
+    grid-template-columns:94px minmax(0,1fr);
+  }
+}

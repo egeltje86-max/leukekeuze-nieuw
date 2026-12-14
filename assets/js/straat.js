@@ -1079,6 +1079,18 @@
       winkelKop({ label: o.label, h1: o.h1 + (o.h1Erbij || ''), tekst: o.tekst, rond: o.rond, kleur: o.kleur, totaal: o.totaal || lijst.length, van: van, extra: o.extra }, w);
     if (o.balk) h += o.balk; /* ULTIEM (30-11-2026): Voor wie, Bedrag en Volgorde, blijft staan als je scrolt (app.js ultBalk) */
     if (o.boven) h += '<div class="ws-boven">' + o.boven + '</div>';
+    var kerstPad = location.pathname.replace(/\/$/, '');
+    if (kerstPad === '/c/cadeaus/kerst' || kerstPad === '/collectie/last-minute-kerstcadeau') {
+      var aantal = o.eenLijst || o.plat ? 12 : PER_KEER;
+      var zichtbaar = new Set();
+      gangen.forEach(function (gang) {
+        gang.lijst.slice(0, aantal).forEach(function (p) { zichtbaar.add(p.id); });
+      });
+      var tip = lijst.find(function (p) { return p.prijs && p.beeld && !zichtbaar.has(p.id) && p.shop !== 'Amazon' && !p.voorbeeld; });
+      if (tip) {
+        h += toonKeuzes([tip], kerstPad === '/c/cadeaus/kerst' ? 'Uitgelicht voor kerst' : 'Cadeau per e-mail');
+      }
+    }
     h += top5(lijst);
     if (o.voor && o.voor.length && !o.balk) h += wegwijzer('Voor wie', o.voor.map(function (x) { return '<a href="' + x.naar + '"' + (x.aan ? ' aria-current="page" class="ws-aan"' : '') + '>' + esc(x.naam) + '</a>'; }));
     if (o.buren && o.buren.length) h += wegwijzer(o.kopDelen || 'Soorten', o.buren.map(function (x) { return '<a href="' + x.naar + '"' + (x.aan ? ' aria-current="page" class="ws-aan"' : '') + '>' + esc(x.naam) + (x.n ? ' <small>' + x.n + '</small>' : '') + '</a>'; }));
@@ -1106,7 +1118,7 @@
      met een zin waarom en de knop 'Bekijk bij <winkel>'. Kiezen uit 5 is makkelijker dan uit honderden. Uit de volgorde van de pagina zelf
      (vaste top eerst), elk uit een ander vakje, met een eigen reden (kort of waarom), onder de € 40 (geen dure dingen vooraan).
      Alleen op het kale adres (geen keuze in de balk). Uit: window.LK_TOP5 = false. Telling: klik zoals elke knop (kaart-koop met data-id). */
-  var TOP5 = { '/voor/tieners/gaming-gadgets': 'Onze 5 keuzes voor gamers', '/c/cadeaus/grappig': 'Onze 5 grappigste keuzes', '/collectie/grappige-cadeaus': 'Onze 5 grappigste keuzes', '/collectie/originele-cadeaus': 'Onze 5 originele keuzes', '/voor/tieners': 'Onze 5 keuzes voor tieners', '/voor/tieners/kamer': 'Onze 5 keuzes voor de tienerkamer', '/collectie/op-tijd-voor-kerst': 'Onze 5 keuzes die nog op tijd komen' };
+  var TOP5 = { '/voor/tieners/gaming-gadgets': 'Onze 5 keuzes voor gamers', '/c/cadeaus/grappig': 'Onze 5 grappigste keuzes', '/collectie/grappige-cadeaus': 'Onze 5 grappigste keuzes', '/collectie/originele-cadeaus': 'Onze 5 originele keuzes', '/voor/tieners': 'Onze 5 keuzes voor tieners', '/voor/tieners/kamer': 'Onze 5 keuzes voor de tienerkamer', '/collectie/op-tijd-voor-kerst': 'Onze 5 keuzes voor kerst' };
   var TOP5_IDS = { '/collectie/op-tijd-voor-kerst': ['dvzn-647292', 'cadeau-fbccab6a9f', 'parfum-b45c759251', 'yoursu-0ed9dfed31', 'dvzn-347250', 'cadeau-c71203ef5d'] };
   var TOP5_REDEN = { 'parfum-b45c759251': 'Een geurkaars van Ipuro (270 gram) met de geur Shooting Star, sfeervol voor een winteravond.', 'yoursu-0ed9dfed31': 'Vijf repen Tony\'s Chocolonely met naam en foto op de verpakking. YourSurprise verstuurt ook dit soort cadeaus voor 16:00 nog dezelfde dag.' };
   function top5(lijst) {
@@ -1117,7 +1129,6 @@
     var hand = TOP5_IDS[location.pathname.replace(/\/$/, '')];
     if (hand) { var inL = {}; lijst.forEach(function (x) { inL[x.id] = x; }); lijst = hand.map(function (id) { return inL[id]; }).filter(Boolean).concat(lijst); }
     /* 13-12-2026 (inspectie 2): op 'Nog op tijd' per keuze wat de winkel zelf over de bezorging zegt (BEZORG_INFO in app.js, met datum) */
-    function bz(p) { var b = hand && window.LK_BEZORG_INFO && window.LK_BEZORG_INFO[p.shop]; return b && b.snel ? 'Bezorging: ' + b.snel + (b.datum ? ' (nagekeken ' + b.datum.replace(/ 2026$/, '') + ')' : '') : ''; }
     function reden(p) { var t = String(p.kort || p.waarom || TOP5_REDEN[p.id] || '').trim(); if (!t) return ''; var m = t.match(/^[^.!?]{12,140}[.!?]/); return m ? m[0] : (t.length > 140 ? t.slice(0, 137).replace(/\s+\S*$/, '') + '…' : t); }
     for (var i = 0; i < lijst.length && gekozen.length < 5; i++) {
       var p = lijst[i], v = p.vak || p.sub || p.groep || p.id;
@@ -1125,12 +1136,29 @@
       vak[v] = 1; gekozen.push(p);
     }
     if (gekozen.length < 5) return '';
+    return toonKeuzes(gekozen, kop, hand, reden);
+  }
+  window.LK_RECENT = function () {
+    var nu = new Date();
+    if (nu < new Date(2026, 11, 14) || nu >= new Date(2026, 11, 21)) return '';
+    var ids = ['cg-useless-box', 'cg-rocking-whisky-glazen', 'cg-f41fe38476', 'dk-9393c6d57b'];
+    var producten = LK.zichtbaar().filter(function (p) { return ids.indexOf(p.id) !== -1 && p.prijs; });
+    return producten.length ? toonKeuzes(producten, 'Recent verkocht') : '';
+  };
+  function toonKeuzes(gekozen, kop, hand, reden) {
+    function bz(p) {
+      if (!hand) return '';
+      if (p.shop === 'Cadeau.nl') return 'Snelle verzending: controleer de optie vóór 22.45 uur.';
+      if (p.shop === 'Ditverzinjeniet') return 'Standaardlevering: 1 tot 2 werkdagen.';
+      if (p.shop === 'YourSurprise') return 'Met naam of foto? Controleer de maaktijd en bezorgdatum.';
+      return 'Controleer de bezorgdatum bij het afrekenen.';
+    }
     var e2 = window.LK.esc;
     return '<section class="top5" aria-label="' + e2(kop) + '"><h2>' + e2(kop) + '</h2><ol>' + gekozen.map(function (p, n) {
       return '<li class="top5-kaart"><a class="top5-beeld" href="/p/' + e2(p.id) + '/" tabindex="-1" aria-hidden="true">' + (window.LK.productBeeld ? window.LK.productBeeld(p) : '') + '<span class="top5-nr">' + (n + 1) + '</span></a>' +
-        '<div class="top5-tekst"><h3><a href="/p/' + e2(p.id) + '/">' + e2(p.titel) + '</a></h3><p class="top5-waarom"><b>Waarom:</b> ' + e2(reden(p)) + '</p>' +
+        '<div class="top5-tekst"><h3><a href="/p/' + e2(p.id) + '/">' + e2(p.titel) + '</a></h3>' + (reden ? '<p class="top5-waarom"><b>Waarom:</b> ' + e2(reden(p)) + '</p>' : '') +
         '<div class="top5-prijsrij"><p class="top5-prijs">' + window.LK.euro(p.prijs) + '</p>' +
-        '<button class="hartje top5-bewaar" type="button" data-fav="' + e2(p.id) + '" aria-pressed="' + (LK.isFavoriet && LK.isFavoriet(p.id) ? 'true' : 'false') + '" aria-label="Zet op je verlanglijstje">' + icn('hart') + '<span class="bw-t">Bewaren</span></button></div>' +
+        '<button class="hartje top5-bewaar" type="button" data-fav="' + e2(p.id) + '" aria-pressed="' + (LK.isFavoriet && LK.isFavoriet(p.id) ? 'true' : 'false') + '" aria-label="' + (LK.isFavoriet(p.id) ? 'Haal van je verlanglijstje' : 'Zet op je verlanglijstje') + '">' + icn('hart') + '<span class="bw-t">' + (LK.isFavoriet(p.id) ? 'Bewaard' : 'Bewaren') + '</span></button></div>' +
         (bz(p) ? '<p class="top5-bezorg">' + e2(bz(p)) + '</p>' : '') +
         '<div class="top5-acties"><a class="kaart-koop top5-knop" data-id="' + e2(p.id) + '" href="/p/' + e2(p.id) + '/?naar=winkel" target="_blank" rel="sponsored nofollow noopener" aria-label="' + e2(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Bekijk bij ' + e2(p.shop) + ' ' + icn('pijl') + '</a></div></div></li>';
     }).join('') + '</ol>' + (TOP5_IDS[location.pathname.replace(/\/$/, '')] ? '<p class="top5-noot">Bezorging zoals de winkel het zelf zegt; de bezorgdatum bij de winkel is leidend.</p>' : '') + '</section>';
