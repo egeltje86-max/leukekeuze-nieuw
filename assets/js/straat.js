@@ -275,11 +275,14 @@
   var BEDRAG = [[0, 'Elk bedrag', '#FFFCF7'], [10, '€ 10', '#CDEFE0'], [15, '€ 15', '#FFE7A8'], [25, '€ 25', '#CFE3FA'], [50, '€ 50', '#E2D6F5']];
   var SET = {}, WIE_LABEL = {};
   function setVan(pr) {
+    function passend(p) {
+      return !!p && !(p.nietBij || []).includes(pr.slug) && window.LK_JEUGD_OK(p,pr.slug);
+    }
     if (SET[pr.slug]) return SET[pr.slug];
     var x = ((window.LK_VOORWIE && window.LK_VOORWIE.personen) || []).filter(function (y) { return y.slug === pr.slug; })[0];
-    if (x) { var o = {}; x.ids.forEach(function (id) { o[id] = 1; }); return (SET[pr.slug] = o); }
+    if (x) { var o = {}; x.ids.forEach(function (id) { if (passend(K.PER[id])) o[id] = 1; }); return (SET[pr.slug] = o); }
     /* voorwie.js is er nog niet (wordt geladen): even de labels van de cadeaus, daarna opnieuw tekenen */
-    if (!WIE_LABEL[pr.wie]) { var l = {}; K.ALLES.forEach(function (p) { if (wieVan(p, pr.wie)) l[p.id] = 1; }); WIE_LABEL[pr.wie] = l; }
+    if (!WIE_LABEL[pr.wie]) { var l = {}; K.ALLES.forEach(function (p) { if (passend(p) && wieVan(p, pr.wie)) l[p.id] = 1; }); WIE_LABEL[pr.wie] = l; }
     return WIE_LABEL[pr.wie];
   }
   function persVan(wie) { return PERS.filter(function (x) { return x.wie === wie; })[0] || PERS[0]; }
@@ -1018,6 +1021,11 @@
   /* o: { sleutels (voor het interieur), label, h1, tekst, rond, kleur, terug: [adres, tekst], lijst (gesorteerd), delen: [{naam, naar, ic, lijst}],
          etalage (true/false), kopDelen ('Soorten'/'Afdelingen'), voor: [{naam, naar, aan}], alles: adres van de lijst met filters, eenLijst (soort-pagina) } */
   function winkelWeergave(o) {
+    var ontvanger = location.pathname.match(/^\/(?:voor|(?:gelegenheid|collectie)\/[^/]+)\/(kinderen|tieners|baby|hem|haar|collega|opa-oma)(?:\/|$)/);
+    if (ontvanger) {
+      var passend = function(p){return !(p.nietBij || []).includes(ontvanger[1]) && window.LK_JEUGD_OK(p,ontvanger[1]);};
+      o=Object.assign({},o,{lijst:(o.lijst||[]).filter(passend),delen:(o.delen||[]).map(function(d){return d.lijst ? Object.assign({},d,{lijst:d.lijst.filter(passend)}) : d;})});
+    }
     var w = winkelVan(o.sleutels || []);
     var lijst = o.lijst || [];
     if (!lijst.length) return o.balk ? ultLeeg(o, w) : '';

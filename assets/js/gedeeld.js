@@ -89,7 +89,15 @@
     return r;
   }
   /* Hoort product bij categorie (en evt. sub)? Kijkt ook naar 'ookIn'. */
+  window.LK_JEUGD_OK = function (p, wie) {
+    if (!/^(?:voor-)?(?:kind(?:eren)?|tieners?|baby|jongens?|meisjes?)$/.test(wie)) return true;
+    if (p.drank || /^(bier-sterke-drank|wijn-bubbels|alcoholvrij|drankaccessoires)$/.test(p.groep) || p.vak === 'messen-multitools') return false;
+    if (/drankspel|drinkspel|drinkopoly|bierpong|beer[ -]?pong|drinking game|shotjes|bierbrouw|(?:wijn|bier|whisky)proeverij|alcoholarm|bierpakket|bierhelm|drankspel|whisky|whiskey|wijnglas|bierglas|wijnkoeler|shotglas|bierproef|zakmes/i.test(p.titel || '')) return false;
+    // Adviesleeftijd bepaalt geschiktheid voor dit publiek, geen risicolabel.
+    return !(p.leeftijd && p.leeftijd[0] >= (/tiener/.test(wie) ? 18 : 13));
+  };
   function hoortBij(p, cat, sub, vak) {
+    if (cat === 'cadeaus' && !window.LK_JEUGD_OK(p, sub)) return false;
     /* 3.0 (4-11-2026): nieuwe boom. Afdeling > groep > vakje staan in p.afd, p.groep en p.vak.
        Oude adressen en de themapagina's (Cadeaus, Valentijn) werken nog via p.cat/p.sub/ookIn hieronder. */
     /* SNEL (13-11-2026): de afdeling en de groep werden bij elk product opnieuw opgezocht (drie keer zoeken per vraag, honderdduizenden vragen
@@ -361,6 +369,8 @@
     function isDier(p) { return p.afd === 'dieren' && !MENS_DIER.test(p.titel || ''); }
     /* Toelating: 'ok', 'laag' (naar onderaan) of 'uit' (niet op deze pagina), met de reden. */
     function toelaat(p, c) {
+      if (c && c.pe && (p.nietBij || []).includes(c.pe)) return { u:'uit', r:'nietBij' };
+      if (c && c.jong && !window.LK_JEUGD_OK(p, /tiener/.test(c.pe || c.sub) ? 'tiener' : 'kind')) return { u:'uit', r:'jeugd' };
       if (!c || BESCHERMD[p.id]) return { u: 'ok' };
       var t = p.titel || '';
       /* Eigen afdeling (Dark Nova 24-11): een apparaat of gereedschap hoort niet in de etalage van de hele afdeling (fondueset op plek 2 bij Koken & tafelen,

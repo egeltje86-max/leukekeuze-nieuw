@@ -657,6 +657,9 @@ body.lade-open .lade-bg { opacity: 1; pointer-events: auto; }
 .vonk-kaart.zoek-alle h2 { color: var(--tekst); }
 
 .aw-bol { display: flex; justify-content: center; margin: 22px 0 4px; }
+.aw-bol > .knop[data-bolzoek] { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
+#app:has(> .binnen > div > form[data-zoek]) > .paginakop h1,
+#app > .binnen:has(> div > form[data-zoek]) .prodgrid > .leeg { min-width: 0; overflow-wrap: anywhere; }
 /* Meer in onze winkels: winkelknoppen op een eigen regel, aantal en sorteren eronder */
 @media (min-width: 760px) { .alle-winkels .werkbalk { flex-direction: column; align-items: stretch; } }
 .alle-winkels .aw-winkels { min-width: 0; }

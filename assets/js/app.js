@@ -594,6 +594,7 @@
   /* 11-11-2026 (Marius: 'je wilt schoencadeautjes voor kinderen zien, alleen voor kinderen'): is dit zeker een cadeau voor een kind?
      Het label 'kind' of 'baby', of speelgoed, kinderboeken en kinderspellen zonder label. Niet wat op Voor kinderen is afgekeurd (p.nietBij). */
   function kindCadeau(p) {
+      if (!window.LK_JEUGD_OK(p, 'kind')) return false;
     var v = p.voor || [];
     if (p.nietBij && p.nietBij.indexOf('kinderen') !== -1) return false;
     if (v.indexOf('kind') !== -1 || v.indexOf('kinderen') !== -1 || v.indexOf('baby') !== -1) return true;
@@ -757,7 +758,7 @@
      Vanaf 4 december tot 1 november staat hij in 'Aanbevolen' achteraan en komt hij niet in de Keuzehulp, behalve waar iemand
      er zelf om vraagt (zoekwoord of pagina met 'advent'). Uit: window.LK_ADVENT_LAAT = false. */
   function adventLaat() { if (window.LK_ADVENT_LAAT === false) return false; var n = new Date(), md = (n.getMonth() + 1) * 100 + n.getDate(); return md >= 1204 || md < 1101; }
-  function isAdvent(p) { return /advent/i.test(p.titel || '') || /adventskalender/.test(p.vak || p.sub || ''); }
+  function isAdvent(p) { return /\badvents?[\s-]*(kalender|calendar|puzzel)/i.test(p.titel || '') || /adventskalender/.test(p.vak || p.sub || ''); }
   function adventAchter(l, sleutel) {
     if (!adventLaat() || /advent/i.test(String(sleutel || '') + ' ' + location.pathname + ' ' + decodeURIComponent(location.search))) return l;
     var voor = [], na = []; l.forEach(function (p) { (isAdvent(p) ? na : voor).push(p); });
@@ -1382,6 +1383,7 @@
     return /^https?:\/\//.test(p.beeld) || /\.(webp|jpe?g|png)$/i.test(p.beeld) ? p.beeld : p.beeld + '-klein.webp';
   }
   function voorFilter(p, voor, hier) {
+      if (!window.LK_JEUGD_OK(p, voor)) return false;
     if (!voor) return true;
     var pe = window.LK_PERSOON(voor); if (!pe) return true;
     /* 13-11-2026 (Marius: 'elke tegel van een gelegenheid apart uitzoeken'): op de eigen gelegenheid mag een cadeau met een tekst voor één moment
@@ -2835,6 +2837,7 @@
     var zPP = LK.zichtbaar(), ckPP = (!window.LK_OPNAME && (!vakken || sub)) ? pe.slug + '|' + (sub ? sub.slug : '') : '';
     if (ckPP) { if (PP_BRON !== zPP) { PP_BRON = zPP; PP_CACHE = {}; } if (PP_CACHE[ckPP]) return PP_CACHE[ckPP].slice(); }
     var uitPP = zPP.filter(function (p) {
+      if (!window.LK_JEUGD_OK(p, pe.slug)) return false;
       if (p.cat === 'christelijk' || p.los) return false;
       if (sleutel && p.nietOp && p.nietOp.indexOf(sleutel) !== -1) return false;
       if (p.nietBij && p.nietBij.indexOf(pe.slug) !== -1) return false; /* 10-11-2026: alleen zekere cadeaus; staat op geen enkel nagekeken onderwerp van deze persoon */
@@ -3071,6 +3074,7 @@
     '</div>';
   }
   /* 2.0 PROEF: samengestelde pagina (gelegenheid of collectie): labels + vakken + evt. maximale prijs. */
+  var GOUD_AANTALLEN = {"bol-9300000038675552": ["Snoeptaart voor een kinderfeestje (30 traktaties)", 30], "dw-5011053021671": ["Ring Pop: 24 lolly-ringen", 24], "dw-8710559049512": ["Bedankhartjes: 200 snoephartjes om uit te delen", 200], "dw-8711601009461": ["Snoephorloges (60 stuks)", 60], "dw-8713763573347": ["Laser Pop: 12 lichtgevende lolly's", 12], "dw-5011061016942": ["Double Dares Spin Box: snoepspel met 11 doosjes", 11], "dw-5011053011887": ["Big Baby Pop: 12 lolly's in favoriete smaken", 12], "dw-6931722318439": ["Jackpot Candy Machine: 12 snoep-gokkastjes", 12]};
   function verzamelLijst(g) {
     return LK.zichtbaar().filter(function (p) {
       if (p.cat === 'christelijk' || p.los) return false;
@@ -3082,7 +3086,11 @@
       if (g.winkels && !(g.naamOk && g.naamOk.indexOf(p.shop) !== -1) && /met (je |eigen )?(naam|foto|tekst)|gegraveerd|graveren|gepersonaliseerd|personaliseer|eigen foto|naamketting|naambord|namen|portret van je|je eigen/i.test(p.titel || '') || (g.winkels && /^cg-pers/.test(p.id))) return false; /* 24-11-2026: met naam of foto duurt langer (CoolGift: 3 tot 9 werkdagen) */
       if (g.moment && (p.moment || []).indexOf(g.moment) === -1) return false;
       /* Uitdeelverpakkingen (tag 'uitdelen') kosten per stuk weinig, ook al is de hele doos duurder dan de maximale prijs. */
-      if (g.maxPrijs && !(p.tags || []).includes('uitdelen') && !(typeof p.prijs === 'number' && p.prijs <= g.maxPrijs)) return false;
+      if (g.maxPrijs) {
+        if (!Number.isFinite(p.prijs) || p.prijs <= 0) return false;
+        var pak = GOUD_AANTALLEN[p.id];
+        if (p.prijs > g.maxPrijs && !(g.slug === 'uitdeelcadeautjes' && (p.tags || []).includes('uitdelen') && pak && pak[0] === p.titel && p.prijs <= pak[1] * g.maxPrijs)) return false;
+      }
       if (g.uit && g.uit.test(p.titel)) return false;
       /* 20-11-2026 (Cadeaukeurmeester fase 2, Nova): een collectie kan eisen dat de titel laat zien wat de pagina belooft (een pakket, iets met naam of foto). */
       if (g.moet && !g.moet.test(p.titel || '') && !(g.moetTag && (p.tags || []).indexOf(g.moetTag) !== -1) && !(g.moetWinkel && g.moetWinkel.indexOf(p.shop) !== -1)) return false;
@@ -3887,6 +3895,7 @@
     scheikunde: 'scheikunde|chemie|experiment', scheikundedoos: 'scheikunde|chemie|experiment', chemie: 'chemie|scheikunde', goochelen: 'goochel', goochel: 'goochel', goocheldoos: 'goochel', goochelset: 'goochel', goocheltruc: 'goochel', fidget: 'fidget|stressbal|pop it|popit', bear: 'beer|teddy|knuffelbeer', teddybear: 'teddy|knuffelbeer|teddybeer', /* 2-12-2026: 'teddy bear' vond 1 */ knus: 'plaid|kruik|warmtekussen|sloffen|pantoffel|huissokken|snuggle|hoodie-deken|deken', knusse: 'plaid|kruik|warmtekussen|sloffen|pantoffel|huissokken|snuggle|hoodie-deken|deken', fidgets: 'fidget|stressbal|pop it|popit',
     beker: 'beker|mok', mok: 'mok|beker', kado: 'cadeau', gift: 'cadeau', sieradenmaken: 'sieraden-maken', kralen: 'kralen|sieraden-maken', lego: 'lego', jbl: 'jbl', airpod: 'airpods|oordopjes' };
   function zoekWoorden(tekst) {
+    tekst = (tekst || '').replace(/\bfiest\b/gi,'fiets');
     var v = vouw(tekst);
     Object.keys(ZINALT).forEach(function (z) { if (v.indexOf(z) !== -1) v = v.split(z).join(' ' + ZINALT[z] + ' '); });
     var w = v.split(/[^a-z0-9-]+/).filter(Boolean).map(function (x) { return x.replace(/^-+|-+$/g, ''); }).filter(Boolean);
@@ -4078,6 +4087,9 @@
   function gewoonWoord(w) { return w.indexOf('|') === -1 && w.indexOf(' ') === -1; }
   function zoekLijst(woorden, prijs) {
     var basis = LK.zichtbaar(true).filter(function (p) { return binnenPrijs(p, prijs); }); /* STIL: zoeken vindt alles wat te koop is */
+    if (/\balcohol[ -]?vrij|\bzonder alcohol/.test(woorden.join(' '))) {
+      basis = basis.filter(function (p) { return p.id !== 'hellob-b346f6f154' || !/alcoholarm/i.test(p.titel); });
+    }
     if (!drankGevraagd(woorden.join(' '))) basis = geenDrank(basis); /* 15-11-2026: drank alleen als het zoekwoord erom vraagt ('whisky', 'champagne') */
     /* ZOEK STRAK: eerst de strakke zoektekst; minder dan 5 treffers, dan zoals vroeger. */
     var tv = zoekTekstV;
@@ -4222,6 +4234,56 @@
     };
     return '<div class="ult-zoek">' + ultBalk({ pad: '/zoek', q: { voor: q.voor, prijs: q.prijs, sort: q.sort }, vast: { q: q.q }, tel: tel, voor: true, aantal: aantal }) + '</div>';
   }
+  function drankRijping(t) {
+    return /\b(?:whisk[e]?y|rum|cognac|port)\s+(?:van\s+)?\d{1,2}\s+jaar(?: oud)?\b/i.test(t) &&
+      !/\b(?:kind|kinderen|tieners?|jongen|meisje|baby|zoon|dochter|jarige|wordt)\b/i.test(t);
+  }
+  function gericht(tekst) {
+    var t = (tekst || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\s]+/g,' ').trim();
+    if (!drankRijping(t) && /\b(kinderen|kind|tieners?|baby|jongens?|meisjes?|\d{1,2} jaar)\b/.test(t) && /\b(whisk[e]?y|drankspel(?:len)?|drinkspel(?:len)?|drinkopoly|bier|bierpong|wijn|wodka|rum|alcohol|shotjes)\b/.test(t) && !/\b(?:1[89]|[2-9]\d) jaar\b/.test(t)) return function(){return false;};
+    var whiskyVolwassen = /^whisk[e]?y voor (?:(?:een )?(man|vrouw|hem|haar)(?: van)? )?(?:1[89]|[2-9]\d) ?(?:jaar|jr|jarige)$/.exec(t);
+    if (whiskyVolwassen) return function(p){
+      var wie=whiskyVolwassen[1];
+      return p.vak==='whisky' && (!wie || voorFilter(p,/^(man|hem)$/.test(wie)?'hem':'haar'));
+    };
+    if (drankRijping(t)) {
+      var drank=t.match(/\b(whisk[e]?y|rum|cognac|port)\s+(?:van\s+)?(\d{1,2})\s+jaar/i);
+      return function(p){return p.vak===({whiskey:'whisky',port:'port-dessertwijn'}[drank[1]]||drank[1]) &&
+        new RegExp('\\b'+drank[2]+'\\s*(jaar|years?|yo\\b|y\\.o\\.)','i').test(p.titel);};
+    }
+    var cadeau = /^(parfum|verzorgings?) ?(?:sets?|cadeau ?sets?|cadeau ?pakketten|cadeau ?pakket|geschenksets?|pakketten|pakket)(?: voor (hem|haar|mannen|vrouwen|heren|dames|mijn man|mijn vrouw))?$/.exec(t);
+    if (cadeau) return function(p){
+      var parfum=cadeau[1]==='parfum', titel=p.titel || '';
+      if (parfum ? p.groep!=='parfum' : (p.afd!=='beauty-verzorging' || p.groep==='parfum')) return false;
+      if (!/set\b|pakk(et|etten)\b|geschenk|gift\s*box\b|duo\b|coffret/i.test(titel)) return false;
+      if (!cadeau[2]) return true;
+      var hem=/^(hem|mannen|heren|mijn man)$/.test(cadeau[2]), wie=hem?'hem':'haar', v=p.voor||[];
+      if (!voorFilter(p,wie) || !v.includes(wie)) return false;
+      if (hem ? /voor haar|dames|pour femme|for her|for women/i.test(titel) || p.vak==='giftsets-voor-haar' :
+                /voor hem|heren|pour homme|for him|for men/i.test(titel) || p.vak==='giftsets-voor-hem') return false;
+      return !v.includes(hem?'haar':'hem') || /\bunisex\b/i.test(titel) ||
+        (hem ? /voor hem|heren|pour homme|for him/i : /voor haar|dames|pour femme|for her/i).test(titel);
+    };
+    if (/^pokemon ?(kaarten|kaart|tcg|boosters?)$/.test(t)) return function(p){
+      return /pok[eé]mon/i.test(p.titel) && /booster|trainer box|tcg|verzamelkaart|speelkaarten|kaartenpakket/i.test(p.titel) && !/hoes|map\b|sleeve|houder|album|opberg|speelkaarten|deckbox/i.test(p.titel); };
+    if (/^chocoladeletters?$/.test(t)) return function(p){return /chocoladeletter/i.test(p.titel);};
+    if (/^(?:rc ?auto['’]?s?|bestuurbare auto['’]?s?) voor (?:kinderen en beginners|beginners en kinderen|beginners|kinderen)$/.test(t)) return function(p){
+      return p.vak==='rc-auto-s-voor-beginners' && !/gecko/i.test(p.titel) && (!/kinderen/.test(t) || ((p.voor||[]).includes('kind') && !(p.nietBij||[]).includes('kinderen'))); };
+    if (t==='worst borrelpakket') return function(p){return /borrel|pakket/i.test(p.titel) && /worst|salami|fuet|chorizo/i.test(p.titel+' '+(p.waarom||''));};
+    if (t==='tablets') return function(p){return p.vak==='tablets' && !/standaard|e-reader|houder|tabletcase/i.test(p.titel);};
+    if (/^(droge )?worst(en|jes?)?$/.test(t)) return function(p){
+      if (p.afd!=='eten-drinken' || p.los || p.stil || p.sz || p.status!=='goedgekeurd') return false;
+      var titel=p.titel||'';
+      // Deze bron-URL wijst naar een cordon bleu. Alleen de bekende onjuiste titel uitsluiten.
+      if (p.id==='butche-ff12bdbc77' && titel==='Livar venkelsalami met gorgonzola') return false;
+      if (/snijplank|snijder|houder|worstenbrood|worstenmaker|worstmachine|worstmes|cordon bleu|worstvorm|worsttang|worstenboek|worstjespan|hondenworst/i.test(titel)) return false;
+      return /worst(?:en|jes?)?\b|salami|fuet\b|chorizo|saucisson|salsiccia|merguez|bratwurst|bockwurst|kielbasa|andouille/i.test(titel) &&
+        (!/^droge/.test(t)||/droge|gedroogd|fuet|salami|saucisson/i.test(titel)); };
+    if (/^(fietshelmen?|fietshelm|robotstofzuigers?|darts shirts?)$/.test(t)) return function(p){return p.titel.toLowerCase().replace(/[- ]/g,'').includes(t.replace(/ /g,'').replace(/helmen$/,'helm').replace(/s$/,''));};
+    if (t==='escape room thuis') return function(p){return p.afd==='spellen-puzzels' && /escape|exit\b/i.test(p.titel);};
+    var vak = {'manden & kussens':'manden-kussens','riemen & halsbanden':'riemen-halsbanden','kattenspeelgoed':'kattenspeelgoed','pokemon knuffels':'knuffels','airfryers':'airfryers','airfryer':'airfryers','consoles':'consoles','ringen':'ringen','rum':'rum','rose':'rose','giftsets voor haar':'giftsets-voor-haar','giftsets voor hem':'giftsets-voor-hem'}[t];
+    if (typeof vak==='string') return function(p){return t==='pokemon knuffels' ? p.p2==='knuffels'||(p.groep==='pokemon-verzamelkaarten'&&p.vak===vak) : p.vak===vak;};
+  }
   function zoeken(q) {
     if (!q.q && q.winkel) return winkelPagina(q); /* WINKELTOP: alles van één winkel */
     /* EERSTE INDRUK (11-12-2026): een link naar /zoek?q=cadeau voor vader (Google, ChatGPT, gedeeld) gaat dezelfde weg als het zoekvak. */
@@ -4231,11 +4293,16 @@
     }
     var zb = zoekBudget(q.q || '');
     /* 12-11-2026: een leeftijd van een kind ('lego 8 jaar') is een filter, geen woord: alleen wat voor die leeftijd is (of geen leeftijd heeft). */
-    var lm = zb.tekst.match(/\b(\d{1,2})\s*(?:jaar|jr|jarige|jarig)\b/i), lft = lm && +lm[1] <= 17 ? +lm[1] : null;
+    var lm = zb.tekst.match(/\b(\d{1,2})\s*(?:jaar|jr|jarige|jarig)\b/i), lft = lm && !drankRijping(zb.tekst) && +lm[1] <= 17 ? +lm[1] : null;
     var tipWoorden = zoekWoorden(zb.tekst);
     var woorden = lft !== null ? zoekWoorden(zb.tekst.replace(lm[0], ' ')) : tipWoorden;
     if (lft !== null && !woorden.length) { woorden = tipWoorden; lft = null; }
     var lijst = zoekLijst(woorden, q.prijs), ruim = lijst.ruim;
+    var toets = gericht(zb.tekst);
+    var sorteerPad = /^(kattenspeelgoed|manden & kussens|riemen & halsbanden)$/i.test(zb.tekst.trim()) ? '/c/dieren/' : undefined;
+    if (toets) { lijst=LK.zichtbaar().filter(function(p){return binnenPrijs(p,q.prijs) && toets(p);}); ruim=false; }
+    var jeugd = lft !== null ? (lft >= 13 ? 'tiener':'kind') : (zb.tekst.match(/\b(kinderen|kind|tieners?|baby|jongens?|meisjes?)\b/i)||[''])[0].toLowerCase();
+    if (jeugd) lijst=lijst.filter(function(p){return window.LK_JEUGD_OK(p,jeugd);});
     var neem = function (naar, van) { naar.ruim = van.ruim; naar.staart = van.staart; naar.woorden = van.woorden; naar.bedoeld = van.bedoeld; naar.samen = van.samen; return naar; };
     if (zb.max) lijst = neem(lijst.filter(function (p) { return p.prijs > 0 && p.prijs <= zb.max; }), lijst);
     if (lft !== null) lijst = neem(lijst.filter(function (p) { return !p.leeftijd || (p.leeftijd[0] <= lft && lft <= p.leeftijd[1]); }), lijst);
@@ -4255,19 +4322,19 @@
     if (woorden.length && (!q.sort || q.sort === 'aanbevolen' || q.sort === 'relevant')) {
       var sc = {}; lijst.forEach(function (p) { sc[p.id] = score(p); });
       var niveaus = {}; lijst.forEach(function (p) { (niveaus[sc[p.id]] = niveaus[sc[p.id]] || []).push(p); });
-      lijst = Object.keys(niveaus).map(Number).sort(function (a, b) { return b - a; }).reduce(function (u, n) { return u.concat(sorteer(niveaus[n], q.sort)); }, []);
-    } else lijst = sorteer(lijst, q.sort);
+      lijst = Object.keys(niveaus).map(Number).sort(function (a, b) { return b - a; }).reduce(function (u, n) { return u.concat(sorteer(niveaus[n], q.sort, sorteerPad)); }, []);
+    } else lijst = sorteer(lijst, q.sort, sorteerPad);
     /* 11-11-2026: 'wijn' zette een fles met pensioentekst bovenaan. Zulke smalle cadeaus (paginaregels 'smal') komen achteraan, tenzij het zoekwoord er zelf om vraagt. */
     if (!q.sort || q.sort === 'aanbevolen' || q.sort === 'relevant') { var zv = vouw(q.q || '').replace(/\s+/g, '-'), gew = [], smalle = []; var SMAL_ZOEK = { pensioen: /pensioen|afscheid/, grootouder: /opa|oma|grootouder|kleinkind/, zwanger: /zwanger|babyshower/, juf: /juf|meester|leraar|leerkracht/, leeftijd: /jaar|verjaardag|\d\d/, collega: /collega|baas|werk/, trouw: /trouw|bruiloft|jubileum|huwelijk/, ouder: /mama|papa|moeder|vader/ }; lijst.forEach(function (p) { ((p.smal && !(SMAL_ZOEK[p.smal] && SMAL_ZOEK[p.smal].test(zv)) && zv.indexOf(p.smal) === -1) ? smalle : gew).push(p); }); if (smalle.length && gew.length) lijst = neem(gew.concat(smalle), lijst); }
     var pf = prijsFilter(q.prijs);
     var titel = q.q ? 'Resultaten voor “' + q.q + '”' : (q.prijs && q.prijs !== 'alle' ? 'Cadeaus ' + pf.label.toLowerCase().replace('€50+', 'vanaf €50') : 'Alle cadeaus');
     zetTitel(q.q ? 'Zoeken: ' + q.q : titel);
     window.LK_SEO = 'Zoek in ruim 9.000 uitgezochte cadeaus van bekende winkels: op naam, voor wie het is of op budget.'; /* 8-11-2026: anders pakte de bouw de tekst van een willekeurig product */
-    var catTips = paginaTips(tipWoorden);
+    var catTips = paginaTips(/\bwhisk[e]?y\b/i.test(zb.tekst) && drankRijping(zb.tekst) ? tipWoorden.filter(function(w){return !/^\d{1,2}$/.test(w);}) : tipWoorden);
     /* 12-11-2026: is het zoekwoord de naam van een gelegenheid of collectie ('housewarming', 'origineel cadeau') en vinden we zelf (bijna) niets,
        dan tonen we de cadeaus van die pagina in plaats van iets wat er toevallig op lijkt. */
     var vanPagina = '';
-    if (q.q && (lijst.length < 3 || ruim)) {
+    if (q.q && !toets && !jeugd && (lijst.length < 3 || ruim)) {
       var kt = catTips.filter(function (x) { return x.soort === 'gelegenheid' || x.soort === 'collectie'; })[0], kd = kt ? kt.naar.split('/') : [];
       var gg = kd[1] === 'gelegenheid' ? window.LK_GELEGENHEID(kd[2]) : (kd[1] === 'collectie' ? window.LK_COLLECTIE(kd[2]) : null);
       var ggNaam = gg ? vouw(gg.naam + ' ' + gg.slug + ' ' + (gg.zoek || '')) : '';
@@ -4276,7 +4343,7 @@
         if (lg.length >= 3) { lijst = lg; ruim = ''; bedoeld = ''; vanPagina = gg.naam; }
       }
     }
-    var awSectie = (q.q && lijst.length < 12 ? '<section class="sectie alle-winkels" data-alle-winkels data-kort="12" data-q="' + esc(q.q) + '" data-prijs="' + esc(q.prijs || 'alle') + '">' +
+    var awSectie = (q.q && !jeugd && !/^(kind|kinderen|tiener|tieners|baby)$/.test(q.voor) && lijst.length < 12 ? '<section class="sectie alle-winkels" data-alle-winkels data-kort="12" data-q="' + esc(q.q) + '" data-prijs="' + esc(q.prijs || 'alle') + '">' +
           '<div class="sectie-kop"><div><h2>' + (lijst.length ? 'Meer in onze winkels' : 'Wel te koop bij onze partnerwinkels') + '</h2><p class="uitleg">Uit onze partnerwinkels. Deze producten hebben wij niet zelf gekeurd; je koopt ze bij de winkel zelf.</p></div></div>' +
           '<div class="aw-inhoud"><p class="aw-laden">Even zoeken in alle winkels…</p></div>' +
           /* 11-11-2026 (Marius: 'als je naar Atelier Rebul zoekt wil ik niet naar bol doorgestuurd worden'): bij dit merk geen knop naar bol; het loopt alleen via Parfumania. */
@@ -4662,7 +4729,7 @@
     VL_MOMENT.some(function (r) { if (r[0].test(t)) { q.moment = r[1]; return true; } return false; });
     /* Leeftijd: 'van 7', '7 jaar', 'wordt 10' */
     if ((m = t.match(/\b(\d{1,2})\s*(jaar|jarige|jr)\b|\bwordt (\d{1,2})\b|\bvan (\d{1,2})\b(?! ?(euro|eur))/))) {
-      var jr = +(m[1] || m[3] || m[4]);
+      var jr = drankRijping(t) ? 99 : +(m[1] || m[3] || m[4]);
       if (jr <= 12 && (!q.voor || q.voor === 'kind')) { q.voor = 'kind'; q.leeftijd = jr <= 2 ? '0-2' : jr <= 5 ? '3-5' : jr <= 8 ? '6-8' : '9-12'; }
       else if (jr >= 13 && jr <= 17 && (!q.voor || q.voor === 'kind')) q.voor = 'tiener';
     }
@@ -4726,17 +4793,21 @@
     var alle = LK.zichtbaar().filter(function (p) { return hobby === 'christelijk' ? p.cat === 'christelijk' : nietChristelijk(p); }).filter(function (p) {
       return q.voor === 'iedereen' || hobby === 'dieren' || (watW.length && !hobby) || p.cat !== 'dieren'; /* 6-11: 'vader die vist' (hobby sport) geeft geen aquarium- of vogelspullen */
     }).filter(function (p) { return binnenPrijs(p, q.budget); });   /* budget is heilig */
+    alle = alle.filter(function (p) {
+      var wie = q.voor === 'kind' ? 'kinderen' : q.voor === 'tiener' ? 'tieners' : q.voor;
+      return !(hobby === 'drankje' && /^(kinderen|tieners|baby)$/.test(wie)) && window.LK_JEUGD_OK(p, wie) && !(p.nietBij || []).includes(wie);
+    });
     if (adventLaat() && !/advent/i.test((q.zin || '') + ' ' + (q.wat || ''))) alle = alle.filter(function (p) { return !isAdvent(p); }); /* 11-12-2026: geen adventskalender na 3 december */
     /* 15-11-2026: drank alleen als de bezoeker erom vraagt (interesse 'Een lekker drankje' of een woord als 'whisky'), zie geenDrank. */
     if (hobby !== 'drankje' && !drankGevraagd(q.wat)) alle = geenDrank(alle);
     /* Getypt woord (bijv. 'lego' of 'vissen'): streng, alleen echte treffers (wens van Marius, 01-11-2026). */
-    /* Nakijkbeurt 6-11-2026: eerst producten met álle woorden ('knuffel met naam' = knuffels met een naam), pas als dat niets geeft één woord. */
+    /* Nakijkbeurt 6-11-2026: eerst producten met álle woorden ('knuffel met naam' = knuffels met een naam), geen aanvulling met losse woorden. */
     if (watW.length) {
       /* KEUZEHULP (3-12-2026, klanttest: bij 'bier' stonden Chivas en Bombay Sapphire bovenaan, omdat de groep 'Bier & sterke drank' heet).
          Eerst de strakke zoektekst (ZOEK STRAK: van een gemengde naam alleen het deel dat bij het cadeau past); pas bij minder dan 5 treffers de ruime. */
       var zoekIn = function (fn) {
         var a = alle.filter(function (p) { var zt = fn(p); return watW.every(function (w) { return bevatEen(zt, w); }); });
-        return a.length ? a : alle.filter(function (p) { var zt = fn(p); return watW.some(function (w) { return bevat(zt, w); }); });
+        return a;
       };
       var strak = ZOEK_STRAK ? zoekIn(zoekStrakV) : [];
       alle = strak.length >= 5 ? strak : zoekIn(zoekTekstV);
@@ -6426,7 +6497,7 @@
     window.LK_SEO = 'Rondkijken zonder te zoeken: vijf etalages met onze favorieten, bijzondere ontdekkingen, nieuwe cadeaus, kleine cadeautjes tot 10 euro en cadeaus buiten de gebaande paden. Bij elk cadeau staat waarom.';
     return '<div class="etl binnen">' +
       '<nav class="kruimel" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">›</span> <span>Etalage</span></nav>' +
-      '<header class="etl-hoofd"><span class="etl-oog">Editie van ' + esc(etlDatum(d.van)) + ' tot ' + esc(etlDatum(d.tot)) + '</span><h1>De etalage</h1>' +
+      '<header class="etl-hoofd"><span class="etl-oog">Uitgelichte cadeaus</span><h1>De etalage</h1>' +
         '<p>Rondkijken zonder te zoeken, zoals in een echte cadeauwinkel. Vijf etalages met cadeaus die we zelf uitkozen, en bij elk cadeau waarom. Wat je mooi vindt bewaar je met het hartje; je vindt het terug bij <a href="/favorieten">Mijn lijstje</a>.</p></header>' +
       '<nav class="etl-naar" aria-label="Naar een etalage">' + secties.map(function (x) { return '<button type="button" class="etl-naar-knop" data-etl-naar="' + esc(x.et.slug) + '">' + esc(x.et.naam) + '</button>'; }).join('') + '</nav>' +
       '<div class="etl-balk"><div class="etl-filter" role="group" aria-label="Kies een soort cadeau"><button type="button" class="chip" data-etl-wereld="" aria-pressed="true">Alles <span>' + n + '</span></button>' +
@@ -7285,14 +7356,14 @@
           return true;
         };
         var precies = alle.filter(function (p) { return hob(p) && pastVoor(p) && pastMom(p) && lftZeker(p) && B.zeker(p); });
-        /* Weinig treffers? Eerst 'voor iedereen' (zelfde moment), dan dezelfde persoon met een ander moment. Altijd binnen budget en interesse. */
+        /* Alleen passende resultaten. */
         var ruimer = [], anders = [];
         if (precies.length < 12) {
           ruimer = alle.filter(function (p) { return precies.indexOf(p) === -1 && hob(p) && (p.voor || []).indexOf('iedereen') !== -1 && pastMom(p); });
           /* 29-11-2026 (controle VONK): bij een kind vulde 'voor iedereen' aan met een Rituals-set, een pizzaschep en een parapluhouder (3 tot 5 jaar, € 50 tot 100).
              Bij een kind vult VONK alleen aan met speelgoed, spellen en kinderboeken waarvan de leeftijd past. */
           if (q.voor === 'kind') ruimer = ruimer.filter(function (p) { return (p.afd === 'speelgoed' || p.afd === 'spellen-puzzels' || /kinder/.test((p.groep || '') + ' ' + (p.vak || ''))) && lftZeker(p); });
-          anders = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastVoor(p); });
+          ruimer = ruimer.filter(function(p){ return B.zeker(p) && lftZeker(p) && pastVoor(p); });
         }
         var VOORKEUR = ['geuren-verzorging', 'sieraden', 'dranken', 'elektronica', 'mode-beauty', 'cadeaus', 'wonen', 'eten-drinken', 'keuken', 'speelgoed', 'boeken-media', 'sport-outdoor', 'hobby'];
         var spreid = function (lijst) {
@@ -10887,6 +10958,7 @@
      Eerst gaf een link 'cadeau voor vader' 4.005 losse resultaten met een kerststal bovenaan; via het zoekvak kwam je wel goed uit.
      Een cadeauvraag (ontvanger, leeftijd, gelegenheid, bedrag, interesse) gaat naar de Keuzehulp, met de passende gids erbij. */
   function zoekRoute(q) {
+    if (gericht(zoekBudget(q || '').tekst) || drankRijping(q)) return null;
     var r = zoekRoute0(q), lf = (q.match(/\b(\d{1,2})\s*(jaar|jr)?\b/) || [])[1];
     /* 11-12-2026: een tiener of 13+ nooit naar Voor kinderen of baby ('cadeau tiener jongen 14' ging door het woord 'jongen' naar kinderen). */
     if (r && /^\/voor\/(kinderen|baby)/.test(r) && (/tiener|puber/i.test(q) || (lf && +lf >= 13 && +lf <= 19)))

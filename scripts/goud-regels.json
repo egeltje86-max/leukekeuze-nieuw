@@ -1,0 +1,238 @@
+{
+  "cl-kpop-figuur": {
+    "nr": "F00259",
+    "titel": "K-Pop Demon Hunters verzamelfiguur (verrassing)",
+    "van": "speelgoed/poppen-knuffels/modepoppen",
+    "naar": "speelgoed/kpop-demon-hunters/poppen-figuren",
+    "extra": "",
+    "reden": "Verzamelfiguur binnen de bestaande K-pop-serie, geen modepop"
+  },
+  "bol-9300000256076078": {
+    "nr": "F00370",
+    "titel": "Peppa Pig Klaar, Trappen Maar",
+    "van": "spellen-puzzels/bordspellen/bordspellen-voor-het-gezin",
+    "naar": "spellen-puzzels/kinderspellen/kinderspellen",
+    "extra": "",
+    "reden": "Peppa Pig kinderspel"
+  },
+  "bol-9300000132862057": {
+    "nr": "F00417",
+    "titel": "BABY born Driewieler",
+    "van": "speelgoed/poppen-knuffels/babypoppen",
+    "naar": "speelgoed/poppen-knuffels/poppenhuizen-accessoires",
+    "extra": "",
+    "reden": "Voertuig of bed voor een pop, de pop zelf is geen onderdeel van de titel"
+  },
+  "bol-9300000250375692": {
+    "nr": "F00421",
+    "titel": "Small Foot Houten Poppenstapelbed",
+    "van": "speelgoed/poppen-knuffels/babypoppen",
+    "naar": "speelgoed/poppen-knuffels/poppenhuizen-accessoires",
+    "extra": "",
+    "reden": "Voertuig of bed voor een pop, de pop zelf is geen onderdeel van de titel"
+  },
+  "dg-df7ece796a": {
+    "nr": "F00423",
+    "titel": "Little Dutch poppenbuggy van metaal",
+    "van": "speelgoed/poppen-knuffels/babypoppen",
+    "naar": "speelgoed/poppen-knuffels/poppenhuizen-accessoires",
+    "extra": "",
+    "reden": "Voertuig of bed voor een pop, de pop zelf is geen onderdeel van de titel"
+  },
+  "kw-4us040828": {
+    "nr": "F00566",
+    "titel": "Monin siroop Pumpkin Spice (0,7 liter)",
+    "van": "eten-drinken/lekkernijen/koffie",
+    "naar": "eten-drinken/alcoholvrij/siropen-mocktails",
+    "extra": "",
+    "reden": "Siroop, ook bruikbaar buiten koffie"
+  },
+  "kw-4us041455": {
+    "nr": "F00567",
+    "titel": "Monin siroop Gingerbread (0,7 liter)",
+    "van": "eten-drinken/lekkernijen/koffie",
+    "naar": "eten-drinken/alcoholvrij/siropen-mocktails",
+    "extra": "",
+    "reden": "Siroop, ook bruikbaar buiten koffie"
+  },
+  "cl-hema-snuggle": {
+    "nr": "F00624",
+    "titel": "HEMA snuggle hoodie teddy",
+    "van": "wonen/woontextiel/plaids",
+    "naar": "mode-sieraden/kleding/truien-hoodies",
+    "extra": "",
+    "reden": "Draagbare hoodie",
+    "nietOp": [
+      "voor/haar/wonen-sfeer",
+      "voor/tieners/kamer"
+    ]
+  },
+  "cl-bgt-dagboek": {
+    "nr": "F00777",
+    "titel": "Bijbel in gewone taal dagboek",
+    "van": "christelijk/bijbels-boeken/bijbels",
+    "naar": "christelijk/bijbels-boeken/christelijke-boeken",
+    "extra": "",
+    "reden": "Dagboek met bijbelteksten"
+  },
+  "cl-hsv-gezinsdagboek": {
+    "nr": "F00778",
+    "titel": "HSV Gezinsdagboek",
+    "van": "christelijk/bijbels-boeken/bijbels",
+    "naar": "christelijk/bijbels-boeken/christelijke-boeken",
+    "extra": "",
+    "reden": "Dagboek met bijbelteksten"
+  },
+  "cl-hsv-tienerdagboek": {
+    "nr": "F00779",
+    "titel": "HSV Tienerdagboek",
+    "van": "christelijk/bijbels-boeken/bijbels",
+    "naar": "christelijk/bijbels-boeken/christelijke-boeken",
+    "extra": "",
+    "reden": "Dagboek met bijbelteksten"
+  },
+  "cl-kleine-kijkbijbel": {
+    "nr": "F00780",
+    "titel": "De kleine kijkbijbel",
+    "van": "christelijk/bijbels-boeken/bijbels",
+    "naar": "christelijk/doop-belijdenis-kinderen/kinderbijbels-boeken",
+    "extra": "",
+    "reden": "Kijkbijbel voor 0–5 jaar"
+  },
+  "bol-9200000072328182": {
+    "nr": "F00781",
+    "titel": "Kleur de psalmen – kleurboek",
+    "van": "christelijk/bijbels-boeken/psalmboeken",
+    "naar": "christelijk/bijbels-boeken/christelijke-boeken",
+    "extra": "",
+    "reden": "Kleurboek over psalmen, geen liedboek"
+  },
+  "t2-boekenwereld-0f1e45659a": {
+    "nr": "F00782",
+    "titel": "Bijbel met psalmen (HSV), hardcover met bloemen",
+    "van": "christelijk/bijbels-boeken/psalmboeken",
+    "naar": "christelijk/bijbels-boeken/bijbels",
+    "extra": "",
+    "reden": "Volledige HSV Bijbel inclusief psalmen"
+  },
+  "t2-boekenwereld-9b089c0e22": {
+    "nr": "F00783",
+    "titel": "Bijbel met psalmen (HSV), hardcover met eucalyptusprint",
+    "van": "christelijk/bijbels-boeken/psalmboeken",
+    "naar": "christelijk/bijbels-boeken/bijbels",
+    "extra": "",
+    "reden": "Volledige HSV Bijbel inclusief psalmen"
+  },
+  "t2-boekenwereld-d7c5f55df2": {
+    "nr": "F00784",
+    "titel": "Bijbel met psalmen (HSV), bruin",
+    "van": "christelijk/bijbels-boeken/psalmboeken",
+    "naar": "christelijk/bijbels-boeken/bijbels",
+    "extra": "",
+    "reden": "Volledige HSV Bijbel inclusief psalmen"
+  },
+  "t2-boekenwereld-ea8c4dee66": {
+    "nr": "F00785",
+    "titel": "Bijbel met psalmen (HSV), blauw",
+    "van": "christelijk/bijbels-boeken/psalmboeken",
+    "naar": "christelijk/bijbels-boeken/bijbels",
+    "extra": "",
+    "reden": "Volledige HSV Bijbel inclusief psalmen"
+  },
+  "dvzn-829382": {
+    "nr": "F00863",
+    "titel": "Kattenhuisje sushirestaurant met krabplank",
+    "van": "dieren/kat/kattenspeelgoed",
+    "naar": "dieren/kat/krabpalen-manden",
+    "extra": "",
+    "reden": "Kattenhuis met krabplank"
+  },
+  "cl-minecraft": {
+    "nr": "F00891",
+    "titel": "Minecraft – kies je console",
+    "van": "elektronica/gaming/games-nintendo-switch",
+    "naar": "elektronica/gaming/games",
+    "extra": "",
+    "reden": "Meerdere consoles, geen exclusieve Switch-uitgave"
+  },
+  "lego-75439": {
+    "nr": "F00234",
+    "titel": "LEGO Star Wars Darth Vader buste (75439)",
+    "van": "speelgoed/bouwen/lego",
+    "naar": "speelgoed/bouwen/lego",
+    "extra": "cadeaus/voor-kinderen",
+    "reden": "Niet-passende extra plaatsing cadeaus/voor-kinderen bij LEGO Star Wars Darth Vader buste (75439)"
+  },
+  "bol-9300000152563585": {
+    "nr": "F01023",
+    "titel": "Het onofficiële kookboek voor Harry Potter-fans",
+    "van": "boeken-media/boeken/kookboeken",
+    "naar": "boeken-media/boeken/kookboeken",
+    "extra": "keuken/pannen",
+    "reden": "Niet-passende extra plaatsing keuken/pannen bij Het onofficiële kookboek voor Harry Potter-fans"
+  },
+  "bol-9300000153212508": {
+    "nr": "F01024",
+    "titel": "Oma's klassiekers (kookboek)",
+    "van": "boeken-media/boeken/kookboeken",
+    "naar": "boeken-media/boeken/kookboeken",
+    "extra": "keuken/pannen",
+    "reden": "Niet-passende extra plaatsing keuken/pannen bij Oma's klassiekers (kookboek)"
+  },
+  "a-coolblue-nl-fdea36894a": {
+    "nr": "F01133",
+    "titel": "Razer Kraken V4 X headset Pikachu en Eevee",
+    "van": "elektronica/gaming/gaming-headsets",
+    "naar": "elektronica/gaming/gaming-headsets",
+    "extra": "elektronica/speakers",
+    "reden": "Niet-passende extra plaatsing elektronica/speakers bij Razer Kraken V4 X headset Pikachu en Eevee"
+  },
+  "amz-b09c7k7gr8": {
+    "nr": "F01145",
+    "titel": "Figured'Art diamond painting eenhoorn (40 x 50 cm)",
+    "van": "hobby/handwerken/diamond-painting",
+    "naar": "hobby/handwerken/diamond-painting",
+    "extra": "hobby/tekenen",
+    "reden": "Niet-passende extra plaatsing hobby/tekenen bij Figured'Art diamond painting eenhoorn (40 x 50 cm)"
+  },
+  "dvzn-355704": {
+    "nr": "F01191",
+    "titel": "Zelf kaarsen marmeren",
+    "van": "hobby/zelf-maken/kaarsen-zeep-maken",
+    "naar": "hobby/zelf-maken/kaarsen-zeep-maken",
+    "extra": "hobby/origami-scrapbooking",
+    "reden": "Niet-passende extra plaatsing hobby/origami-scrapbooking bij Zelf kaarsen marmeren"
+  },
+  "dvzn-239078": {
+    "nr": "F01192",
+    "titel": "Zelf oorbellen maken van klei",
+    "van": "hobby/zelf-maken/klei-pottenbakken-epoxy",
+    "naar": "hobby/zelf-maken/klei-pottenbakken-epoxy",
+    "extra": "hobby/origami-scrapbooking",
+    "reden": "Niet-passende extra plaatsing hobby/origami-scrapbooking bij Zelf oorbellen maken van klei"
+  },
+  "dvzn-611": {
+    "nr": "F01218",
+    "titel": "Brandijzer voor de barbecue met losse letters",
+    "van": "tuin-klussen/buiten-leven/bbq-buitenkoken",
+    "naar": "tuin-klussen/buiten-leven/bbq-buitenkoken",
+    "extra": "eten-drinken/bbq-sauzen",
+    "reden": "Niet-passende extra plaatsing eten-drinken/bbq-sauzen bij Brandijzer voor de barbecue met losse letters"
+  },
+  "dk-92301120": {
+    "nr": "F01230",
+    "titel": "Glazen kiemschaal",
+    "van": "tuin-klussen/tuin-planten/moestuin-zaden",
+    "naar": "tuin-klussen/tuin-planten/moestuin-zaden",
+    "extra": "keuken/pannen",
+    "reden": "Niet-passende extra plaatsing keuken/pannen bij Glazen kiemschaal"
+  },
+  "bp-l114": {
+    "nr": "F01235",
+    "titel": "Boompje door de brievenbus – kies je soort",
+    "van": "tuin-klussen/tuin-planten/planten-potten",
+    "naar": "tuin-klussen/tuin-planten/planten-potten",
+    "extra": "keuken/koffie-thee",
+    "reden": "Niet-passende extra plaatsing keuken/koffie-thee bij Boompje door de brievenbus – kies je soort"
+  }
+}
