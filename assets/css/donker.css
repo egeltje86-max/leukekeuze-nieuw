@@ -1788,6 +1788,17 @@ html.donker.donker .sh .top5-bewaar{background:#223359;border-color:#b99853;colo
 html.donker.donker .sh .top5-bezorg{color:#9fd0a8}
 html.donker.donker .sh .top5-noot{color:#969ba6}
 html.donker .sh .top5-bewaar svg{color:#e7c893}
+html.donker .fr-hof{color:#eee7da}
+html.donker .fr-hof nav{background:#492114;border-bottom:1px solid #bc9557}
+html.donker .fr-hof button{color:#ffe1a6}
+html.donker .fr-week,html.donker .fr-ingang,html.donker .fr-gift,html.donker .fr-intro{background:linear-gradient(115deg,#31080f,#6a1425,#32070f);color:#fff3dc}
+html.donker .fr-intro{background:#4d281d}
+html.donker .fr-grill{border-block:1px solid #bd9758}
+html.donker .fr-ingang{color:#ffe6b4!important}
+html.donker .donker .fr-hof{color:#fff3dc}
+@media(max-width:760px){
+html.donker .fr-hof .fr-intro div{background:linear-gradient(85deg,#140903ef,#14090393)}
+}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}

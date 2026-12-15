@@ -941,6 +941,7 @@
 /collectie/toppers-van-nu/kinderen/
 /collectie/toppers-van-nu/opa-oma/
 /collectie/toppers-van-nu/tieners/
+/collectie/worstenkoning/
 /dobbelspel/
 /etalage/
 /gelegenheid/
