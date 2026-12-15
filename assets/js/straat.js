@@ -1139,10 +1139,20 @@
     return toonKeuzes(gekozen, kop, hand, reden);
   }
   window.LK_RECENT = function () {
-    var nu = new Date();
-    if (nu < new Date(2026, 11, 14) || nu >= new Date(2026, 11, 21)) return '';
-    var ids = ['cg-useless-box', 'cg-rocking-whisky-glazen', 'cg-f41fe38476', 'dk-9393c6d57b'];
-    var producten = LK.zichtbaar().filter(function (p) { return ids.indexOf(p.id) !== -1 && p.prijs; });
+    // Alleen bevestigde artikelen, nieuwste verkoopdag eerst. Geen klikreferenties.
+    var dagen = [
+      ['2026-12-14', ['bol-9300000246164481', 'dk-9393c6d57b', 'cg-f41fe38476']],
+      ['2026-12-13', ['cg-rocking-whisky-glazen', 'cg-useless-box']],
+      ['2026-12-09', ['cg-useless-box']]
+    ];
+    var vandaag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+    var nu = Date.parse(vandaag), aanbod = Object.create(null), producten = [];
+    LK.zichtbaar().forEach(function (p) { if (p.prijs > 0 && p.status === 'goedgekeurd') aanbod[p.id] = p; });
+    dagen.forEach(function (rij) {
+      var tijd = nu - Date.parse(rij[0]);
+      if (!(tijd >= 0 && tijd < 7 * 86400000)) return;
+      rij[1].forEach(function (id) { if (aanbod[id]) { producten.push(aanbod[id]); delete aanbod[id]; } });
+    });
     return producten.length ? toonKeuzes(producten, 'Recent verkocht') : '';
   };
   function toonKeuzes(gekozen, kop, hand, reden) {
