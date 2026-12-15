@@ -8735,9 +8735,9 @@
         { kop: 'Klein bedankje (tot €15)', tekst: 'Voor de collega die je iets wilt geven, zonder dat het gek wordt. Klein, maar ze gebruiken het echt.',
           ids: ['hema-8eff9a5ada', 'bol-9300000338660274', 'dk-00025723', 'cadeau-f102403119'] },
         { kop: 'Iets moois voor op het bureau of thuis (€15 tot €25)', tekst: 'Een goede pen, een plantje dat bijna niet dood kan, een fijne geur of iets lekkers voor in de keuken: daar heeft iemand de hele winter plezier van.',
-          ids: ['bol-9300000023740845', 'dvzn-172862', 'dvzn-4652542799', 'dvzn-562225', 'bol-9300000250399375'] },
+          ids: ['dvzn-172862', 'dvzn-4652542799', 'dvzn-562225', 'bol-9300000250399375'] },
         { kop: 'Met het hele team (€25 en meer)', tekst: 'Als je met z’n allen iets geeft, bijvoorbeeld aan de baas of aan iemand die weggaat: een verwenset of iets van een topmerk.',
-          ids: ['bol-9300000247524836', 'dvzn-814850', 'bol-9300000172779296', 'bol-9300000021869451'] }
+          ids: ['bol-9300000023740845', 'bol-9300000247524836', 'dvzn-814850', 'bol-9300000172779296', 'bol-9300000021869451'] }
       ],
       slot: 'Meer ideeën staan bij <a href="/voor/collega">Cadeau voor collega</a> en in de gids <a href="/gids/cadeau-voor-collega">Cadeau voor een collega: 12 ideeën</a>.' },
     { slug: 'kerststal-kopen', beeld: 'bol-9300000161906004', vakken: ['christelijk/kerststal-engelen', 'christelijk/kerst', 'christelijk/voor-kinderen', 'cadeaus/kerst'],
