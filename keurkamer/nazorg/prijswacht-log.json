@@ -1,18 +1,5 @@
 [
 {
-"tijd": "2026-11-25T12:30",
-"deel": "0",
-"nagekeken": 3478,
-"gelezen": 2664,
-"klopt": 2526,
-"prijs": 109,
-"weg": 27,
-"groteSprong": 2,
-"twijfel": [],
-"opSite": 136,
-"seconden": 1004
-},
-{
 "tijd": "2026-11-25T16:30",
 "deel": "1",
 "nagekeken": 3522,
@@ -817,5 +804,20 @@
 ],
 "opSite": 160,
 "seconden": 865
+},
+{
+"tijd": "2026-12-15T16:30",
+"deel": "1",
+"nagekeken": 3803,
+"gelezen": 2759,
+"klopt": 2622,
+"prijs": 108,
+"weg": 19,
+"groteSprong": 4,
+"twijfel": [
+"Kado-versturen"
+],
+"opSite": 178,
+"seconden": 801
 }
 ]
