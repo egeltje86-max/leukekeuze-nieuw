@@ -1459,6 +1459,10 @@ html.donker .zoek .zoek-tips .zt-chips a{border:1px solid rgba(217,168,72,0.3);b
 html.donker .zoek .zoek-tips .zt-chips a svg{color:#e7c893}
 html.donker.donker .zoek .zoek-tips .zt-bovenrij{background:#223359;color:#eee7da}
 html.donker.donker .zoek .zoek-tips button.zt-dicht{color:#eee7da}
+html.donker .vonk-meer>summary{color:#edd5b3}
+html.donker .vonk-meer>summary:focus-visible{outline:2px solid #186d92}
+html.donker .vonk-meer>summary .vonk-noot{color:#c3c8d4}
+html.donker.donker .vonk-meer>summary,html.donker.donker .vonk-meer>summary .vonk-noot{color:#f0dfb8}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}
@@ -1799,6 +1803,14 @@ html.donker .donker .fr-hof{color:#fff3dc}
 @media(max-width:760px){
 html.donker .fr-hof .fr-intro div{background:linear-gradient(85deg,#140903ef,#14090393)}
 }
+html.donker .sh .sh-grappenmaker .pk-w,html.donker .sh .sh-grappenmaker .gang-kop small{color:#c3c8d4}
+html.donker.donker .sh .sh-grappenmaker .pk-w,html.donker.donker .sh .sh-grappenmaker .gang-kop small{color:#dbe0ef}
+html.donker .sh .sh-grappenmaker .sh-grapkaart{background:#1c263c;border:1px solid rgba(217,168,72,0.3);box-shadow:0 1px 3px rgba(0,0,0,0.14)}
+html.donker .sh .sh-grappenmaker .sh-grapkaart .kaart-koop{background:linear-gradient(180deg,#F2CB74 0%,#D9A848 100%);border:1px solid #b8862e;color:#141A2A;box-shadow:0 3px 10px rgba(0,0,0,0.446)}
+html.donker .sh .sh-grappenmaker .sh-grapkaart .kaart-koop:focus-visible{outline:3px solid #243a75}
+html.donker.donker .sh .sh-grappenmaker .sh-grapkaart{background:#223359;border-color:#48536a}
+html.donker.rust .sh .sh-grappenmaker .sh-grapkaart .kaart-koop{background:#1c263c;color:#eed5a6}
+html.donker.donker.rust .sh .sh-grappenmaker .sh-grapkaart .kaart-koop{background:#223359;color:#eed5a6}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}
