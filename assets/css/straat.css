@@ -879,3 +879,18 @@ html.donker .sh .sh-grappenmaker .pk-w,html.donker .sh .sh-grappenmaker .gang-ko
   html:not(.ws-hoog) .sh.ult .sh-grappenmaker .grap-kop.nova .pui{padding-top:10px;padding-bottom:8px}
   html:not(.ws-hoog) .sh.ult .sh-grappenmaker .grap-kop.nova .ik picture{display:none}
 }
+
+/* NOVA 16-12-2026: herstel de kaart-koop-stijl binnen De Grappenmaker.
+   Deze kaarten zijn geen .prodkaart; behoud de bestaande link en klikmeting. */
+.sh .sh-grappenmaker .sh-grapkaart{background:#fff;border:1px solid var(--rand);border-radius:16px;padding:8px;box-shadow:0 1px 3px rgba(10,16,32,.05);box-sizing:border-box;min-width:0}
+.sh .sh-grappenmaker .sh-grapkaart>.pk{background:transparent;border:0;box-shadow:none;padding:0;min-width:0}
+.sh .sh-grappenmaker .sh-grapkaart>.kaart-voet{margin-top:auto;padding-top:8px;min-width:0}
+.sh .sh-grappenmaker .sh-grapkaart .kaart-koop{display:flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;width:100%;min-height:44px;padding:7px 8px;border-radius:999px;background:linear-gradient(180deg,#F2CB74 0%,#D9A848 100%);border:1px solid #B8862E;color:#141A2A;font:700 13.5px/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.1px;text-decoration:none;text-align:center;box-shadow:0 3px 10px rgba(184,134,46,.22);position:relative;z-index:2}
+.sh .sh-grappenmaker .sh-grapkaart .kaart-koop .kk-t{min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.sh .sh-grappenmaker .sh-grapkaart .kaart-koop .kk-w{display:block;max-width:100%;overflow-wrap:anywhere;white-space:normal;font-weight:800}
+.sh .sh-grappenmaker .sh-grapkaart .kaart-koop svg{width:14px;height:14px;flex:0 0 14px;display:block}
+.sh .sh-grappenmaker .sh-grapkaart .kaart-koop:hover{filter:brightness(1.04)}
+.sh .sh-grappenmaker .sh-grapkaart .kaart-koop:focus-visible{outline:3px solid #0A1020;outline-offset:2px}
+html.donker .sh .sh-grappenmaker .sh-grapkaart{background:#1c263c;border-color:#48536a}
+html.rust .sh .sh-grappenmaker .sh-grapkaart .kaart-koop{background:#FFFCF7;color:#6B4C14;box-shadow:none}
+html.donker.rust .sh .sh-grappenmaker .sh-grapkaart .kaart-koop{background:#1c263c;color:#eed5a6;box-shadow:none}
