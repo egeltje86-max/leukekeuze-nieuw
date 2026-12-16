@@ -8402,11 +8402,11 @@
       intro: "Wie 60 wordt, heeft vaak alles al. Dan zit het leukste cadeau in iets om te doen of iets om te onthouden: een fotoboek met de kleinkinderen, een puzzel voor de lange avonden, een voederhuisje voor de vogels of een rondvaart samen. Hieronder staan 24 ideeën in zes soorten, van een geurkaars van 9 euro tot een retro radio.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Heeft de jarige alles al? Kies iets dat op gaat of iets om samen te doen.", "Iets met de (klein)kinderen raakt bijna altijd: een foto, hun namen of een fotoboek.", "Kijk naar de hobby: de tuin, puzzelen, een borrel of muziek.", "Geef je met de familie? Dan kun je samen een uitje of iets groters kiezen."] },
-        { kop: "Om de dag te vieren", tekst: "Een kaart die blijft zingen, een geurkaars of een marsepeintaart.", ids: ["cg-57a56fb762", "massa-9195e5bedc", "dw-4000161470748", "cadeau-21b87d357f"] },
+        { kop: "Om de dag te vieren", tekst: "Een kaart die blijft zingen, een geurkaars of een marsepeintaart.", ids: ["cg-57a56fb762", "massa-9195e5bedc", "dw-4000161470748", "cadeau-21b87d357f", "cg-bdd7dcd736"] },
         { kop: "Voor bij een goed glas", tekst: "Mooie glazen, een whiskyset of een wijnset in een boek.", ids: ["dc-2163335415", "cl-26772", "cg-rocking-whisky-glazen", "dvzn-243456"] },
         { kop: "Voor de tuin", tekst: "Voor wie graag naar de vogels kijkt of in de tuin bezig is.", ids: ["dvzn-794561", "dk-00007580", "cl-24943", "grotek-f441549887", "dk-00041649", "dk-00041373"] },
         { kop: "Puzzelen en spelen", tekst: "Voor de lange avonden en met de familie.", ids: ["dg-311a752fd8", "cl-wasgij", "999g-giggcqa", "bol-1004004000008403"] },
-        { kop: "Iets om te onthouden", tekst: "Een fotoboek, een poster of een tegeltje met een foto.", ids: ["cl-pf-hardcover", "cg-37e1269b65", "mmf-63b16f5c97", "ptm-9"] },
+        { kop: "Iets om te onthouden", tekst: "Een fotoboek, een poster of een tegeltje met een foto.", ids: ["cl-pf-hardcover", "cg-37e1269b65", "mmf-63b16f5c97", "ptm-9", "yoursu-dea1d39be2"] },
         { kop: "Een uitje of iets voor thuis", tekst: "Een rondvaart, een theeproeverij of een radio met bluetooth.", ids: ["dk-c4e8d984dc", "dk-cd1e8497b2", "fs-crosley-tribute", "coolgi-29be901732"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/gelegenheid/verjaardag\">Verjaardag</a>, <a href=\"/voor/opa-oma\">Cadeaus voor opa en oma</a> en <a href=\"/gids/cadeau-voor-pensioen\">Cadeau voor pensioen</a>." },
