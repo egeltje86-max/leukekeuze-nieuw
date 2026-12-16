@@ -8644,7 +8644,9 @@
         { kop: 'Voor haar: stijl en zelf maken', tekst: 'Een gouden kettinkje met haar beginletter, armbandjes maken met vriendinnen, een make-upspiegel met licht of een verwenpakket.',
           ids: ['pry-zh2x', 'boeken-b4ca80eae9', 'dvzn-380a317e19', 'bol-9300000162839311'] },
         { kop: 'Handig (en stiekem cool)', tekst: 'Een piepklein cameraatje aan je sleutelbos, een activity tracker of een LEGO-auto voor op de kamer: praktisch, maar wel leuk om te krijgen.',
-          ids: ['bol-9300000249442089', 'cb-galaxy-fit3', 'coolbl-26e9618309', 'bol-9300000234717251'] }
+          ids: ['bol-9300000249442089', 'cb-galaxy-fit3', 'coolbl-26e9618309', 'bol-9300000234717251'] },
+        { kop: "Samen spelen en lachen", tekst: "Een spel voor aan tafel of een korte wedstrijd thuis.", ids: ["cl-exploding", "cl-buffalo-airhockey"] },
+        { kop: "Kamer en sfeer", tekst: "Een lamp voor de kamer of iets om zelf te maken.", ids: ["dvzn-6795"] }
       ],
       slot: 'Meer ideeën staan bij <a href="/voor/tieners">Cadeaus voor tieners</a>. Wat er nu viraal gaat, lees je in <a href="/gids/hypes-2026">De hypes van 2026</a> en <a href="/gids/virale-cadeaus-2026">Virale cadeaus 2026</a>.' },
     { slug: 'noodpakket-checklist', beeld: 'bol-9300000184877600', vakken: ['noodpakket-survival', 'noodpakket-survival/noodpakketten', 'noodpakket-survival/noodradio', 'noodpakket-survival/water-eten', 'noodpakket-survival/licht-stroom', 'noodpakket-survival/ehbo-brand'],
@@ -8816,7 +8818,7 @@
         { kop: 'Klein bedankje (tot €15)', tekst: 'Voor de collega die je iets wilt geven, zonder dat het gek wordt. Klein, maar ze gebruiken het echt.',
           ids: ['hema-8eff9a5ada', 'bol-9300000338660274', 'dk-00025723', 'cadeau-f102403119', 'dvzn-32f325624d'] },
         { kop: 'Iets moois voor op het bureau of thuis (€15 tot €25)', tekst: 'Een goede pen, een plantje dat bijna niet dood kan, een fijne geur of iets lekkers voor in de keuken: daar heeft iemand de hele winter plezier van.',
-          ids: ['dvzn-172862', 'dvzn-4652542799', 'dvzn-562225', 'bol-9300000250399375', 'cg-d0e947b38d', 'dkam-b1412ff2b5'] },
+          ids: ["dvzn-172862", "dvzn-4652542799", "dvzn-562225", "bol-9300000250399375", "cg-d0e947b38d", "dkam-b1412ff2b5", "bp-l229"] },
         { kop: 'Met het hele team (€25 en meer)', tekst: 'Als je met z’n allen iets geeft, bijvoorbeeld aan de baas of aan iemand die weggaat: een verwenset of iets van een topmerk.',
           ids: ['bol-9300000023740845', 'bol-9300000247524836', 'dvzn-814850', 'bol-9300000172779296', 'bol-9300000021869451'] }
       ],
@@ -9059,7 +9061,8 @@
           ids: ['cl-the-mind', 'cl-pictionary', 'cl-ttr-europe'] },
         { kop: 'Mooi voor in huis', tekst: 'Bloemen die blijven, een lamp op zonne-energie en een camera voor jullie mooiste momenten.',
           ids: ['bol-9300000131876375', 'dvzn-530181', 'bol-9300000303263562'] },
-        { kop: 'Tip: geef er een herinnering bij', tekst: 'Zoek een oude foto van jullie twee op en stop die bij het cadeau, met een kaartje over wat jullie samen hebben meegemaakt. Daar wordt elke zus stil van, hoe klein het cadeau ook is.' }
+        { kop: 'Tip: geef er een herinnering bij', tekst: 'Zoek een oude foto van jullie twee op en stop die bij het cadeau, met een kaartje over wat jullie samen hebben meegemaakt. Daar wordt elke zus stil van, hoe klein het cadeau ook is.' },
+        { kop: "Samen iets beleven", tekst: "Kies een activiteit die past bij wat jullie graag samen doen.", ids: ["dk-4df422d666", "dk-106dfb2cf5", "dk-6d71e6ff7d"] }
       ],
       slot: 'Meer ideeën staan bij <a href="/voor/haar">Cadeaus voor haar</a> en in de gids <a href="/gids/cadeau-voor-vriendin">Cadeau voor je vriendin</a>. Zoek je iets voor je broer? Kijk bij <a href="/gids/cadeau-voor-broer">Cadeau voor je broer</a>.' },
     { slug: 'kraamcadeau', beeld: 'knufk-bambam-pakket', vakken: ['cadeaus/baby-kraam', 'speelgoed/baby-peuter', 'cadeaus/voor-kinderen'],
@@ -9120,7 +9123,8 @@
         { kop: 'Vrolijke details', tekst: 'Een wiebelend geluksmannetje, een knipogende kattenklok of een vaas met kleur: kleine dingen die een huis eigen maken.',
           ids: ['westwing-0f62b95423', 'dvzn-614881', 't2-hema-52e407e77f'] },
         { kop: 'Om te proosten op het nieuwe huis', tekst: 'Mooie glazen, een karaf of een cocktailset: het eerste feestje in het nieuwe huis kan beginnen.',
-          ids: ['dc-2163335415', 'bol-9300000225911874', 'bol-9300000123232813'] }
+          ids: ['dc-2163335415', 'bol-9300000225911874', 'bol-9300000123232813'] },
+        { kop: "Praktisch voor het nieuwe huis", tekst: "Een praktisch cadeau voor de voordeur of de keuken, met een persoonlijk detail.", ids: ["cg-pers-doormatpets-doormat", "cl-huisnummer-foto", "smartp-f6e8563993", "t2-smartphoto-87045af116"] }
       ],
       slot: 'Meer ideeën staan bij <a href="/gelegenheid/housewarming">Housewarming</a> en <a href="/c/wonen">Wonen</a>.' },
     { slug: 'cadeau-wijnliefhebber', drank: true, beeld: 'bol-9300000225911874', vakken: ['eten-drinken/wijn', 'eten-drinken/bubbels', 'eten-drinken/drankaccessoires'],
@@ -9192,7 +9196,8 @@
         { kop: 'Zelf de perfecte bak zetten', tekst: 'Een klassieke French press en iets om de cups netjes in op te bergen.',
           ids: ['joybuy-ccde07788e', 'dvzn-362282', 'dk-00025723'] },
         { kop: 'Voor onderweg en op kantoor', tekst: 'Een beker die je koffie warm houdt, of gewoon een mok met een knipoog.',
-          ids: ['dvzn-561478', 'hobbym-cfe3d81cbf', 'dvzn-401757'] }
+          ids: ['dvzn-561478', 'hobbym-cfe3d81cbf', 'dvzn-401757'] },
+        { kop: "Kleine koffie-thema extraatjes", tekst: "Een klein cadeau met een knipoog naar het koffiemoment.", ids: ["dvzn-22f0aff1dc"] }
       ],
       slot: 'Meer vind je bij <a href="/c/eten-drinken/lekkernijen/koffie">Koffie</a> en <a href="/c/wonen/koffie-thee-zetten/koffiemachines">Koffie zetten</a>.' },
     { slug: 'cadeau-tuinliefhebber', beeld: 'dvzn-738626', vakken: ['tuin-klussen/planten-potten', 'tuin-klussen/moestuin-kweken', 'tuin-klussen/tuingereedschap', 'tuin-klussen/vogels-insecten', 'tuin-klussen'],
@@ -9202,7 +9207,7 @@
         { kop: 'Zelf kweken en zaaien', tekst: 'Een kweekset, zaadjes of een moestuinkalender: leuk om mee te beginnen, ook binnen.',
           ids: ['bol-9200000056314395', 'dk-00018018', 'dvzn-221671', 'dk-00043272'] },
         { kop: 'Mooi op het balkon of in de tuin', tekst: 'Een bloempot met pit, een kruik die de planten zelf water geeft of een plantenlamp.',
-          ids: ['dvzn-738626', 'dk-00041645', 'dvzn-172862', 'gestr-13567ce9db'] },
+          ids: ["dvzn-738626", "dk-00041645", "dvzn-172862", "gestr-13567ce9db", "dvzn-530181"] },
         { kop: 'Handig gereedschap', tekst: 'Een nette set gereedschap en een goede snoeischaar gaan jaren mee.',
           ids: ['dkam-f1fdd608e4', 'dkam-8983db1d2d', 'warent-db8bc1f869'] },
         { kop: 'Voor de vogels', tekst: 'Een vogelhuisje en voer- en drinkschaaltjes: zo wordt de tuin ook in de winter druk bezocht.',
