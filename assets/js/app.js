@@ -3274,7 +3274,28 @@
     var n = String(g.naam || '').toLowerCase().replace(/\b(kerst|sinterklaas|valentijn)\b/g, function (w) { return w.charAt(0).toUpperCase() + w.slice(1); });
     return isGel ? 'Alle cadeaus voor ' + n : 'Alle ' + n;
   }
+  function kerstpakketRang(p) {
+    var titel = vouw(p.titel || '');
+    if (/\bkerst[ -]?(?:pakket(?:ten)?|box(?:en)?|mand(?:en)?|geschenkset|cadeauset)\b/.test(titel) &&
+        !/\b(?:leeg|samenstellen|inpakmateriaal|doe het zelf)\b/.test(titel)) return 0;
+    if (/\bborrel[ -]?(?:pakket|box|mand|plank)|\b(?:pakket|box|mand)\b.*\bborrel/.test(titel)) return 1;
+    if (/chocolad|bonbon|praline/.test(titel)) return 2;
+    return 3;
+  }
+  function kerstpakketVolgorde(lijst) {
+    var gids = GIDSEN.find(function (g) { return g.slug === 'kerstpakket-ideeen'; });
+    var echtePakketten = gids && gids.delen.find(function (d) { return d.kop === 'Echte kerstpakketten'; });
+    var gekozen = echtePakketten ? echtePakketten.ids : [];
+    return lijst.map(function (p) {
+      return { product: p, rang: gekozen.includes(p.id) ? -1 : kerstpakketRang(p) };
+    })
+      .sort(function (a, b) { return a.rang - b.rang; })
+      .map(function (x) { return x.product; });
+  }
   function verzameling(g, pad, kruimelKop, q, voorSlug) {
+    var pakketten = pad === '/collectie/cadeaupakketten' && !voorSlug;
+    var pakketVolgorde = pakketten && (!q.sort || q.sort === 'aanbevolen');
+    var pakketGids = pakketten ? tekstLinks('Inspiratie', [['Kerstpakket ideeën', '/gids/kerstpakket-ideeen/']]) : '';
     var wsKaal = ultOk(q, true), ultSort = q.sort || ''; /* WINKELSTIJL: vóór Black Friday hieronder zelf een sortering kiest. ULTIEM: ook met bedrag of volgorde */
     var knoppen = g.knoppen || [];
     var basisAlles = verzamelLijst(g);
@@ -3332,11 +3353,11 @@
         (g.korting && window.LK_CODE_OP_PRODUCT !== false ? codesNu().filter(function (c) { var v = new Date().toISOString().slice(0, 10); return c.opProduct && c.code && (!c.vanaf || c.vanaf <= v); }).map(function (c) {
           return '<p class="eerlijk-regel code-regel">' + ic('cadeau') + '<span>Extra bij ' + esc(c.winkel) + ': ' + esc(c.opProduct.replace(/^Black Week: /, '')) + '. <a href="/collectie/kortingscodes">Alle codes en voorwaarden</a></span></p>';
         }).join('') : '');
-      var wsVerz = window.LK_STRAAT_LIJST.html({ lijst: g.korting || ultSort ? lijst : LK.cz.pagina(lijst, pad),
+      var wsVerz = window.LK_STRAAT_LIJST.html({ lijst: pakketVolgorde ? kerstpakketVolgorde(lijst) : g.korting || ultSort ? lijst : LK.cz.pagina(lijst, pad), eenLijst: pakketten,
         balk: ULT ? ultBalk({ pad: pad, q: { prijs: q.prijs, sort: ultSort }, tel: TEL, voor: wsVoor, aantal: lijst.length }) : '', plat: ULT && !!ultSort, h1: pv ? g.naam + ' voor ' + voorNaam : g.naam, tekst: g.tekst || '', voor: wsVoor, boven: wsBoven, naEtalage: pv ? '' : mandjesBlok(g) + (g.slug === 'black-friday' ? bfWinkelsBlok('ws') : ''), kleur: g.kleur,
         label: pv ? g.naam : (isGel ? 'Gelegenheid' : 'Collectie'), sleutels: [hoofdPad.slice(1)], rondNaam: (isGel ? 'gel-' : 'col-') + g.slug,
         terug: pv ? [hoofdPad + '/', 'Terug naar ' + g.naam] : ['/', 'Naar de Cadeaustraat'], alles: pad + '/?alles=1',
-        onder: !pv && g.faq && g.faq.length && window.LK_GIDSFAQ ? window.LK_GIDSFAQ(g) : '' /* 13-12-2026 (inspectie 2): de vragen zichtbaar onderaan */ });
+        onder: pakketGids + (!pv && g.faq && g.faq.length && window.LK_GIDSFAQ ? window.LK_GIDSFAQ(g) : '') });
       if (wsVerz) return wsVerz;
     }
     /* 3.0: 'Aanbevolen' regelt mix() zelf (beste eerst, gemixt) */
@@ -3369,6 +3390,7 @@
       /* 17-11-2026 (nachtcontrole): bij 'Deals van vandaag' stonden die 12 deals ook nog eens in 'Alle deals' (4 keer dubbel in beeld). Ze staan nu maar één keer op de pagina. */
       lijst = afwisselen(lijst.filter(function (p) { return !inSel2[p.id]; }), 60).concat(g.dagdeals ? [] : lijst.filter(function (p) { return inSel2[p.id]; }));
       if (!g.korting && !g.codes) lijst = bovenaan(lijst, pad); /* 10-11-2026: ook na het afwisselen de aparte cadeaus eerst (of de heldenrij) */
+      if (pakketVolgorde) lijst = kerstpakketVolgorde(lijst);
     }
     /* 17-11-2026 (nachtcontrole): bij Aanbiedingen staat de lijst standaard op 'grootste korting'; dan stonden 4 van de 12 'Deals van vandaag' ook in 'Alle deals'. Nu nooit dubbel. */
     if (g.dagdeals && selectie.length && (!q.prijs || q.prijs === 'alle')) { var inSel3 = {}; selectie.forEach(function (p) { inSel3[p.id] = 1; }); lijst = lijst.filter(function (p) { return !inSel3[p.id]; }); }
@@ -3393,7 +3415,7 @@
       (selectie.length ? '<section class="sectie' + (voorKnopjes ? '' : ' eerste') + ' sfeer-modus"><div class="sectie-kop"><div><h2>' + (g.dagdeals ? 'Deals van vandaag' : 'Onze selectie') + '</h2>' + (g.dagdeals ? '<p>Elke dag 12 andere topdeals.</p>' : '') + '</div></div><div class="prodgrid vier">' + selectie.map(LK.productKaart).join('') + '</div></section>' : '') +
       (g.korting ? afdChips(pad, q, alles) : '') +
       '<section class="sectie"><div class="sectie-kop"><div><h2>' + (g.codes ? 'Producten van deze winkels' : g.korting ? (q.afd && window.LK_CAT(q.afd) ? 'Deals in ' + esc(window.LK_CAT(q.afd).naam.toLowerCase()) : 'Alle deals') + (q.sort === 'korting' ? ', grootste korting eerst' : ', beste eerst') : (pv ? 'Alle cadeaus voor ' + esc(voorNaam) : g.lijstKop ? esc(g.lijstKop) : esc(lijstKopVan(g, isGelegenheid)))) + '</h2></div></div></section>' +
-      werkbalk + gridMeer(lijst, leeg) + filterPaneel(pad, q, sorteerOpties, knoppen, lijst.length) + (pv ? '' : mandjesBlok(g)) + (g.faq ? gidsFaq(g) : '') +
+      werkbalk + gridMeer(lijst, leeg) + filterPaneel(pad, q, sorteerOpties, knoppen, lijst.length) + (pv ? '' : mandjesBlok(g)) + pakketGids + (g.faq ? gidsFaq(g) : '') +
       (g.gids && GIDSEN.some(function (x) { return x.slug === g.gids; }) ? '<nav class="lees-ook" aria-label="Cadeaugidsen">' + ic('vonk') + '<span>Lees ook:</span><a href="/gids/' + g.gids + '">' + esc(GIDSEN.filter(function (x) { return x.slug === g.gids; })[0].titel.split(':')[0]) + '</a></nav>' : '') +
       /* Verder kijken, onderaan als tekstlinks (gelegenheden op datum: eerst wat eraan komt). */
       (isGelegenheid ? tekstLinks('Andere gelegenheden', andere.map(function (x) { return [x.naam, x.naar || '/gelegenheid/' + x.slug]; })) : '') +
@@ -10857,7 +10879,8 @@
     ['/gids/cadeau-50-jaar', '50 jaar|abraham|sarah|vijftig jaar|50ste verjaardag|50e verjaardag|man 50 jaar|vrouw 50 jaar|50 jaar man|50 jaar vrouw|abraham cadeau|sarah cadeau'],
     ['/gids/cadeau-18-jaar', '18 jaar|18e verjaardag|18de verjaardag|achttien jaar|18 worden|meisje 18 jaar|jongen 18 jaar'],
     ['/gids/black-friday-2026', 'wanneer is black friday|wanneer black friday|black friday datum|datum black friday|wanneer is cyber monday|cyber monday|black friday tips'],
-    ['/gids/kerstpakket-ideeen', 'kerstpakket|kerstpakketten|kerst pakket|kerstpakket ideeen|kerstbox'],
+    ['/collectie/cadeaupakketten', 'kerstpakket|kerstpakketten|kerst pakket|kerst pakketten|kerstbox|kerstboxen'],
+    ['/gids/kerstpakket-ideeen', 'kerstpakket ideeen|kerstpakketten ideeen'],
     /* 3-12-2026 (werklijst S04, klantproeven): hobbywoorden naar de soort met echte gebruiksproducten (vakjes die op 3-12 weer aan staan). */
     ['/c/sport-outdoor/fitness-yoga/yoga-pilates', 'yoga|yoga cadeau|yogacadeau|yogamat|yoga mat|yogablok|yogaset|pilates|yogi|yoga liefhebber|yogaliefhebber|iemand die van yoga houdt'],
     ['/c/koken-tafelen/koffie-thee-zetten/koffiemachines', 'koffie zetten|koffiezetten|koffiezetter|koffieliefhebber|koffie liefhebber|barista|filterkoffie|pour over|v60|french press|cafetiere|moka|percolator|koffiemolen|melkopschuimer|handmatig koffie zetten|cadeau koffieliefhebber'],
