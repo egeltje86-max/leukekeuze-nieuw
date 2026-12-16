@@ -166,7 +166,6 @@ function splits() {
     if (SINT_UIT && p.status === 'goedgekeurd' && isSint(p)) { l.stil = 1; l.sz = 1; nSint++; }
     lean.push(l); det[p.id] = d;
   }
-  require('./controle.cjs')(lean,ROOT);
   if (SINT_UIT) console.log('Sinterklaas buiten het seizoen verborgen: ' + nSint);
   console.log('korting niet in de lijst omdat de prijs ouder is dan 7 dagen: ' + nVanOud + ' | deal uit eigen prijsgeschiedenis (lager dan de laagste prijs van 30 dagen): ' + nLaag30);
   /* Snelheid (31-10-2026): JSON.parse van een tekst is in browsers een stuk sneller dan het lezen van een JavaScript-object van 2,5 MB.

@@ -144,8 +144,8 @@ function maakPagina(info, lade, mega, aftel, zoekrij) {
     /* 12-11-2026: de met de hand geschreven titels noemden een vaste prijs (Peekimo: €29,99 terwijl hij €24,99 is).
        Een productprijs ('– €29,99', '€29,99 bij bol') volgt nu altijd de echte prijs van het product. */
     /* 18-11-2026: '20 ideeën' in een met de hand geschreven gidstitel volgt het echte aantal cadeaus in de gids (zelfde regel als gidsGetal in app.js). */
-    if (info.gidsGetal && info.gidsGetal[0] > 0 && info.gidsGetal[0] !== info.gidsGetal[1]) {
-      const [b, n] = info.gidsGetal, getal = s => s && s.replace(/\b(\d+)(?=\s+(?:(?:leuke|goede|mooie|originele|toffe|kleine|handige|grappige|warme)\s+)?(?:ideeën|ideeen|cadeaus|cadeau-ideeën|cadeautjes|kerstcadeaus|cadeautips|pakketten|cadeausets)\b)/g, m => (+m === b ? String(n) : m));
+    if (info.gidsGetal && info.gidsGetal[0] > info.gidsGetal[1] && info.gidsGetal[1] > 0) {
+      const [b, n] = info.gidsGetal, getal = s => s && s.replace(/\b(\d+)(?=\s+(?:(?:leuke|goede|mooie|originele|toffe|kleine|handige|grappige|warme)\s+)?(?:ideeën|ideeen|cadeaus|cadeau-ideeën|cadeautjes|kerstcadeaus|cadeautips)\b)/g, m => (+m === b ? String(n) : m));
       info.titel = getal(info.titel); info.omschrijving = getal(info.omschrijving);
     }
     if (info.prod && Number(info.prod.prijs) > 0) {

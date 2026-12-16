@@ -73,7 +73,7 @@
         { naam: 'Hello Kitty & vriendjes', g: 'speelgoed/hello-kitty', hoek: 'p3' },
         { naam: 'KPop Demon Hunters', g: 'speelgoed/kpop-demon-hunters', hoek: 'p4' }
       ] },
-    { id: 'grappenmaker', naam: 'De Grappenmaker', zin: 'Cadeaus met humor.', k: '#E07A1F', ic: 'images/sub/rond/col-grappige-cadeaus.webp',
+    { id: 'grappenmaker', naam: 'De Grappenmaker', zin: 'Cadeaus waar ze meteen om moeten lachen.', k: '#E07A1F', ic: 'images/sub/rond/col-grappige-cadeaus.webp',
       gangen: [
         { naam: 'Voor een collega', ook: 'cadeaus/grappig', wie: 'collega', top: '/collectie/grappige-cadeaus/collega', naar: '/collectie/grappige-cadeaus/collega', ic: 'images/sub/rond/voor-collega.webp' },
         { naam: 'Voor hem', ook: 'cadeaus/grappig', wie: 'hem', top: '/collectie/grappige-cadeaus/hem', naar: '/collectie/grappige-cadeaus/hem', ic: 'images/sub/rond/voor-hem.webp' },
@@ -275,14 +275,11 @@
   var BEDRAG = [[0, 'Elk bedrag', '#FFFCF7'], [10, '€ 10', '#CDEFE0'], [15, '€ 15', '#FFE7A8'], [25, '€ 25', '#CFE3FA'], [50, '€ 50', '#E2D6F5']];
   var SET = {}, WIE_LABEL = {};
   function setVan(pr) {
-    function passend(p) {
-      return !!p && !(p.nietBij || []).includes(pr.slug) && window.LK_JEUGD_OK(p,pr.slug);
-    }
     if (SET[pr.slug]) return SET[pr.slug];
     var x = ((window.LK_VOORWIE && window.LK_VOORWIE.personen) || []).filter(function (y) { return y.slug === pr.slug; })[0];
-    if (x) { var o = {}; x.ids.forEach(function (id) { if (passend(K.PER[id])) o[id] = 1; }); return (SET[pr.slug] = o); }
+    if (x) { var o = {}; x.ids.forEach(function (id) { o[id] = 1; }); return (SET[pr.slug] = o); }
     /* voorwie.js is er nog niet (wordt geladen): even de labels van de cadeaus, daarna opnieuw tekenen */
-    if (!WIE_LABEL[pr.wie]) { var l = {}; K.ALLES.forEach(function (p) { if (passend(p) && wieVan(p, pr.wie)) l[p.id] = 1; }); WIE_LABEL[pr.wie] = l; }
+    if (!WIE_LABEL[pr.wie]) { var l = {}; K.ALLES.forEach(function (p) { if (wieVan(p, pr.wie)) l[p.id] = 1; }); WIE_LABEL[pr.wie] = l; }
     return WIE_LABEL[pr.wie];
   }
   function persVan(wie) { return PERS.filter(function (x) { return x.wie === wie; })[0] || PERS[0]; }
@@ -560,11 +557,6 @@
       '<span class="pk-w">bij ' + esc(p.shop || '') + (p.mnd ? ' · vanaf ' + p.mnd + ' mnd' : '') + '</span>' + (window.LK && LK.sterHtml && LK.sterHtml(p) ? ' <span class="pk-ster">' + LK.sterHtml(p) + '</span>' : '') + '</a>';
   }
 
-  function grappenKaart(p) {
-    var knop = LK.koopKnop(p);
-    return knop ? '<article class="sh-grapkaart">' + kaart(p) + knop + '</article>' : kaart(p);
-  }
-
   var PER_KEER = 8, MAX_IN_GANG = 16, STAP = 8; /* 29-11-2026 (Marius: 'er worden nog steeds 4 cadeaus getoond, ik wilde er meer, ik zei 12 maar 8 is ook goed'): meteen 8, daarna nog 8 (tot 16). Was: 4, daarna 12. */
   function prijsPar(max) { return max === 50 ? 'r0-50' : 'tot' + max; } /* ?prijs=tot50 betekent in de oude lijst €25-50 (LK_PRIJS_OUD); r0-50 = tot €50 */
   /* Doorgaan naar de volledige collectie: persoon en bedrag gaan mee, zoals de gewone site ze kent (?voor=, ?prijs=tot..) */
@@ -755,13 +747,13 @@
   }
 
   function winkel(x, st) {
-    var w = x.w, grap = w.id === 'grappenmaker';
+    var w = x.w;
     document.title = w.naam + ' – LeukeKeuze';
     var keuze = [st.pr.wie ? st.pr.tekst : '', tekstBedrag(st.max)].filter(Boolean).join(' ');
     var lijst = st.open, i = lijst.indexOf(x), buren = [];
     for (var n = 1; n < lijst.length && buren.length < 2; n++) { var b = lijst[(Math.max(i, 0) + n) % lijst.length]; if (b !== x) buren.push(b); }
     var h = '<a class="terug" href="' + adres('', st.pr.wie, st.max) + '">‹ Terug naar de straat' + (st.pr.wie ? ' ' + esc(st.pr.tekst) : '') + '</a><div class="lampjes" aria-hidden="true"></div>' +
-      '<section class="binnen-kop gevel' + (NOVA_GEVEL[w.id] ? ' nova' : '') + (grap ? ' grap-kop' : '') + '" style="--k:' + w.k + '"><span class="luifel"></span>' +
+      '<section class="binnen-kop gevel' + (NOVA_GEVEL[w.id] ? ' nova' : '') + '" style="--k:' + w.k + '"><span class="luifel"></span>' +
       (NOVA_GEVEL[w.id] ? '<span class="ik"><picture><source media="(min-width:700px)" srcset="' + nb(w.id) + 'interieur-' + w.id + '.webp">' +
         '<img src="' + nb(w.id) + 'interieur-' + w.id + '-telefoon.webp" alt=""></picture><img class="embleem" src="' + novaRond('winkel-' + w.id) + '" alt=""></span>' : '') +
       '<div class="pui">' +
@@ -780,7 +772,7 @@
       naar = metKeuze(naar, st);
       h += '<section class="gang" id="gang-' + n + '"><div class="gang-kop"><img src="' + gangIcoon(w, y) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
         '<div><small>Afdeling ' + (n + 1) + '</small><h2>' + afbr(y.g.naam) + '</h2></div></div>' +
-        '<div class="sh-schap" data-sh-schap="' + n + '">' + y.lijst.slice(0, PER_KEER).map(grap ? grappenKaart : kaart).join('') + '</div>' +
+        '<div class="sh-schap" data-sh-schap="' + n + '">' + y.lijst.slice(0, PER_KEER).map(kaart).join('') + '</div>' +
         '<div class="gang-voet">' + (y.lijst.length > PER_KEER ? '<button class="sh-meer" type="button" data-sh-meer="' + n + '">Laat er nog ' + Math.min(STAP, Math.min(y.lijst.length, MAX_IN_GANG) - PER_KEER) + ' zien</button>' : '') +
         '<a class="naar" href="' + naar + '">Alles uit deze afdeling ›</a></div></section>';
     });
@@ -939,7 +931,7 @@
     var x = a.winkel ? st.open.concat(st.dicht).filter(function (y) { return y.w.id === a.winkel; })[0] : null;
     huidig = x ? { x: x, st: st } : { st: st };
     if (a.winkel === 'kiosk') { huidig = { kiosk: kioskRekken(st), st: st }; return { html: '<div class="sh"><div class="sh-binnen" style="--k:' + KIOSK.k + '">' + kiosk(st) + '</div></div>', binnen: true }; }
-    return { html: '<div class="sh">' + (x ? '<div class="sh-binnen' + (x.w.id === 'grappenmaker' ? ' sh-grappenmaker' : '') + '" style="--k:' + x.w.k + '">' + winkel(x, st) + '</div>' : straat(st)) + '</div>', binnen: !!x };
+    return { html: '<div class="sh">' + (x ? '<div class="sh-binnen" style="--k:' + x.w.k + '">' + winkel(x, st) + '</div>' : straat(st)) + '</div>', binnen: !!x };
   }
   /* ===== WINKELSTIJL (21-11-2026, Marius: 'elke categorie moet een winkel worden, zodat je elke soort cadeau kunt zien als je scrolt,
      in plaats van bovenaan die suffe knoppen'). Elke pagina met cadeaus (afdeling, groep, soort, onderwerp van Voor wie, gelegenheid, collectie)
@@ -983,7 +975,7 @@
       : (function () { var lp = location.pathname, r = /last-minute-kerstcadeau/.test(lp) ? '/images/straat/kerst-envelop.webp' : /op-tijd-voor-kerst/.test(lp) ? '/images/straat/kerst-pakjes.webp' : o.rond || (/kerst/.test(lp) ? '/images/sub/rond/gel-kerst.webp' : ''); /* 13-12-2026: embleem uit het ontwerp van Marius */ return '<span class="ik ik-leeg">' + (r ? '<img class="embleem" src="' + r + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</span>'; })();
     var label = (w && (!o.label || /^(Gelegenheid|Collectie)$/.test(o.label))) ? w.naam : (o.label || '');
     var kerstKop = window.LK_KERST_KOP !== false && /kerst|last-minute/.test(location.pathname) && new Date() < new Date(2026, 11, 27); /* 13-12-2026 (ontwerp Marius): dennentakken, lampjes en kerstbal in de kop van de kerstpagina's */
-    return '<section class="binnen-kop gevel nova ws-kop' + (w ? '' : ' ws-licht') + (kerstKop ? ' ws-kerst' : '') + (w && w.id === 'grappenmaker' ? ' grap-kop' : '') + '" style="--k:' + k + '"><span class="luifel"></span>' + ik +
+    return '<section class="binnen-kop gevel nova ws-kop' + (w ? '' : ' ws-licht') + (kerstKop ? ' ws-kerst' : '') + '" style="--k:' + k + '"><span class="luifel"></span>' + ik +
       '<div class="pui">' + (label ? '<p class="in-winkel">' + esc(label) + '</p>' : '') + '<h1>' + esc(o.h1) + '</h1>' +
       (o.tekst ? (function () { /* 13-12-2026 (visuele inspectie: intro eindigde op de telefoon met 'games en..'): op de telefoon alleen de eerste zin, de rest op de computer */
         var t = String(o.tekst).replace(/\s*(Kies|Klik|Tik) (hieronder|een|op)[^.!?]*[.!?]/g, '').trim(), m = t.match(/^[^.!?]{10,}?[.!?](\s|$)/);
@@ -1026,12 +1018,7 @@
   /* o: { sleutels (voor het interieur), label, h1, tekst, rond, kleur, terug: [adres, tekst], lijst (gesorteerd), delen: [{naam, naar, ic, lijst}],
          etalage (true/false), kopDelen ('Soorten'/'Afdelingen'), voor: [{naam, naar, aan}], alles: adres van de lijst met filters, eenLijst (soort-pagina) } */
   function winkelWeergave(o) {
-    var ontvanger = location.pathname.match(/^\/(?:voor|(?:gelegenheid|collectie)\/[^/]+)\/(kinderen|tieners|baby|hem|haar|collega|opa-oma)(?:\/|$)/);
-    if (ontvanger) {
-      var passend = function(p){return !(p.nietBij || []).includes(ontvanger[1]) && window.LK_JEUGD_OK(p,ontvanger[1]);};
-      o=Object.assign({},o,{lijst:(o.lijst||[]).filter(passend),delen:(o.delen||[]).map(function(d){return d.lijst ? Object.assign({},d,{lijst:d.lijst.filter(passend)}) : d;})});
-    }
-    var w = winkelVan(o.sleutels || []), grap = w && w.id === 'grappenmaker';
+    var w = winkelVan(o.sleutels || []);
     var lijst = o.lijst || [];
     if (!lijst.length) return o.balk ? ultLeeg(o, w) : '';
     var van = lijst.reduce(function (m, p) { return Math.min(m, p.prijs || 1e9); }, 1e9);
@@ -1089,7 +1076,7 @@
     if (ETW && ETW.aan()) gangen = gangen.map(function (x) { return x.top || x.een ? x : Object.assign({}, x, { lijst: ETW.rij(x.lijst, location.pathname, MAX_IN_GANG) }); });
     huidig = { afd: gangen };
     var h = (o.terug ? '<a class="terug" href="' + o.terug[0] + '">‹ ' + esc(o.terug[1]) + '</a>' : '') + '<div class="lampjes" aria-hidden="true"></div>' +
-      winkelKop({ label: o.label, h1: o.h1 + (o.h1Erbij || ''), tekst: grap ? w.zin : o.tekst, rond: o.rond, kleur: o.kleur, totaal: o.totaal || lijst.length, van: van, extra: o.extra }, w);
+      winkelKop({ label: o.label, h1: o.h1 + (o.h1Erbij || ''), tekst: o.tekst, rond: o.rond, kleur: o.kleur, totaal: o.totaal || lijst.length, van: van, extra: o.extra }, w);
     if (o.balk) h += o.balk; /* ULTIEM (30-11-2026): Voor wie, Bedrag en Volgorde, blijft staan als je scrolt (app.js ultBalk) */
     if (o.boven) h += '<div class="ws-boven">' + o.boven + '</div>';
     var kerstPad = location.pathname.replace(/\/$/, '');
@@ -1117,7 +1104,7 @@
       var klein = x.top ? 'De etalage' : x.een ? '' : (o.kopDelen === 'Afdelingen' ? 'Afdeling ' : 'Soort ') + nr;
       h += '<section class="gang' + (x.top ? ' ws-etalage' : '') + '" id="gang-' + n + '"><div class="gang-kop">' + (x.ic ? '<img src="' + x.ic + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '') +
         '<div>' + (klein ? '<small>' + esc(klein) + '</small>' : '') + '<h2>' + afbr(x.naam) + '</h2></div></div>' +
-        '<div class="sh-schap" data-sh-schap="a' + n + '">' + x.lijst.slice(0, perKeer).map(grap ? grappenKaart : kaart).join('') + '</div>' +
+        '<div class="sh-schap" data-sh-schap="a' + n + '">' + x.lijst.slice(0, perKeer).map(kaart).join('') + '</div>' +
         '<div class="gang-voet">' + (x.lijst.length > perKeer && perKeer < max ? '<button class="sh-meer" type="button" data-sh-meer="a' + n + '" data-sh-max="' + (x.een ? 'alles' : '') + '">Laat er nog ' + Math.min(x.een ? perKeer : STAP, Math.min(x.lijst.length, max) - perKeer) + ' zien</button>' : '') +
         (x.naar && !x.top ? '<a class="naar" href="' + x.naar + '">' + (x.los ? 'Alles uit ' + esc(x.naam) : 'Alle ' + getal(x.lijst.length) + ' uit ' + esc(x.naam)) + ' ›</a>' : '') + '</div></section>';
       if (x.top && o.naEtalage) h += '<div class="ws-extra">' + o.naEtalage + '</div>';
@@ -1125,7 +1112,7 @@
     if (o.onder) h += '<div class="ws-extra ws-onder">' + o.onder + '</div>';
     if (o.alles) h += '<p class="alles-lijst"><a href="' + o.alles + '">Alle ' + getal(o.totaal || lijst.length) + ' cadeaus in één lijst, met sorteren en filteren ›</a></p>';
     h += '<a class="terug" href="/">‹ Terug naar de Cadeaustraat</a>';
-    return '<div class="sh ws' + (o.balk ? ' ult' : '') + '"><div class="sh-binnen' + (grap ? ' sh-grappenmaker' : '') + '" style="--k:' + (w ? w.k : (o.kleur || WS_KLEUR)) + '">' + h + '</div></div>';
+    return '<div class="sh ws' + (o.balk ? ' ult' : '') + '"><div class="sh-binnen" style="--k:' + (w ? w.k : (o.kleur || WS_KLEUR)) + '">' + h + '</div></div>';
   }
   /* ONZE 5 KEUZES (13-12-2026, voorstel Muse, GO Marius): op de pagina's waar bezoekers via ChatGPT binnenkomen eerst vijf grote cadeaus
      met een zin waarom en de knop 'Bekijk bij <winkel>'. Kiezen uit 5 is makkelijker dan uit honderden. Uit de volgorde van de pagina zelf
@@ -1230,18 +1217,17 @@
   }
   function meer(m) {
     var n = m.getAttribute('data-sh-meer');
-    var kaartVoorGang = m.closest('.sh-grappenmaker') ? grappenKaart : kaart;
     if (/^a\d+$/.test(n) && huidig && huidig.afd) {
       var alles = m.getAttribute('data-sh-max') === 'alles', amax = alles ? 1e9 : MAX_IN_GANG, astap = alles ? 12 : STAP;
       var al = huidig.afd[+n.slice(1)].lijst, as = document.querySelector('[data-sh-schap="' + n + '"]'), anu = as.children.length;
-      as.insertAdjacentHTML('beforeend', al.slice(anu, Math.min(anu + astap, amax)).map(kaartVoorGang).join(''));
+      as.insertAdjacentHTML('beforeend', al.slice(anu, Math.min(anu + astap, amax)).map(kaart).join(''));
       var aover = Math.min(al.length, amax) - as.children.length;
       if (aover > 0) m.textContent = 'Laat er nog ' + Math.min(astap, aover) + ' zien'; else m.remove();
       return;
     }
     var lijst = n === 'top' ? huidig.st.etalage : /^r\d+$/.test(n) ? KRAAM[+n.slice(1)] : huidig.x.gangen[+n].lijst, schap = document.querySelector('[data-sh-schap="' + n + '"]');
     var nu = schap.children.length, erbij = lijst.slice(nu, Math.min(nu + STAP, MAX_IN_GANG));
-    schap.insertAdjacentHTML('beforeend', erbij.map(kaartVoorGang).join(''));
+    schap.insertAdjacentHTML('beforeend', erbij.map(kaart).join(''));
     var over = Math.min(lijst.length, MAX_IN_GANG) - schap.children.length;
     if (over > 0) m.textContent = 'Laat er nog ' + Math.min(STAP, over) + ' zien'; else m.remove();
   }

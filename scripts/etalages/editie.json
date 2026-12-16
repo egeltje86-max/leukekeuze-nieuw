@@ -1,11 +1,11 @@
 {
  "_uitleg": "Etalage-editie. Nova kiest, de maker (node scripts/etalages/maak.js) keurt en zet hem in assets/js/etalages.js. Uitleg: scripts/etalages/LEES-MIJ.md. Alleen goedgekeurde producten van de site; per etalage een korte, echte reden (geen populariteit, reviews of kortingen).",
- "editie": "2026-week-51",
- "van": "2026-12-15",
- "tot": "2026-12-22",
+ "editie": "2026-week-49",
+ "van": "2026-12-03",
+ "tot": "2026-12-10",
  "samengesteld": "Eerste editie, samengesteld door Claude als voorbeeld; Nova vervangt hem met haar eigen keuze.",
  "home": [
-  "dk-9393c6d57b",
+  "dvzn-995816",
   "cg-pratende-flessenopener",
   "dgsw-73875b4eb0",
   "dvzn-530181",
@@ -18,6 +18,10 @@
    "naam": "Onze favorieten",
    "zin": "Cadeaus die we zelf graag zouden krijgen. Bij elk staat waarom.",
    "items": [
+    [
+     "dvzn-995816",
+     "De Gouden Snaai uit Harry Potter als lamp: elke fan herkent hem meteen, ook als hij uit staat."
+    ],
     [
      "hema-efaa95f521",
      "Een zachte teddy-hoodie om in weg te kruipen op de bank, voor 12 euro."
@@ -41,6 +45,14 @@
     [
      "bol-9300000303263562",
      "Een camera die het fotootje meteen uitprint. Het kiekje kan direct op de koelkast."
+    ],
+    [
+     "grotek-2aae603559",
+     "Een klein apothekerswinkeltje met lampje dat je zelf bouwt en tussen je boeken zet."
+    ],
+    [
+     "bol-9300000250399375",
+     "Drie potjes truffelsaus in een cadeaudoos, voor wie graag lekker kookt."
     ],
     [
      "mmf-63b16f5c97",

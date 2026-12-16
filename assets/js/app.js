@@ -594,7 +594,6 @@
   /* 11-11-2026 (Marius: 'je wilt schoencadeautjes voor kinderen zien, alleen voor kinderen'): is dit zeker een cadeau voor een kind?
      Het label 'kind' of 'baby', of speelgoed, kinderboeken en kinderspellen zonder label. Niet wat op Voor kinderen is afgekeurd (p.nietBij). */
   function kindCadeau(p) {
-      if (!window.LK_JEUGD_OK(p, 'kind')) return false;
     var v = p.voor || [];
     if (p.nietBij && p.nietBij.indexOf('kinderen') !== -1) return false;
     if (v.indexOf('kind') !== -1 || v.indexOf('kinderen') !== -1 || v.indexOf('baby') !== -1) return true;
@@ -758,7 +757,7 @@
      Vanaf 4 december tot 1 november staat hij in 'Aanbevolen' achteraan en komt hij niet in de Keuzehulp, behalve waar iemand
      er zelf om vraagt (zoekwoord of pagina met 'advent'). Uit: window.LK_ADVENT_LAAT = false. */
   function adventLaat() { if (window.LK_ADVENT_LAAT === false) return false; var n = new Date(), md = (n.getMonth() + 1) * 100 + n.getDate(); return md >= 1204 || md < 1101; }
-  function isAdvent(p) { return /\badvents?[\s-]*(kalender|calendar|puzzel)/i.test(p.titel || '') || /adventskalender/.test(p.vak || p.sub || ''); }
+  function isAdvent(p) { return /advent/i.test(p.titel || '') || /adventskalender/.test(p.vak || p.sub || ''); }
   function adventAchter(l, sleutel) {
     if (!adventLaat() || /advent/i.test(String(sleutel || '') + ' ' + location.pathname + ' ' + decodeURIComponent(location.search))) return l;
     var voor = [], na = []; l.forEach(function (p) { (isAdvent(p) ? na : voor).push(p); });
@@ -1383,7 +1382,6 @@
     return /^https?:\/\//.test(p.beeld) || /\.(webp|jpe?g|png)$/i.test(p.beeld) ? p.beeld : p.beeld + '-klein.webp';
   }
   function voorFilter(p, voor, hier) {
-      if (!window.LK_JEUGD_OK(p, voor)) return false;
     if (!voor) return true;
     var pe = window.LK_PERSOON(voor); if (!pe) return true;
     /* 13-11-2026 (Marius: 'elke tegel van een gelegenheid apart uitzoeken'): op de eigen gelegenheid mag een cadeau met een tekst voor één moment
@@ -2837,7 +2835,6 @@
     var zPP = LK.zichtbaar(), ckPP = (!window.LK_OPNAME && (!vakken || sub)) ? pe.slug + '|' + (sub ? sub.slug : '') : '';
     if (ckPP) { if (PP_BRON !== zPP) { PP_BRON = zPP; PP_CACHE = {}; } if (PP_CACHE[ckPP]) return PP_CACHE[ckPP].slice(); }
     var uitPP = zPP.filter(function (p) {
-      if (!window.LK_JEUGD_OK(p, pe.slug)) return false;
       if (p.cat === 'christelijk' || p.los) return false;
       if (sleutel && p.nietOp && p.nietOp.indexOf(sleutel) !== -1) return false;
       if (p.nietBij && p.nietBij.indexOf(pe.slug) !== -1) return false; /* 10-11-2026: alleen zekere cadeaus; staat op geen enkel nagekeken onderwerp van deze persoon */
@@ -3074,7 +3071,6 @@
     '</div>';
   }
   /* 2.0 PROEF: samengestelde pagina (gelegenheid of collectie): labels + vakken + evt. maximale prijs. */
-  var GOUD_AANTALLEN = {"bol-9300000038675552": ["Snoeptaart voor een kinderfeestje (30 traktaties)", 30], "dw-5011053021671": ["Ring Pop: 24 lolly-ringen", 24], "dw-8710559049512": ["Bedankhartjes: 200 snoephartjes om uit te delen", 200], "dw-8711601009461": ["Snoephorloges (60 stuks)", 60], "dw-8713763573347": ["Laser Pop: 12 lichtgevende lolly's", 12], "dw-5011061016942": ["Double Dares Spin Box: snoepspel met 11 doosjes", 11], "dw-5011053011887": ["Big Baby Pop: 12 lolly's in favoriete smaken", 12], "dw-6931722318439": ["Jackpot Candy Machine: 12 snoep-gokkastjes", 12]};
   function verzamelLijst(g) {
     return LK.zichtbaar().filter(function (p) {
       if (p.cat === 'christelijk' || p.los) return false;
@@ -3086,11 +3082,7 @@
       if (g.winkels && !(g.naamOk && g.naamOk.indexOf(p.shop) !== -1) && /met (je |eigen )?(naam|foto|tekst)|gegraveerd|graveren|gepersonaliseerd|personaliseer|eigen foto|naamketting|naambord|namen|portret van je|je eigen/i.test(p.titel || '') || (g.winkels && /^cg-pers/.test(p.id))) return false; /* 24-11-2026: met naam of foto duurt langer (CoolGift: 3 tot 9 werkdagen) */
       if (g.moment && (p.moment || []).indexOf(g.moment) === -1) return false;
       /* Uitdeelverpakkingen (tag 'uitdelen') kosten per stuk weinig, ook al is de hele doos duurder dan de maximale prijs. */
-      if (g.maxPrijs) {
-        if (!Number.isFinite(p.prijs) || p.prijs <= 0) return false;
-        var pak = GOUD_AANTALLEN[p.id];
-        if (p.prijs > g.maxPrijs && !(g.slug === 'uitdeelcadeautjes' && (p.tags || []).includes('uitdelen') && pak && pak[0] === p.titel && p.prijs <= pak[1] * g.maxPrijs)) return false;
-      }
+      if (g.maxPrijs && !(p.tags || []).includes('uitdelen') && !(typeof p.prijs === 'number' && p.prijs <= g.maxPrijs)) return false;
       if (g.uit && g.uit.test(p.titel)) return false;
       /* 20-11-2026 (Cadeaukeurmeester fase 2, Nova): een collectie kan eisen dat de titel laat zien wat de pagina belooft (een pakket, iets met naam of foto). */
       if (g.moet && !g.moet.test(p.titel || '') && !(g.moetTag && (p.tags || []).indexOf(g.moetTag) !== -1) && !(g.moetWinkel && g.moetWinkel.indexOf(p.shop) !== -1)) return false;
@@ -3274,28 +3266,7 @@
     var n = String(g.naam || '').toLowerCase().replace(/\b(kerst|sinterklaas|valentijn)\b/g, function (w) { return w.charAt(0).toUpperCase() + w.slice(1); });
     return isGel ? 'Alle cadeaus voor ' + n : 'Alle ' + n;
   }
-  function kerstpakketRang(p) {
-    var titel = vouw(p.titel || '');
-    if (/\bkerst[ -]?(?:pakket(?:ten)?|box(?:en)?|mand(?:en)?|geschenkset|cadeauset)\b/.test(titel) &&
-        !/\b(?:leeg|samenstellen|inpakmateriaal|doe het zelf)\b/.test(titel)) return 0;
-    if (/\bborrel[ -]?(?:pakket|box|mand|plank)|\b(?:pakket|box|mand)\b.*\bborrel/.test(titel)) return 1;
-    if (/chocolad|bonbon|praline/.test(titel)) return 2;
-    return 3;
-  }
-  function kerstpakketVolgorde(lijst) {
-    var gids = GIDSEN.find(function (g) { return g.slug === 'kerstpakket-ideeen'; });
-    var echtePakketten = gids && gids.delen.find(function (d) { return d.kop === 'Echte kerstpakketten'; });
-    var gekozen = echtePakketten ? echtePakketten.ids : [];
-    return lijst.map(function (p) {
-      return { product: p, rang: gekozen.includes(p.id) ? -1 : kerstpakketRang(p) };
-    })
-      .sort(function (a, b) { return a.rang - b.rang; })
-      .map(function (x) { return x.product; });
-  }
   function verzameling(g, pad, kruimelKop, q, voorSlug) {
-    var pakketten = pad === '/collectie/cadeaupakketten' && !voorSlug;
-    var pakketVolgorde = pakketten && (!q.sort || q.sort === 'aanbevolen');
-    var pakketGids = pakketten ? tekstLinks('Inspiratie', [['Kerstpakket ideeën', '/gids/kerstpakket-ideeen/']]) : '';
     var wsKaal = ultOk(q, true), ultSort = q.sort || ''; /* WINKELSTIJL: vóór Black Friday hieronder zelf een sortering kiest. ULTIEM: ook met bedrag of volgorde */
     var knoppen = g.knoppen || [];
     var basisAlles = verzamelLijst(g);
@@ -3353,11 +3324,11 @@
         (g.korting && window.LK_CODE_OP_PRODUCT !== false ? codesNu().filter(function (c) { var v = new Date().toISOString().slice(0, 10); return c.opProduct && c.code && (!c.vanaf || c.vanaf <= v); }).map(function (c) {
           return '<p class="eerlijk-regel code-regel">' + ic('cadeau') + '<span>Extra bij ' + esc(c.winkel) + ': ' + esc(c.opProduct.replace(/^Black Week: /, '')) + '. <a href="/collectie/kortingscodes">Alle codes en voorwaarden</a></span></p>';
         }).join('') : '');
-      var wsVerz = window.LK_STRAAT_LIJST.html({ lijst: pakketVolgorde ? kerstpakketVolgorde(lijst) : g.korting || ultSort ? lijst : LK.cz.pagina(lijst, pad), eenLijst: pakketten,
+      var wsVerz = window.LK_STRAAT_LIJST.html({ lijst: g.korting || ultSort ? lijst : LK.cz.pagina(lijst, pad),
         balk: ULT ? ultBalk({ pad: pad, q: { prijs: q.prijs, sort: ultSort }, tel: TEL, voor: wsVoor, aantal: lijst.length }) : '', plat: ULT && !!ultSort, h1: pv ? g.naam + ' voor ' + voorNaam : g.naam, tekst: g.tekst || '', voor: wsVoor, boven: wsBoven, naEtalage: pv ? '' : mandjesBlok(g) + (g.slug === 'black-friday' ? bfWinkelsBlok('ws') : ''), kleur: g.kleur,
         label: pv ? g.naam : (isGel ? 'Gelegenheid' : 'Collectie'), sleutels: [hoofdPad.slice(1)], rondNaam: (isGel ? 'gel-' : 'col-') + g.slug,
         terug: pv ? [hoofdPad + '/', 'Terug naar ' + g.naam] : ['/', 'Naar de Cadeaustraat'], alles: pad + '/?alles=1',
-        onder: pakketGids + (!pv && g.faq && g.faq.length && window.LK_GIDSFAQ ? window.LK_GIDSFAQ(g) : '') });
+        onder: !pv && g.faq && g.faq.length && window.LK_GIDSFAQ ? window.LK_GIDSFAQ(g) : '' /* 13-12-2026 (inspectie 2): de vragen zichtbaar onderaan */ });
       if (wsVerz) return wsVerz;
     }
     /* 3.0: 'Aanbevolen' regelt mix() zelf (beste eerst, gemixt) */
@@ -3390,7 +3361,6 @@
       /* 17-11-2026 (nachtcontrole): bij 'Deals van vandaag' stonden die 12 deals ook nog eens in 'Alle deals' (4 keer dubbel in beeld). Ze staan nu maar één keer op de pagina. */
       lijst = afwisselen(lijst.filter(function (p) { return !inSel2[p.id]; }), 60).concat(g.dagdeals ? [] : lijst.filter(function (p) { return inSel2[p.id]; }));
       if (!g.korting && !g.codes) lijst = bovenaan(lijst, pad); /* 10-11-2026: ook na het afwisselen de aparte cadeaus eerst (of de heldenrij) */
-      if (pakketVolgorde) lijst = kerstpakketVolgorde(lijst);
     }
     /* 17-11-2026 (nachtcontrole): bij Aanbiedingen staat de lijst standaard op 'grootste korting'; dan stonden 4 van de 12 'Deals van vandaag' ook in 'Alle deals'. Nu nooit dubbel. */
     if (g.dagdeals && selectie.length && (!q.prijs || q.prijs === 'alle')) { var inSel3 = {}; selectie.forEach(function (p) { inSel3[p.id] = 1; }); lijst = lijst.filter(function (p) { return !inSel3[p.id]; }); }
@@ -3415,7 +3385,7 @@
       (selectie.length ? '<section class="sectie' + (voorKnopjes ? '' : ' eerste') + ' sfeer-modus"><div class="sectie-kop"><div><h2>' + (g.dagdeals ? 'Deals van vandaag' : 'Onze selectie') + '</h2>' + (g.dagdeals ? '<p>Elke dag 12 andere topdeals.</p>' : '') + '</div></div><div class="prodgrid vier">' + selectie.map(LK.productKaart).join('') + '</div></section>' : '') +
       (g.korting ? afdChips(pad, q, alles) : '') +
       '<section class="sectie"><div class="sectie-kop"><div><h2>' + (g.codes ? 'Producten van deze winkels' : g.korting ? (q.afd && window.LK_CAT(q.afd) ? 'Deals in ' + esc(window.LK_CAT(q.afd).naam.toLowerCase()) : 'Alle deals') + (q.sort === 'korting' ? ', grootste korting eerst' : ', beste eerst') : (pv ? 'Alle cadeaus voor ' + esc(voorNaam) : g.lijstKop ? esc(g.lijstKop) : esc(lijstKopVan(g, isGelegenheid)))) + '</h2></div></div></section>' +
-      werkbalk + gridMeer(lijst, leeg) + filterPaneel(pad, q, sorteerOpties, knoppen, lijst.length) + (pv ? '' : mandjesBlok(g)) + pakketGids + (g.faq ? gidsFaq(g) : '') +
+      werkbalk + gridMeer(lijst, leeg) + filterPaneel(pad, q, sorteerOpties, knoppen, lijst.length) + (pv ? '' : mandjesBlok(g)) + (g.faq ? gidsFaq(g) : '') +
       (g.gids && GIDSEN.some(function (x) { return x.slug === g.gids; }) ? '<nav class="lees-ook" aria-label="Cadeaugidsen">' + ic('vonk') + '<span>Lees ook:</span><a href="/gids/' + g.gids + '">' + esc(GIDSEN.filter(function (x) { return x.slug === g.gids; })[0].titel.split(':')[0]) + '</a></nav>' : '') +
       /* Verder kijken, onderaan als tekstlinks (gelegenheden op datum: eerst wat eraan komt). */
       (isGelegenheid ? tekstLinks('Andere gelegenheden', andere.map(function (x) { return [x.naam, x.naar || '/gelegenheid/' + x.slug]; })) : '') +
@@ -3917,7 +3887,6 @@
     scheikunde: 'scheikunde|chemie|experiment', scheikundedoos: 'scheikunde|chemie|experiment', chemie: 'chemie|scheikunde', goochelen: 'goochel', goochel: 'goochel', goocheldoos: 'goochel', goochelset: 'goochel', goocheltruc: 'goochel', fidget: 'fidget|stressbal|pop it|popit', bear: 'beer|teddy|knuffelbeer', teddybear: 'teddy|knuffelbeer|teddybeer', /* 2-12-2026: 'teddy bear' vond 1 */ knus: 'plaid|kruik|warmtekussen|sloffen|pantoffel|huissokken|snuggle|hoodie-deken|deken', knusse: 'plaid|kruik|warmtekussen|sloffen|pantoffel|huissokken|snuggle|hoodie-deken|deken', fidgets: 'fidget|stressbal|pop it|popit',
     beker: 'beker|mok', mok: 'mok|beker', kado: 'cadeau', gift: 'cadeau', sieradenmaken: 'sieraden-maken', kralen: 'kralen|sieraden-maken', lego: 'lego', jbl: 'jbl', airpod: 'airpods|oordopjes' };
   function zoekWoorden(tekst) {
-    tekst = (tekst || '').replace(/\bfiest\b/gi,'fiets');
     var v = vouw(tekst);
     Object.keys(ZINALT).forEach(function (z) { if (v.indexOf(z) !== -1) v = v.split(z).join(' ' + ZINALT[z] + ' '); });
     var w = v.split(/[^a-z0-9-]+/).filter(Boolean).map(function (x) { return x.replace(/^-+|-+$/g, ''); }).filter(Boolean);
@@ -4109,9 +4078,6 @@
   function gewoonWoord(w) { return w.indexOf('|') === -1 && w.indexOf(' ') === -1; }
   function zoekLijst(woorden, prijs) {
     var basis = LK.zichtbaar(true).filter(function (p) { return binnenPrijs(p, prijs); }); /* STIL: zoeken vindt alles wat te koop is */
-    if (/\balcohol[ -]?vrij|\bzonder alcohol/.test(woorden.join(' '))) {
-      basis = basis.filter(function (p) { return p.id !== 'hellob-b346f6f154' || !/alcoholarm/i.test(p.titel); });
-    }
     if (!drankGevraagd(woorden.join(' '))) basis = geenDrank(basis); /* 15-11-2026: drank alleen als het zoekwoord erom vraagt ('whisky', 'champagne') */
     /* ZOEK STRAK: eerst de strakke zoektekst; minder dan 5 treffers, dan zoals vroeger. */
     var tv = zoekTekstV;
@@ -4256,56 +4222,6 @@
     };
     return '<div class="ult-zoek">' + ultBalk({ pad: '/zoek', q: { voor: q.voor, prijs: q.prijs, sort: q.sort }, vast: { q: q.q }, tel: tel, voor: true, aantal: aantal }) + '</div>';
   }
-  function drankRijping(t) {
-    return /\b(?:whisk[e]?y|rum|cognac|port)\s+(?:van\s+)?\d{1,2}\s+jaar(?: oud)?\b/i.test(t) &&
-      !/\b(?:kind|kinderen|tieners?|jongen|meisje|baby|zoon|dochter|jarige|wordt)\b/i.test(t);
-  }
-  function gericht(tekst) {
-    var t = (tekst || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\s]+/g,' ').trim();
-    if (!drankRijping(t) && /\b(kinderen|kind|tieners?|baby|jongens?|meisjes?|\d{1,2} jaar)\b/.test(t) && /\b(whisk[e]?y|drankspel(?:len)?|drinkspel(?:len)?|drinkopoly|bier|bierpong|wijn|wodka|rum|alcohol|shotjes)\b/.test(t) && !/\b(?:1[89]|[2-9]\d) jaar\b/.test(t)) return function(){return false;};
-    var whiskyVolwassen = /^whisk[e]?y voor (?:(?:een )?(man|vrouw|hem|haar)(?: van)? )?(?:1[89]|[2-9]\d) ?(?:jaar|jr|jarige)$/.exec(t);
-    if (whiskyVolwassen) return function(p){
-      var wie=whiskyVolwassen[1];
-      return p.vak==='whisky' && (!wie || voorFilter(p,/^(man|hem)$/.test(wie)?'hem':'haar'));
-    };
-    if (drankRijping(t)) {
-      var drank=t.match(/\b(whisk[e]?y|rum|cognac|port)\s+(?:van\s+)?(\d{1,2})\s+jaar/i);
-      return function(p){return p.vak===({whiskey:'whisky',port:'port-dessertwijn'}[drank[1]]||drank[1]) &&
-        new RegExp('\\b'+drank[2]+'\\s*(jaar|years?|yo\\b|y\\.o\\.)','i').test(p.titel);};
-    }
-    var cadeau = /^(parfum|verzorgings?) ?(?:sets?|cadeau ?sets?|cadeau ?pakketten|cadeau ?pakket|geschenksets?|pakketten|pakket)(?: voor (hem|haar|mannen|vrouwen|heren|dames|mijn man|mijn vrouw))?$/.exec(t);
-    if (cadeau) return function(p){
-      var parfum=cadeau[1]==='parfum', titel=p.titel || '';
-      if (parfum ? p.groep!=='parfum' : (p.afd!=='beauty-verzorging' || p.groep==='parfum')) return false;
-      if (!/set\b|pakk(et|etten)\b|geschenk|gift\s*box\b|duo\b|coffret/i.test(titel)) return false;
-      if (!cadeau[2]) return true;
-      var hem=/^(hem|mannen|heren|mijn man)$/.test(cadeau[2]), wie=hem?'hem':'haar', v=p.voor||[];
-      if (!voorFilter(p,wie) || !v.includes(wie)) return false;
-      if (hem ? /voor haar|dames|pour femme|for her|for women/i.test(titel) || p.vak==='giftsets-voor-haar' :
-                /voor hem|heren|pour homme|for him|for men/i.test(titel) || p.vak==='giftsets-voor-hem') return false;
-      return !v.includes(hem?'haar':'hem') || /\bunisex\b/i.test(titel) ||
-        (hem ? /voor hem|heren|pour homme|for him/i : /voor haar|dames|pour femme|for her/i).test(titel);
-    };
-    if (/^pokemon ?(kaarten|kaart|tcg|boosters?)$/.test(t)) return function(p){
-      return /pok[eé]mon/i.test(p.titel) && /booster|trainer box|tcg|verzamelkaart|speelkaarten|kaartenpakket/i.test(p.titel) && !/hoes|map\b|sleeve|houder|album|opberg|speelkaarten|deckbox/i.test(p.titel); };
-    if (/^chocoladeletters?$/.test(t)) return function(p){return /chocoladeletter/i.test(p.titel);};
-    if (/^(?:rc ?auto['’]?s?|bestuurbare auto['’]?s?) voor (?:kinderen en beginners|beginners en kinderen|beginners|kinderen)$/.test(t)) return function(p){
-      return p.vak==='rc-auto-s-voor-beginners' && !/gecko/i.test(p.titel) && (!/kinderen/.test(t) || ((p.voor||[]).includes('kind') && !(p.nietBij||[]).includes('kinderen'))); };
-    if (t==='worst borrelpakket') return function(p){return /borrel|pakket/i.test(p.titel) && /worst|salami|fuet|chorizo/i.test(p.titel+' '+(p.waarom||''));};
-    if (t==='tablets') return function(p){return p.vak==='tablets' && !/standaard|e-reader|houder|tabletcase/i.test(p.titel);};
-    if (/^(droge )?worst(en|jes?)?$/.test(t)) return function(p){
-      if (p.afd!=='eten-drinken' || p.los || p.stil || p.sz || p.status!=='goedgekeurd') return false;
-      var titel=p.titel||'';
-      // Deze bron-URL wijst naar een cordon bleu. Alleen de bekende onjuiste titel uitsluiten.
-      if (p.id==='butche-ff12bdbc77' && titel==='Livar venkelsalami met gorgonzola') return false;
-      if (/snijplank|snijder|houder|worstenbrood|worstenmaker|worstmachine|worstmes|cordon bleu|worstvorm|worsttang|worstenboek|worstjespan|hondenworst/i.test(titel)) return false;
-      return /worst(?:en|jes?)?\b|salami|fuet\b|chorizo|saucisson|salsiccia|merguez|bratwurst|bockwurst|kielbasa|andouille/i.test(titel) &&
-        (!/^droge/.test(t)||/droge|gedroogd|fuet|salami|saucisson/i.test(titel)); };
-    if (/^(fietshelmen?|fietshelm|robotstofzuigers?|darts shirts?)$/.test(t)) return function(p){return p.titel.toLowerCase().replace(/[- ]/g,'').includes(t.replace(/ /g,'').replace(/helmen$/,'helm').replace(/s$/,''));};
-    if (t==='escape room thuis') return function(p){return p.afd==='spellen-puzzels' && /escape|exit\b/i.test(p.titel);};
-    var vak = {'manden & kussens':'manden-kussens','riemen & halsbanden':'riemen-halsbanden','kattenspeelgoed':'kattenspeelgoed','pokemon knuffels':'knuffels','airfryers':'airfryers','airfryer':'airfryers','consoles':'consoles','ringen':'ringen','rum':'rum','rose':'rose','giftsets voor haar':'giftsets-voor-haar','giftsets voor hem':'giftsets-voor-hem'}[t];
-    if (typeof vak==='string') return function(p){return t==='pokemon knuffels' ? p.p2==='knuffels'||(p.groep==='pokemon-verzamelkaarten'&&p.vak===vak) : p.vak===vak;};
-  }
   function zoeken(q) {
     if (!q.q && q.winkel) return winkelPagina(q); /* WINKELTOP: alles van één winkel */
     /* EERSTE INDRUK (11-12-2026): een link naar /zoek?q=cadeau voor vader (Google, ChatGPT, gedeeld) gaat dezelfde weg als het zoekvak. */
@@ -4315,16 +4231,11 @@
     }
     var zb = zoekBudget(q.q || '');
     /* 12-11-2026: een leeftijd van een kind ('lego 8 jaar') is een filter, geen woord: alleen wat voor die leeftijd is (of geen leeftijd heeft). */
-    var lm = zb.tekst.match(/\b(\d{1,2})\s*(?:jaar|jr|jarige|jarig)\b/i), lft = lm && !drankRijping(zb.tekst) && +lm[1] <= 17 ? +lm[1] : null;
+    var lm = zb.tekst.match(/\b(\d{1,2})\s*(?:jaar|jr|jarige|jarig)\b/i), lft = lm && +lm[1] <= 17 ? +lm[1] : null;
     var tipWoorden = zoekWoorden(zb.tekst);
     var woorden = lft !== null ? zoekWoorden(zb.tekst.replace(lm[0], ' ')) : tipWoorden;
     if (lft !== null && !woorden.length) { woorden = tipWoorden; lft = null; }
     var lijst = zoekLijst(woorden, q.prijs), ruim = lijst.ruim;
-    var toets = gericht(zb.tekst);
-    var sorteerPad = /^(kattenspeelgoed|manden & kussens|riemen & halsbanden)$/i.test(zb.tekst.trim()) ? '/c/dieren/' : undefined;
-    if (toets) { lijst=LK.zichtbaar().filter(function(p){return binnenPrijs(p,q.prijs) && toets(p);}); ruim=false; }
-    var jeugd = lft !== null ? (lft >= 13 ? 'tiener':'kind') : (zb.tekst.match(/\b(kinderen|kind|tieners?|baby|jongens?|meisjes?)\b/i)||[''])[0].toLowerCase();
-    if (jeugd) lijst=lijst.filter(function(p){return window.LK_JEUGD_OK(p,jeugd);});
     var neem = function (naar, van) { naar.ruim = van.ruim; naar.staart = van.staart; naar.woorden = van.woorden; naar.bedoeld = van.bedoeld; naar.samen = van.samen; return naar; };
     if (zb.max) lijst = neem(lijst.filter(function (p) { return p.prijs > 0 && p.prijs <= zb.max; }), lijst);
     if (lft !== null) lijst = neem(lijst.filter(function (p) { return !p.leeftijd || (p.leeftijd[0] <= lft && lft <= p.leeftijd[1]); }), lijst);
@@ -4344,19 +4255,19 @@
     if (woorden.length && (!q.sort || q.sort === 'aanbevolen' || q.sort === 'relevant')) {
       var sc = {}; lijst.forEach(function (p) { sc[p.id] = score(p); });
       var niveaus = {}; lijst.forEach(function (p) { (niveaus[sc[p.id]] = niveaus[sc[p.id]] || []).push(p); });
-      lijst = Object.keys(niveaus).map(Number).sort(function (a, b) { return b - a; }).reduce(function (u, n) { return u.concat(sorteer(niveaus[n], q.sort, sorteerPad)); }, []);
-    } else lijst = sorteer(lijst, q.sort, sorteerPad);
+      lijst = Object.keys(niveaus).map(Number).sort(function (a, b) { return b - a; }).reduce(function (u, n) { return u.concat(sorteer(niveaus[n], q.sort)); }, []);
+    } else lijst = sorteer(lijst, q.sort);
     /* 11-11-2026: 'wijn' zette een fles met pensioentekst bovenaan. Zulke smalle cadeaus (paginaregels 'smal') komen achteraan, tenzij het zoekwoord er zelf om vraagt. */
     if (!q.sort || q.sort === 'aanbevolen' || q.sort === 'relevant') { var zv = vouw(q.q || '').replace(/\s+/g, '-'), gew = [], smalle = []; var SMAL_ZOEK = { pensioen: /pensioen|afscheid/, grootouder: /opa|oma|grootouder|kleinkind/, zwanger: /zwanger|babyshower/, juf: /juf|meester|leraar|leerkracht/, leeftijd: /jaar|verjaardag|\d\d/, collega: /collega|baas|werk/, trouw: /trouw|bruiloft|jubileum|huwelijk/, ouder: /mama|papa|moeder|vader/ }; lijst.forEach(function (p) { ((p.smal && !(SMAL_ZOEK[p.smal] && SMAL_ZOEK[p.smal].test(zv)) && zv.indexOf(p.smal) === -1) ? smalle : gew).push(p); }); if (smalle.length && gew.length) lijst = neem(gew.concat(smalle), lijst); }
     var pf = prijsFilter(q.prijs);
     var titel = q.q ? 'Resultaten voor “' + q.q + '”' : (q.prijs && q.prijs !== 'alle' ? 'Cadeaus ' + pf.label.toLowerCase().replace('€50+', 'vanaf €50') : 'Alle cadeaus');
     zetTitel(q.q ? 'Zoeken: ' + q.q : titel);
     window.LK_SEO = 'Zoek in ruim 9.000 uitgezochte cadeaus van bekende winkels: op naam, voor wie het is of op budget.'; /* 8-11-2026: anders pakte de bouw de tekst van een willekeurig product */
-    var catTips = paginaTips(/\bwhisk[e]?y\b/i.test(zb.tekst) && drankRijping(zb.tekst) ? tipWoorden.filter(function(w){return !/^\d{1,2}$/.test(w);}) : tipWoorden);
+    var catTips = paginaTips(tipWoorden);
     /* 12-11-2026: is het zoekwoord de naam van een gelegenheid of collectie ('housewarming', 'origineel cadeau') en vinden we zelf (bijna) niets,
        dan tonen we de cadeaus van die pagina in plaats van iets wat er toevallig op lijkt. */
     var vanPagina = '';
-    if (q.q && !toets && !jeugd && (lijst.length < 3 || ruim)) {
+    if (q.q && (lijst.length < 3 || ruim)) {
       var kt = catTips.filter(function (x) { return x.soort === 'gelegenheid' || x.soort === 'collectie'; })[0], kd = kt ? kt.naar.split('/') : [];
       var gg = kd[1] === 'gelegenheid' ? window.LK_GELEGENHEID(kd[2]) : (kd[1] === 'collectie' ? window.LK_COLLECTIE(kd[2]) : null);
       var ggNaam = gg ? vouw(gg.naam + ' ' + gg.slug + ' ' + (gg.zoek || '')) : '';
@@ -4365,7 +4276,7 @@
         if (lg.length >= 3) { lijst = lg; ruim = ''; bedoeld = ''; vanPagina = gg.naam; }
       }
     }
-    var awSectie = (q.q && !jeugd && !/^(kind|kinderen|tiener|tieners|baby)$/.test(q.voor) && lijst.length < 12 ? '<section class="sectie alle-winkels" data-alle-winkels data-kort="12" data-q="' + esc(q.q) + '" data-prijs="' + esc(q.prijs || 'alle') + '">' +
+    var awSectie = (q.q && lijst.length < 12 ? '<section class="sectie alle-winkels" data-alle-winkels data-kort="12" data-q="' + esc(q.q) + '" data-prijs="' + esc(q.prijs || 'alle') + '">' +
           '<div class="sectie-kop"><div><h2>' + (lijst.length ? 'Meer in onze winkels' : 'Wel te koop bij onze partnerwinkels') + '</h2><p class="uitleg">Uit onze partnerwinkels. Deze producten hebben wij niet zelf gekeurd; je koopt ze bij de winkel zelf.</p></div></div>' +
           '<div class="aw-inhoud"><p class="aw-laden">Even zoeken in alle winkels…</p></div>' +
           /* 11-11-2026 (Marius: 'als je naar Atelier Rebul zoekt wil ik niet naar bol doorgestuurd worden'): bij dit merk geen knop naar bol; het loopt alleen via Parfumania. */
@@ -4751,7 +4662,7 @@
     VL_MOMENT.some(function (r) { if (r[0].test(t)) { q.moment = r[1]; return true; } return false; });
     /* Leeftijd: 'van 7', '7 jaar', 'wordt 10' */
     if ((m = t.match(/\b(\d{1,2})\s*(jaar|jarige|jr)\b|\bwordt (\d{1,2})\b|\bvan (\d{1,2})\b(?! ?(euro|eur))/))) {
-      var jr = drankRijping(t) ? 99 : +(m[1] || m[3] || m[4]);
+      var jr = +(m[1] || m[3] || m[4]);
       if (jr <= 12 && (!q.voor || q.voor === 'kind')) { q.voor = 'kind'; q.leeftijd = jr <= 2 ? '0-2' : jr <= 5 ? '3-5' : jr <= 8 ? '6-8' : '9-12'; }
       else if (jr >= 13 && jr <= 17 && (!q.voor || q.voor === 'kind')) q.voor = 'tiener';
     }
@@ -4815,21 +4726,17 @@
     var alle = LK.zichtbaar().filter(function (p) { return hobby === 'christelijk' ? p.cat === 'christelijk' : nietChristelijk(p); }).filter(function (p) {
       return q.voor === 'iedereen' || hobby === 'dieren' || (watW.length && !hobby) || p.cat !== 'dieren'; /* 6-11: 'vader die vist' (hobby sport) geeft geen aquarium- of vogelspullen */
     }).filter(function (p) { return binnenPrijs(p, q.budget); });   /* budget is heilig */
-    alle = alle.filter(function (p) {
-      var wie = q.voor === 'kind' ? 'kinderen' : q.voor === 'tiener' ? 'tieners' : q.voor;
-      return !(hobby === 'drankje' && /^(kinderen|tieners|baby)$/.test(wie)) && window.LK_JEUGD_OK(p, wie) && !(p.nietBij || []).includes(wie);
-    });
     if (adventLaat() && !/advent/i.test((q.zin || '') + ' ' + (q.wat || ''))) alle = alle.filter(function (p) { return !isAdvent(p); }); /* 11-12-2026: geen adventskalender na 3 december */
     /* 15-11-2026: drank alleen als de bezoeker erom vraagt (interesse 'Een lekker drankje' of een woord als 'whisky'), zie geenDrank. */
     if (hobby !== 'drankje' && !drankGevraagd(q.wat)) alle = geenDrank(alle);
     /* Getypt woord (bijv. 'lego' of 'vissen'): streng, alleen echte treffers (wens van Marius, 01-11-2026). */
-    /* Nakijkbeurt 6-11-2026: eerst producten met álle woorden ('knuffel met naam' = knuffels met een naam), geen aanvulling met losse woorden. */
+    /* Nakijkbeurt 6-11-2026: eerst producten met álle woorden ('knuffel met naam' = knuffels met een naam), pas als dat niets geeft één woord. */
     if (watW.length) {
       /* KEUZEHULP (3-12-2026, klanttest: bij 'bier' stonden Chivas en Bombay Sapphire bovenaan, omdat de groep 'Bier & sterke drank' heet).
          Eerst de strakke zoektekst (ZOEK STRAK: van een gemengde naam alleen het deel dat bij het cadeau past); pas bij minder dan 5 treffers de ruime. */
       var zoekIn = function (fn) {
         var a = alle.filter(function (p) { var zt = fn(p); return watW.every(function (w) { return bevatEen(zt, w); }); });
-        return a;
+        return a.length ? a : alle.filter(function (p) { var zt = fn(p); return watW.some(function (w) { return bevat(zt, w); }); });
       };
       var strak = ZOEK_STRAK ? zoekIn(zoekStrakV) : [];
       alle = strak.length >= 5 ? strak : zoekIn(zoekTekstV);
@@ -6519,7 +6426,7 @@
     window.LK_SEO = 'Rondkijken zonder te zoeken: vijf etalages met onze favorieten, bijzondere ontdekkingen, nieuwe cadeaus, kleine cadeautjes tot 10 euro en cadeaus buiten de gebaande paden. Bij elk cadeau staat waarom.';
     return '<div class="etl binnen">' +
       '<nav class="kruimel" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">›</span> <span>Etalage</span></nav>' +
-      '<header class="etl-hoofd"><span class="etl-oog">Uitgelichte cadeaus</span><h1>De etalage</h1>' +
+      '<header class="etl-hoofd"><span class="etl-oog">Editie van ' + esc(etlDatum(d.van)) + ' tot ' + esc(etlDatum(d.tot)) + '</span><h1>De etalage</h1>' +
         '<p>Rondkijken zonder te zoeken, zoals in een echte cadeauwinkel. Vijf etalages met cadeaus die we zelf uitkozen, en bij elk cadeau waarom. Wat je mooi vindt bewaar je met het hartje; je vindt het terug bij <a href="/favorieten">Mijn lijstje</a>.</p></header>' +
       '<nav class="etl-naar" aria-label="Naar een etalage">' + secties.map(function (x) { return '<button type="button" class="etl-naar-knop" data-etl-naar="' + esc(x.et.slug) + '">' + esc(x.et.naam) + '</button>'; }).join('') + '</nav>' +
       '<div class="etl-balk"><div class="etl-filter" role="group" aria-label="Kies een soort cadeau"><button type="button" class="chip" data-etl-wereld="" aria-pressed="true">Alles <span>' + n + '</span></button>' +
@@ -6532,7 +6439,7 @@
           '<div class="prodgrid etl-grid">' + x.lijst.map(function (r) { return etlKaart(r[0], r[1], x.et.slug); }).join('') + '</div>' +
           '<p class="etl-leeg" hidden>Geen cadeaus van deze soort in deze etalage.</p></section>';
       }).join('') +
-      '<p class="etl-voet">Regelmatig vernieuwd door onze redactie. Prijzen zoals de winkel ze vandaag noemt; je koopt bij de winkel zelf. <a href="/vonk/">Liever geholpen met kiezen? Probeer de Keuzehulp</a>.</p>' +
+      '<p class="etl-voet">Elke week een nieuwe etalage. Prijzen zoals de winkel ze vandaag noemt; je koopt bij de winkel zelf. <a href="/vonk/">Liever geholpen met kiezen? Probeer de Keuzehulp</a>.</p>' +
       '</div>';
   }
   function etalageHomeBlok() {
@@ -7378,14 +7285,14 @@
           return true;
         };
         var precies = alle.filter(function (p) { return hob(p) && pastVoor(p) && pastMom(p) && lftZeker(p) && B.zeker(p); });
-        /* Alleen passende resultaten. */
+        /* Weinig treffers? Eerst 'voor iedereen' (zelfde moment), dan dezelfde persoon met een ander moment. Altijd binnen budget en interesse. */
         var ruimer = [], anders = [];
         if (precies.length < 12) {
           ruimer = alle.filter(function (p) { return precies.indexOf(p) === -1 && hob(p) && (p.voor || []).indexOf('iedereen') !== -1 && pastMom(p); });
           /* 29-11-2026 (controle VONK): bij een kind vulde 'voor iedereen' aan met een Rituals-set, een pizzaschep en een parapluhouder (3 tot 5 jaar, € 50 tot 100).
              Bij een kind vult VONK alleen aan met speelgoed, spellen en kinderboeken waarvan de leeftijd past. */
           if (q.voor === 'kind') ruimer = ruimer.filter(function (p) { return (p.afd === 'speelgoed' || p.afd === 'spellen-puzzels' || /kinder/.test((p.groep || '') + ' ' + (p.vak || ''))) && lftZeker(p); });
-          ruimer = ruimer.filter(function(p){ return B.zeker(p) && lftZeker(p) && pastVoor(p); });
+          anders = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastVoor(p); });
         }
         var VOORKEUR = ['geuren-verzorging', 'sieraden', 'dranken', 'elektronica', 'mode-beauty', 'cadeaus', 'wonen', 'eten-drinken', 'keuken', 'speelgoed', 'boeken-media', 'sport-outdoor', 'hobby'];
         var spreid = function (lijst) {
@@ -7626,7 +7533,7 @@
           (alles.length > 6 ? '<div class="vonk-toover"><a class="knop knop-goud" href="' + maakAdres('/vonk', mq) + '">' + ic('vonk') + ' Nog een keer toveren</a>' : '<div class="vonk-toover">') +
             '<button class="knop knop-rand" type="button" data-vonk-deel="' + esc(maakAdres('/vonk', Object.assign({}, q, { mix: undefined, zes: zes.map(function (p) { return p.id; }).join(',') }))) + '">' + ic('deel') + ' Deel deze ' + zes.length + '</button></div>'
           : tips) +
-        (rest.length ? '<details class="sectie vonk-meer"><summary>Meer passende cadeaus <span class="vonk-noot">(' + getal(rest.length) + ')</span></summary>' + gridMeer(rest, '', 12) + '</details>' : '') +
+        (rest.length ? '<section class="sectie vonk-meer"><div class="sectie-kop"><div><h2>Meer passende cadeaus</h2></div><span class="vonk-noot"><strong>' + alles.length + '</strong> in totaal</span></div>' + gridMeer(rest, '', 12) + '</section>' : '') +
         '<p class="vonk-noot" style="margin-top:14px">De Keuzehulp kijkt naar de kenmerken die wij bij elk product invullen. Je budget wordt nooit overschreden.</p>' +
         '</div>';
     }
@@ -8057,10 +7964,9 @@
         { kop: "Verwennen", tekst: "Een fijne geur of verzorging: iets om zelf van te genieten.", ids: ["dvzn-671060bdfd", "parfum-45dbbae7b4", "parfum-45d8b68540", "parfum-79e274528c"] },
         { kop: "Knus samen", tekst: "Voor de winteravonden op de bank, met z'n tweeën.", ids: ["dvzn-779391", "cl-hema-teddy", "cg-magnetron-sloffen", "bt-49287145423187"] },
         { kop: "Samen doen", tekst: "Een spel voor twee of een uitje: een avond samen als cadeau.", ids: ["bgs-f04e05c013", "g999-3322111a37", "cl-escape2", "dk-1d0dec2fb3"] },
-        { kop: "Iets moois voor in huis", tekst: "Een geurkaars, een bijzondere lamp of een tegeltje met de sterren van jullie dag.", ids: ["mmf-c68ebd1931", "cl-diy-neon", "dvzn-614881", "parfum-6aae891b32", "bp-l087"] },
+        { kop: "Iets moois voor in huis", tekst: "Een geurkaars, een bijzondere lamp of een tegeltje met de sterren van jullie dag.", ids: ["mmf-c68ebd1931", "cl-diy-neon", "dvzn-614881", "parfum-6aae891b32"] },
         { kop: "Iets lekkers", tekst: "Pralines, marsepein of mooie glazen om samen te proosten.", ids: ["t2-hema-2a7e38607b", "dc-2163335415", "bol-9300000020446164", "dw-4000161100379"] },
-        { kop: "Voor haar hobby", tekst: "Haken, schilderen of plannen: iets voor haar vrije uurtjes.", ids: ["dvzn-915298", "cl-hema-agenda", "cl-sp-jaarplanner", "dvzn-494959"] },
-        { kop: "Persoonlijk en dierbaar", tekst: "Kies een foto, naam of gravure die voor jullie iets betekent.", ids: ["cl-pf-linnen", "myka-11001365404"] }
+        { kop: "Voor haar hobby", tekst: "Haken, schilderen of plannen: iets voor haar vrije uurtjes.", ids: ["dvzn-915298", "cl-hema-agenda", "cl-sp-jaarplanner", "dvzn-494959"] }
       ],
       slot: "Meer ideeën vind je bij <a href=\"/gids/kerstcadeau-voor-haar\">Kerstcadeau voor haar</a> en <a href=\"/c/cadeaus/kerst\">alle kerstcadeaus</a>. Voor hem: <a href=\"/gids/kerstcadeau-vriend\">Kerstcadeau voor je vriend</a>." },
     { slug: "kerstcadeau-vriend", beeld: "bol-9300000167137761", vakken: ['cadeaus/kerst'],
@@ -8179,7 +8085,7 @@
         { kop: "Iets lekkers dat opgaat", tekst: "Voor bij de borrel of de barbecue, en nooit dubbel.", ids: ["bol-9300000250399375", "butchery-488fcb5be7", "butchery-8ba201a540", "dw-4000161210283"] },
         { kop: "Mooier dan wat hij al heeft", tekst: "Dingen die hij elke week gebruikt, maar dan net wat mooier.", ids: ["soella-e86097f404", "butchery-0ccacfe2d7", "dvzn-1deadb3602", "fiftie-34d2b3ccc1"] },
         { kop: "Om te lachen", tekst: "Kleine grappen waar hij nog lang over praat.", ids: ["cg-useless-box", "cg-pratende-flessenopener", "dvzn-9fa32eee7e", "cg-goudstaaf-deurstop"] },
-        { kop: "Voor zijn bureau of mancave", tekst: "Om naar te kijken, te bouwen of mee te spelen.", ids: ["tt-dvzn-d0fc92f962", "fiftie-8d57ad4469", "cl-lego-f1", "cl-atari-arcade", "dvzn-557193"] },
+        { kop: "Voor zijn bureau of mancave", tekst: "Om naar te kijken, te bouwen of mee te spelen.", ids: ["tt-dvzn-d0fc92f962", "fiftie-8d57ad4469", "cl-lego-f1", "cl-atari-arcade"] },
         { kop: "Iets persoonlijks", tekst: "Met een naam, een datum of een eigen foto: dat heeft hij nog niet.", ids: ["ptm-9", "smartp-1ed3987d88", "bol-9300000152299678", "mmf-63b16f5c97"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/gids/cadeau-voor-man\">Cadeau voor een man</a>, <a href=\"/gids/kerstcadeau-voor-hem\">Kerstcadeau voor hem</a> en <a href=\"/gids/belevenis-cadeau\">Een belevenis cadeau geven</a>. Of kijk bij <a href=\"/voor/hem\">alle cadeaus voor hem</a>." },
@@ -8240,16 +8146,15 @@
       slot: "Meer ideeën staan bij <a href=\"/gelegenheid/afscheid-pensioen/collega\">Afscheid voor een collega</a>, <a href=\"/gids/cadeau-voor-pensioen\">Cadeau voor iemand met pensioen</a> en <a href=\"/gids/cadeau-voor-collega\">Cadeau voor een collega</a>." },
     { slug: "kerstcadeau-ideeen", beeld: "dvzn-746890", vakken: ["cadeaus/kerst"],
       titel: "Kerstcadeau ideeën: 24 cadeaus voor iedereen onder de kerstboom", kort: "Kleine cadeautjes, voor haar, voor hem, voor kinderen en tieners, om samen te spelen en iets persoonlijks.",
-      intro: "Op zoek naar een kerstcadeau? Kerst 2026 valt op vrijdag 25 en zaterdag 26 december. Hieronder staan 24 ideeën in zes soorten: kleine cadeautjes onder de 15 euro, iets voor haar, iets voor hem, voor kinderen en tieners, spellen om samen te spelen met kerst en iets persoonlijks. Van kleine cadeaus voor aan tafel tot een instant camera.",
+      intro: "Op zoek naar een kerstcadeau? Kerst 2026 valt op vrijdag 25 en zaterdag 26 december. Hieronder staan 24 ideeën in zes soorten: kleine cadeautjes onder de 15 euro, iets voor haar, iets voor hem, voor kinderen en tieners, spellen om samen te spelen met kerst en iets persoonlijks. Van Christmas crackers van 7 euro tot een instant camera.",
       delen: [
         { kop: "Zo kies je het goede kerstcadeau", tekst: "Vier dingen die helpen:", lijst: ["Spreek een bedrag af met de familie of vrienden, dan is het voor iedereen eerlijk.", "Bestel op tijd: rond kerst duurt bezorgen vaak langer.", "Een spel geeft iets extra's: dan heb je met kerst meteen iets om samen te doen.", "Lootjes trekken met de familie? Dat kan gratis bij ons op de pagina Lootjes trekken, en niemand ziet wie wie heeft."] },
-        { kop: "Kleine cadeautjes onder de 15 euro", tekst: "Voor onder de boom of naast het bord.", ids: ["hema-57f8ed0fec", "hema-9330c9dee9", "cl-lindt-teddy"] },
-        { kop: "Voor haar", tekst: "Een geur voor in huis, bloemen die nooit verwelken en iets lekkers.", ids: ["bol-9300000131876375", "cl-25949", "dvzn-801397", "parfum-981dabec99", "dvzn-310643"] },
+        { kop: "Kleine cadeautjes onder de 15 euro", tekst: "Voor onder de boom of naast het bord.", ids: ["hema-57f8ed0fec", "hema-9330c9dee9", "cl-lindt-teddy", "dkam-4ad5b1cc61"] },
+        { kop: "Voor haar", tekst: "Een geur voor in huis, bloemen die nooit verwelken en iets lekkers.", ids: ["bol-9300000131876375", "cl-25949", "dvzn-801397", "parfum-981dabec99"] },
         { kop: "Voor hem", tekst: "Sokken in een ginfles, whiskyglazen, een foute trui of iets om te bouwen.", ids: ["dvzn-506744c169", "cg-rocking-whisky-glazen", "tt-bellatio-880a93e375", "bol-9300000237345417"] },
         { kop: "Voor kinderen en tieners", tekst: "Lampjes, een kersttrui en een knuffel.", ids: ["dvzn-746890", "lego-27b82426d9", "t2-nedgame-8b7f297dc1", "hema-8c25c71c2b"] },
         { kop: "Samen spelen met kerst", tekst: "Voor na het kerstdiner, met de hele familie.", ids: ["dvzn-4e9451d3df", "cl-30seconds", "999g-999bom01", "cl-flip7"] },
-        { kop: "Iets persoonlijks", tekst: "Met eigen foto's, of iets om ieder jaar weer neer te zetten.", ids: ["smartp-4849c81cba", "bol-9300000303263562", "lego-31214"] },
-        { kop: "Feestelijke extra’s", tekst: "Een kleine verrassing voor aan tafel of een kerstdecoratie om weer neer te zetten.", ids: ["dkam-4ad5b1cc61", "country-0fd006d070"] }
+        { kop: "Iets persoonlijks", tekst: "Met eigen foto's, of iets om ieder jaar weer neer te zetten.", ids: ["smartp-4849c81cba", "bol-9300000303263562", "lego-31214", "country-0fd006d070"] }
       ],
       slot: "Lootjes trekken met de familie? Dat doe je gratis bij <a href=\"/lootjes-trekken\">Lootjes trekken</a>. Meer ideeën staan bij <a href=\"/c/cadeaus/kerst\">Kerstcadeaus</a>, <a href=\"/gids/kerstcadeau-voor-haar\">Kerstcadeau voor haar</a>, <a href=\"/gids/kerstcadeau-voor-hem\">Kerstcadeau voor hem</a> en <a href=\"/gids/kerstpakket-ideeen\">Kerstpakket ideeën</a>." },
     { slug: "cadeau-16-jaar", beeld: "dvzn-87965e50f5", vakken: ["voor/tieners"],
@@ -8273,10 +8178,9 @@
         { kop: "Voor bij de borrel", tekst: "Kaas, borrelhapjes of een whiskyset met glazen.", ids: ["butchery-80f271721c", "bol-9300000245107849", "hobbym-cc513083ec", "bp-l229"] },
         { kop: "Thee en koffie", tekst: "Mooi servies voor het kopje thee van elke dag.", ids: ["cl-12413", "cl-27618", "dk-00022235", "cl-26422"] },
         { kop: "Voor de tuin", tekst: "Voor wie graag buiten is en vogels kijkt.", ids: ["dk-00041649", "dk-00041643", "cl-windgong", "dvzn-641720"] },
-        { kop: "Lekker aan tafel", tekst: "Iets lekkers om samen van te genieten.", ids: ["cl-dlh-kaaspakket", "dc-2163335415", "dk-00042761", "cl-dk-cacao", "dvzn-801397"] },
+        { kop: "Lekker aan tafel", tekst: "Iets lekkers om samen van te genieten.", ids: ["cl-dlh-kaaspakket", "dc-2163335415", "dk-00042761", "cl-dk-cacao"] },
         { kop: "Puzzelen en spelen", tekst: "Voor rustige avonden of een spel met de familie.", ids: ["bgs-f7d234d17e", "invul-1e1c620b18", "999g-sch58877", "cl-lama"] },
-        { kop: "Iets persoonlijks", tekst: "Met een foto, of iets om haar mee te verwennen.", ids: ["smartp-c4444bc994", "mmf-9ed87c2539", "cl-huisnummer-foto", "parfum-5519078921"] },
-        { kop: "Samen erop uit", tekst: "Kies een uitje dat past bij het gezelschap en bespreek samen een datum.", ids: ["dk-eaf96abc6c", "dk-ce6817f95f"] }
+        { kop: "Iets persoonlijks", tekst: "Met een foto, of iets om haar mee te verwennen.", ids: ["smartp-c4444bc994", "mmf-9ed87c2539", "cl-huisnummer-foto", "parfum-5519078921"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/gids/cadeau-voor-vader\">Cadeau voor je vader</a>, <a href=\"/gids/cadeau-voor-moeder\">Cadeau voor je moeder</a> en <a href=\"/voor/opa-oma\">Cadeaus voor opa en oma</a>." },
     { slug: "cadeau-25-euro", beeld: "dvzn-82c9fc5824", vakken: [], max: 25,
@@ -8315,10 +8219,7 @@
         { kop: "Darten en voetbal", tekst: "Voor de sportieve broer, ook als hij alleen op de bank meekijkt.", ids: ["cl-winmau-neutron", "grotek-57e49bc6a4", "dvzn-4863c18136", "cg-toilet-football"] },
         { kop: "Voor bij een biertje", tekst: "Een vilten tas voor zes flesjes, glazen met jullie foto of een flesopener die zijn biertjes telt.", ids: ["dvzn-5718c70e17", "smartp-1ed3987d88", "cg-pratende-flessenopener", "fiftie-b848fd6c6e"] },
         { kop: "Om te lachen", tekst: "Gekke cadeaus waar hij nog lang over praat.", ids: ["cg-useless-box", "dvzn-dcf2cec7a7", "dvzn-a003b63b40", "t2-cadeau-nl-31dfd27d21"] },
-        { kop: "Muziek en handig", tekst: "Goede oordopjes, een speaker of een oplaadbare zaklamp.", ids: ["coolbl-718443b45b", "bol-9300000189466514", "bol-9300000167137761", "bol-9300000234717251"] },
-        { kop: "Speciaal voor je broer", tekst: "Maak een cadeau persoonlijk met een foto die jullie allebei herkennen.", ids: ["smartp-fe122a4434"] },
-        { kop: "Samen iets beleven", tekst: "Kies een activiteit die past bij wat jullie graag samen doen.", ids: ["dk-4c68d47ad3"] },
-        { kop: "Voor de lekkerbek", tekst: "Voor wie graag iets op tafel zet of zelf aan de slag gaat met de barbecue.", ids: ["butchery-80f271721c", "dvzn-859756"] }
+        { kop: "Muziek en handig", tekst: "Goede oordopjes, een speaker of een oplaadbare zaklamp.", ids: ["coolbl-718443b45b", "bol-9300000189466514", "bol-9300000167137761", "bol-9300000234717251"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/voor/hem\">Cadeaus voor hem</a> en <a href=\"/voor/tieners\">Cadeaus voor tieners</a>. Zoek je iets voor je zus? Kijk bij <a href=\"/gids/cadeau-voor-zus\">Cadeau voor je zus</a>." },
     { slug: "cadeau-50-jaar", beeld: "massa-8de12f27af", vakken: ["cadeaus/voor-hem", "cadeaus/voor-haar"],
@@ -8329,10 +8230,9 @@
         { kop: "Abraham en Sarah", tekst: "Met een knipoog naar de 50.", ids: ["massa-d13af0c18e", "massa-8de12f27af", "fiftie-4f16994756", "dvzn-9c6e6309c6"] },
         { kop: "Voor het feest", tekst: "Een spel, LEGO-cijfers of een taart van marsepein.", ids: ["massa-b14fda081d", "legoshop-f13ef33683", "legoshop-8e65b8eaee", "dw-4000161470748"] },
         { kop: "Voor bij een goed glas", tekst: "Mooie champagneglazen, een whiskyset of iets met een eigen tekst erop.", ids: ["cl-26772", "smartp-11ee960dc1", "smartp-48b3d1162c", "dc-2163335415"] },
-        { kop: "Iets om te onthouden", tekst: "Een poster, een fotoboek of een tegeltje met een foto.", ids: ["ptm-9", "cl-pf-hardcover", "mmf-63b16f5c97", "cg-37e1269b65", "yoursu-dea1d39be2"] },
+        { kop: "Iets om te onthouden", tekst: "Een poster, een fotoboek of een tegeltje met een foto.", ids: ["ptm-9", "cl-pf-hardcover", "mmf-63b16f5c97", "cg-37e1269b65"] },
         { kop: "Samen erop uit", tekst: "Een uitje als cadeau: iets wat je nooit vergeet.", ids: ["dk-dd67a6f2bc", "dk-904317b4e5", "dk-78c5a18049", "dk-2cf3416932"] },
-        { kop: "Om te verwennen", tekst: "Een fijne verzorgingsset, een geur of iets moois voor in huis.", ids: ["t2-cadeau-nl-6e2c684cbd", "lego-10348", "parfum-45dbbae7b4", "parfum-79e274528c"] },
-        { kop: "Nostalgie en muziek", tekst: "Iets voor wie graag naar muziek luistert en van een retro-uitstraling houdt.", ids: ["fs-crosley-tribute"] }
+        { kop: "Om te verwennen", tekst: "Een fijne verzorgingsset, een geur of iets moois voor in huis.", ids: ["t2-cadeau-nl-6e2c684cbd", "lego-10348", "parfum-45dbbae7b4", "parfum-79e274528c"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/gelegenheid/verjaardag\">Verjaardag</a>, <a href=\"/voor/hem\">Cadeaus voor hem</a> en <a href=\"/voor/haar\">Cadeaus voor haar</a>. Ander kroonjaar? Kijk bij <a href=\"/gids/cadeau-40-jaar\">40 jaar</a> of <a href=\"/gids/cadeau-60-jaar\">60 jaar</a>." },
     /* 15-11-2026 (Marius: 'geld verdienen', punt 3): antwoordpagina Black Friday. Zoekwoorden (OpenSEO 15-11): 'wanneer is black friday' 49.500 per maand, 'black friday 2026' 6.600 (KD 10), 'cyber monday' 6.600 (KD 0), 'black friday lego' 480, 'black friday airpods' 320. */
@@ -8354,13 +8254,12 @@
       intro: "Achttien worden is een grote stap: volwassen, misschien het rijbewijs halen, op kamers gaan of voor het eerst naar een festival. Een goed cadeau past bij die nieuwe tijd. Hieronder staan 24 ideeën in zes soorten, voor jongens en meisjes, van een autolader in de vorm van een cactus van 9 euro tot AirPods.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Haalt de jarige zijn of haar rijbewijs? Dan is iets voor de eerste auto een leuk cadeau.", "Gaat de jarige op kamers? Kies iets handigs of gezelligs voor de eigen kamer.", "Muziek en foto’s zijn bij deze leeftijd bijna altijd raak.", "Geef je met de hele familie? Dan kun je samen iets groters kiezen, zoals AirPods of een Instax."] },
-        { kop: "Om de dag te vieren", tekst: "Een kaars, een kaart die blijft zingen of een poster van de dag.", ids: ["massa-9195e5bedc", "cg-57a56fb762", "ptm-9", "dvzn-6e4b6990db", "cg-1b56c4d8b5", "cg-6d10caa3f4"] },
+        { kop: "Om de dag te vieren", tekst: "Een kaars, een kaart die blijft zingen of een poster van de dag.", ids: ["massa-9195e5bedc", "cg-57a56fb762", "ptm-9", "dvzn-6e4b6990db"] },
         { kop: "Voor het rijbewijs en de eerste auto", tekst: "Voor wie net mag rijden.", ids: ["bol-9300000256481937", "dvzn-86c555b6d6", "bol-9300000124265945", "lgt-a800e3c953"] },
         { kop: "Muziek en foto", tekst: "Oordopjes, een speaker of een camera voor alle mooie momenten.", ids: ["bol-9300000303263562", "bol-9300000167137761", "cl-airpods5", "bol-9300000189466514"] },
         { kop: "Voor op kamers", tekst: "Licht, een deken met mouwen en een grote kruik voor koude avonden op kamers.", ids: ["coolgi-29be901732", "dvzn-b584c30354", "cl-diy-neon", "cg-xxl-warmwaterkruik"] },
         { kop: "Samen lachen", tekst: "Spellen voor op een feestje of met vrienden.", ids: ["cl-hitster", "cl-exploding", "cl-beanboozled", "dvzn-814850"] },
-        { kop: "Om te verwennen", tekst: "Verzorging en iets warms voor thuis.", ids: ["bol-9300000060629305", "cl-laneige-glaze", "hema-efaa95f521", "dvzn-dcd93d79e7"] },
-        { kop: "Een eerste avontuur", tekst: "Een activiteit om te geven of iets om toekomstige reizen op bij te houden.", ids: ["dk-4c68d47ad3", "cadeau-8823aec077"] }
+        { kop: "Om te verwennen", tekst: "Verzorging en iets warms voor thuis.", ids: ["bol-9300000060629305", "cl-laneige-glaze", "hema-efaa95f521", "dvzn-dcd93d79e7"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/voor/tieners\">Cadeaus voor tieners</a> en <a href=\"/gelegenheid/geslaagd\">Geslaagd</a>. Voor jongere tieners: <a href=\"/gids/cadeau-14-jaar\">Cadeau 14 jaar</a> en <a href=\"/gids/cadeau-13-jaar\">13 jaar</a>." },
     { slug: "cadeau-zwangere-vrouw", beeld: "sp-zwangerschapsdagboek", vakken: ["cadeaus/baby-kraam", "cadeaus/voor-haar"],
@@ -8406,13 +8305,12 @@
       intro: "Dertig worden is een mijlpaal: vaak een eigen huis, een vaste baan en vrienden die allemaal tegelijk 30 worden. Een goed cadeau past bij die tijd: iets moois voor in huis, een avond samen of een fles die net iets beter is dan normaal. Hieronder staan 24 ideeën in zes soorten, van een geurkaars met 30 erop van 9 euro tot een nacht in een pod op de Veluwe.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Een grap over 30 jaar mag, zolang de jarige er zelf om kan lachen.", "Woont de jarige net op zichzelf? Iets voor het eigen huis wordt elke dag gebruikt.", "Iets om samen te doen is vaak het leukste cadeau: een uitje of een spel voor een avond met vrienden.", "Geef je met een groep? Dan kun je samen iets groters kiezen."] },
-        { kop: "Om de dag te vieren", tekst: "Iets kleins voor op de verjaardag zelf.", ids: ["massa-9195e5bedc", "legoshop-f13ef33683", "cg-57a56fb762", "bloom-6d523c18f4", "cg-bdd7dcd736"] },
+        { kop: "Om de dag te vieren", tekst: "Iets kleins voor op de verjaardag zelf.", ids: ["massa-9195e5bedc", "legoshop-f13ef33683", "cg-57a56fb762", "bloom-6d523c18f4"] },
         { kop: "Voor bij een goed glas", tekst: "Mooie champagneglazen, een cocktailset, een whiskykaraf of een heupfles met eigen tekst.", ids: ["cg-cocktail-shaker-set", "dvzn-332357", "smartp-11ee960dc1", "dc-2163335415"] },
-        { kop: "Voor het eigen huis", tekst: "Een plank, een lamp of een rookmaker voor een cocktail met een twist.", ids: ["dille-58dac9bd47", "dvzn-208667", "dvzn-530181", "tt-country-acc-40291bdfe5", "dvzn-196608"] },
+        { kop: "Voor het eigen huis", tekst: "Een plank, een lamp of een rookmaker voor een cocktail met een twist.", ids: ["dille-58dac9bd47", "dvzn-208667", "dvzn-530181", "tt-country-acc-40291bdfe5"] },
         { kop: "Samen doen", tekst: "Een uitje of een spel voor een avond met vrienden.", ids: ["dk-dd67a6f2bc", "dk-4c68d47ad3", "cl-hitster", "cl-wavelength"] },
         { kop: "Om te lachen", tekst: "Voor de jarige met humor.", ids: ["dvzn-c15dcffb40", "cg-useless-box", "dvzn-dcc8e0b22d", "cg-pratende-flessenopener"] },
-        { kop: "Om te verwennen", tekst: "Iets fijns voor jezelf, of een camera voor alle feestjes.", ids: ["dvzn-648493", "lego-10348", "bol-9300000303263562", "parfum-45dbbae7b4"] },
-        { kop: "Persoonlijke plannen en herinneringen", tekst: "Een plek voor plannen, wensen en herinneringen.", ids: ["yoursu-0761a02a9e"] }
+        { kop: "Om te verwennen", tekst: "Iets fijns voor jezelf, of een camera voor alle feestjes.", ids: ["dvzn-648493", "lego-10348", "bol-9300000303263562", "parfum-45dbbae7b4"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/gelegenheid/verjaardag\">Verjaardag</a>. Wordt iemand 40 of 50? Kijk bij <a href=\"/gids/cadeau-40-jaar\">Cadeau 40 jaar</a> en <a href=\"/gids/cadeau-50-jaar\">Cadeau 50 jaar</a>." },
     { slug: "cadeau-40-jaar", beeld: "dk-85478160d2", vakken: ["cadeaus/voor-hem", "cadeaus/voor-haar"],
@@ -8422,7 +8320,7 @@
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Een whiskyglas of heupfles met een eigen tekst en het jaartal: dat onthoudt iedereen.", "Iets om te doen (een uitje, een bouwpakket) is vaak leuker dan nog een spullen-cadeau.", "Geef je met de hele familie of het werk? Kies dan een uitje of een goede fles.", "Iets persoonlijks zoals een fotoboek of een poster blijft het langst."] },
         { kop: "Voor het feest", tekst: "Iets geks voor op de verjaardag zelf.", ids: ["legoshop-f13ef33683", "legoshop-8e65b8eaee", "cg-1b56c4d8b5", "cg-57a56fb762"] },
         { kop: "Voor bij een goed glas", tekst: "Een whiskyset, een heupfles of glas met eigen tekst, of een rookmaker voor cocktails.", ids: ["cl-26772", "smartp-11ee960dc1", "smartp-48b3d1162c", "dvzn-208667"] },
-        { kop: "Iets om te bouwen", tekst: "LEGO en bouwpakketten voor volwassenen.", ids: ["lego-10348", "bol-9300000131876375", "lego-31214", "cl-cb-midsummer", "dvzn-310643"] },
+        { kop: "Iets om te bouwen", tekst: "LEGO en bouwpakketten voor volwassenen.", ids: ["lego-10348", "bol-9300000131876375", "lego-31214", "cl-cb-midsummer"] },
         { kop: "Een uitje", tekst: "Iets wat je nooit vergeet.", ids: ["dk-85478160d2", "dk-904317b4e5", "dk-cd1e8497b2", "dk-3336fea059"] },
         { kop: "Iets om te onthouden", tekst: "Een poster, een fotoboek of een tegeltje.", ids: ["ptm-9", "ptm-15546", "cl-pf-hardcover", "mmf-9ed87c2539"] },
         { kop: "Om te verwennen", tekst: "Een fijne geur, goede muziek of warme voeten.", ids: ["bol-9300000164314619", "cg-magnetron-sloffen", "parfum-79e274528c", "parfum-ab22c2229e"] }
@@ -8433,11 +8331,11 @@
       intro: "Wie 60 wordt, heeft vaak alles al. Dan zit het leukste cadeau in iets om te doen of iets om te onthouden: een fotoboek met de kleinkinderen, een puzzel voor de lange avonden, een voederhuisje voor de vogels of een rondvaart samen. Hieronder staan 24 ideeën in zes soorten, van een geurkaars van 9 euro tot een retro radio.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Heeft de jarige alles al? Kies iets dat op gaat of iets om samen te doen.", "Iets met de (klein)kinderen raakt bijna altijd: een foto, hun namen of een fotoboek.", "Kijk naar de hobby: de tuin, puzzelen, een borrel of muziek.", "Geef je met de familie? Dan kun je samen een uitje of iets groters kiezen."] },
-        { kop: "Om de dag te vieren", tekst: "Een kaart die blijft zingen, een geurkaars of een marsepeintaart.", ids: ["cg-bdd7dcd736", "cg-57a56fb762", "massa-9195e5bedc", "dw-4000161470748", "cadeau-21b87d357f"] },
+        { kop: "Om de dag te vieren", tekst: "Een kaart die blijft zingen, een geurkaars of een marsepeintaart.", ids: ["cg-57a56fb762", "massa-9195e5bedc", "dw-4000161470748", "cadeau-21b87d357f"] },
         { kop: "Voor bij een goed glas", tekst: "Mooie glazen, een whiskyset of een wijnset in een boek.", ids: ["dc-2163335415", "cl-26772", "cg-rocking-whisky-glazen", "dvzn-243456"] },
-        { kop: "Voor de tuin", tekst: "Voor wie graag naar de vogels kijkt of in de tuin bezig is.", ids: ["dvzn-794561", "dk-00007580", "cl-24943", "grotek-f441549887", "dk-00041649", "dk-00041373"] },
+        { kop: "Voor de tuin", tekst: "Voor wie graag naar de vogels kijkt of in de tuin bezig is.", ids: ["dvzn-794561", "dk-00007580", "cl-24943", "grotek-f441549887"] },
         { kop: "Puzzelen en spelen", tekst: "Voor de lange avonden en met de familie.", ids: ["dg-311a752fd8", "cl-wasgij", "999g-giggcqa", "bol-1004004000008403"] },
-        { kop: "Iets om te onthouden", tekst: "Een fotoboek, een poster of een tegeltje met een foto.", ids: ["cl-pf-hardcover", "cg-37e1269b65", "mmf-63b16f5c97", "ptm-9", "yoursu-dea1d39be2"] },
+        { kop: "Iets om te onthouden", tekst: "Een fotoboek, een poster of een tegeltje met een foto.", ids: ["cl-pf-hardcover", "cg-37e1269b65", "mmf-63b16f5c97", "ptm-9"] },
         { kop: "Een uitje of iets voor thuis", tekst: "Een rondvaart, een theeproeverij of een radio met bluetooth.", ids: ["dk-c4e8d984dc", "dk-cd1e8497b2", "fs-crosley-tribute", "coolgi-29be901732"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/gelegenheid/verjaardag\">Verjaardag</a>, <a href=\"/voor/opa-oma\">Cadeaus voor opa en oma</a> en <a href=\"/gids/cadeau-voor-pensioen\">Cadeau voor pensioen</a>." },
@@ -8450,8 +8348,7 @@
         { kop: "Trainen in de tuin", tekst: "Een lichtgevende voetbal, een interactieve trainer en keepershandschoenen: zo oefen je ook thuis.", ids: ["bol-9200000079164901", "bol-9300000262196770", "cl-reusch-keeper", "fitwin-e415c046b1"] },
         { kop: "Binnen voetballen", tekst: "Tafelvoetbal en voetbalspellen voor als het regent.", ids: ["mega-322134bc0a", "cl-umbro-mini", "bol-9300000262242074", "cl-cougar-world"] },
         { kop: "Gamen en spellen", tekst: "Voetbal op de spelcomputer, aan tafel of in een puzzelboek.", ids: ["bol-9300000341079798", "dgsw-d39d3ac317", "cl-denksport-voetbal"] },
-        { kop: "Grappig en persoonlijk", tekst: "Een lamp met zijn of haar naam, of een doeltje voor op de wc.", ids: ["bol-9300000426946863", "cg-toilet-football", "cl-nivea-realmadrid", "mmf-b99ea99ff6", "dvzn-4863c18136", "dvzn-36d2ca9a97"] },
-        { kop: "Voor supporters", tekst: "Kies de club waarvan de ontvanger supporter is.", ids: ["dgsw-35ae303df3", "dgsw-5f1d1ef72c", "dgsw-4b942b51a8"] }
+        { kop: "Grappig en persoonlijk", tekst: "Een lamp met zijn of haar naam, of een doeltje voor op de wc.", ids: ["bol-9300000426946863", "cg-toilet-football", "cl-nivea-realmadrid", "mmf-b99ea99ff6"] }
       ],
       slot: "Meer vind je bij <a href=\"/c/sport-outdoor\">Sport & outdoor</a> en <a href=\"/voor/tieners\">cadeaus voor tieners</a>. Voor kinderen: <a href=\"/voor/kinderen\">cadeaus voor kinderen</a>." },
     { slug: "kerstcadeau-ouders", beeld: "mmf-63b16f5c97", vakken: ['cadeaus/kerst', 'cadeaus/opa-oma'],
@@ -8463,20 +8360,20 @@
         { kop: "Samen puzzelen en spelen", tekst: "Voor de dagen tussen Kerst en oud en nieuw.", ids: ["dgsw-af39be86e2", "bol-1004004000008403", "999g-sch57989", "cadeau-23f791e50f"] },
         { kop: "Iets lekkers", tekst: "Marsepein, bonbons, een pakket om zelf kruidenboter te maken of kaas.", ids: ["dw-4000161470748", "dk-00040236", "dw-4101730003029", "cadeau-8662e89ec8"] },
         { kop: "Warm en knus", tekst: "Voor de koude avonden op de bank.", ids: ["cg-magnetron-sloffen", "coolgi-29be901732", "ex-inventum-hb185", "dk-00044258"] },
-        { kop: "Voor in huis en tuin", tekst: "Een fijne geur in huis, iets voor de vogels, of kerstsfeer.", ids: ["countr-24ef57ce36", "cl-24943", "country-0fd006d070", "parfum-ab22c2229e", "dvzn-794561"] },
+        { kop: "Voor in huis en tuin", tekst: "Een fijne geur in huis, iets voor de vogels, of kerstsfeer.", ids: ["countr-24ef57ce36", "cl-24943", "country-0fd006d070", "parfum-ab22c2229e"] },
         { kop: "Met de (klein)kinderen", tekst: "Een cadeau met jullie foto of namen erop.", ids: ["mmf-63b16f5c97", "cg-37e1269b65", "cl-pf-hardcover", "bol-9300000123980541"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/gids/kerstcadeau-moeder\">Kerstcadeau voor je moeder</a>, <a href=\"/gids/kerstcadeau-vader\">Kerstcadeau voor je vader</a>, <a href=\"/gids/cadeau-voor-schoonouders\">Cadeau voor je schoonouders</a> en <a href=\"/c/cadeaus/kerst\">alle kerstcadeaus</a>." },
     { slug: "kerstpakket-ideeen", beeld: "butchery-80f271721c", vakken: ['cadeaus/kerst', 'eten-drinken'], drank: true,
       titel: "Kerstpakket ideeën: 30 pakketten en cadeausets om te geven", kort: "Voor familie, vrienden, collega's of je personeel: zoet, een borrel, een echt kerstpakket, verwennen of samen een film.",
-      intro: "Wat stop je in een kerstpakket? Iets waar de ontvanger samen met anderen van kan genieten. In plaats van zelf een pakket samen te stellen, kun je ook een kant-en-klaar pakket of een cadeauset geven: chocolade, een borrelpakket, iets voor bij de thee, een goede fles of een filmavond. Hieronder staan ideeën voor verschillende ontvangers, van iets kleins voor bij de thee tot een compleet kerstpakket.",
+      intro: "Wat stop je in een kerstpakket? Iets waar de ontvanger samen met anderen van kan genieten. In plaats van zelf een pakket samen te stellen, kun je ook een kant-en-klaar pakket of een cadeauset geven: chocolade, een borrelpakket, iets voor bij de thee, een goede fles of een filmavond. Hieronder staan 28 ideeën in zeven soorten, van een blik stroopwafels tot een luxe cadeauset, met ook een rij voor je personeel of klanten.",
       delen: [
         { kop: "Zo kies je het goede kerstpakket", tekst: "Vier dingen die helpen:", lijst: ["Een pakket voor collega's? Kies iets dat iedereen kan gebruiken; niet iedereen drinkt alcohol.", "Iets om samen te doen, zoals een filmavond of een borrel, maakt er een gezellige avond van.", "Een brievenbuspakket hoeft niet thuis afgehaald te worden: het past door de brievenbus.", "Bestel op tijd: rond Kerst is het druk bij de bezorgers."] },
-        { kop: "Echte kerstpakketten", tekst: "Kant-en-klaar in een mooie doos: voor collega's, familie of vrienden.", ids: ["bol-9300000444859249", "bol-9300000057001441", "bol-9300000442610569"] },
-        { kop: "Verwenpakketten", tekst: "Een cadeauset met zeep, douchegel en lotion: om van te genieten.", ids: ["gestr-fe3d14ff38", "bol-9300000241034185", "parfum-7e28f46e8a", "parfum-45d8b68540", "hema-0fdbc8db9f", "cadeau-c4b87938c9"] },
-        { kop: "Zoet en lekker", tekst: "Chocolade en karamel om te delen.", ids: ["bol-9300000251768734", "bol-9200000117297651", "bol-9300000158510566", "bol-9300000000837154", "bp-l303", "bol-9300000183768479"] },
-        { kop: "Borrelpakketten", tekst: "Voor bij de borrel, de barbecue of een pastadiner: hapjes, sauzen en truffel.", ids: ["butchery-80f271721c", "bp-l229", "cl-jackdaniels-bbq", "bol-9300000250399375", "bol-9300000245107849"] },
-        { kop: "Voor je personeel of klanten", tekst: "Stem het pakket af op het team en het aantal ontvangers. Controleer bij de winkel de voorraad, bezorging en voorwaarden voor grotere bestellingen.", ids: ["bol-9300000240085621", "bol-9300000257112864"] },
+        { kop: "Verwenpakketten", tekst: "Een cadeauset met zeep, douchegel en lotion: om van te genieten.", ids: ["gestr-fe3d14ff38", "bol-9300000241034185", "parfum-7e28f46e8a", "parfum-45d8b68540"] },
+        { kop: "Zoet en lekker", tekst: "Chocolade en karamel om te delen.", ids: ["bol-9300000251768734", "bol-9200000117297651", "bol-9300000158510566", "bol-9300000000837154"] },
+        { kop: "Borrelpakketten", tekst: "Voor bij de borrel, de barbecue of een pastadiner: hapjes, sauzen en truffel.", ids: ["butchery-80f271721c", "bp-l229", "cl-jackdaniels-bbq", "bol-9300000250399375"] },
+        { kop: "Echte kerstpakketten", tekst: "Kant-en-klaar in een mooie doos: voor collega's, familie of vrienden.", ids: ["bol-9300000444859249", "bol-9300000245107849", "bol-9300000057001441", "bol-9300000442610569"] },
+        { kop: "Voor je personeel of klanten", tekst: "Iets wat iedereen lust, zonder alcohol en onder de 25 euro, zodat je er makkelijk tien of twintig van bestelt. De brievenbuspakketten worden thuis bezorgd, ook bij wie thuiswerkt. Bestel ruim op tijd: bij grote aantallen kijk je bij de winkel of er genoeg op voorraad is.", ids: ["bol-9300000183768479", "bol-9300000240085621", "bol-9300000257112864", "bp-l303"] },
         { kop: "Voor de bierliefhebber", tekst: "Een bierbon van Biercheque: de ontvanger kiest zelf speciaalbier, een bierpakket of een proeverij. Je kiest zelf het bedrag, van 10 tot 150 euro. De kerstbon verstuur je meteen per mail, ook zakelijk voor je personeel. Alleen voor wie 18 jaar of ouder is.", ids: ["bierch-39dea6c2d9", "bierch-64e888b69d"] },
         { kop: "Bij de thee en koffie", tekst: "Thee, koekjes of iets om zelf te bakken.", ids: ["bol-9300000274596871", "dkam-b1412ff2b5", "dk-00043581", "hema-8eff9a5ada"] },
         { kop: "Samen thuis", tekst: "Een filmavond, iets voor de Formule 1-fan of een fondue.", ids: ["cg-retro-popcorn-machine", "cl-filmpakket", "cl-lego-f1", "dvzn-801397"] }
@@ -8666,9 +8563,7 @@
         { kop: 'Voor haar: stijl en zelf maken', tekst: 'Een gouden kettinkje met haar beginletter, armbandjes maken met vriendinnen, een make-upspiegel met licht of een verwenpakket.',
           ids: ['pry-zh2x', 'boeken-b4ca80eae9', 'dvzn-380a317e19', 'bol-9300000162839311'] },
         { kop: 'Handig (en stiekem cool)', tekst: 'Een piepklein cameraatje aan je sleutelbos, een activity tracker of een LEGO-auto voor op de kamer: praktisch, maar wel leuk om te krijgen.',
-          ids: ['bol-9300000249442089', 'cb-galaxy-fit3', 'coolbl-26e9618309', 'bol-9300000234717251'] },
-        { kop: "Samen spelen en lachen", tekst: "Een spel voor aan tafel of een korte wedstrijd thuis.", ids: ["cl-exploding", "cl-buffalo-airhockey"] },
-        { kop: "Kamer en sfeer", tekst: "Een lamp voor de kamer of iets om zelf te maken.", ids: ["dvzn-6795"] }
+          ids: ['bol-9300000249442089', 'cb-galaxy-fit3', 'coolbl-26e9618309', 'bol-9300000234717251'] }
       ],
       slot: 'Meer ideeën staan bij <a href="/voor/tieners">Cadeaus voor tieners</a>. Wat er nu viraal gaat, lees je in <a href="/gids/hypes-2026">De hypes van 2026</a> en <a href="/gids/virale-cadeaus-2026">Virale cadeaus 2026</a>.' },
     { slug: 'noodpakket-checklist', beeld: 'bol-9300000184877600', vakken: ['noodpakket-survival', 'noodpakket-survival/noodpakketten', 'noodpakket-survival/noodradio', 'noodpakket-survival/water-eten', 'noodpakket-survival/licht-stroom', 'noodpakket-survival/ehbo-brand'],
@@ -8752,7 +8647,7 @@
       slot: 'Meer kleine cadeautjes staan bij <a href="/c/cadeaus/sint-onder-15">Sinterklaas onder €15</a>. Alles voor pakjesavond vind je bij <a href="/c/cadeaus/sinterklaas">Sinterklaas</a>.' },
     { slug: 'speelgoed-van-het-jaar-2026', beeld: 'bol-9300000246863962', vakken: ['speelgoed', 'speelgoed/bord-kaartspellen', 'speelgoed/lego', 'speelgoed/autos-treinen-rc', 'speelgoed/baby-houten', 'cadeaus/voor-kinderen', 'cadeaus/sinterklaas'],
       titel: 'Speelgoed van het Jaar 2026: de winnaars op een rij', kort: 'Bekroond speelgoed en spellen, gekozen door een vakjury en door heel Nederland.',
-      intro: 'Elk jaar kiest een vakjury het beste speelgoed van Nederland, en daarna stemt heel Nederland mee voor de publieksprijs. De juryprijzen en publieksprijzen zijn afzonderlijke onderscheidingen. Deze gids toont een selectie uit 2026, gegroepeerd per soort speelgoed.',
+      intro: 'Elk jaar kiest een vakjury het beste speelgoed van Nederland, en daarna stemt heel Nederland mee voor de publieksprijs. Zo’n winnaar is een veilige keuze: getest, leuk om mee te spelen en vaak een echte hit. Hier staan de winnaars van 2026 die je bij ons vindt, op een rij per soort.',
       delen: [
         { kop: 'Spellen voor het hele gezin', tekst: 'Snelle kaartspellen en spannende bordspellen voor aan tafel.',
           ids: ['bol-9300000246863962', 'bol-9300000277694649'] },
@@ -8838,9 +8733,9 @@
       intro: 'Een kerstcadeau voor een collega moet niet te persoonlijk zijn en ook niet te duur. Maar het mag wel een echt cadeau zijn: iets wat ze elke werkdag gebruiken, of iets om thuis van te genieten. Dus geen zak chips of een reep chocola die je zo in de supermarkt koopt, maar iets waar ze nog lang aan terugdenken. Geef je met het hele team? Dan kun je wat groter denken.',
       delen: [
         { kop: 'Klein bedankje (tot €15)', tekst: 'Voor de collega die je iets wilt geven, zonder dat het gek wordt. Klein, maar ze gebruiken het echt.',
-          ids: ['hema-8eff9a5ada', 'bol-9300000338660274', 'dk-00025723', 'cadeau-f102403119', 'dvzn-32f325624d'] },
+          ids: ['hema-8eff9a5ada', 'bol-9300000338660274', 'dk-00025723', 'cadeau-f102403119'] },
         { kop: 'Iets moois voor op het bureau of thuis (€15 tot €25)', tekst: 'Een goede pen, een plantje dat bijna niet dood kan, een fijne geur of iets lekkers voor in de keuken: daar heeft iemand de hele winter plezier van.',
-          ids: ["dvzn-172862", "dvzn-4652542799", "dvzn-562225", "bol-9300000250399375", "cg-d0e947b38d", "dkam-b1412ff2b5", "bp-l229"] },
+          ids: ['dvzn-172862', 'dvzn-4652542799', 'dvzn-562225', 'bol-9300000250399375'] },
         { kop: 'Met het hele team (€25 en meer)', tekst: 'Als je met z’n allen iets geeft, bijvoorbeeld aan de baas of aan iemand die weggaat: een verwenset of iets van een topmerk.',
           ids: ['bol-9300000023740845', 'bol-9300000247524836', 'dvzn-814850', 'bol-9300000172779296', 'bol-9300000021869451'] }
       ],
@@ -9083,8 +8978,7 @@
           ids: ['cl-the-mind', 'cl-pictionary', 'cl-ttr-europe'] },
         { kop: 'Mooi voor in huis', tekst: 'Bloemen die blijven, een lamp op zonne-energie en een camera voor jullie mooiste momenten.',
           ids: ['bol-9300000131876375', 'dvzn-530181', 'bol-9300000303263562'] },
-        { kop: 'Tip: geef er een herinnering bij', tekst: 'Zoek een oude foto van jullie twee op en stop die bij het cadeau, met een kaartje over wat jullie samen hebben meegemaakt. Daar wordt elke zus stil van, hoe klein het cadeau ook is.' },
-        { kop: "Samen iets beleven", tekst: "Kies een activiteit die past bij wat jullie graag samen doen.", ids: ["dk-4df422d666", "dk-106dfb2cf5", "dk-6d71e6ff7d"] }
+        { kop: 'Tip: geef er een herinnering bij', tekst: 'Zoek een oude foto van jullie twee op en stop die bij het cadeau, met een kaartje over wat jullie samen hebben meegemaakt. Daar wordt elke zus stil van, hoe klein het cadeau ook is.' }
       ],
       slot: 'Meer ideeën staan bij <a href="/voor/haar">Cadeaus voor haar</a> en in de gids <a href="/gids/cadeau-voor-vriendin">Cadeau voor je vriendin</a>. Zoek je iets voor je broer? Kijk bij <a href="/gids/cadeau-voor-broer">Cadeau voor je broer</a>.' },
     { slug: 'kraamcadeau', beeld: 'knufk-bambam-pakket', vakken: ['cadeaus/baby-kraam', 'speelgoed/baby-peuter', 'cadeaus/voor-kinderen'],
@@ -9141,12 +9035,11 @@
         { kop: 'Licht en sfeer', tekst: 'Van een weckpot die overdag oplaadt in de vensterbank tot een lichtsnoer voor de tuin.',
           ids: ['dvzn-530181', 'cl-led-glas', 'bol-9300000159425017', 'cl-bijen-solar'] },
         { kop: 'Voor aan tafel', tekst: 'Een borrelplank met hun nieuwe stad, een flinke serveerplank en een borrelpakket: zo is de eerste borrel meteen geregeld.',
-          ids: ['bol-9300000221559933', 'tt-country-acc-40291bdfe5', 'dille-58dac9bd47', 'butchery-80f271721c', 'cg-instantcoaster'] },
+          ids: ['bol-9300000221559933', 'tt-country-acc-40291bdfe5', 'dille-58dac9bd47', 'butchery-80f271721c'] },
         { kop: 'Vrolijke details', tekst: 'Een wiebelend geluksmannetje, een knipogende kattenklok of een vaas met kleur: kleine dingen die een huis eigen maken.',
           ids: ['westwing-0f62b95423', 'dvzn-614881', 't2-hema-52e407e77f'] },
         { kop: 'Om te proosten op het nieuwe huis', tekst: 'Mooie glazen, een karaf of een cocktailset: het eerste feestje in het nieuwe huis kan beginnen.',
-          ids: ['dc-2163335415', 'bol-9300000225911874', 'bol-9300000123232813'] },
-        { kop: "Praktisch voor het nieuwe huis", tekst: "Een praktisch cadeau voor de voordeur of de keuken, met een persoonlijk detail.", ids: ["cg-pers-doormatpets-doormat", "cl-huisnummer-foto", "smartp-f6e8563993", "t2-smartphoto-87045af116"] }
+          ids: ['dc-2163335415', 'bol-9300000225911874', 'bol-9300000123232813'] }
       ],
       slot: 'Meer ideeën staan bij <a href="/gelegenheid/housewarming">Housewarming</a> en <a href="/c/wonen">Wonen</a>.' },
     { slug: 'cadeau-wijnliefhebber', drank: true, beeld: 'bol-9300000225911874', vakken: ['eten-drinken/wijn', 'eten-drinken/bubbels', 'eten-drinken/drankaccessoires'],
@@ -9187,7 +9080,7 @@
         { kop: 'De hond overal in huis', tekst: 'Een deken met een portret van de eigen hond, een kruik in de vorm van een hond of een deurmat met een bulldog: voor wie zijn hond overal wil zien.',
           ids: ['cg-pers-fineartpetblanket-blanket-plush', 'dvzn-228023', 'cadeau-b46e89dfcc', 'countr-8c41e8241e'] },
         { kop: 'Voor het baasje', tekst: 'Een voerbak die mooi staat in de keuken, een riem vol worstjes of een mok voor bij het aaien: hier zie je de hondenliefde vanaf.',
-          ids: ['ww-dgg43412153851', 'dvzn-376007', 'dvzn-358202', 'dvzn-401757', 'cl-25949', 'dvzn-5fa20c3358', 'dvzn-a26cec5b63'] }
+          ids: ['ww-dgg43412153851', 'dvzn-376007', 'dvzn-358202', 'dvzn-401757'] }
       ],
       slot: 'Meer voor huisdieren vind je bij <a href="/c/dieren">Dieren</a>. Ook een kat in huis? Kijk bij <a href="/c/dieren/kat">Katten</a>.' },
     /* 5-12-2026 (Marius: meer gevonden worden door ChatGPT en Google): drie nieuwe liefhebber-gidsen. */
@@ -9206,7 +9099,7 @@
         { kop: 'Krabben mag', tekst: 'Krabplanken in gekke vormen die ook nog eens leuk staan in de kamer.',
           ids: ['dvzn-896662', 'dvzn-723463', 'cg-haai-kattenmand-deluxe', 'dvzn-42cf2c8c5a'] },
         { kop: 'Voor het baasje', tekst: 'Een spaarpot met een stelende kat, een mok vol poezen of een lampje in de vorm van een kat: hier zie je de kattenliefde vanaf.',
-          ids: ['dvzn-6791', 'dvzn-506a2e0706', 'cadeau-c6c97ade65', 'dvzn-99610b59d5', 'dvzn-06e0c194cf'] }
+          ids: ['dvzn-6791', 'dvzn-506a2e0706', 'cadeau-c6c97ade65', 'dvzn-99610b59d5'] }
       ],
       slot: 'Meer voor de kat vind je bij <a href="/c/dieren/kat">Katten</a>. Ook een hond in huis? Lees dan <a href="/gids/cadeau-hondenliefhebber">Cadeau voor een hondenliefhebber</a>.' },
     { slug: 'cadeau-koffieliefhebber', beeld: 'joybuy-ccde07788e', vakken: ['wonen/koffie-thee-zetten', 'eten-drinken/koffie-thee', 'keuken/koffie-thee'],
@@ -9218,8 +9111,7 @@
         { kop: 'Zelf de perfecte bak zetten', tekst: 'Een klassieke French press en iets om de cups netjes in op te bergen.',
           ids: ['joybuy-ccde07788e', 'dvzn-362282', 'dk-00025723'] },
         { kop: 'Voor onderweg en op kantoor', tekst: 'Een beker die je koffie warm houdt, of gewoon een mok met een knipoog.',
-          ids: ['dvzn-561478', 'hobbym-cfe3d81cbf', 'dvzn-401757'] },
-        { kop: "Kleine koffie-thema extraatjes", tekst: "Een klein cadeau met een knipoog naar het koffiemoment.", ids: ["dvzn-22f0aff1dc"] }
+          ids: ['dvzn-561478', 'hobbym-cfe3d81cbf', 'dvzn-401757'] }
       ],
       slot: 'Meer vind je bij <a href="/c/eten-drinken/lekkernijen/koffie">Koffie</a> en <a href="/c/wonen/koffie-thee-zetten/koffiemachines">Koffie zetten</a>.' },
     { slug: 'cadeau-tuinliefhebber', beeld: 'dvzn-738626', vakken: ['tuin-klussen/planten-potten', 'tuin-klussen/moestuin-kweken', 'tuin-klussen/tuingereedschap', 'tuin-klussen/vogels-insecten', 'tuin-klussen'],
@@ -9229,11 +9121,11 @@
         { kop: 'Zelf kweken en zaaien', tekst: 'Een kweekset, zaadjes of een moestuinkalender: leuk om mee te beginnen, ook binnen.',
           ids: ['bol-9200000056314395', 'dk-00018018', 'dvzn-221671', 'dk-00043272'] },
         { kop: 'Mooi op het balkon of in de tuin', tekst: 'Een bloempot met pit, een kruik die de planten zelf water geeft of een plantenlamp.',
-          ids: ["dvzn-738626", "dk-00041645", "dvzn-172862", "gestr-13567ce9db", "dvzn-530181"] },
+          ids: ['dvzn-738626', 'dk-00041645', 'dvzn-172862', 'gestr-13567ce9db'] },
         { kop: 'Handig gereedschap', tekst: 'Een nette set gereedschap en een goede snoeischaar gaan jaren mee.',
           ids: ['dkam-f1fdd608e4', 'dkam-8983db1d2d', 'warent-db8bc1f869'] },
         { kop: 'Voor de vogels', tekst: 'Een vogelhuisje en voer- en drinkschaaltjes: zo wordt de tuin ook in de winter druk bezocht.',
-          ids: ['dvzn-794561', 'dvzn-803492', 'dk-00041373', 'dk-00044805', 'dk-00041649'] }
+          ids: ['dvzn-794561', 'dvzn-803492', 'dk-00041373', 'dk-00044805'] }
       ],
       slot: 'Meer vind je bij <a href="/c/tuin-klussen/planten-potten">Planten en potten</a> en <a href="/c/tuin-klussen/vogels-insecten">Vogelhuisjes</a>.' },
     { slug: 'valentijnscadeau-voor-haar', beeld: 'bp-l087', vakken: ['valentijn/voor-haar', 'valentijn', 'cadeaus/voor-haar', 'sieraden'],
@@ -9660,21 +9552,19 @@
   /* 18-11-2026: belooft de titel een aantal ('20 ideeën'), dan volgt dat getal overal in de gids (titel, inleiding, vragen) het aantal cadeaus
      dat de gids echt toont. Alleen het getal uit de titel, en alleen als het hoger is dan wat er te zien is (een cadeau is uitverkocht of te duur
      geworden). Andere getallen ('24 cadeautjes' in een adventskalender) blijven staan. De bouw doet hetzelfde met de Google-titel (LK_GIDS_GETAL). */
-  var GIDS_GETAL = /\b(\d+)(?=\s+(?:(?:leuke|goede|mooie|originele|toffe|kleine|handige|grappige|warme)\s+)?(?:ideeën|ideeen|cadeaus|cadeau-ideeën|cadeautjes|kerstcadeaus|cadeautips|pakketten|cadeausets)\b)/g;
+  var GIDS_GETAL = /\b(\d+)(?=\s+(?:(?:leuke|goede|mooie|originele|toffe|kleine|handige|grappige|warme)\s+)?(?:ideeën|ideeen|cadeaus|cadeau-ideeën|cadeautjes|kerstcadeaus|cadeautips)\b)/g;
   function gidsBelooft(g) { GIDS_GETAL.lastIndex = 0; var m = GIDS_GETAL.exec(g.titel || ''); GIDS_GETAL.lastIndex = 0; return m ? +m[1] : 0; }
   function gidsGetal(g, t) {
     if (!t || !g || !g.delen) return t;
     var b = gidsBelooft(g); if (!b) return t;
     var n = gidsZichtbaar(g).length;
-    return String(t).replace(GIDS_GETAL, function (m, getal, begin, zin) {
-      return +getal === b || /(?:hieronder|in deze gids)\s+(?:staan|vind je)\s*$/i.test(zin.slice(0, begin)) ? String(n) : m;
-    });
+    return n && n < b ? String(t).replace(GIDS_GETAL, function (m) { return +m === b ? String(n) : m; }) : t;
   }
   function gidsTitel(g) { return gidsGetal(g, g.titel); }
   /* Prijsbereik van een gids, uitgerekend met de prijzen van nu (vaste bedragen in teksten raakten verouderd). */
   function gidsZichtbaar(g) {
-    var uit = [], gezien = new Set();
-    g.delen.forEach(function (d) { (d.ids || []).forEach(function (id) { var p = gidsVind(id); if (gidsOk(g, p) && !gezien.has(p.id)) { gezien.add(p.id); uit.push(p); } }); });
+    var uit = [];
+    g.delen.forEach(function (d) { (d.ids || []).forEach(function (id) { var p = gidsVind(id); if (gidsOk(g, p) && uit.indexOf(p) < 0) uit.push(p); }); });
     return uit;
   }
   function gidsBereik(g) {
@@ -10881,8 +10771,7 @@
     ['/gids/cadeau-50-jaar', '50 jaar|abraham|sarah|vijftig jaar|50ste verjaardag|50e verjaardag|man 50 jaar|vrouw 50 jaar|50 jaar man|50 jaar vrouw|abraham cadeau|sarah cadeau'],
     ['/gids/cadeau-18-jaar', '18 jaar|18e verjaardag|18de verjaardag|achttien jaar|18 worden|meisje 18 jaar|jongen 18 jaar'],
     ['/gids/black-friday-2026', 'wanneer is black friday|wanneer black friday|black friday datum|datum black friday|wanneer is cyber monday|cyber monday|black friday tips'],
-    ['/collectie/cadeaupakketten', 'kerstpakket|kerstpakketten|kerst pakket|kerst pakketten|kerstbox|kerstboxen'],
-    ['/gids/kerstpakket-ideeen', 'kerstpakket ideeen|kerstpakketten ideeen'],
+    ['/gids/kerstpakket-ideeen', 'kerstpakket|kerstpakketten|kerst pakket|kerstpakket ideeen|kerstbox'],
     /* 3-12-2026 (werklijst S04, klantproeven): hobbywoorden naar de soort met echte gebruiksproducten (vakjes die op 3-12 weer aan staan). */
     ['/c/sport-outdoor/fitness-yoga/yoga-pilates', 'yoga|yoga cadeau|yogacadeau|yogamat|yoga mat|yogablok|yogaset|pilates|yogi|yoga liefhebber|yogaliefhebber|iemand die van yoga houdt'],
     ['/c/koken-tafelen/koffie-thee-zetten/koffiemachines', 'koffie zetten|koffiezetten|koffiezetter|koffieliefhebber|koffie liefhebber|barista|filterkoffie|pour over|v60|french press|cafetiere|moka|percolator|koffiemolen|melkopschuimer|handmatig koffie zetten|cadeau koffieliefhebber'],
@@ -10998,7 +10887,6 @@
      Eerst gaf een link 'cadeau voor vader' 4.005 losse resultaten met een kerststal bovenaan; via het zoekvak kwam je wel goed uit.
      Een cadeauvraag (ontvanger, leeftijd, gelegenheid, bedrag, interesse) gaat naar de Keuzehulp, met de passende gids erbij. */
   function zoekRoute(q) {
-    if (gericht(zoekBudget(q || '').tekst) || drankRijping(q)) return null;
     var r = zoekRoute0(q), lf = (q.match(/\b(\d{1,2})\s*(jaar|jr)?\b/) || [])[1];
     /* 11-12-2026: een tiener of 13+ nooit naar Voor kinderen of baby ('cadeau tiener jongen 14' ging door het woord 'jongen' naar kinderen). */
     if (r && /^\/voor\/(kinderen|baby)/.test(r) && (/tiener|puber/i.test(q) || (lf && +lf >= 13 && +lf <= 19)))
