@@ -1,18 +1,5 @@
 [
 {
-"tijd": "2026-11-25T20:30",
-"deel": "2",
-"nagekeken": 3488,
-"gelezen": 2575,
-"klopt": 2421,
-"prijs": 133,
-"weg": 20,
-"groteSprong": 1,
-"twijfel": [],
-"opSite": 232,
-"seconden": 740
-},
-{
 "tijd": "2026-11-26T12:30",
 "deel": "0",
 "nagekeken": 3451,
@@ -819,5 +806,20 @@
 "twijfel": [],
 "opSite": 204,
 "seconden": 783
+},
+{
+"tijd": "2026-12-16T12:30",
+"deel": "0",
+"nagekeken": 3811,
+"gelezen": 2815,
+"klopt": 2591,
+"prijs": 198,
+"weg": 14,
+"groteSprong": 5,
+"twijfel": [
+"Favoshop"
+],
+"opSite": 287,
+"seconden": 851
 }
 ]
