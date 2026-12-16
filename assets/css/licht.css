@@ -3572,3 +3572,13 @@ html.donker .zoek .zoek-tips button.zt-dicht { color: #eee7da; }
 /* 13-12-2026 (nachtcontrole): lange winkelnamen in de knop van een gids stonden 5 tot 11 px buiten het kader */
 .gi-knop{max-width:100%;min-width:0;white-space:normal;text-align:center;line-height:1.2}
 .gi-acties .gi-knop{flex:0 1 auto}
+
+/* De zes tips blijven in beeld; de volledige lijst is op verzoek beschikbaar. */
+.vonk-meer>summary{cursor:pointer;min-height:44px;padding:10px 0;color:#563b14;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+.vonk-meer>summary:focus-visible{outline:2px solid #186d92;outline-offset:3px}
+.vonk-meer>summary .vonk-noot{color:#454b60}
+.vf-snoer{width:100%;max-width:100%;display:block}
+.vf-keuze .vf-naam,.vf-keuze .vf-onder{overflow-wrap:anywhere}
+.vonk-meer-tips.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:3px;scroll-padding-inline:3px}
+.vonk-meer-tips.chips .chip{flex:none}
+html.donker .vonk-meer>summary,html.donker .vonk-meer>summary .vonk-noot{color:#f0dfb8}

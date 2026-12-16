@@ -724,7 +724,7 @@
     leesKeuringen: leesKeuringen, bewaarKeuringen: bewaarKeuringen, vergeetCache: vergeetCache,
     producten: producten, zichtbaar: zichtbaar, vind: vind, hoortBij: hoortBij, isNieuw: isNieuw,
     favorieten: favorieten, isFavoriet: isFavoriet, wisselFavoriet: wisselFavoriet, telWinkelmand: telWinkelmand,
-    mmfKerst: mmfKerst, esc: esc, euro: euro, icoon: icoon, productBeeld: productBeeld, productKaart: productKaart, sterHtml: sterHtml, zachtAf: zachtAf, nova: NOVA, cz: CZ, lampErin: lampErin, fanLamp: fanLamp, nieuwErin: nieuwErin, etalage: ET
+    mmfKerst: mmfKerst, esc: esc, euro: euro, icoon: icoon, productBeeld: productBeeld, productKaart: productKaart, koopKnop: koopKnop, sterHtml: sterHtml, zachtAf: zachtAf, nova: NOVA, cz: CZ, lampErin: lampErin, fanLamp: fanLamp, nieuwErin: nieuwErin, etalage: ET
   };
 })();
 

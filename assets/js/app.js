@@ -7626,7 +7626,7 @@
           (alles.length > 6 ? '<div class="vonk-toover"><a class="knop knop-goud" href="' + maakAdres('/vonk', mq) + '">' + ic('vonk') + ' Nog een keer toveren</a>' : '<div class="vonk-toover">') +
             '<button class="knop knop-rand" type="button" data-vonk-deel="' + esc(maakAdres('/vonk', Object.assign({}, q, { mix: undefined, zes: zes.map(function (p) { return p.id; }).join(',') }))) + '">' + ic('deel') + ' Deel deze ' + zes.length + '</button></div>'
           : tips) +
-        (rest.length ? '<section class="sectie vonk-meer"><div class="sectie-kop"><div><h2>Meer passende cadeaus</h2></div><span class="vonk-noot"><strong>' + alles.length + '</strong> in totaal</span></div>' + gridMeer(rest, '', 12) + '</section>' : '') +
+        (rest.length ? '<details class="sectie vonk-meer"><summary>Meer passende cadeaus <span class="vonk-noot">(' + getal(rest.length) + ')</span></summary>' + gridMeer(rest, '', 12) + '</details>' : '') +
         '<p class="vonk-noot" style="margin-top:14px">De Keuzehulp kijkt naar de kenmerken die wij bij elk product invullen. Je budget wordt nooit overschreden.</p>' +
         '</div>';
     }
@@ -9660,19 +9660,21 @@
   /* 18-11-2026: belooft de titel een aantal ('20 ideeën'), dan volgt dat getal overal in de gids (titel, inleiding, vragen) het aantal cadeaus
      dat de gids echt toont. Alleen het getal uit de titel, en alleen als het hoger is dan wat er te zien is (een cadeau is uitverkocht of te duur
      geworden). Andere getallen ('24 cadeautjes' in een adventskalender) blijven staan. De bouw doet hetzelfde met de Google-titel (LK_GIDS_GETAL). */
-  var GIDS_GETAL = /\b(\d+)(?=\s+(?:(?:leuke|goede|mooie|originele|toffe|kleine|handige|grappige|warme)\s+)?(?:ideeën|ideeen|cadeaus|cadeau-ideeën|cadeautjes|kerstcadeaus|cadeautips)\b)/g;
+  var GIDS_GETAL = /\b(\d+)(?=\s+(?:(?:leuke|goede|mooie|originele|toffe|kleine|handige|grappige|warme)\s+)?(?:ideeën|ideeen|cadeaus|cadeau-ideeën|cadeautjes|kerstcadeaus|cadeautips|pakketten|cadeausets)\b)/g;
   function gidsBelooft(g) { GIDS_GETAL.lastIndex = 0; var m = GIDS_GETAL.exec(g.titel || ''); GIDS_GETAL.lastIndex = 0; return m ? +m[1] : 0; }
   function gidsGetal(g, t) {
     if (!t || !g || !g.delen) return t;
     var b = gidsBelooft(g); if (!b) return t;
     var n = gidsZichtbaar(g).length;
-    return n && n < b ? String(t).replace(GIDS_GETAL, function (m) { return +m === b ? String(n) : m; }) : t;
+    return String(t).replace(GIDS_GETAL, function (m, getal, begin, zin) {
+      return +getal === b || /(?:hieronder|in deze gids)\s+(?:staan|vind je)\s*$/i.test(zin.slice(0, begin)) ? String(n) : m;
+    });
   }
   function gidsTitel(g) { return gidsGetal(g, g.titel); }
   /* Prijsbereik van een gids, uitgerekend met de prijzen van nu (vaste bedragen in teksten raakten verouderd). */
   function gidsZichtbaar(g) {
-    var uit = [];
-    g.delen.forEach(function (d) { (d.ids || []).forEach(function (id) { var p = gidsVind(id); if (gidsOk(g, p) && uit.indexOf(p) < 0) uit.push(p); }); });
+    var uit = [], gezien = new Set();
+    g.delen.forEach(function (d) { (d.ids || []).forEach(function (id) { var p = gidsVind(id); if (gidsOk(g, p) && !gezien.has(p.id)) { gezien.add(p.id); uit.push(p); } }); });
     return uit;
   }
   function gidsBereik(g) {

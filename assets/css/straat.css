@@ -848,3 +848,34 @@ html.donker .sh .top5-noot{color:#a3aaba}
 .fr-ingang span{font-size:17px}
 }
 @media(max-width:355px){.fr-hof .prodgrid{grid-template-columns:1fr}}
+/* Compacte winkelkop en kaartknoppen bij De Grappenmaker. */
+.sh .sh-grappenmaker .grap-kop.nova{width:100%;max-width:none;box-sizing:border-box}
+.sh .sh-grappenmaker .grap-kop.nova .ik picture{display:block;width:100%}
+.sh .sh-grappenmaker .grap-kop.nova .ik picture img{display:block;width:100%;max-width:100%;aspect-ratio:auto;height:clamp(76px,10vw,84px)}
+.sh .sh-grappenmaker .grap-kop.nova .embleem{width:48px;height:48px;bottom:-20px}
+.sh .sh-grappenmaker .grap-kop.nova .pui{min-height:0;padding-top:20px;padding-bottom:8px;gap:3px}
+.sh .sh-grappenmaker .grap-kop.nova .pui h1{margin:0;line-height:1.15;overflow-wrap:anywhere}
+.sh .sh-grappenmaker .grap-kop.nova .pui p{margin-block:0;overflow-wrap:anywhere}
+.sh .sh-grappenmaker .plattegrond{margin-block:8px}
+.sh .sh-grappenmaker > .lampjes{display:none}
+.sh .sh-grappenmaker .plattegrond>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sh .sh-grappenmaker .gang{margin-top:10px;padding-top:10px}
+.sh .sh-grappenmaker .gang-kop{margin-bottom:8px}
+.sh .sh-grappenmaker .sh-grapkaart{display:flex;flex-direction:column;min-width:0}
+.sh .sh-grappenmaker .sh-grapkaart>.pk{flex:1}
+.sh .sh-grappenmaker .pk-t,.sh .sh-grappenmaker .pk-w{display:block;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.sh .sh-grappenmaker .pk-w,.sh .sh-grappenmaker .gang-kop small{color:#454b60}
+.sh .sh-grappenmaker .sh-grapkaart .kaart-koop{min-height:44px}
+.sh .sh-grappenmaker .kk-t,.sh .sh-grappenmaker .kk-w{white-space:normal;text-overflow:clip;overflow-wrap:anywhere}
+html.donker .sh .sh-grappenmaker .pk-w,html.donker .sh .sh-grappenmaker .gang-kop small{color:#dbe0ef}
+@media (max-width:999px){
+  .sh .sh-grappenmaker .wegwijzer-rij{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;align-items:start}
+  .sh .sh-grappenmaker .wegwijzer{grid-column:1;min-width:0;margin-inline:0}
+  .sh .sh-grappenmaker .wegwijzer-rij::after{display:none}
+  .sh .sh-grappenmaker .veeg-pijl{position:static;grid-column:2}
+  .sh .sh-grappenmaker .gang-kop{margin-bottom:8px}
+}
+@media (max-width:699px){
+  html:not(.ws-hoog) .sh.ult .sh-grappenmaker .grap-kop.nova .pui{padding-top:10px;padding-bottom:8px}
+  html:not(.ws-hoog) .sh.ult .sh-grappenmaker .grap-kop.nova .ik picture{display:none}
+}
