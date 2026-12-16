@@ -6510,7 +6510,7 @@
           '<div class="prodgrid etl-grid">' + x.lijst.map(function (r) { return etlKaart(r[0], r[1], x.et.slug); }).join('') + '</div>' +
           '<p class="etl-leeg" hidden>Geen cadeaus van deze soort in deze etalage.</p></section>';
       }).join('') +
-      '<p class="etl-voet">Elke week een nieuwe etalage. Prijzen zoals de winkel ze vandaag noemt; je koopt bij de winkel zelf. <a href="/vonk/">Liever geholpen met kiezen? Probeer de Keuzehulp</a>.</p>' +
+      '<p class="etl-voet">Regelmatig vernieuwd door onze redactie. Prijzen zoals de winkel ze vandaag noemt; je koopt bij de winkel zelf. <a href="/vonk/">Liever geholpen met kiezen? Probeer de Keuzehulp</a>.</p>' +
       '</div>';
   }
   function etalageHomeBlok() {
@@ -8325,7 +8325,7 @@
       intro: "Achttien worden is een grote stap: volwassen, misschien het rijbewijs halen, op kamers gaan of voor het eerst naar een festival. Een goed cadeau past bij die nieuwe tijd. Hieronder staan 24 ideeën in zes soorten, voor jongens en meisjes, van een autolader in de vorm van een cactus van 9 euro tot AirPods.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Haalt de jarige zijn of haar rijbewijs? Dan is iets voor de eerste auto een leuk cadeau.", "Gaat de jarige op kamers? Kies iets handigs of gezelligs voor de eigen kamer.", "Muziek en foto’s zijn bij deze leeftijd bijna altijd raak.", "Geef je met de hele familie? Dan kun je samen iets groters kiezen, zoals AirPods of een Instax."] },
-        { kop: "Om de dag te vieren", tekst: "Een kaars, een kaart die blijft zingen of een poster van de dag.", ids: ["massa-9195e5bedc", "cg-57a56fb762", "ptm-9", "dvzn-6e4b6990db"] },
+        { kop: "Om de dag te vieren", tekst: "Een kaars, een kaart die blijft zingen of een poster van de dag.", ids: ["massa-9195e5bedc", "cg-57a56fb762", "ptm-9", "dvzn-6e4b6990db", "cg-1b56c4d8b5", "cg-6d10caa3f4"] },
         { kop: "Voor het rijbewijs en de eerste auto", tekst: "Voor wie net mag rijden.", ids: ["bol-9300000256481937", "dvzn-86c555b6d6", "bol-9300000124265945", "lgt-a800e3c953"] },
         { kop: "Muziek en foto", tekst: "Oordopjes, een speaker of een camera voor alle mooie momenten.", ids: ["bol-9300000303263562", "bol-9300000167137761", "cl-airpods5", "bol-9300000189466514"] },
         { kop: "Voor op kamers", tekst: "Licht, een deken met mouwen en een grote kruik voor koude avonden op kamers.", ids: ["coolgi-29be901732", "dvzn-b584c30354", "cl-diy-neon", "cg-xxl-warmwaterkruik"] },
@@ -8404,7 +8404,7 @@
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Heeft de jarige alles al? Kies iets dat op gaat of iets om samen te doen.", "Iets met de (klein)kinderen raakt bijna altijd: een foto, hun namen of een fotoboek.", "Kijk naar de hobby: de tuin, puzzelen, een borrel of muziek.", "Geef je met de familie? Dan kun je samen een uitje of iets groters kiezen."] },
         { kop: "Om de dag te vieren", tekst: "Een kaart die blijft zingen, een geurkaars of een marsepeintaart.", ids: ["cg-57a56fb762", "massa-9195e5bedc", "dw-4000161470748", "cadeau-21b87d357f"] },
         { kop: "Voor bij een goed glas", tekst: "Mooie glazen, een whiskyset of een wijnset in een boek.", ids: ["dc-2163335415", "cl-26772", "cg-rocking-whisky-glazen", "dvzn-243456"] },
-        { kop: "Voor de tuin", tekst: "Voor wie graag naar de vogels kijkt of in de tuin bezig is.", ids: ["dvzn-794561", "dk-00007580", "cl-24943", "grotek-f441549887"] },
+        { kop: "Voor de tuin", tekst: "Voor wie graag naar de vogels kijkt of in de tuin bezig is.", ids: ["dvzn-794561", "dk-00007580", "cl-24943", "grotek-f441549887", "dk-00041649", "dk-00041373"] },
         { kop: "Puzzelen en spelen", tekst: "Voor de lange avonden en met de familie.", ids: ["dg-311a752fd8", "cl-wasgij", "999g-giggcqa", "bol-1004004000008403"] },
         { kop: "Iets om te onthouden", tekst: "Een fotoboek, een poster of een tegeltje met een foto.", ids: ["cl-pf-hardcover", "cg-37e1269b65", "mmf-63b16f5c97", "ptm-9"] },
         { kop: "Een uitje of iets voor thuis", tekst: "Een rondvaart, een theeproeverij of een radio met bluetooth.", ids: ["dk-c4e8d984dc", "dk-cd1e8497b2", "fs-crosley-tribute", "coolgi-29be901732"] }
@@ -8419,7 +8419,7 @@
         { kop: "Trainen in de tuin", tekst: "Een lichtgevende voetbal, een interactieve trainer en keepershandschoenen: zo oefen je ook thuis.", ids: ["bol-9200000079164901", "bol-9300000262196770", "cl-reusch-keeper", "fitwin-e415c046b1"] },
         { kop: "Binnen voetballen", tekst: "Tafelvoetbal en voetbalspellen voor als het regent.", ids: ["mega-322134bc0a", "cl-umbro-mini", "bol-9300000262242074", "cl-cougar-world"] },
         { kop: "Gamen en spellen", tekst: "Voetbal op de spelcomputer, aan tafel of in een puzzelboek.", ids: ["bol-9300000341079798", "dgsw-d39d3ac317", "cl-denksport-voetbal"] },
-        { kop: "Grappig en persoonlijk", tekst: "Een lamp met zijn of haar naam, of een doeltje voor op de wc.", ids: ["bol-9300000426946863", "cg-toilet-football", "cl-nivea-realmadrid", "mmf-b99ea99ff6"] }
+        { kop: "Grappig en persoonlijk", tekst: "Een lamp met zijn of haar naam, of een doeltje voor op de wc.", ids: ["bol-9300000426946863", "cg-toilet-football", "cl-nivea-realmadrid", "mmf-b99ea99ff6", "dvzn-4863c18136"] }
       ],
       slot: "Meer vind je bij <a href=\"/c/sport-outdoor\">Sport & outdoor</a> en <a href=\"/voor/tieners\">cadeaus voor tieners</a>. Voor kinderen: <a href=\"/voor/kinderen\">cadeaus voor kinderen</a>." },
     { slug: "kerstcadeau-ouders", beeld: "mmf-63b16f5c97", vakken: ['cadeaus/kerst', 'cadeaus/opa-oma'],
@@ -8440,7 +8440,7 @@
       intro: "Wat stop je in een kerstpakket? Iets waar de ontvanger samen met anderen van kan genieten. In plaats van zelf een pakket samen te stellen, kun je ook een kant-en-klaar pakket of een cadeauset geven: chocolade, een borrelpakket, iets voor bij de thee, een goede fles of een filmavond. Hieronder staan 28 ideeën in zeven soorten, van een blik stroopwafels tot een luxe cadeauset, met ook een rij voor je personeel of klanten.",
       delen: [
         { kop: "Zo kies je het goede kerstpakket", tekst: "Vier dingen die helpen:", lijst: ["Een pakket voor collega's? Kies iets dat iedereen kan gebruiken; niet iedereen drinkt alcohol.", "Iets om samen te doen, zoals een filmavond of een borrel, maakt er een gezellige avond van.", "Een brievenbuspakket hoeft niet thuis afgehaald te worden: het past door de brievenbus.", "Bestel op tijd: rond Kerst is het druk bij de bezorgers."] },
-        { kop: "Verwenpakketten", tekst: "Een cadeauset met zeep, douchegel en lotion: om van te genieten.", ids: ["gestr-fe3d14ff38", "bol-9300000241034185", "parfum-7e28f46e8a", "parfum-45d8b68540"] },
+        { kop: "Verwenpakketten", tekst: "Een cadeauset met zeep, douchegel en lotion: om van te genieten.", ids: ["gestr-fe3d14ff38", "bol-9300000241034185", "parfum-7e28f46e8a", "parfum-45d8b68540", "hema-0fdbc8db9f", "cadeau-c4b87938c9"] },
         { kop: "Zoet en lekker", tekst: "Chocolade en karamel om te delen.", ids: ["bol-9300000251768734", "bol-9200000117297651", "bol-9300000158510566", "bol-9300000000837154"] },
         { kop: "Borrelpakketten", tekst: "Voor bij de borrel, de barbecue of een pastadiner: hapjes, sauzen en truffel.", ids: ["butchery-80f271721c", "bp-l229", "cl-jackdaniels-bbq", "bol-9300000250399375"] },
         { kop: "Echte kerstpakketten", tekst: "Kant-en-klaar in een mooie doos: voor collega's, familie of vrienden.", ids: ["bol-9300000444859249", "bol-9300000245107849", "bol-9300000057001441", "bol-9300000442610569"] },
@@ -8804,9 +8804,9 @@
       intro: 'Een kerstcadeau voor een collega moet niet te persoonlijk zijn en ook niet te duur. Maar het mag wel een echt cadeau zijn: iets wat ze elke werkdag gebruiken, of iets om thuis van te genieten. Dus geen zak chips of een reep chocola die je zo in de supermarkt koopt, maar iets waar ze nog lang aan terugdenken. Geef je met het hele team? Dan kun je wat groter denken.',
       delen: [
         { kop: 'Klein bedankje (tot €15)', tekst: 'Voor de collega die je iets wilt geven, zonder dat het gek wordt. Klein, maar ze gebruiken het echt.',
-          ids: ['hema-8eff9a5ada', 'bol-9300000338660274', 'dk-00025723', 'cadeau-f102403119'] },
+          ids: ['hema-8eff9a5ada', 'bol-9300000338660274', 'dk-00025723', 'cadeau-f102403119', 'dvzn-32f325624d'] },
         { kop: 'Iets moois voor op het bureau of thuis (€15 tot €25)', tekst: 'Een goede pen, een plantje dat bijna niet dood kan, een fijne geur of iets lekkers voor in de keuken: daar heeft iemand de hele winter plezier van.',
-          ids: ['dvzn-172862', 'dvzn-4652542799', 'dvzn-562225', 'bol-9300000250399375'] },
+          ids: ['dvzn-172862', 'dvzn-4652542799', 'dvzn-562225', 'bol-9300000250399375', 'cg-d0e947b38d'] },
         { kop: 'Met het hele team (€25 en meer)', tekst: 'Als je met z’n allen iets geeft, bijvoorbeeld aan de baas of aan iemand die weggaat: een verwenset of iets van een topmerk.',
           ids: ['bol-9300000023740845', 'bol-9300000247524836', 'dvzn-814850', 'bol-9300000172779296', 'bol-9300000021869451'] }
       ],
@@ -9106,7 +9106,7 @@
         { kop: 'Licht en sfeer', tekst: 'Van een weckpot die overdag oplaadt in de vensterbank tot een lichtsnoer voor de tuin.',
           ids: ['dvzn-530181', 'cl-led-glas', 'bol-9300000159425017', 'cl-bijen-solar'] },
         { kop: 'Voor aan tafel', tekst: 'Een borrelplank met hun nieuwe stad, een flinke serveerplank en een borrelpakket: zo is de eerste borrel meteen geregeld.',
-          ids: ['bol-9300000221559933', 'tt-country-acc-40291bdfe5', 'dille-58dac9bd47', 'butchery-80f271721c'] },
+          ids: ['bol-9300000221559933', 'tt-country-acc-40291bdfe5', 'dille-58dac9bd47', 'butchery-80f271721c', 'cg-instantcoaster'] },
         { kop: 'Vrolijke details', tekst: 'Een wiebelend geluksmannetje, een knipogende kattenklok of een vaas met kleur: kleine dingen die een huis eigen maken.',
           ids: ['westwing-0f62b95423', 'dvzn-614881', 't2-hema-52e407e77f'] },
         { kop: 'Om te proosten op het nieuwe huis', tekst: 'Mooie glazen, een karaf of een cocktailset: het eerste feestje in het nieuwe huis kan beginnen.',
@@ -9151,7 +9151,7 @@
         { kop: 'De hond overal in huis', tekst: 'Een deken met een portret van de eigen hond, een kruik in de vorm van een hond of een deurmat met een bulldog: voor wie zijn hond overal wil zien.',
           ids: ['cg-pers-fineartpetblanket-blanket-plush', 'dvzn-228023', 'cadeau-b46e89dfcc', 'countr-8c41e8241e'] },
         { kop: 'Voor het baasje', tekst: 'Een voerbak die mooi staat in de keuken, een riem vol worstjes of een mok voor bij het aaien: hier zie je de hondenliefde vanaf.',
-          ids: ['ww-dgg43412153851', 'dvzn-376007', 'dvzn-358202', 'dvzn-401757'] }
+          ids: ['ww-dgg43412153851', 'dvzn-376007', 'dvzn-358202', 'dvzn-401757', 'cl-25949', 'dvzn-5fa20c3358', 'dvzn-a26cec5b63'] }
       ],
       slot: 'Meer voor huisdieren vind je bij <a href="/c/dieren">Dieren</a>. Ook een kat in huis? Kijk bij <a href="/c/dieren/kat">Katten</a>.' },
     /* 5-12-2026 (Marius: meer gevonden worden door ChatGPT en Google): drie nieuwe liefhebber-gidsen. */
@@ -9170,7 +9170,7 @@
         { kop: 'Krabben mag', tekst: 'Krabplanken in gekke vormen die ook nog eens leuk staan in de kamer.',
           ids: ['dvzn-896662', 'dvzn-723463', 'cg-haai-kattenmand-deluxe', 'dvzn-42cf2c8c5a'] },
         { kop: 'Voor het baasje', tekst: 'Een spaarpot met een stelende kat, een mok vol poezen of een lampje in de vorm van een kat: hier zie je de kattenliefde vanaf.',
-          ids: ['dvzn-6791', 'dvzn-506a2e0706', 'cadeau-c6c97ade65', 'dvzn-99610b59d5'] }
+          ids: ['dvzn-6791', 'dvzn-506a2e0706', 'cadeau-c6c97ade65', 'dvzn-99610b59d5', 'dvzn-06e0c194cf'] }
       ],
       slot: 'Meer voor de kat vind je bij <a href="/c/dieren/kat">Katten</a>. Ook een hond in huis? Lees dan <a href="/gids/cadeau-hondenliefhebber">Cadeau voor een hondenliefhebber</a>.' },
     { slug: 'cadeau-koffieliefhebber', beeld: 'joybuy-ccde07788e', vakken: ['wonen/koffie-thee-zetten', 'eten-drinken/koffie-thee', 'keuken/koffie-thee'],
