@@ -8376,7 +8376,7 @@
       intro: "Dertig worden is een mijlpaal: vaak een eigen huis, een vaste baan en vrienden die allemaal tegelijk 30 worden. Een goed cadeau past bij die tijd: iets moois voor in huis, een avond samen of een fles die net iets beter is dan normaal. Hieronder staan 24 ideeën in zes soorten, van een geurkaars met 30 erop van 9 euro tot een nacht in een pod op de Veluwe.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Een grap over 30 jaar mag, zolang de jarige er zelf om kan lachen.", "Woont de jarige net op zichzelf? Iets voor het eigen huis wordt elke dag gebruikt.", "Iets om samen te doen is vaak het leukste cadeau: een uitje of een spel voor een avond met vrienden.", "Geef je met een groep? Dan kun je samen iets groters kiezen."] },
-        { kop: "Om de dag te vieren", tekst: "Iets kleins voor op de verjaardag zelf.", ids: ["massa-9195e5bedc", "legoshop-f13ef33683", "cg-57a56fb762", "bloom-6d523c18f4"] },
+        { kop: "Om de dag te vieren", tekst: "Iets kleins voor op de verjaardag zelf.", ids: ["massa-9195e5bedc", "legoshop-f13ef33683", "cg-57a56fb762", "bloom-6d523c18f4", "cg-bdd7dcd736"] },
         { kop: "Voor bij een goed glas", tekst: "Mooie champagneglazen, een cocktailset, een whiskykaraf of een heupfles met eigen tekst.", ids: ["cg-cocktail-shaker-set", "dvzn-332357", "smartp-11ee960dc1", "dc-2163335415"] },
         { kop: "Voor het eigen huis", tekst: "Een plank, een lamp of een rookmaker voor een cocktail met een twist.", ids: ["dille-58dac9bd47", "dvzn-208667", "dvzn-530181", "tt-country-acc-40291bdfe5"] },
         { kop: "Samen doen", tekst: "Een uitje of een spel voor een avond met vrienden.", ids: ["dk-dd67a6f2bc", "dk-4c68d47ad3", "cl-hitster", "cl-wavelength"] },
@@ -8806,7 +8806,7 @@
         { kop: 'Klein bedankje (tot €15)', tekst: 'Voor de collega die je iets wilt geven, zonder dat het gek wordt. Klein, maar ze gebruiken het echt.',
           ids: ['hema-8eff9a5ada', 'bol-9300000338660274', 'dk-00025723', 'cadeau-f102403119', 'dvzn-32f325624d'] },
         { kop: 'Iets moois voor op het bureau of thuis (€15 tot €25)', tekst: 'Een goede pen, een plantje dat bijna niet dood kan, een fijne geur of iets lekkers voor in de keuken: daar heeft iemand de hele winter plezier van.',
-          ids: ['dvzn-172862', 'dvzn-4652542799', 'dvzn-562225', 'bol-9300000250399375', 'cg-d0e947b38d'] },
+          ids: ['dvzn-172862', 'dvzn-4652542799', 'dvzn-562225', 'bol-9300000250399375', 'cg-d0e947b38d', 'dkam-b1412ff2b5'] },
         { kop: 'Met het hele team (€25 en meer)', tekst: 'Als je met z’n allen iets geeft, bijvoorbeeld aan de baas of aan iemand die weggaat: een verwenset of iets van een topmerk.',
           ids: ['bol-9300000023740845', 'bol-9300000247524836', 'dvzn-814850', 'bol-9300000172779296', 'bol-9300000021869451'] }
       ],
@@ -9196,7 +9196,7 @@
         { kop: 'Handig gereedschap', tekst: 'Een nette set gereedschap en een goede snoeischaar gaan jaren mee.',
           ids: ['dkam-f1fdd608e4', 'dkam-8983db1d2d', 'warent-db8bc1f869'] },
         { kop: 'Voor de vogels', tekst: 'Een vogelhuisje en voer- en drinkschaaltjes: zo wordt de tuin ook in de winter druk bezocht.',
-          ids: ['dvzn-794561', 'dvzn-803492', 'dk-00041373', 'dk-00044805'] }
+          ids: ['dvzn-794561', 'dvzn-803492', 'dk-00041373', 'dk-00044805', 'dk-00041649'] }
       ],
       slot: 'Meer vind je bij <a href="/c/tuin-klussen/planten-potten">Planten en potten</a> en <a href="/c/tuin-klussen/vogels-insecten">Vogelhuisjes</a>.' },
     { slug: 'valentijnscadeau-voor-haar', beeld: 'bp-l087', vakken: ['valentijn/voor-haar', 'valentijn', 'cadeaus/voor-haar', 'sieraden'],
