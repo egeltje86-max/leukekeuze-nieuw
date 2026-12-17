@@ -247,8 +247,8 @@
   "omschrijving": "Cadeau voor een vrouw: 24 ideeën in zes soorten, van verwennen en knus tot champagne, iets voor in huis, zelf maken en iets persoonlijks. Met de prijs erbij."
  },
  "/gids/afscheidscadeau-collega/": {
-  "titel": "Afscheidscadeau collega: 24 ideeën, van afscheidsboek tot grappig cadeautje",
-  "omschrijving": "Afscheidscadeau voor een collega: 24 ideeën, van een invulboek van het hele team en een mok met een knipoog tot iets lekkers en iets voor wie met pensioen gaat. Met de prijs erbij."
+  "titel": "Afscheidscadeau collega: 24 ideeën voor een mooi afscheid",
+  "omschrijving": "24 afscheidscadeaus voor een collega: van een persoonlijk invulboek of fotoboek namens het team tot een grappige mok. Met prijzen en keuzeadvies."
  },
  "/gids/kerstcadeau-ideeen/": {
   "titel": "Kerstcadeau ideeën 2026: 24 cadeaus voor iedereen",
@@ -379,7 +379,8 @@
   "omschrijving": "Is dit boek een goed cadeau? Voor wie het leuk is en voor wie niet, de prijs (€0 bij bol, gecontroleerd op {datum}) en wat erop lijkt."
  },
  "/voor/haar/": {
-  "titel": "Cadeau voor haar: leuke ideeën voor je vrouw of vriendin"
+  "titel": "Cadeau voor haar: leuke ideeën voor je vrouw of vriendin",
+  "omschrijving": "Een cadeau voor haar kiezen? Vind ideeën voor je vriendin, moeder of zus op basis van haar interesses: lezen, hobby, wonen, verzorging of samen iets doen."
  },
  "/woordzoeker/": {
   "titel": "Woordzoeker maken en printen: gratis, ook voor kerst",
@@ -389,7 +390,8 @@
   "titel": "Cadeau voor moeder of mama: leuke ideeën voor haar verjaardag of Kerst"
  },
  "/collectie/cadeaupakketten/": {
-  "titel": "Cadeaupakket kopen: leuke cadeaupakketten en verwenpakketten"
+  "titel": "Cadeaupakket kopen: leuke cadeaupakketten en verwenpakketten",
+  "omschrijving": "Ontdek cadeaupakketten en geschenksets: verzorging, lekkers, drankaccessoires en meer. Kies op ontvanger, interesse en budget."
  },
  "/c/mode-sieraden/schoenen-sloffen/pantoffels-sloffen/": {
   "titel": "Pantoffels en sloffen cadeau voor dames, heren en kinderen",
@@ -465,5 +467,8 @@
  "/collectie/last-minute-kerstcadeau/": {
   "titel": "Last minute kerstcadeau: belevenis of cadeaubon per mail",
   "omschrijving": "Te laat voor een pakje? Belevenissen en cadeaubonnen die per mail komen, ook op kerstavond. Racen, vliegen, rondvaarten, workshops en de digitale Biercheque."
+ },
+ "/gelegenheid/bedankt/": {
+  "omschrijving": "Een bedankje voor de juf, buur, vrijwilliger of collega? Vind kleine cadeaus zoals een snoepblikje, brievenbusrozen of stroopwafels."
  }
 }
