@@ -2007,7 +2007,7 @@
         '</div></div>' +
       '</section>' +
       /* FASE 1 (12-12-2026, Muse): de belofte meteen onder de kop, met Keuzehulp en lootjes binnen één tik */
-      (window.LK_BELOFTE === false ? '' : '<div class="binnen hk-belofte"><p class="cb-belofte">Het juiste cadeau, zonder keuzestress. Wij zeggen ook wat je níet moet geven.</p><div class="hk-belofte-links"><a href="/vonk/">' + ic('vonk') + ' Help mij kiezen</a><a href="/lootjes-trekken/">' + ic('cadeau') + ' Lootjes trekken</a></div></div>') +
+      (window.LK_BELOFTE === false ? '' : '<div class="binnen hk-belofte"><p class="cb-belofte">Het juiste cadeau, zonder keuzestress. Wij zeggen ook wat je níet moet geven.</p><div class="hk-belofte-links"><a href="/vonk/">' + ic('vonk') + ' Help mij kiezen</a>' + seizoenLinks().map(function (l, n) { return '<a href="' + l[0] + '" data-tel="belofte-' + l[2] + '">' + ic(n ? 'ster' : 'cadeau') + ' ' + l[3] + '</a>'; }).join('') + '</div></div>') +
 
       '<div class="binnen">' +
         /* 1b. Sint-rijmmachine (7-11-2026, wens Marius: net onder de banner), alleen tot en met 5 december. */
@@ -4808,7 +4808,7 @@
     /* 27-11-2026 (keuze Marius: 'Categorieën weer bovenaan'): de 15 categorieën staan weer bovenaan de homepage, de straat eronder.
        Cijfers 13-19 nov tegen 22-26 nov: bezoeken aan categoriepagina's van 29 naar 17 per dag, kliks vanaf de homepage van 0,7 naar 0 per dag. */
     /* 3-12-2026 (werklijst S03, klanttest): twee duidelijke routes boven de categorieën: zelf zoeken of de Keuzehulp. Uit: window.LK_TWEE_ROUTES = false */
-    var tweeRoutes = function () { return window.LK_TWEE_ROUTES === false ? '' : '<p class="cb-belofte">Het juiste cadeau, zonder keuzestress. Wij zeggen ook wat je níet moet geven.</p><div class="cb-twee cb-een" data-tel="homeroute"><a class="cb-route cb-route-goud" href="/vonk/">' + ic('vonk') + '<span>Help mij kiezen</span></a></div><a class="cb-lootlink" href="/lootjes-trekken/" data-tel="homeroute-lootjes">Lootjes getrokken? Trek ze hier gratis, met tips per budget ›</a>'; }; /* FASE 1 (12-12-2026, Muse): belofte en lootjes binnen één tik */
+    var tweeRoutes = function () { return window.LK_TWEE_ROUTES === false ? '' : '<p class="cb-belofte">Het juiste cadeau, zonder keuzestress. Wij zeggen ook wat je níet moet geven.</p><div class="cb-twee cb-een" data-tel="homeroute"><a class="cb-route cb-route-goud" href="/vonk/">' + ic('vonk') + '<span>Help mij kiezen</span></a></div>' + seizoenLinks().map(function (l) { return '<a class="cb-lootlink" href="' + l[0] + '" data-tel="homeroute-' + l[2] + '">' + l[1] + ' ›</a>'; }).join(''); }; /* FASE 1 (12-12-2026, Muse): belofte en lootjes binnen één tik */
     window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + waaromRegel() + '<div class="cb-blok cb-beleef-top">' + belevenisBalk() + '</div>' + tweeRoutes() + (window.LK_RECENT ? window.LK_RECENT() : '') + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
     window.LK_STRAAT_NA_KIES = opHome(function () { var r = rijmBlok('home'); return laatstBekekenStraat() + (r ? '<div class="cb-rijm">' + r + '</div>' : '') + '<div class="cb-blok cb-seizoen">' + seizoenBlok(bfBordAan()) + '</div>'; });
     /* Wat met de straat van de homepage was verdwenen en goed werkte (Marius 22-11-2026: 'blijven opletten dat er geen dingen verloren gaan die goed zijn'):
@@ -4876,6 +4876,19 @@
     '@media (prefers-reduced-motion:reduce){.rijm-z *{animation:none!important;transition:none!important}}' +
     '</style>';
   /* Het blok net onder de homebanner (en in de gedichtengids) staat er tot en met 5 december. */
+  /* PLEK VAN DE LOOTJES (18-12-2026, Marius: 'verzin zelf een leuke oplossing in plaats van de lootjes'): de link onder 'Help mij kiezen' volgt het seizoen.
+     Tot en met 21-12 'Nog op tijd voor kerst', 22 t/m 31-12 cadeaus per mail, vanaf 25-12 de wensen voor kerst en nieuwjaar; daarna weer lootjes.
+     Elk item: [adres, linktekst, telnaam, korte naam]. Uit: window.LK_SEIZOENLINK = false. */
+  function seizoenLinks() {
+    var loot = [['/lootjes-trekken/', 'Lootjes getrokken? Trek ze hier gratis, met tips per budget', 'lootjes', 'Lootjes trekken']];
+    if (window.LK_SEIZOENLINK === false) return loot;
+    var d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
+    var wens = ['/kerstwensen/', 'Kerstwensen om te sturen: kopieer of deel via WhatsApp', 'kerstwensen', 'Kerstwensen'];
+    if (md >= 1206 && md <= 1221) return [['/collectie/op-tijd-voor-kerst/', 'Nog op tijd voor kerst? Cadeaus die snel in huis zijn', 'optijdkerst', 'Nog op tijd voor kerst'], wens];
+    if (md >= 1222 && md <= 1224) return [['/collectie/last-minute-kerstcadeau/', 'Te laat om te bestellen? Geef een cadeau per mail', 'permail', 'Cadeau per mail'], wens];
+    if (md >= 1225 && md <= 1231) return [['/kerstwensen/#nieuwjaar', 'Wensen voor kerst en nieuwjaar: kopieer of deel via WhatsApp', 'kerstwensen', 'Kerst- en nieuwjaarswensen'], ['/collectie/last-minute-kerstcadeau/', 'Nog een cadeau nodig? Geef het per mail', 'permail', 'Cadeau per mail']];
+    return loot;
+  }
   function rijmSeizoen() { return new Date() < new Date(2026, 11, 6); }
   function rijmBlok(waar) {
     if (!rijmSeizoen()) return '';
