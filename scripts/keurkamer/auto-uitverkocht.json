@@ -1,6 +1,6 @@
 {
  "uitleg": "Producten die de dagelijkse controle zelf op uitverkocht zette (bol had geen aanbod meer, of de feed zei niet op voorraad). Staan ze weer leverbaar in een feed, dan zet de controle ze vanzelf terug op de site. Wat met de hand op uitverkocht of afgekeurd staat, komt hier nooit in.",
- "bijgewerkt": "2026-12-17",
+ "bijgewerkt": "2026-12-18",
  "producten": {
   "bol-9200000101182379": {
    "datum": "2026-11-21",
@@ -241,16 +241,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Ftrap-er-niet-in-actiespel%2F9300000266482157%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/trap-er-niet-in-actiespel/9300000266482157/",
    "titel": "Trap er Niet in!"
-  },
-  "bol-9300000261530194": {
-   "datum": "2026-11-21",
-   "bron": "bol",
-   "reden": "niet in de bol-feed",
-   "nr": "9300000261530194",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fkinetic-sand-lekkernijenset-met-453-gram-kneedbaar-speelzand-opbergdoos-in-de-vorm-van-chocoladereep-en-8-gereedschappen-en-vormen-speelvoedselthema-en-sensorisch-knutselspeelgoed%2F9300000261530194%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/kinetic-sand-lekkernijenset-met-453-gram-kneedbaar-speelzand-opbergdoos-in-de-vorm-van-chocoladereep-en-8-gereedschappen-en-vormen-speelvoedselthema-en-sensorisch-knutselspeelgoed/9300000261530194/",
-   "titel": "Kinetic Sand Sweet Station Chocolademaker"
   },
   "bol-9300000179894059": {
    "datum": "2026-11-21",
@@ -2649,16 +2639,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/sinterklaas-knuffel-de-club-van-sinterklaas/9300000224670268/",
    "titel": "Sinterklaas-knuffel (De Club van Sinterklaas)"
   },
-  "bol-9300000048020298": {
-   "datum": "2026-11-27",
-   "bron": "bol",
-   "reden": "niet in de bol-feed",
-   "nr": "9300000048020298",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fx%2F9300000048020298%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/x/9300000048020298/",
-   "titel": "Thomas Sabo herenarmband met obsidiaan"
-  },
   "bol-9200000126779414": {
    "datum": "2026-11-27",
    "bron": "bol",
@@ -2789,16 +2769,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/polly-pocket-celebration-kitty-playset/9300000227599308/",
    "titel": "Polly Pocket piñatafeestje met Kitty"
   },
-  "bol-9300000225854966": {
-   "datum": "2026-11-27",
-   "bron": "bol",
-   "reden": "niet in de bol-feed",
-   "nr": "9300000225854966",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fvtech-5-in-1-muzikale-babygym-interactief-speelgoed%2F9300000225854966%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/vtech-5-in-1-muzikale-babygym-interactief-speelgoed/9300000225854966/",
-   "titel": "VTech 5-in-1 muzikale babygym"
-  },
   "bol-9300000001942005": {
    "datum": "2026-11-27",
    "bron": "bol",
@@ -2881,15 +2851,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fnerf-transformers-earthspark-cybersleeve-blaster%2F9300000166567183%2F",
    "titel": "Nerf Transformers Cybersleeve blaster"
   },
-  "cl-ps5-digital": {
-   "datum": "2026-11-27",
-   "bron": "bol",
-   "reden": "niet in de bol-feed",
-   "nr": "9300000166374060",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fsony-playstation-5-digital-edition%2F9300000166374060%2F",
-   "titel": "PlayStation 5 Slim Digital Edition"
-  },
   "cl-paw-handheld": {
    "datum": "2026-11-27",
    "bron": "bol",
@@ -2934,16 +2895,6 @@
    "shop": "bol",
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fheat-rookloze-vuurkorf-rokfri-small-bruine-tafelhaard-15x15x21-cm%2F9300000287766962%2F",
    "titel": "HEAT rookvrije vuurkorf"
-  },
-  "bol-9300000236333048": {
-   "datum": "2026-11-27",
-   "bron": "bol",
-   "reden": "niet in de bol-feed",
-   "nr": "9300000236333048",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fice-watch-ice-smart-junior-rd-3-0-pink-white-025248-horloge-siliconen-wit-o-39-mm%2F9300000236333048%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/ice-watch-ice-smart-junior-rd-3-0-pink-white-025248-horloge-siliconen-wit-o-39-mm/9300000236333048/",
-   "titel": "Ice-Watch ICE-Smart Junior 3.0 kindersmartwatch, roze (39 mm)"
   },
   "bol-9300000109343881": {
    "datum": "2026-11-27",
@@ -3963,16 +3914,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/harrows-boxer-bomb-90-dartpijlen-26-gram/9300000165157043/",
    "titel": "Harrows Boxer Bomb dartpijlen 90% tungsten (26 gram)"
   },
-  "bol-9300000375928006": {
-   "datum": "2026-11-30",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000375928006",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fwasgij-christmas-15-santa-s-unexpected-delivery-puzzel-van-1000-stukjes%2F9300000375928006%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/wasgij-christmas-15-santa-s-unexpected-delivery-puzzel-van-1000-stukjes/9300000375928006/",
-   "titel": "Wasgij Christmas 15: Santa's Unexpected Delivery (1000 stukjes)"
-  },
   "bol-9300000402732340": {
    "datum": "2026-11-30",
    "bron": "bol",
@@ -4569,16 +4510,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fwondere-wereld-wat-een-geschiedenis%2F9200000133061093%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/wondere-wereld-wat-een-geschiedenis/9200000133061093/",
    "titel": "Wat een geschiedenis!"
-  },
-  "bol-9300000009877399": {
-   "datum": "2026-12-02",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000009877399",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fhellema-speculaas-met-de-fijnste-speculaaskruiden-volgens-authentiek-recept-nederlandse-lekkernij-in-een-delftsblauwblik-traditionele-speculaas-415-g-verpakte-koekjes%2F9300000009877399%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/hellema-speculaas-met-de-fijnste-speculaaskruiden-volgens-authentiek-recept-nederlandse-lekkernij-in-een-delftsblauwblik-traditionele-speculaas-415-g-verpakte-koekjes/9300000009877399/",
-   "titel": "Hellema speculaas in Delfts blauwe doos"
   },
   "bol-9300000265320621": {
    "datum": "2026-12-02",
@@ -7226,16 +7157,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/happy-horse-richie-beige-knuffel-38cm-met-naam-geborduurd/9300000336461363/",
    "titel": "Happy Horse knuffelkonijn Richie met geborduurde naam (38 cm)"
   },
-  "bol-9300000000837154": {
-   "datum": "2026-12-08",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000000837154",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcote-d-or-chocolade-cadeau-grote-luxe-geschenkverpakking-41-producten%2F9300000000837154%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/cote-d-or-chocolade-cadeau-grote-luxe-geschenkverpakking-41-producten/9300000000837154/",
-   "titel": "Côte d'Or grote luxe geschenkdoos (41 stuks)"
-  },
   "bol-9300000256736103": {
    "datum": "2026-12-08",
    "bron": "bol",
@@ -7326,15 +7247,6 @@
    "winkelUrl": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fclarins-extra-firming-50-ml-7-ml-15-ml-0-9-ml-tasje-set-4-st%2F9300000241675018%2F",
    "titel": "Clarins kerst-geschenkset huidverzorging"
   },
-  "cl-sq-pooh": {
-   "datum": "2026-12-08",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000256962428",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fsquishmallows-disney-classics-little-plush-winnie-the-pooh-20cm-plush%2F9300000256962428%2F",
-   "titel": "Squishmallows Winnie de Poeh (20 cm)"
-  },
   "cl-ses-beedz-dieren": {
    "datum": "2026-12-08",
    "bron": "bol",
@@ -7423,16 +7335,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/chanel-rouge-coco-baume-lip-balm-916-flirty-coral-3-gr/9300000081804124/",
    "titel": "Chanel Rouge Coco Baume lippenbalsem (Flirty Coral)"
   },
-  "bol-9300000063234951": {
-   "datum": "2026-12-08",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000063234951",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fpartyfunlights-lava-lamp-multi-color-led-verandert-van-kleur-energiezuinige-technologie-hoogte-34cm-incl-adapter%2F9300000063234951%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/partyfunlights-lava-lamp-multi-color-led-verandert-van-kleur-energiezuinige-technologie-hoogte-34cm-incl-adapter/9300000063234951/",
-   "titel": "Lavalamp met wisselende kleuren (34 cm)"
-  },
   "bol-9300000243070008": {
    "datum": "2026-12-08",
    "bron": "bol",
@@ -7442,16 +7344,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fgovee-galaxy-light-projector-2-pro-slimme-sterrenprojector-met-matter-ondersteuning-3200-scenecombinaties%2F9300000243070008%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/govee-galaxy-light-projector-2-pro-slimme-sterrenprojector-met-matter-ondersteuning-3200-scenecombinaties/9300000243070008/",
    "titel": "Govee slimme sterrenprojector"
-  },
-  "bol-9200000062008351": {
-   "datum": "2026-12-08",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9200000062008351",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fconte-a-paris-the-sketch-set%2F9200000062008351%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/conte-a-paris-the-sketch-set/9200000062008351/",
-   "titel": "Conté à Paris 2186 Schetsset 12-delig"
   },
   "bol-9300000272096805": {
    "datum": "2026-12-08",
@@ -8538,36 +8430,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/monopoly-panini-prizm-fifa-world-cup-bordspel/9300000247823139/",
    "titel": "Monopoly Panini Prizm FIFA World Cup (bordspel)"
   },
-  "bol-9300000243880579": {
-   "datum": "2026-12-10",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000243880579",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fyves-saint-laurent-touche-eclat-2-5-ml-1-3-gr-set-2st%2F9300000243880579%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/yves-saint-laurent-touche-eclat-2-5-ml-1-3-gr-set-2st/9300000243880579/",
-   "titel": "YSL Touche Éclat cadeauset"
-  },
-  "bol-9300000237345457": {
-   "datum": "2026-12-10",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000237345457",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flego-minecraft-reis-naar-de-nether-en-het-end-portaal-videogame-speelgoed-voor-kinderen-21584%2F9300000237345457%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/lego-minecraft-reis-naar-de-nether-en-het-end-portaal-videogame-speelgoed-voor-kinderen-21584/9300000237345457/",
-   "titel": "LEGO Minecraft"
-  },
-  "bol-9300000354107433": {
-   "datum": "2026-12-10",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000354107433",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fjack-o-lantern-pompoenlantaarn-officieel-gelicentieerd-minecraft-product-paladone%2F9300000354107433%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/jack-o-lantern-pompoenlantaarn-officieel-gelicentieerd-minecraft-product-paladone/9300000354107433/",
-   "titel": "Minecraft-pompoenlantaarn"
-  },
   "bol-9300000285596848": {
    "datum": "2026-12-10",
    "bron": "bol",
@@ -9021,16 +8883,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/galt-waterkleurboek-water-magic-eenhoorn-kleurboek/9200000107080642/",
    "titel": "Galt Water Magic kleurboek eenhoorn"
   },
-  "bol-9300000262897603": {
-   "datum": "2026-12-11",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000262897603",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2F999-games-swapybara-kaartspel-veel-spel-in-een-compact-doosje%2F9300000262897603%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/999-games-swapybara-kaartspel-veel-spel-in-een-compact-doosje/9300000262897603/",
-   "titel": "Swapybara – kaartspel (999 Games)"
-  },
   "bol-9300000085320223": {
    "datum": "2026-12-11",
    "bron": "bol",
@@ -9040,16 +8892,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fgabby-s-poppenhuis-cakey-s-keuken-speelset-bakken-met-cakey%2F9300000085320223%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/gabby-s-poppenhuis-cakey-s-keuken-speelset-bakken-met-cakey/9300000085320223/",
    "titel": "Gabby's Poppenhuis Cakey's Keuken"
-  },
-  "bol-9300000177675336": {
-   "datum": "2026-12-11",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000177675336",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Frubble-crew-bark-yard-kraantoren-speelset-met-rubble-figuurtje-en-340-g-kinetic-build-it-speelzand%2F9300000177675336%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/rubble-crew-bark-yard-kraantoren-speelset-met-rubble-figuurtje-en-340-g-kinetic-build-it-speelzand/9300000177675336/",
-   "titel": "Rubble & Crew De Hijskraan van Rubble"
   },
   "bol-9300000184863542": {
    "datum": "2026-12-11",
@@ -9080,15 +8922,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fclarins-gifts-pakket-my-clarins-gifts-pakket-essentials%2F9300000177266980%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/clarins-gifts-pakket-my-clarins-gifts-pakket-essentials/9300000177266980/",
    "titel": "Clarins gezichtsverzorging geschenkset"
-  },
-  "cl-barbie-malibu": {
-   "datum": "2026-12-11",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000386462466",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fbarbie-malibu-huis-poppenhuis-met-meubels-en-25-accessoires-70-cm-hoog-malibu-villa-speelhuis-barbiehuis-droomhuis-zonder-barbie-poppen-barbiepop%2F9300000386462466%2F",
-   "titel": "Barbie Malibu huis"
   },
   "cl-pm-piratenschip": {
    "datum": "2026-12-11",
@@ -9127,16 +8960,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/fc-barcelona-toilettas-26-x-15-x-12-cm-polyester/9300000317155926/",
    "titel": "FC Barcelona-toilettas"
   },
-  "bol-9200000073687016": {
-   "datum": "2026-12-11",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9200000073687016",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fbigben-siliconen-hoes-nintendo-switch%2F9200000073687016%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/bigben-siliconen-hoes-nintendo-switch/9200000073687016/",
-   "titel": "Bigben siliconen hoes voor de Switch"
-  },
   "bol-9200000032170130": {
    "datum": "2026-12-11",
    "bron": "bol",
@@ -9146,16 +8969,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fchanel-bleu-de-chanel-50-ml-eau-de-toilette-spray-herenparfum%2F9200000032170130%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/chanel-bleu-de-chanel-50-ml-eau-de-toilette-spray-herenparfum/9200000032170130/",
    "titel": "Bleu de Chanel eau de toilette (50 ml)"
-  },
-  "bol-9300000266439683": {
-   "datum": "2026-12-11",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000266439683",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fgoliath-butt-face-king-toot-pop-interactieve-pop-laat-scheten%2F9300000266439683%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/goliath-butt-face-king-toot-pop-interactieve-pop-laat-scheten/9300000266439683/",
-   "titel": "Goliath King Toot, pratende pop met scheetgeluiden"
   },
   "bol-9300000055191797": {
    "datum": "2026-12-11",
@@ -9216,16 +9029,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fjanod-papeterie-notitieboek-set%2F9300000268406597%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/janod-papeterie-notitieboek-set/9300000268406597/",
    "titel": "Janod set notitieboekjes"
-  },
-  "bol-9300000189306319": {
-   "datum": "2026-12-11",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000189306319",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fbs-toys-slakkenrace%2F9300000189306319%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/bs-toys-slakkenrace/9300000189306319/",
-   "titel": "BS Toys Slakkenrace (houten spel)"
   },
   "cg-geitenyoga-partyspel": {
    "datum": "2026-12-12",
@@ -9519,26 +9322,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/jbl-go-5-draadloze-bluetooth-mini-speaker-voor-onderweg-en-thuis-sfeerverlichtin/9300000252617200/",
    "titel": "JBL Go 5 mini-speaker – kies je kleur"
   },
-  "bol-9300000247823018": {
-   "datum": "2026-12-12",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000247823018",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fbeyblade-x-sneak-attack-battle-set%2F9300000247823018%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/beyblade-x-sneak-attack-battle-set/9300000247823018/",
-   "titel": "Beyblade X Sneak Attack Battle Set"
-  },
-  "bol-9300000262196762": {
-   "datum": "2026-12-12",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000262196762",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flittle-live-pets-my-magical-dragon-skye-interactieve-pluchen-knuffel%2F9300000262196762%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/little-live-pets-my-magical-dragon-skye-interactieve-pluchen-knuffel/9300000262196762/",
-   "titel": "Little Live Pets My Magical Dragon Skye Interactieve Knuffel"
-  },
   "bol-9300000173046931": {
    "datum": "2026-12-12",
    "bron": "bol",
@@ -9548,16 +9331,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fhot-wheels-ultra-shark-car-wash-playset%2F9300000173046931%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/hot-wheels-ultra-shark-car-wash-playset/9300000173046931/",
    "titel": "Hot Wheels Haaienaanval in de Autowasserette"
-  },
-  "bol-9300000234575492": {
-   "datum": "2026-12-12",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000234575492",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fthomson-rt260-noodradio-met-zaklamp-en-powerbank-functie-geel%2F9300000234575492%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/thomson-rt260-noodradio-met-zaklamp-en-powerbank-functie-geel/9300000234575492/",
-   "titel": "Thomson RT260 noodradio met zaklamp en powerbank (geel)"
   },
   "bol-9300000231731440": {
    "datum": "2026-12-12",
@@ -9695,16 +9468,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fjbl-quantum-300-zwart-gaming-headphones-over-ear-pc%2F9200000129157219%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/jbl-quantum-300-zwart-gaming-headphones-over-ear-pc/9200000129157219/",
    "titel": "JBL Quantum 300 gamingheadset"
-  },
-  "bol-9300000157956325": {
-   "datum": "2026-12-12",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000157956325",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flego-technic-kawasaki-ninja-h2r-motor-42170%2F9300000157956325%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/lego-technic-kawasaki-ninja-h2r-motor-42170/9300000157956325/",
-   "titel": "LEGO Technic Kawasaki Ninja H2R (42170)"
   },
   "bol-9300000266482159": {
    "datum": "2026-12-12",
@@ -9910,26 +9673,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flisciani-slumi-science-squish-balls%2F9300000283555344%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/lisciani-slumi-science-squish-balls/9300000283555344/",
    "titel": "Lisciani Slumi Science Squish Balls"
-  },
-  "bol-9300000190510575": {
-   "datum": "2026-12-13",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000190510575",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fair-toobz-bouw-en-speel-met-luchtkracht-eindeloze-bouwmogelijkheden%2F9300000190510575%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/air-toobz-bouw-en-speel-met-luchtkracht-eindeloze-bouwmogelijkheden/9300000190510575/",
-   "titel": "Air Toobz Buizenparcours"
-  },
-  "bol-9300000281110180": {
-   "datum": "2026-12-13",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000281110180",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Ftherme-men-oriental-hammam-classic-gift-set%2F9300000281110180%2F",
-   "winkelUrl": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Ftherme-men-oriental-hammam-classic-gift-set%2F9300000281110180%2F",
-   "titel": "Therme Men Oriental Hammam cadeauset"
   },
   "bol-9300000050712934": {
    "datum": "2026-12-13",
@@ -10348,15 +10091,6 @@
    "winkelUrl": "https://www.vevor.nl/doen-alsof-speelgoed-c_13489/vevor-kinderwerkbank-houten-62-delige-speelgereedschappen-bouwgereedschappen-vanaf-3-jaar-p_010451941915",
    "titel": "VEVOR houten kinderwerkbank (62 delen)"
   },
-  "cl-loser-20": {
-   "datum": "2026-12-15",
-   "bron": "bol",
-   "reden": "niet op voorraad volgens bol",
-   "nr": "9300000247157520",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fhet-leven-van-een-loser-20-partypooper%2F9300000247157520%2F",
-   "titel": "Het leven van een Loser 20 – Partypooper"
-  },
   "fitwin-abdb8b4d78": {
    "datum": "2026-12-15",
    "bron": "feed",
@@ -10518,36 +10252,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/bresser-verrekijker-hunter-8x21-dakkant-licht-compact/9000000012387629/",
    "titel": "Bresser Hunter 8x21 compacte verrekijker"
   },
-  "bol-9300000277602215": {
-   "datum": "2026-12-15",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000277602215",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fdikkie-dik-verstoppertje-baby-en-kleuterspelletje-met-sprekend-dikkie-dik%2F9300000277602215%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/dikkie-dik-verstoppertje-baby-en-kleuterspelletje-met-sprekend-dikkie-dik/9300000277602215/",
-   "titel": "Dikkie Dik Verstoppertje"
-  },
-  "bol-9300000220459892": {
-   "datum": "2026-12-15",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000220459892",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fsylvanian-families-5808-dip-dip-donut-wagen%2F9300000220459892%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/sylvanian-families-5808-dip-dip-donut-wagen/9300000220459892/",
-   "titel": "Sylvanian Families donutwagen (5808)"
-  },
-  "bol-9300000167827419": {
-   "datum": "2026-12-15",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000167827419",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fjo-malone-london-english-pear-freesia-cologne-100ml%2F9300000167827419%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/jo-malone-london-english-pear-freesia-cologne-100ml/9300000167827419/",
-   "titel": "Jo Malone English Pear & Freesia (100 ml)"
-  },
   "bol-9300000172767178": {
    "datum": "2026-12-15",
    "bron": "bol",
@@ -10665,15 +10369,6 @@
    "shop": "bol",
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fhaakpakket-hoooked-amigurumi-cat-lucky-compleet-met-haaknaald-en-nederlandse-gebruiksaanwijzing%2F9300000150524131%2F",
    "titel": "Hoooked haakpakket kat Lucky"
-  },
-  "cl-opinel-7": {
-   "datum": "2026-12-15",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9200000002753789",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fopinel-no-7-zakmes-rvs-hout%2F9200000002753789%2F",
-   "titel": "Opinel zakmes No. 7"
   },
   "bol-9300000179601184": {
    "datum": "2026-12-15",
@@ -10825,16 +10520,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/max-build-more-premium-retro-s2-building-bricks-collection-2-pack-by-zuru/9300000240248445/",
    "titel": "MAX retro bouwsteensets (2 stuks)"
   },
-  "bol-9300000131112068": {
-   "datum": "2026-12-15",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000131112068",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fi-total-lavalamp-zwarte-voet-conisch-roze-lava-en-vloeistof-donkerblauw%2F9300000131112068%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/i-total-lavalamp-zwarte-voet-conisch-roze-lava-en-vloeistof-donkerblauw/9300000131112068/",
-   "titel": "Lavalamp (40 cm)"
-  },
   "bol-9300000169027298": {
    "datum": "2026-12-15",
    "bron": "bol",
@@ -10884,16 +10569,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fchef-sommelier-distinction-wijnglazen-280ml-6-stuks%2F9300000148964867%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/chef-sommelier-distinction-wijnglazen-280ml-6-stuks/9300000148964867/",
    "titel": "Chef & Sommelier Distinction Wijnglazen 28 cl / 280 ml"
-  },
-  "bol-9300000243067987": {
-   "datum": "2026-12-15",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000243067987",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fbialetti-stranger-things-percolator-moka-express-3-kops-aluminium-met-stranger-things-sound-effect%2F9300000243067987%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/bialetti-stranger-things-percolator-moka-express-3-kops-aluminium-met-stranger-things-sound-effect/9300000243067987/",
-   "titel": "Bialetti Stranger Things percolator (3 kopjes)"
   },
   "bol-9300000220223642": {
    "datum": "2026-12-15",
@@ -10965,16 +10640,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/science4you-glow-in-the-dark-fossil-excavation-triceratops-experimenteerset-dinosaurus-fossielen-opgraven-dinosaurus-speelgoed-6-met-beitel-hamer/9300000180191740/",
    "titel": "Science4you graafset triceratopsfossiel"
   },
-  "bol-9300000184052712": {
-   "datum": "2026-12-15",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000184052712",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fthe-lord-of-the-rings-pop-deluxe-vinyl-figure-gandalf-doors-of-durin-1746%2F9300000184052712%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/the-lord-of-the-rings-pop-deluxe-vinyl-figure-gandalf-doors-of-durin-1746/9300000184052712/",
-   "titel": "Funko Pop! Deluxe Gandalf bij de deuren van Durin"
-  },
   "bol-9300000256526107": {
    "datum": "2026-12-15",
    "bron": "bol",
@@ -10984,16 +10649,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fkpop-demon-hunters-huntr-x-mira-golden-zingende-pop-in-outfit%2F9300000256526107%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/kpop-demon-hunters-huntr-x-mira-golden-zingende-pop-in-outfit/9300000256526107/",
    "titel": "KPop Demon Hunters zingende pop Mira Golden"
-  },
-  "bol-9300000192425972": {
-   "datum": "2026-12-15",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000192425972",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flego-disney-vaiana-2-heihei-43272%2F9300000192425972%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/lego-disney-vaiana-2-heihei-43272/9300000192425972/",
-   "titel": "LEGO Disney Vaiana 2 Heihei (43272)"
   },
   "bol-9300000137836640": {
    "datum": "2026-12-15",
@@ -11014,16 +10669,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fpaw-patrol-marshall-2-in-1-pluchen-voertuig-knuffel-van-15-2-cm-met-pluchen-brandweerwagen-van-20-3-cm-knuffels%2F9300000252853491%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/paw-patrol-marshall-2-in-1-pluchen-voertuig-knuffel-van-15-2-cm-met-pluchen-brandweerwagen-van-20-3-cm-knuffels/9300000252853491/",
    "titel": "PAW Patrol Marshall: knuffel en voertuig in één"
-  },
-  "bol-9300000258215417": {
-   "datum": "2026-12-15",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000258215417",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fsonic-racing-crossworlds-nintendo-switch-2%2F9300000258215417%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/sonic-racing-crossworlds-nintendo-switch-2/9300000258215417/",
-   "titel": "Sonic Racing: CrossWorlds (Switch 2)"
   },
   "bol-9300000303263559": {
    "datum": "2026-12-15",
@@ -11054,16 +10699,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fharrows-carbon-st-pro-6-dart-case-green%2F9300000131746822%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/harrows-carbon-st-pro-6-dart-case-green/9300000131746822/",
    "titel": "Harrows Carbon ST Pro 6-dartcase (groen)"
-  },
-  "bol-9300000153620708": {
-   "datum": "2026-12-15",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000153620708",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fbigben-vr2-console-tas-ps5%2F9300000153620708%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/bigben-vr2-console-tas-ps5/9300000153620708/",
-   "titel": "Bigben tas voor de PS VR2"
   },
   "bol-9300000223398472": {
    "datum": "2026-12-15",
@@ -11134,16 +10769,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fjbl-clip-5-draagbare-bluetooth-mini-speaker-wit%2F9300000167137756%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/jbl-clip-5-draagbare-bluetooth-mini-speaker-wit/9300000167137756/",
    "titel": "JBL Clip 5 mini-speaker met haak"
-  },
-  "bol-9300000284330832": {
-   "datum": "2026-12-15",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000284330832",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fminiaturen-mini-agenda-2027%2F9300000284330832%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/miniaturen-mini-agenda-2027/9300000284330832/",
-   "titel": "Miniaturen mini agenda 2027"
   },
   "bol-9300000102229452": {
    "datum": "2026-12-15",
@@ -11580,222 +11205,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/lego-10318-concorde/9300000159789665/",
    "titel": "LEGO Icons Concorde (10318)"
   },
-  "fitwin-9d9e43e8c9": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-fitwinkel.json",
-   "shop": "Fitwinkel",
-   "url": "https://rep2.fitwinkel.nl/c/?si=12318&li=1555148&wi=433339&pid=748a89d61bf2171e1fa508cbdeebf3cd&dl=products%2Fsklz-grip-strength-trainer-verstelbare-handknijper-10-40-kg&ws=",
-   "winkelUrl": "https://www.fitwinkel.nl/products/sklz-grip-strength-trainer-verstelbare-handknijper-10-40-kg",
-   "titel": "SKLZ verstelbare handknijper (10 tot 40 kg)"
-  },
-  "fitwin-44d3dc00f2": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-fitwinkel.json",
-   "shop": "Fitwinkel",
-   "url": "https://rep2.fitwinkel.nl/c/?si=12318&li=1555148&wi=433339&pid=27ad761e6cc7c6f5b05610f5277255e8&dl=products%2Fgarlando-f-2-tafelvoetbal-grijs-eiken%3Fvariant%3D61873239884106&ws=",
-   "winkelUrl": "https://rep2.fitwinkel.nl/c/?si=12318&li=1555148&wi=433339&pid=27ad761e6cc7c6f5b05610f5277255e8&dl=products%2Fgarlando-f-2-tafelvoetbal-grijs-eiken%3Fvariant%3D61873239884106&ws=",
-   "titel": "Garlando F-2 tafelvoetbal (grijs eiken)"
-  },
-  "legoshop-e6d0596e48": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=e2b79358205854095d7f0a72c95fda4e&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416527861%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Ftypewriter-with-flowers-31169&ws=",
-   "winkelUrl": "https://www.lego.com/nl-nl/product/typewriter-with-flowers-31169",
-   "titel": "LEGO Creator 3in1 Typemachine met bloemen (31169)"
-  },
-  "legoshop-b46a3fcffa": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=8634b76c046897a80779ba3ec14484c7&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416470823%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Finterstellar-spaceship-60430&ws=",
-   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=8634b76c046897a80779ba3ec14484c7&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416470823%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Finterstellar-spaceship-60430&ws=",
-   "titel": "LEGO interstellair ruimteschip (60430)"
-  },
-  "bol-9300000187249550": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=2a8ebf499ea90b32528cf594b555842c&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416518551%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fbackhoe-loader-42197&ws=",
-   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=2a8ebf499ea90b32528cf594b555842c&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416518551%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fbackhoe-loader-42197&ws=",
-   "titel": "LEGO Technic graaflaadmachine (42197)"
-  },
-  "cl-duplo-10458": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=0eba2686011b35a1195821da3cd9c128&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416526204%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fice-cream-trip-with-bluey-10458&ws=",
-   "winkelUrl": "https://www.lego.com/nl-nl/product/ice-cream-trip-with-bluey-10458",
-   "titel": "LEGO Duplo Bluey: een ijsje halen (10458)"
-  },
-  "legoshop-e9b3f96bf6": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=aec1e690e92fbb0049d5164692b9cb2b&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416590888%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Feleven-max-demogorgon-and-holly-figures-40879&ws=",
-   "winkelUrl": "https://www.lego.com/nl-nl/product/eleven-max-demogorgon-and-holly-figures-40879",
-   "titel": "LEGO BrickHeadz Stranger Things: Elf, Max, Demogorgon en Holly (40879)"
-  },
-  "bol-9300000262068686": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=677a16e0a539ce7a3275d14dca505d25&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416590061%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fhanging-golden-pothos-11512&ws=",
-   "winkelUrl": "https://www.lego.com/nl-nl/product/hanging-golden-pothos-11512",
-   "titel": "LEGO Botanicals Hangende Drakenklimop"
-  },
-  "lego-60312": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=135a1c4635d650ba482bc7ddb4151f77&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416379599%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fpolice-car-60312&ws=",
-   "winkelUrl": "https://www.lego.com/nl-nl/product/60312",
-   "titel": "LEGO City politiewagen (60312)"
-  },
-  "legoshop-7152d90188": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=940e6c81596339c98613cd3e0dbb6267&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416581059%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fnya-vs-mutation-monster-spinner-71849&ws=",
-   "winkelUrl": "https://www.lego.com/nl-nl/product/nya-vs-mutation-monster-spinner-71849",
-   "titel": "LEGO NINJAGO Nya vs. mutatiemonster in spinner (71849)"
-  },
-  "legoshop-f11ae69f82": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=2413095a3c78293eec956413f22fffc8&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416590593%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Flionel-messi-soccer-highlights-43011&ws=",
-   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=2413095a3c78293eec956413f22fffc8&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416590593%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Flionel-messi-soccer-highlights-43011&ws=",
-   "titel": "LEGO Lionel Messi – voetbalhoogtepunten (43011)"
-  },
-  "legoshop-0a482d74a8": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=e1786ab7b6696cf21b8a275709991272&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416585647%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fairport-fire-truck-60499&ws=",
-   "winkelUrl": "https://www.lego.com/nl-nl/product/airport-fire-truck-60499",
-   "titel": "LEGO City Luchthaven brandweertruck (60499)"
-  },
-  "legoshop-9b4fcf055a": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=9b83dfbebaee8a0217ffcec14fd1970c&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416526848%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fheartlake-city-sweet-shop-42649&ws=",
-   "winkelUrl": "https://www.lego.com/nl-nl/product/heartlake-city-sweet-shop-42649",
-   "titel": "LEGO Friends Heartlake City snoepwinkel (42649)"
-  },
-  "bol-9300000237345525": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=5f43d201b2f817eb38976a69f9d17c03&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416530085%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fholiday-express-train-10361&ws=",
-   "winkelUrl": "https://www.lego.com/nl-nl/product/holiday-express-train-10361",
-   "titel": "LEGO Icons feestelijke kersttrein (10361)"
-  },
-  "lego-10441": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=3ca69782e423d520a952510f9cbf1c0a&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416526174%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fshape-sorter-puppy-house-10441&ws=",
-   "winkelUrl": "https://www.lego.com/nl-nl/product/10441",
-   "titel": "LEGO DUPLO vormenstoof: puppyhuis (10441)"
-  },
-  "legoshop-1663d9195f": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=e6269ebb79cff3ec45928d6995fdaac8&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416585548%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fspace-exploration-telescope-31378&ws=",
-   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=e6269ebb79cff3ec45928d6995fdaac8&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416585548%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fspace-exploration-telescope-31378&ws=",
-   "titel": "Telescoop voor ruimteverkenning"
-  },
-  "lego-ca4ffbd36a": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=8caa7043e618736978887fef9a0e02f3&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416593860%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fgingerbread-man-keepsake-ornament-5009469&ws=",
-   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=8caa7043e618736978887fef9a0e02f3&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416593860%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fgingerbread-man-keepsake-ornament-5009469&ws=",
-   "titel": "LEGO peperkoekmannetje kersthanger (Hallmark)"
-  },
-  "legoshop-0ce36d7fff": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=b2fb39c6c0c35afc4d175ebda3a39ade&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416435193%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fdarth-vader-holiday-plush-5007462&ws=",
-   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=b2fb39c6c0c35afc4d175ebda3a39ade&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416435193%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fdarth-vader-holiday-plush-5007462&ws=",
-   "titel": "Darth Vader kerstknuffel (LEGO)"
-  },
-  "legoshop-4b89f9671d": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=e60db15ed10780a13a0e28b66337aff2&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416650269%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Flego-ninjago-500-piece-puzzle-5010343&ws=",
-   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=e60db15ed10780a13a0e28b66337aff2&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416650269%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Flego-ninjago-500-piece-puzzle-5010343&ws=",
-   "titel": "LEGO Ninjago puzzel 500 stukjes"
-  },
-  "legoshop-092f35d158": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=0b13cbd1e7a201953a2d501c07a85fcf&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416590601%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Flionel-messi-soccer-legend-43015&ws=",
-   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=0b13cbd1e7a201953a2d501c07a85fcf&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416590601%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Flionel-messi-soccer-legend-43015&ws=",
-   "titel": "LEGO Lionel Messi – voetballegende (43015)"
-  },
-  "legoshop-fdbe3b2f56": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=2ca745e704c901778a62fbc104f28cbb&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416590609%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fsoccer-ball-43019&ws=",
-   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=2ca745e704c901778a62fbc104f28cbb&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416590609%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fsoccer-ball-43019&ws=",
-   "titel": "LEGO voetbal om te bouwen (43019)"
-  },
-  "legoshop-20dce8601e": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-lego.json",
-   "shop": "LEGO",
-   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=44f5debdd501cc9592bb4da6e56eb032&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416606054%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fmini-hogwarts-castle-40975&ws=",
-   "winkelUrl": "https://www.lego.com/nl-nl/product/mini-hogwarts-castle-40975",
-   "titel": "LEGO Harry Potter mini-kasteel Zweinstein (40975)"
-  },
-  "dw-1760e16baf": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-dropwinkel.json",
-   "shop": "Dropwinkel",
-   "url": "https://bdt9.net/c/?si=18019&li=1781027&wi=433339&pid=6e6299a19f7584071f44feba247d548a&dl=p%2Fthe-marshmallow-company-original-bbq-marshmallows-250-gram&ws=",
-   "winkelUrl": "https://www.dropwinkel.nl/p/the-marshmallow-company-original-bbq-marshmallows-250-gram",
-   "titel": "Marshmallows om te roosteren (250 gram)"
-  },
-  "dw-9d606315a2": {
-   "datum": "2026-12-17",
-   "bron": "feed",
-   "reden": "niet op voorraad volgens x-dropwinkel.json",
-   "shop": "Dropwinkel",
-   "url": "https://bdt9.net/c/?si=18019&li=1781027&wi=433339&pid=5786566515cf0fd1385f957404e53cc2&dl=p%2Fniederegger-marsepein-klassiek-variaties-300-gram&ws=",
-   "winkelUrl": "https://bdt9.net/c/?si=18019&li=1781027&wi=433339&pid=5786566515cf0fd1385f957404e53cc2&dl=p%2Fniederegger-marsepein-klassiek-variaties-300-gram&ws=",
-   "titel": "Niederegger marsepein klassieke variaties (300 gram)"
-  },
   "dk-00043581": {
    "datum": "2026-12-17",
    "bron": "winkelpagina",
@@ -11850,16 +11259,6 @@
    "winkelUrl": "https://www.expert.nl/pocketbook-era-color-stormy-sea-zwart-372655246?channable=00bc0469640033373236353532343612",
    "titel": "PocketBook Era Color e-reader (Stormy Sea)"
   },
-  "bol-9300000157956303": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000157956303",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flego-42164-technic-offroad-racebuggy-speelgoed-auto%2F9300000157956303%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/lego-42164-technic-offroad-racebuggy-speelgoed-auto/9300000157956303/",
-   "titel": "LEGO Technic offroad racebuggy"
-  },
   "bol-9200000114225117": {
    "datum": "2026-12-17",
    "bron": "bol",
@@ -11889,16 +11288,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flindt-chocolade-adventskalender-kerstboom-221-gram-24-premium-gemengde-chocolade-aftellen-tot-kerst-samen-met-lindt-chocolade-pure-chocolade-melkchocolde-witte-chocolade%2F9300000187297428%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/lindt-chocolade-adventskalender-kerstboom-221-gram-24-premium-gemengde-chocolade-aftellen-tot-kerst-samen-met-lindt-chocolade-pure-chocolade-melkchocolde-witte-chocolade/9300000187297428/",
    "titel": "Lindt adventskalender kerstboom"
-  },
-  "bol-9300000154601822": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000154601822",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fravensburger-pikachu-challenge-pokemon-1000-teile%2F9300000154601822%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/ravensburger-pikachu-challenge-pokemon-1000-teile/9300000154601822/",
-   "titel": "Ravensburger puzzel Pikachu Challenge (1000 stukjes)"
   },
   "bol-9300000266921937": {
    "datum": "2026-12-17",
@@ -11950,16 +11339,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/smoby-winkel-met-wagentje/9300000161785976/",
    "titel": "Smoby speelgoedwinkel met kassa en winkelkar"
   },
-  "bol-9200000084182863": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9200000084182863",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fexpert-elektronica-buki%2F9200000084182863%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/expert-elektronica-buki/9200000084182863/",
-   "titel": "Buki elektronica-set expert"
-  },
   "bol-9300000228514355": {
    "datum": "2026-12-17",
    "bron": "bol",
@@ -12009,16 +11388,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fx%2F9200000037409341%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/x/9200000037409341/",
    "titel": "Marie-Celeste gouden oorknopjes hartje met zirkonia"
-  },
-  "bol-9300000247823047": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000247823047",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fnerf-marvel-wolverine-blaster%2F9300000247823047%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/nerf-marvel-wolverine-blaster/9300000247823047/",
-   "titel": "Nerf Marvel Wolverine blaster"
   },
   "bol-9300000038011718": {
    "datum": "2026-12-17",
@@ -12120,16 +11489,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/marshall-acton-iii-bluetooth-speaker-zwart/9300000113637600/",
    "titel": "Marshall Acton III speaker – kies je kleur"
   },
-  "bol-9200000112366639": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9200000112366639",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcasio-vintage-a700wem-7aef-unisex-horloge-33-mm-zilverkleurig%2F9200000112366639%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/casio-vintage-a700wem-7aef-unisex-horloge-33-mm-zilverkleurig/9200000112366639/",
-   "titel": "Casio Vintage A700 unisex horloge"
-  },
   "bol-9300000233709985": {
    "datum": "2026-12-17",
    "bron": "bol",
@@ -12140,26 +11499,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/thuys-noodpakket-rampenrugzak-oorlog-compleet-pakket-wees-voorbereid/9300000233709985/",
    "titel": "Thuys noodpakket-rugzak, compleet"
   },
-  "bol-9300000247705264": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000247705264",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Ftrucillo-espresso-speaks-italiaanse-kerstpakket%2F9300000247705264%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/trucillo-espresso-speaks-italiaanse-kerstpakket/9300000247705264/",
-   "titel": "Trucillo Italiaans koffie-kerstpakket"
-  },
-  "bol-9300000193882009": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000193882009",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fkids-camera-with-stitch-protection%2F9300000193882009%2F",
-   "winkelUrl": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fkids-camera-with-stitch-protection%2F9300000193882009%2F",
-   "titel": "Kindercamera met Stitch-hoesje"
-  },
   "bol-9300000230289043": {
    "datum": "2026-12-17",
    "bron": "bol",
@@ -12169,26 +11508,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fphilips-tak5500al-00-draadloze-over-ear-kinderkoptelefoon-noice-canceling-pro-veilig-want-volumebeperking-85db-draadloos-audio-delen-opvouwbaar-app-bestuurbaar-instelbaar%2F9300000230289043%2F",
    "winkelUrl": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fphilips-tak5500al-00-draadloze-over-ear-kinderkoptelefoon-noice-canceling-pro-veilig-want-volumebeperking-85db-draadloos-audio-delen-opvouwbaar-app-bestuurbaar-instelbaar%2F9300000230289043%2F",
    "titel": "Philips kinderkoptelefoon met noise cancelling – kies je kleur"
-  },
-  "bol-9300000171276399": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000171276399",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fparfums-de-marly-delina-edp-spray%2F9300000171276399%2F",
-   "winkelUrl": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fparfums-de-marly-delina-edp-spray%2F9300000171276399%2F",
-   "titel": "Parfums de Marly Delina eau de parfum (30 ml)"
-  },
-  "bol-1004004006501700": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "1004004006501700",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fjumbo-schaakspel-schaakbord%2F1004004006501700%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/jumbo-schaakspel-schaakbord/1004004006501700/",
-   "titel": "Jumbo schaakspel voor kinderen"
   },
   "bol-9300000225253055": {
    "datum": "2026-12-17",
@@ -12210,16 +11529,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/melissa-doug-dokter-speelset-25-delig-inclusief-opbergtas/9300000225916894/",
    "titel": "Melissa & Doug doktersset (25 delen)"
   },
-  "bol-9300000236973829": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000236973829",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fpaw-patrol-pup-squad-search-rescue-politiebureau-speelset-met-racer-chase-humdinger-kattenvriendje-speelsets%2F9300000236973829%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/paw-patrol-pup-squad-search-rescue-politiebureau-speelset-met-racer-chase-humdinger-kattenvriendje-speelsets/9300000236973829/",
-   "titel": "PAW Patrol politiebureau Search & Rescue"
-  },
   "bol-9300000268068855": {
    "datum": "2026-12-17",
    "bron": "bol",
@@ -12239,44 +11548,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fschleich-horse-club-paardenvrachtwagen-paarden-speelgoed-42619%2F9300000144687421%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/schleich-horse-club-paardenvrachtwagen-paarden-speelgoed-42619/9300000144687421/",
    "titel": "Schleich Horse Club paardenvrachtwagen"
-  },
-  "bol-9300000161907676": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000161907676",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fgoki-evolution-sorteerdoos-13x12-5x12-5cm-6-delig-hout-made-in-europe-1%2F9300000161907676%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/goki-evolution-sorteerdoos-13x12-5x12-5cm-6-delig-hout-made-in-europe-1/9300000161907676/",
-   "titel": "GOKI sorteerdoos kleuren (hout)"
-  },
-  "cl-lego-f1": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000192425965",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flego-speed-champions-ferrari-sf-24-f1-racewagen-set-77242%2F9300000192425965%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/lego-speed-champions-ferrari-sf-24-f1-racewagen-set-77242/9300000192425965/",
-   "titel": "LEGO Speed Champions F1-racewagen"
-  },
-  "cl-sq-kuromi": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000336635487",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fsquishmallows-knuffel-pluche-hello-kitty-kuromi-cup-30cm%2F9300000336635487%2F",
-   "titel": "Squishmallows Kuromi (30 cm)"
-  },
-  "cl-ko-stuiter": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000179148907",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fkosmos-fun-science-bouncing-balls%2F9300000179148907%2F",
-   "titel": "KOSMOS stuiterballen maken"
   },
   "cl-brawl": {
    "datum": "2026-12-17",
@@ -12323,25 +11594,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Frare-beauty-soft-pinch-blush-liquid-blush-happy-mini%2F9300000178485094%2F",
    "titel": "Rare Beauty Soft Pinch blush mini"
   },
-  "cl-kingc-de": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000022416980",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fking-c-gillette-double-edge-safety-razor-navulling-scheermesjes-10-stuks%2F9300000022416980%2F",
-   "titel": "King C. Gillette navulmesjes voor de safety razor (10 stuks)"
-  },
-  "cl-sanbo": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000019940355",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fsanbo-massage-gun-professioneel-prime-met-5-opzetstukken-incl-koffer-massage-pis%2F9300000019940355%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/sanbo-massage-gun-professioneel-prime-met-5-opzetstukken-incl-koffer-massage-pis/9300000019940355/",
-   "titel": "Sanbo Massage Gun Prime"
-  },
   "cl-mylinse-2340": {
    "datum": "2026-12-17",
    "bron": "bol",
@@ -12371,16 +11623,6 @@
    "winkelUrl": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2F3doodler-start-navulverpakking-250-kleurstaafjes-primary-pow%2F9300000109277435%2F",
    "titel": "3Doodler Start navulling: 250 staafjes Primary Pow!"
   },
-  "bol-9300000124179077": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000124179077",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2F3doodler-3ds-eco-mix1-75-start-mix-1-filament-pla-kunststof-rood-wit-blauw-75-stuk%2F9300000124179077%2F",
-   "winkelUrl": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2F3doodler-3ds-eco-mix1-75-start-mix-1-filament-pla-kunststof-rood-wit-blauw-75-stuk%2F9300000124179077%2F",
-   "titel": "3Doodler Start navulling: 75 staafjes rood, wit en blauw"
-  },
   "bol-9300000034727771": {
    "datum": "2026-12-17",
    "bron": "bol",
@@ -12390,16 +11632,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fnijdam-classic-skateboard-game-changer-blauw-geel%2F9300000034727771%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/nijdam-classic-skateboard-game-changer-blauw-geel/9300000034727771/",
    "titel": "Nijdam Classic skateboard Game Changer, blauw/geel"
-  },
-  "bol-9300000340510244": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000340510244",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fharry-potter-vilten-tasbedel-deluxe-kit-maak-dobby-hedwig-golden-snitch-mandragora-diy-naaiset-paladone%2F9300000340510244%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/harry-potter-vilten-tasbedel-deluxe-kit-maak-dobby-hedwig-golden-snitch-mandragora-diy-naaiset-paladone/9300000340510244/",
-   "titel": "Harry Potter-naaiset: vilten tashangers maken"
   },
   "bol-9300000155138677": {
    "datum": "2026-12-17",
@@ -12671,16 +11903,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/nilox-xsnap2-actiesportcamera-8-mp-4k-ultra-hd-cmos-wifi-56-2-g/9300000182358980/",
    "titel": "Nilox XSnap2 actiecamera met wifi"
   },
-  "bol-9200000121680538": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9200000121680538",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fwinsor-newton-promarker-set-2-12-1-set%2F9200000121680538%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/winsor-newton-promarker-set-2-12-1-set/9200000121680538/",
-   "titel": "Winsor & Newton 0290138 Promarker 12+1 Set"
-  },
   "bol-9300000036295795": {
    "datum": "2026-12-17",
    "bron": "bol",
@@ -12751,26 +11973,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/jbl-quantum-120-nieuw-bedrade-gaming-headset-pc-ps5-ps4-nintendo-switch-xbox-afneembare-ruisonderdrukkende-microfoon-3-5mm-jack-paars/9300000303199904/",
    "titel": "JBL Quantum 120 gamingheadset"
   },
-  "bol-9300000112432024": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000112432024",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fxbox-elite-series-2-draadloze-controller-core-wit-xbox-series-x-s-xbox-one-pc%2F9300000112432024%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/xbox-elite-series-2-draadloze-controller-core-wit-xbox-series-x-s-xbox-one-pc/9300000112432024/",
-   "titel": "Xbox Elite Series 2 Core controller (wit)"
-  },
-  "bol-9300000403935028": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000403935028",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fshure-motiv-mv6-gen2-usb-dynamische-gaming-microfoon%2F9300000403935028%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/shure-motiv-mv6-gen2-usb-dynamische-gaming-microfoon/9300000403935028/",
-   "titel": "Shure MV6 gamingmicrofoon (2e generatie)"
-  },
   "bol-9300000187249666": {
    "datum": "2026-12-17",
    "bron": "bol",
@@ -12801,26 +12003,6 @@
    "winkelUrl": "https://www.bol.com/nl/nl/p/paladone-playstation-icons-lamp-decoratieve-tafellamp/9200000090940234/",
    "titel": "PlayStation Icons Light"
   },
-  "bol-9300000178611659": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000178611659",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fharry-potter-magische-lamp-perron-9-3-4%2F9300000178611659%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/harry-potter-magische-lamp-perron-9-3-4/9300000178611659/",
-   "titel": "Harry Potter-lamp perron 9 3/4"
-  },
-  "bol-9300000169492963": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000169492963",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Ftop-trumps-quiz-disney%2F9300000169492963%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/top-trumps-quiz-disney/9300000169492963/",
-   "titel": "Disney Quiz Kaartspel"
-  },
   "bol-9300000107170821": {
    "datum": "2026-12-17",
    "bron": "bol",
@@ -12830,26 +12012,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fnemesis-now-star-wars-stormtrooper-bierpul-wit-18cm%2F9300000107170821%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/nemesis-now-star-wars-stormtrooper-bierpul-wit-18cm/9300000107170821/",
    "titel": "Star Wars Stormtrooper-bierpul (Nemesis Now)"
-  },
-  "bol-9300000234831468": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000234831468",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Ftrefl-trefl-200-toothless-and-friends-universal-how-to-train-your-dragon-the-m-fsc-mix-70%2F9300000234831468%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/trefl-trefl-200-toothless-and-friends-universal-how-to-train-your-dragon-the-m-fsc-mix-70/9300000234831468/",
-   "titel": "Hoe tem je een draak-puzzel (200 stukjes)"
-  },
-  "bol-9300000054476559": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000054476559",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fkena-bridge-of-spirits-deluxe-edition-ps5%2F9300000054476559%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/kena-bridge-of-spirits-deluxe-edition-ps5/9300000054476559/",
-   "titel": "Kena: Bridge of Spirits, Deluxe Edition (PS5)"
   },
   "bol-9300000170484251": {
    "datum": "2026-12-17",
@@ -12910,26 +12072,6 @@
    "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fpolaroid-fotoalbum-40-foto-s-bescherm-je-foto-s-gemakkelijk-op-te-bergen-compact-zwart%2F9300000058569215%2F",
    "winkelUrl": "https://www.bol.com/nl/nl/p/polaroid-fotoalbum-40-foto-s-bescherm-je-foto-s-gemakkelijk-op-te-bergen-compact-zwart/9300000058569215/",
    "titel": "Polaroid fotoalbum voor 40 foto's"
-  },
-  "bol-9300000048972897": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000048972897",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fwinsor-newton-studio-collection-6-graphite-pencil-set%2F9300000048972897%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/winsor-newton-studio-collection-6-graphite-pencil-set/9300000048972897/",
-   "titel": "Winsor & Newton Studio Collection grafietpotloden (6 stuks)"
-  },
-  "bol-9300000178524356": {
-   "datum": "2026-12-17",
-   "bron": "bol",
-   "reden": "niet meer in de bol-feed",
-   "nr": "9300000178524356",
-   "shop": "bol",
-   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fd-addario-ct-27-eclipse-herlaadbaar-clip-on-stemapparaat%2F9300000178524356%2F",
-   "winkelUrl": "https://www.bol.com/nl/nl/p/d-addario-ct-27-eclipse-herlaadbaar-clip-on-stemapparaat/9300000178524356/",
-   "titel": "D'Addario CT-27 Eclipse Herlaadbaar Clip-On Stemapparaat"
   },
   "bol-9300000250609310": {
    "datum": "2026-12-17",
@@ -13321,6 +12463,1010 @@
    "url": "https://www.warentuin.nl/tuincentrum/?tt=17057_2041935_516846_&r=https%3A%2F%2Fwww.warentuin.nl%2Fkerstpakket-gezellig-en-relax-warentuin-mix",
    "winkelUrl": "https://www.warentuin.nl/kerstpakket-gezellig-en-relax-warentuin-mix",
    "titel": "Kerstpakket Gezellig en relax"
+  },
+  "coolbl-febea5950c": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet op voorraad volgens bol",
+   "nr": "9200000090142447",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2F3dconnexion-3dx-700059-spacemouse-compact%2F9200000090142447%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/3dconnexion-3dx-700059-spacemouse-compact/9200000090142447/",
+   "titel": "3Dconnexion SpaceMouse Compact (voor 3D-tekenen)"
+  },
+  "cl-wrebbit-hp-express": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet op voorraad volgens bol",
+   "nr": "9200000066207882",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fwrebbit-3d-puzzel-harry-potter-hogwarts-express-460-stukjes%2F9200000066207882%2F",
+   "titel": "Wrebbit 3D-puzzel Harry Potter Hogwarts Express (460 stukjes)"
+  },
+  "bol-9300000264837102": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet op voorraad volgens bol",
+   "nr": "9300000264837102",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fclementoni-disney-storyteller-projector-plus%2F9300000264837102%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/clementoni-disney-storyteller-projector-plus/9300000264837102/",
+   "titel": "Clementoni Disney verhalenprojector Storyteller Plus"
+  },
+  "bol-9300000256918140": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet op voorraad volgens bol",
+   "nr": "9300000256918140",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2F999-games-vogelvrij-tactisch-en-interactief-spel-bomvol-interactie%2F9300000256918140%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/999-games-vogelvrij-tactisch-en-interactief-spel-bomvol-interactie/9300000256918140/",
+   "titel": "Vogelvrij – tactisch bordspel (999 Games)"
+  },
+  "bol-9300000190291890": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet op voorraad volgens bol",
+   "nr": "9300000190291890",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fnijntje-x-little-dutch-knuffel-30-cm-lucky-blossom%2F9300000190291890%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/nijntje-x-little-dutch-knuffel-30-cm-lucky-blossom/9300000190291890/",
+   "titel": "Nijntje x Little Dutch knuffel Lucky Blossom (30 cm)"
+  },
+  "sif-43d8e72b4d": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-sifjakobs.json",
+   "shop": "Sif Jakobs",
+   "url": "https://glp8.net/c/?si=21808&li=1919317&wi=433339&pid=2402c19e033d0013cfcbde0867251b8a&dl=products%2Fring-belluno-uno%3Fvariant%3D53114559824215&ws=",
+   "winkelUrl": "https://sifjakobs.com/products/ring-belluno-uno?variant=53114559824215",
+   "titel": "Sif Jakobs ring Belluno Uno (zilver, witte zirkonia)"
+  },
+  "sif-3b913424c6": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-sifjakobs.json",
+   "shop": "Sif Jakobs",
+   "url": "https://glp8.net/c/?si=21808&li=1919317&wi=433339&pid=4d8445afa12e317023fffff54524b727&dl=products%2Fring-fusion%3Fvariant%3D55429454627159&ws=",
+   "winkelUrl": "https://sifjakobs.com/products/ring-fusion?variant=55429454627159",
+   "titel": "Sif Jakobs ring Fusion (SJ Metal)"
+  },
+  "sif-53b554913a": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-sifjakobs.json",
+   "shop": "Sif Jakobs",
+   "url": "https://glp8.net/c/?si=21808&li=1919317&wi=433339&pid=57afb191b0a2658e6ff9cd116ce06bb9&dl=products%2Fset-princess%3Fvariant%3D48118848651607&ws=",
+   "winkelUrl": "https://sifjakobs.com/products/set-princess?variant=48118848651607",
+   "titel": "Sif Jakobs set Princess: ketting en oorknopjes (goud)"
+  },
+  "sif-923a2ffe70": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-sifjakobs.json",
+   "shop": "Sif Jakobs",
+   "url": "https://glp8.net/c/?si=21808&li=1919317&wi=433339&pid=749e91a6abfd9a8973f85e6a874b5562&dl=products%2Fnecklace-sardinien-ovale%3Fvariant%3D52609055588695&ws=",
+   "winkelUrl": "https://sifjakobs.com/products/necklace-sardinien-ovale?variant=52609055588695",
+   "titel": "Sif Jakobs ketting Sardinien Ovale (goud, witte zirkonia)"
+  },
+  "sif-c2eec9da0d": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-sifjakobs.json",
+   "shop": "Sif Jakobs",
+   "url": "https://glp8.net/c/?si=21808&li=1919317&wi=433339&pid=0329a402486d8bbb5932373cd3c623a3&dl=products%2Fwatch-isabella%3Fvariant%3D52609039040855&ws=",
+   "winkelUrl": "https://sifjakobs.com/products/watch-isabella?variant=52609039040855",
+   "titel": "Sif Jakobs horloge Isabella (zilver)"
+  },
+  "fitwin-0fb22b32c8": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-fitwinkel.json",
+   "shop": "Fitwinkel",
+   "url": "https://rep2.fitwinkel.nl/c/?si=12318&li=1555148&wi=433339&pid=e96e8891c2f5f47517f72f5d0d779b6e&dl=products%2Fvirtufit-boksset-junior-boxing-set-junior-bokszak-bokshandschoenen&ws=",
+   "winkelUrl": "https://www.fitwinkel.nl/products/virtufit-boksset-junior-boxing-set-junior-bokszak-bokshandschoenen",
+   "titel": "VirtuFit bokszak met handschoenen voor kinderen"
+  },
+  "legoshop-8e65b8eaee": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=f2902bd3ca5c8733a123817b77e5726a&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416531182%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fbirthday-party-cake-40815&ws=",
+   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=f2902bd3ca5c8733a123817b77e5726a&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416531182%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fbirthday-party-cake-40815&ws=",
+   "titel": "LEGO verjaardagstaart"
+  },
+  "legoshop-9d0feabaa2": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=c9f51e51d5f62a8baa15b8e3a8671cda&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416526378%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fdinosaur-fossils-triceratops-skull-76969&ws=",
+   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=c9f51e51d5f62a8baa15b8e3a8671cda&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416526378%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fdinosaur-fossils-triceratops-skull-76969&ws=",
+   "titel": "LEGO dinosaurusfossiel: Triceratops-schedel"
+  },
+  "legoshop-4a619bc3cb": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=c480b224e6db6bbd085ee0a1a3d03107&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416596827%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Ftiny-garden-1000-piece-puzzle-5009521&ws=",
+   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=c480b224e6db6bbd085ee0a1a3d03107&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416596827%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Ftiny-garden-1000-piece-puzzle-5009521&ws=",
+   "titel": "Minituin puzzel 1000 stukjes"
+  },
+  "lego-10473": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=1fe9ea20ee893d313047c733252b11e2&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416585506%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Ffire-truck-with-hose-and-firefighter-10473&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/10473",
+   "titel": "LEGO DUPLO brandweertruck met slang (10473)"
+  },
+  "legoshop-0a9aeb11fa": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=464fd0eee334f34db96f226ffda4f2d7&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416529414%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fmario-kart-piranha-plant-power-up-pursuit-72044&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/mario-kart-piranha-plant-power-up-pursuit-72044",
+   "titel": "LEGO Super Mario Mario Kart Achtervolging met de Piranha Plant (72044)"
+  },
+  "lego-77243": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=034179c0f9348bc9b8cf92bb71eb13b2&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416526995%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Foracle-red-bull-racing-rb20-f1-race-car-77243&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/oracle-red-bull-racing-rb20-f1-race-car-77243",
+   "titel": "LEGO Speed Champions Red Bull F1-auto RB20 (77243)"
+  },
+  "legoshop-72f01120dc": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=75b2326818956f73d5e41e312055781a&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416347937%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Flego-ideas-home-alone-21330&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/lego-ideas-home-alone-21330",
+   "titel": "LEGO Ideas Home Alone (21330)"
+  },
+  "legoshop-a80ecdee52": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=c192e2006a32adfaa76b1f58f2b194aa&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416526999%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Faston-martin-aramco-f1-amr24-race-car-77245&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/aston-martin-aramco-f1-amr24-race-car-77245",
+   "titel": "LEGO Speed Champions Aston Martin Aramco F1 AMR24 (77245)"
+  },
+  "legoshop-af02269508": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=f25d827bf502664e554fba3e8f26ece5&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416588688%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fspider-man-prison-transport-chase-76349&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/spider-man-prison-transport-chase-76349",
+   "titel": "LEGO Marvel Spider-Man achtervolging van gevangenistransport (76349)"
+  },
+  "legoshop-301d8b43b8": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=d4a0a5a7c62ff227e0ccba455f66b990&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416527009%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fmoneygram-haas-f1-team-vf-24-race-car-77250&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/moneygram-haas-f1-team-vf-24-race-car-77250",
+   "titel": "LEGO Speed Champions MoneyGram Haas F1 Team VF-24 (77250)"
+  },
+  "legoshop-2edef7f6a9": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=2cd359dbfb09dd05bd9902ed8ea56e97&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416589598%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fgustav-klimt-the-kiss-31221&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/gustav-klimt-the-kiss-31221",
+   "titel": "LEGO Art Gustav Klimt: De kus (31221)"
+  },
+  "legoshop-0ef64e093d": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=1a816900f0fa5a3a4d17adb7e52a3b4a&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416634543%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Ftiny-wildflower-bouquet-5010092&ws=",
+   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=1a816900f0fa5a3a4d17adb7e52a3b4a&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416634543%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Ftiny-wildflower-bouquet-5010092&ws=",
+   "titel": "Miniboeket met wilde bloemen"
+  },
+  "cl-duplo-10447": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=a7bcd2f65213faa1cc944066b42672e4&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416526182%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fambulance-driver-10447&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/ambulance-driver-10447",
+   "titel": "LEGO Duplo ambulance met chauffeur (10447)"
+  },
+  "cl-duplo-10421": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=56f44104215f2c1a4d56152481de4790&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416465039%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Falphabet-truck-10421&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/alphabet-truck-10421",
+   "titel": "LEGO Duplo alfabetvrachtwagen (10421)"
+  },
+  "bol-9300000237345467": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=d068bf9961d2c9ae66dc648ba997fa29&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416585582%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fheartlake-city-bunny-hotel-42679&ws=",
+   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=d068bf9961d2c9ae66dc648ba997fa29&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416585582%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fheartlake-city-bunny-hotel-42679&ws=",
+   "titel": "LEGO Friends konijnenhotel in Heartlake City (42679)"
+  },
+  "legoshop-4e1799121b": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=8590251cae87e8ea6ec0c083f384d126&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416588680%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fdoctor-doom-bust-76345&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/doctor-doom-bust-76345",
+   "titel": "LEGO Marvel Doctor Doom-buste (76345)"
+  },
+  "legoshop-d750f5af45": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=297abd81f8ba22ddfc7bfeb9078b7802&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416536251%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fup-house-43217&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/up-house-43217",
+   "titel": "LEGO Disney Huis uit de film Up (43217)"
+  },
+  "legoshop-00844d8327": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=9f92a44ddd2e807984fbccd941e1611a&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416526976%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fcyclone-vs-metal-sonic-77002&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/cyclone-vs-metal-sonic-77002",
+   "titel": "LEGO Sonic Cyclone vs. Metal Sonic (77002)"
+  },
+  "bol-9300000257077401": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=497c81b9dacd36d3b93e96d63312e74f&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416590882%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Flove-letters-40867&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/love-letters-40867",
+   "titel": "LEGO Liefdesletters LOVE (40867)"
+  },
+  "legoshop-71f607ce90": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=d73d573f1cefa2260b1f90ab4fb5ad6e&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416526184%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252F3in1-animals-on-wheels-10448&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/3in1-animals-on-wheels-10448",
+   "titel": "LEGO DUPLO 3-in-1 dieren op wielen (10448)"
+  },
+  "bol-9300000225873781": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=c9fdf8677e2d9075440cea2eed9729ec&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416634544%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Ftiny-desert-garden-5010093&ws=",
+   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=c9fdf8677e2d9075440cea2eed9729ec&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416634544%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Ftiny-desert-garden-5010093&ws=",
+   "titel": "LEGO mini-woestijntuin"
+  },
+  "legoshop-06c7aff504": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=913ef6e6afe4423ffa5959d0017991b2&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416526244%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Farendelle-frozen-castle-43265&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/arendelle-frozen-castle-43265",
+   "titel": "LEGO Disney Frozen kasteel van Arendelle (43265)"
+  },
+  "legoshop-14c2843265": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=11bef0c0c0145263f22b72e5aaf1288e&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416588666%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fmech-battle-spider-man-vs-doc-ock-76338&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/mech-battle-spider-man-vs-doc-ock-76338",
+   "titel": "LEGO Marvel Mechaduel: Spider-Man vs. Doc Ock (76338)"
+  },
+  "legoshop-171630f24c": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=67a96b5cc2efa9cc5ea9950fd0e408a0&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416647543%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fnike-x-lego-collection-soccer-ball-5010262&ws=",
+   "winkelUrl": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=67a96b5cc2efa9cc5ea9950fd0e408a0&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416647543%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Fnike-x-lego-collection-soccer-ball-5010262&ws=",
+   "titel": "Nike x LEGO collectie voetbal"
+  },
+  "bol-9300000262068683": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-lego.json",
+   "shop": "LEGO",
+   "url": "https://bdt9.net/c/?si=18488&li=1798521&wi=433339&pid=69c3444c34c8523054207c7fbd12308c&dl=link%3Fid%3Dp5Zs8TJlngw%26offerid%3D1539136.506416589538%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Fnl-nl%252Fproduct%252Focarina-of-time-the-final-battle-77093&ws=",
+   "winkelUrl": "https://www.lego.com/nl-nl/product/ocarina-of-time-the-final-battle-77093",
+   "titel": "LEGO The Legend of Zelda: Ocarina of Time (77093)"
+  },
+  "dw-b730d12a19": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-dropwinkel.json",
+   "shop": "Dropwinkel",
+   "url": "https://bdt9.net/c/?si=18019&li=1781027&wi=433339&pid=65de231ad409b07776298b33c4e82419&dl=p%2Ftony-s-chocolonely-kerstpouch-mix-126-gram&ws=",
+   "winkelUrl": "https://bdt9.net/c/?si=18019&li=1781027&wi=433339&pid=65de231ad409b07776298b33c4e82419&dl=p%2Ftony-s-chocolonely-kerstpouch-mix-126-gram&ws=",
+   "titel": "Tony's Chocolonely kerstzakje (126 gram)"
+  },
+  "decantalo-9836edc89f": {
+   "datum": "2026-12-18",
+   "bron": "feed",
+   "reden": "niet op voorraad volgens x-decantalo1.json",
+   "shop": "Decantalo",
+   "url": "https://bdt9.net/c/?si=18645&li=1810322&wi=433339&pid=9bd4e5f43d64e63fdf8668395c48759e&dl=nl%2Fseleccion-rioja-tasting-essentials.html&ws=",
+   "winkelUrl": "https://bdt9.net/c/?si=18645&li=1810322&wi=433339&pid=9bd4e5f43d64e63fdf8668395c48759e&dl=nl%2Fseleccion-rioja-tasting-essentials.html&ws=",
+   "titel": "Rioja proefpakket (6 flessen)"
+  },
+  "warent-b5c2cd57f3": {
+   "datum": "2026-12-18",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Warentuin",
+   "url": "https://www.warentuin.nl/tuincentrum/?tt=17057_2041935_516846_&r=https%3A%2F%2Fwww.warentuin.nl%2Fbloembol-rode-amaryllis-wax-kaasvet-glitter-koper-cadeauverpakking-karton-kebol-warentuin-natuurlijk",
+   "winkelUrl": "https://www.warentuin.nl/bloembol-rode-amaryllis-wax-kaasvet-glitter-koper-cadeauverpakking-karton-kebol-warentuin-natuurlijk",
+   "titel": "Amaryllis in was, glitter koper (bloeit zonder water)"
+  },
+  "warent-32125e74a4": {
+   "datum": "2026-12-18",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Warentuin",
+   "url": "https://www.warentuin.nl/tuincentrum/?tt=17057_2041935_516846_&r=https%3A%2F%2Fwww.warentuin.nl%2Fbloembol-rode-amaryllis-wax-kaasvet-snow-zilver-cadeauverpakking-karton-kebol-warentuin-natuurlijk",
+   "winkelUrl": "https://www.warentuin.nl/bloembol-rode-amaryllis-wax-kaasvet-snow-zilver-cadeauverpakking-karton-kebol-warentuin-natuurlijk",
+   "titel": "Amaryllis in was, sneeuw zilver (bloeit zonder water)"
+  },
+  "warent-453df0fd65": {
+   "datum": "2026-12-18",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Warentuin",
+   "url": "https://www.warentuin.nl/tuincentrum/?tt=17057_2041935_516846_&r=https%3A%2F%2Fwww.warentuin.nl%2Fkerstpakket-vrolijk-en-creatief-warentuin-mix",
+   "winkelUrl": "https://www.warentuin.nl/kerstpakket-vrolijk-en-creatief-warentuin-mix",
+   "titel": "Kerstpakket Vrolijk en creatief"
+  },
+  "beauty-be1fa26992": {
+   "datum": "2026-12-18",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Beautyplaza.com",
+   "url": "https://partner.beautyplaza.com/c?c=40139&m=2494475&a=516846&r=&u=https%3A%2F%2Fwww.beautyplaza.com%2Fnl-nl%2Fp%2Fthe-knot-dr-pro-black-paddle-brush-fuchsia-pad%2F144054%2F",
+   "winkelUrl": "https://www.beautyplaza.com/nl-nl/p/the-knot-dr-pro-black-paddle-brush-fuchsia-pad/144054/",
+   "titel": "The Knot Dr. paddle-borstel (zwart met fuchsia)"
+  },
+  "bol-9200000016853146": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9200000016853146",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fvictorinox-huntsman-zwitsers-zakmes-15-functies-klassiek-rood-rvs%2F9200000016853146%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/victorinox-huntsman-zwitsers-zakmes-15-functies-klassiek-rood-rvs/9200000016853146/",
+   "titel": "Victorinox Huntsman Zwitsers zakmes (15 functies)"
+  },
+  "lego-75438": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000257637885",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flego-star-wars-yoda-buste-bouwpakket-voor-volwassenen-75438%2F9300000257637885%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/lego-star-wars-yoda-buste-bouwpakket-voor-volwassenen-75438/9300000257637885/",
+   "titel": "LEGO Star Wars Yoda-buste (75438)"
+  },
+  "bol-9300000257637885": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000257637885",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flego-star-wars-yoda-buste-bouwpakket-voor-volwassenen-75438%2F9300000257637885%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/lego-star-wars-yoda-buste-bouwpakket-voor-volwassenen-75438/9300000257637885/",
+   "titel": "LEGO Star Wars buste van Yoda"
+  },
+  "lego-42202": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000187249555",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flego-technic-ducati-panigale-v4-s-motor-42202%2F9300000187249555%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/lego-technic-ducati-panigale-v4-s-motor-42202/9300000187249555/",
+   "titel": "LEGO Technic Ducati Panigale V4 S motor (42202)"
+  },
+  "bol-9300000257840777": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000257840777",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fclipper-thee-cadeaupakket-biologische-kruidenthee-floral-giftbox-met-9-heerlijke-smaken%2F9300000257840777%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/clipper-thee-cadeaupakket-biologische-kruidenthee-floral-giftbox-met-9-heerlijke-smaken/9300000257840777/",
+   "titel": "Clipper cadeaudoos biologische kruidenthee (9 soorten)"
+  },
+  "bol-9200000077152550": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9200000077152550",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fsjoelbak-longfield-wedstrijd-200x40-cm%2F9200000077152550%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/sjoelbak-longfield-wedstrijd-200x40-cm/9200000077152550/",
+   "titel": "Longfield wedstrijdsjoelbak van beukenhout (200 cm)"
+  },
+  "bol-9300000372578165": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000372578165",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Feglo-disco-discobal-tafellamp-led-21-5-cm-zwart-bont%2F9300000372578165%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/eglo-disco-discobal-tafellamp-led-21-5-cm-zwart-bont/9300000372578165/",
+   "titel": "EGLO discobal-tafellamp"
+  },
+  "bol-9300000363592116": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000363592116",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fmugler-alien-eau-de-parfum-geschenkset-bloemig-amberachtig-houtachtig-parfum-voor-dames-30-ml-body-lotion-shower-milk%2F9300000363592116%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/mugler-alien-eau-de-parfum-geschenkset-bloemig-amberachtig-houtachtig-parfum-voor-dames-30-ml-body-lotion-shower-milk/9300000363592116/",
+   "titel": "Mugler Alien cadeauset (eau de parfum 30 ml)"
+  },
+  "bol-9300000060629305": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000060629305",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fsol-de-janeiro-brazilian-bum-bum-cream-bodycreme-240ml%2F9300000060629305%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/sol-de-janeiro-brazilian-bum-bum-cream-bodycreme-240ml/9300000060629305/",
+   "titel": "Sol de Janeiro Brazilian Bum Bum Cream (240 ml)"
+  },
+  "bol-9300000253491993": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000253491993",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fx%2F9300000253491993%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/x/9300000253491993/",
+   "titel": "Liefste, dit is ons verhaal (invulboek voor stellen)"
+  },
+  "bol-9300000231835886": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000231835886",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fnijntje-muziekset%2F9300000231835886%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/nijntje-muziekset/9300000231835886/",
+   "titel": "nijntje Muziekset"
+  },
+  "bol-9300000273887353": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000273887353",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fsquishmallows-medium-plush-30cm%2F9300000273887353%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/squishmallows-medium-plush-30cm/9300000273887353/",
+   "titel": "Squishmallows Stanley Panda"
+  },
+  "bol-9300000264825862": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000264825862",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fhot-wheels-mario-kart-mario-wheelie-motocross-rc-op-afstand-bediend-voertuig-op-batterijen%2F9300000264825862%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/hot-wheels-mario-kart-mario-wheelie-motocross-rc-op-afstand-bediend-voertuig-op-batterijen/9300000264825862/",
+   "titel": "Hot Wheels Mario Kart Mario Wheelie Motocross RC"
+  },
+  "bol-9300000306392325": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000306392325",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2F999-games-kattenkwaad-hilarisch-familiespel-ben-je-klaar-voor-de-de-ultieme-katastrofe%2F9300000306392325%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/999-games-kattenkwaad-hilarisch-familiespel-ben-je-klaar-voor-de-de-ultieme-katastrofe/9300000306392325/",
+   "titel": "Kattenkwaad (familiespel)"
+  },
+  "bol-9300000154791241": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000154791241",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fschylling-leuke-kubus-needoh%2F9300000154791241%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/schylling-leuke-kubus-needoh/9300000154791241/",
+   "titel": "NeeDoh Nice Cube knijpkubus"
+  },
+  "bol-9300000135788920": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000135788920",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fbarbie-dreamboot-speelfigurenset%2F9300000135788920%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/barbie-dreamboot-speelfigurenset/9300000135788920/",
+   "titel": "Barbie Droomboot speelset"
+  },
+  "bol-9300000300909481": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000300909481",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fwoet-houten-klankenboom-muziekspeelgoed-met-2-ballen-en-dierenvriendjes-educatief-sensorisch-speelgoed-ballenboom-houten-speelgoed-vanaf-2-jaar%2F9300000300909481%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/woet-houten-klankenboom-muziekspeelgoed-met-2-ballen-en-dierenvriendjes-educatief-sensorisch-speelgoed-ballenboom-houten-speelgoed-vanaf-2-jaar/9300000300909481/",
+   "titel": "Woet houten klankenboom"
+  },
+  "bol-9300000266727659": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000266727659",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flego-technic-fast-and-furious-mitsubishi-eclipse-auto-bouwpakket-voor-kinderen-e%2F9300000266727659%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/lego-technic-fast-and-furious-mitsubishi-eclipse-auto-bouwpakket-voor-kinderen-e/9300000266727659/",
+   "titel": "LEGO Technic Fast & Furious Mitsubishi Eclipse (42229)"
+  },
+  "bol-9300000092100189": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000092100189",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fx-rocker-gamestoel-vloergamestoel-voor-kinderen-super-mario%2F9300000092100189%2F",
+   "winkelUrl": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fx-rocker-gamestoel-vloergamestoel-voor-kinderen-super-mario%2F9300000092100189%2F",
+   "titel": "X Rocker Nintendo-rocker – kies Mario of Luigi"
+  },
+  "bol-9200000064854519": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9200000064854519",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fdior-j-adore-50-ml-eau-de-toilette-damesparfum%2F9200000064854519%2F",
+   "winkelUrl": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fdior-j-adore-20-ml-eau-de-parfum-roller-pearl-damesparfum%2F9200000121704728%2F",
+   "titel": "Dior J'adore eau de toilette (50 ml)"
+  },
+  "bol-9200000026455551": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9200000026455551",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fdior-fahrenheit-50-ml-eau-de-toilette-herenparfum%2F9200000026455551%2F",
+   "winkelUrl": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fdior-fahrenheit-50-ml-eau-de-toilette-herenparfum%2F9200000026455551%2F",
+   "titel": "Dior Fahrenheit eau de toilette (50 ml)"
+  },
+  "bol-9200000005031879": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9200000005031879",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fdavidoff-cool-water-125-ml-eau-de-toilette-herenparfum%2F9200000005031879%2F",
+   "winkelUrl": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fdavidoff-cool-water-125-ml-eau-de-toilette-herenparfum%2F9200000005031879%2F",
+   "titel": "Davidoff Cool Water eau de toilette (125 ml)"
+  },
+  "bol-9300000195179566": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000195179566",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fopus-90-tungsten-25gr-harrows%2F9300000195179566%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/opus-90-tungsten-25gr-harrows/9300000195179566/",
+   "titel": "Harrows Opus dartpijlen 90% tungsten (25 gram)"
+  },
+  "bol-9300000130493648": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000130493648",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fyvolution-yvelo-jr-air-donkergroen%2F9300000130493648%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/yvolution-yvelo-jr-air-donkergroen/9300000130493648/",
+   "titel": "Yvolution Yvelo Junior Air 2-in-1 loopfiets"
+  },
+  "bol-9300000225966664": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000225966664",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fnerf-loadout-arctic-zerostriker-blaster-en-24-n1-darts%2F9300000225966664%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/nerf-loadout-arctic-zerostriker-blaster-en-24-n1-darts/9300000225966664/",
+   "titel": "Nerf Loadout Arctic Zerostriker met 24 darts"
+  },
+  "bol-9300000236973834": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000236973834",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fpaw-patrol-opsporing-en-redding-chase-politieauto-met-figuur-licht-geluid-2-projectielen-speelgoedvoertuigen%2F9300000236973834%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/paw-patrol-opsporing-en-redding-chase-politieauto-met-figuur-licht-geluid-2-projectielen-speelgoedvoertuigen/9300000236973834/",
+   "titel": "PAW Patrol politieauto van Chase met licht en geluid"
+  },
+  "bol-9300000222631498": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000222631498",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fhot-wheels-racing-formula-1-grand-prix-circuit%2F9300000222631498%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/hot-wheels-racing-formula-1-grand-prix-circuit/9300000222631498/",
+   "titel": "Hot Wheels Formule 1 Grand Prix-racebaan"
+  },
+  "cl-pd-supercolor": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000233641637",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fplay-doh-super-colour-pack-20-potjes-klei%2F9300000233641637%2F",
+   "titel": "Play-Doh Super Color Pack"
+  },
+  "cl-hape-piano": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000251436494",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fhape-baby-einstein-magic-touch-piano-mijn-eerste-piano-speelgoed-muziekinstrument-voor-kinderen%2F9300000251436494%2F",
+   "titel": "Hape Baby Einstein Magic Touch piano"
+  },
+  "cl-cluepuzzle": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000225702399",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fidventure-cluepuzzle-record-player%2F9300000225702399%2F",
+   "titel": "Cluepuzzle (houten escape puzzel)"
+  },
+  "cl-labyrinth-jr": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000059935127",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fravensburger-doolhof-junior-bordspel%2F9300000059935127%2F",
+   "titel": "Junior Labyrinth"
+  },
+  "cl-denver-retro": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000187365243",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fdenver-retro-game-console-200-spellen-spelcomputer-voor-kinderen-gmp290%2F9300000187365243%2F",
+   "titel": "Denver retro spelcomputer (200 spellen)"
+  },
+  "cl-guess-oor": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000328905185",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fguess-jewellery-jube06439jwygt-u-oorbellen-goudkleurig%2F9300000328905185%2F",
+   "titel": "Guess oorbellen"
+  },
+  "cl-draaischijf": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000429965705",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fpottenbakkersschijf-voor-kinderen-mini-pottenbakkersmachine-elektrisch-draaischijf-hobby-pakket-instelbare-snelheid-afneembaar-plateau-geluidsarme-incl-kleigereedschap-creatief-speelgoed-voor-kinderen-beginners%2F9300000429965705%2F",
+   "titel": "Mini pottenbakkersschijf"
+  },
+  "cl-houten-slee": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000244684837",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fgreenblue-gb153-klassiek-houten-slee-met-koord-110-cm-tot-100-kg%2F9300000244684837%2F",
+   "titel": "Klassieke houten slee 110 cm"
+  },
+  "cl-ooni-karu12": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9200000133031064",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fooni-karu-12-hout-of-houtskool-gestookte-pizzaoven%2F9200000133031064%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/ooni-karu-12-hout-of-houtskool-gestookte-pizzaoven/9200000133031064/",
+   "titel": "Ooni Karu 12 pizzaoven"
+  },
+  "bol-9300000272904858": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000272904858",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Funicorn-skateboard-17x5-inch%2F9300000272904858%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/unicorn-skateboard-17x5-inch/9300000272904858/",
+   "titel": "Mini-skateboard eenhoorn (43 cm)"
+  },
+  "coolbl-48cf3d20e3": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000035081104",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Frazer-deathadder-essential-bedrade-gaming-muis-ergonomisch-programmeerbaar-6-400%2F9300000035081104%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/razer-deathadder-essential-bedrade-gaming-muis-ergonomisch-programmeerbaar-6-400/9300000035081104/",
+   "titel": "Razer DeathAdder Essential gamingmuis met kabel"
+  },
+  "bol-9300000447191893": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000447191893",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fniederegger-marzipan-klassiker-pralines-pure-chocolade-marsepijn-100g%2F9300000447191893%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/niederegger-marzipan-klassiker-pralines-pure-chocolade-marsepijn-100g/9300000447191893/",
+   "titel": "Niederegger marsepein in pure chocolade (100 g)"
+  },
+  "bol-9300000154165951": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000154165951",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Freal-techniques-au-naturale-9-piece-glow-kit%2F9300000154165951%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/real-techniques-au-naturale-9-piece-glow-kit/9300000154165951/",
+   "titel": "Real Techniques Au Naturale kwastenset (9-delig)"
+  },
+  "bol-9300000157956174": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000157956174",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flego-60419-city-politiegevangeniseiland-politie-speelgoed%2F9300000157956174%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/lego-60419-city-politiegevangeniseiland-politie-speelgoed/9300000157956174/",
+   "titel": "LEGO City politiegevangeniseiland"
+  },
+  "bol-9300000162502103": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000162502103",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Feditorial-ivrea-spy-x-family-02-stripverhaal-veelkleurig%2F9300000162502103%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/editorial-ivrea-spy-x-family-02-stripverhaal-veelkleurig/9300000162502103/",
+   "titel": "Spy x Family"
+  },
+  "bol-9200000121763846": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9200000121763846",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fsophie-de-giraf-knuffel-sterrenprojector-lullaby-light-en-dreams%2F9200000121763846%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/sophie-de-giraf-knuffel-sterrenprojector-lullaby-light-en-dreams/9200000121763846/",
+   "titel": "Sophie de giraf-knuffel met sterrenprojector"
+  },
+  "bol-9300000049888930": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000049888930",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Ftommee-tippee-dreammaker-slaaptrainer-voor-baby-s-roze-ruis-nachtlampje-met-rood-licht-wetenschappelijk-bewezen-intelligente-crysensor%2F9300000049888930%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/tommee-tippee-dreammaker-slaaptrainer-voor-baby-s-roze-ruis-nachtlampje-met-rood-licht-wetenschappelijk-bewezen-intelligente-crysensor/9300000049888930/",
+   "titel": "Tommee Tippee Dreammaker"
+  },
+  "bol-9300000291744396": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000291744396",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fhot-potatoes-80938-sloffen-dames-green-maat-39%2F9300000291744396%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/hot-potatoes-80938-sloffen-dames-green-maat-39/9300000291744396/",
+   "titel": "Hot Potatoes damessloffen (groen)"
+  },
+  "bol-9300000015398203": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000015398203",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fpdp-afterglow-xbox-controller-transparant-met-ledverlichting-xbox-series-x-s-xbox-one%2F9300000015398203%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/pdp-afterglow-xbox-controller-transparant-met-ledverlichting-xbox-series-x-s-xbox-one/9300000015398203/",
+   "titel": "PDP Afterglow Xbox-controller met licht"
+  },
+  "bol-9300000236199871": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000236199871",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fklein-toys-naaimachine-voor-kinderen-geschikt-vanaf-8-jaar%2F9300000236199871%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/klein-toys-naaimachine-voor-kinderen-geschikt-vanaf-8-jaar/9300000236199871/",
+   "titel": "Klein kindernaaimachine (vanaf 8 jaar)"
+  },
+  "bol-9300000181364534": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000181364534",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fstartset-kerstmis%2F9300000181364534%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/startset-kerstmis/9300000181364534/",
+   "titel": "Startset \"Kerstmis\""
+  },
+  "bol-9300000193581197": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000193581197",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fegmont-toys-spaarpot-paddenstoel-roze-11-cm%2F9300000193581197%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/egmont-toys-spaarpot-paddenstoel-roze-11-cm/9300000193581197/",
+   "titel": "Egmont Toys paddenstoel-spaarpot (roze)"
+  },
+  "bol-9300000289507209": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000289507209",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fsony-wh-1000xm6-draadloze-koptelefoon-met-noise-cancelling-beige%2F9300000289507209%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/sony-wh-1000xm6-draadloze-koptelefoon-met-noise-cancelling-beige/9300000289507209/",
+   "titel": "Sony WH-1000XM6 koptelefoon met noise cancelling"
+  },
+  "bol-9300000183890161": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000183890161",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fjbl-junior-320-bedrade-on-ear-koptelefoon-voor-kinderen-blauw%2F9300000183890161%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/jbl-junior-320-bedrade-on-ear-koptelefoon-voor-kinderen-blauw/9300000183890161/",
+   "titel": "JBL Junior 320 kinderkoptelefoon met snoer"
+  },
+  "bol-9300000227400178": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000227400178",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flego-friends-hondenspeeltuin-rollenspel-bouwpakket-42665%2F9300000227400178%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/lego-friends-hondenspeeltuin-rollenspel-bouwpakket-42665/9300000227400178/",
+   "titel": "LEGO Friends hondenspeeltuin"
+  },
+  "bol-9300000264493732": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000264493732",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fslime-life-harry-potter-polyjuice-potion-in-slijmvorm%2F9300000264493732%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/slime-life-harry-potter-polyjuice-potion-in-slijmvorm/9300000264493732/",
+   "titel": "Harry Potter-slijm Wisseldrank"
+  },
+  "bol-9300000178263902": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000178263902",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Ftiptoi-mijn-wereld-starterset-interactief-leersysteem%2F9300000178263902%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/tiptoi-mijn-wereld-starterset-interactief-leersysteem/9300000178263902/",
+   "titel": "Tiptoi startset Mijn wereld"
+  },
+  "bol-9300000187249557": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000187249557",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flego-technic-monster-jam-digatron-pull-back-truck-42199%2F9300000187249557%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/lego-technic-monster-jam-digatron-pull-back-truck-42199/9300000187249557/",
+   "titel": "LEGO Technic Monster Jam DIGatron"
+  },
+  "bol-9200000114835359": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9200000114835359",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fliving-puppets-handpop-marleen-65cm%2F9200000114835359%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/living-puppets-handpop-marleen-65cm/9200000114835359/",
+   "titel": "Living Puppets handpop Marleen 65cm"
+  },
+  "bol-9200000074764787": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9200000074764787",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fchanel-chance-eau-vive-35-ml-hairmist-haarparfum-voor-dames%2F9200000074764787%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/chanel-chance-eau-vive-35-ml-hairmist-haarparfum-voor-dames/9200000074764787/",
+   "titel": "Chanel Chance Eau Vive haarparfum (35 ml)"
+  },
+  "bol-9300000171336654": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000171336654",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fidventure-cluebox-sherlock-s-camera-escape-room-in-a-box-1-2-spelers-geschikt-vanaf-14-jaar%2F9300000171336654%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/idventure-cluebox-sherlock-s-camera-escape-room-in-a-box-1-2-spelers-geschikt-vanaf-14-jaar/9300000171336654/",
+   "titel": "Cluebox escape room in een doos: Sherlock's Camera"
+  },
+  "bol-9300000189679575": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000189679575",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fgamesir-nova-lite-draadloze-gamecontroller-steam-android-ios-switch-windows-geel%2F9300000189679575%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/gamesir-nova-lite-draadloze-gamecontroller-steam-android-ios-switch-windows-geel/9300000189679575/",
+   "titel": "GameSir Nova Lite draadloze controller"
+  },
+  "bol-9300000337616428": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000337616428",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Ftrust-gxt-725-rivara-ergonomische-gamestoel-3d-armleuningen-ademende-mesh-tot-150-kg-wit%2F9300000337616428%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/trust-gxt-725-rivara-ergonomische-gamestoel-3d-armleuningen-ademende-mesh-tot-150-kg-wit/9300000337616428/",
+   "titel": "Trust Rivara ergonomische gamestoel"
+  },
+  "bol-9300000131746837": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000131746837",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fharrows-carbon-st-pro-3-dart-case-red%2F9300000131746837%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/harrows-carbon-st-pro-3-dart-case-red/9300000131746837/",
+   "titel": "Harrows Carbon ST Pro 3-dartcase (rood)"
+  },
+  "bol-9300000190393655": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000190393655",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Ftrefl-trefl-50-wooden-contour-puzzle-crazy-minnion-universal-despicable-me-4-fsc-mix-70%2F9300000190393655%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/trefl-trefl-50-wooden-contour-puzzle-crazy-minnion-universal-despicable-me-4-fsc-mix-70/9300000190393655/",
+   "titel": "Houten Minions-puzzel (Verschrikkelijke Ikke 4)"
+  },
+  "bol-9300000187249770": {
+   "datum": "2026-12-18",
+   "bron": "bol",
+   "reden": "niet meer in de bol-feed",
+   "nr": "9300000187249770",
+   "shop": "bol",
+   "url": "https://partner.bol.com/click/click?t=url&s=1545784&f=txl&name=LeukeKeuze&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Flego-fortnite-battle-bus-77073%2F9300000187249770%2F",
+   "winkelUrl": "https://www.bol.com/nl/nl/p/lego-fortnite-battle-bus-77073/9300000187249770/",
+   "titel": "LEGO Fortnite Battle Bus (77073)"
   }
  }
 }

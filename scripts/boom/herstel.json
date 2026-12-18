@@ -1,12 +1,8 @@
 {
  "_uitleg": "Brievenbus voor kleine reparaties als Claude er niet is (30-11-2026). Zet hier een product-id (staat in het adres: leukekeuze.nl/p/<id>/) bij wat er moet gebeuren. De piloot zet het bij de volgende bouw in correcties.json, bouwt de site, draait alle controles en zet het alleen live als alles schoon is. Daarna maakt hij dit bestand weer leeg. Uitleg: OVERDRACHT in de Google Drive-map 'LeukeKeuze voor Nova'.",
- "reden": "GO Marius 18-12-2026: Beautiful Bride tijdelijk offline wegens ongeldige TradeTracker campagne-aanmeldstatus; geen voorraadclaim.",
+ "reden": "",
  "uitverkocht": [],
- "weg": [
-  "beauti-df0f2d6adb",
-  "beauti-42859adb5a",
-  "beauti-0fcd5d664e"
- ],
+ "weg": [],
  "terug": [],
  "prijs": {},
  "titel": {},
