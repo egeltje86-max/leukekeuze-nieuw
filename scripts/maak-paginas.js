@@ -206,6 +206,7 @@ function maakPagina(info, lade, mega, aftel, zoekrij) {
     h = zet(h, /<div class="lade-inhoud" data-lade><\/div>/, '<div class="lade-inhoud" data-lade>' + lade + '</div>');
     h = zet(h, /<div class="megamenu" id="megamenu" data-megamenu><\/div>/, '<div class="megamenu" id="megamenu" data-megamenu>' + mega + '</div>');
   }
+  if (info.pad === '/') h = require('./goudmijn-vroeg.js')(h, ROOT);
   return h;
 }
 
