@@ -1561,7 +1561,7 @@
       var vw = doos.querySelector('.k-voorwie');
       if (vw && (info.voor || info.niet)) { vw.innerHTML = (info.voor ? '<b>Voor wie:</b> ' + window.LK.esc(info.voor) : '') + (info.niet && window.LK_VENSTER_NIET !== false ? (info.voor ? '<br>' : '') + '<b>Liever niet als:</b> ' + window.LK.esc(info.niet) : ''); vw.hidden = false; } /* 13-12-2026: ook de afrader (Liever niet als), uit: window.LK_VENSTER_NIET = false */
       var k = doos.querySelector('a.kaart-koop');
-      if (k && info.link) k.href = info.link;
+      if (k && info.link) k.setAttribute('data-uit', info.link); /* ROBOTS BUITEN 18-12-2026: echte link pas bij een echte tik */
     }
     if (BLAD_INFO[p.id]) { zet(BLAD_INFO[p.id]); return; }
     if (!window.fetch || !window.DOMParser) return;
@@ -1571,7 +1571,7 @@
         var d = new DOMParser().parseFromString(t, 'text/html');
         var w = d.querySelector('#app .waarom p'); if (w) info.uitleg = w.textContent.trim();
         d.querySelectorAll('#app .advies dt').forEach(function (dt) { if (/voor wie/i.test(dt.textContent) && dt.nextElementSibling) info.voor = dt.nextElementSibling.textContent.trim(); if (/liever niet/i.test(dt.textContent) && dt.nextElementSibling) info.niet = dt.nextElementSibling.textContent.trim(); });
-        var a = d.querySelector('#app a[data-winkel][href^="http"]'); if (a) info.link = a.getAttribute('href');
+        var a = d.querySelector('#app a[data-winkel][data-uit^="http"]') || d.querySelector('#app a[data-winkel][href^="http"]'); if (a) info.link = a.getAttribute('data-uit') || a.getAttribute('href');
       }
       BLAD_INFO[p.id] = info; zet(info);
     }).catch(function () { BLAD_INFO[p.id] = {}; zet({}); });

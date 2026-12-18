@@ -7,7 +7,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>/* NAAR DE WINKEL (2-12-2026, Marius: 'als je erop klikt wordt het 2 keer geladen'): kom je via 'Koop nu' (?naar=winkel), dan zie je onze productpagina
      niet eerst even, maar alleen 'Je gaat naar de winkel…' tot de winkel er is. Lukt doorsturen niet, dan komt de pagina na 4 seconden gewoon tevoorschijn. */
-  (function () { if (!/[?&]naar=winkel(&|$)/.test(location.search)) return; var h = document.documentElement; h.className += ' naar-winkel';
+  (function () {
+    /* ROBOTS BUITEN (18-12-2026, GO Marius): sinds 16-12 opende een robot honderden winkellinks per dag (bol: elk product precies één keer, ook 's nachts).
+       Nu gaat een knop alleen naar de winkel na een echte tik of klik van een mens (isTrusted). Daarvoor: de knop wijst naar /p/<id>/?naar=winkel
+       (robots.txt verbiedt dat adres), de echte partnerlink staat in data-uit en wordt pas bij de tik in de href gezet. Een tik op een kaartknop
+       zet een kort briefje (lk-naar, 2 minuten geldig); alleen dan stuurt /p/<id>/?naar=winkel door. Uit: localStorage lk-robots-uit = 1. */
+    var uit = false; try { uit = localStorage.getItem('lk-robots-uit') === '1'; } catch (e) {}
+    function idVan(u) { var m = String(u || '').match(/\/p\/([^\/?#]+)/); return m ? m[1] : ''; }
+    function zet(id) { try { localStorage.setItem('lk-naar', JSON.stringify({ id: id, t: Date.now() })); } catch (e) {} }
+    window.LK_NAAR_OK = function (id) { if (uit) return true; try { var b = JSON.parse(localStorage.getItem('lk-naar') || 'null'); return !!(b && b.id === id && Date.now() - b.t < 120000 && Date.now() >= b.t); } catch (e) { return false; } };
+    function tik(e) {
+      if (!e.isTrusted) return; var a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return;
+      var h = a.getAttribute('href') || '', u = a.getAttribute('data-uit');
+      if (/[?&]naar=winkel(&|$)/.test(h)) zet(idVan(h) || idVan(location.pathname));
+      if (u && /^https?:/.test(u) && e.type !== 'pointerdown') { a.setAttribute('href', u); setTimeout(function () { a.setAttribute('href', h); }, 1500); }
+    }
+    document.addEventListener('pointerdown', tik, true); document.addEventListener('click', tik, true); document.addEventListener('auxclick', tik, true);
+    if (!/[?&]naar=winkel(&|$)/.test(location.search)) return;
+    if (!window.LK_NAAR_OK(idVan(location.pathname))) return; /* geen echte tik: gewoon de productpagina tonen */
+    var h = document.documentElement; h.className += ' naar-winkel';
     var st = document.createElement('style'); st.textContent = 'html.naar-winkel body{visibility:hidden}html.naar-winkel body::after{content:"Je gaat naar de winkel…";visibility:visible;position:fixed;inset:0;display:grid;place-items:center;background:#F7F3EC;color:#141A2A;font:700 18px Manrope,system-ui,sans-serif}';
     document.head.appendChild(st); setTimeout(function () { h.className = h.className.replace(/ ?naar-winkel/, ''); }, 4000); })();</script>
   <title>Thermosfles: Ik ben niet koppig (uitverkocht) | LeukeKeuze</title>
@@ -32,7 +50,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-600-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-500-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="preload" as="script" href="assets/js/app.js?v=17839618927979" fetchpriority="high">
+  <link rel="preload" as="script" href="assets/js/app.js?v=171753789128374" fetchpriority="high">
   <link rel="preload" as="script" href="assets/js/data.js?v=86807935774515" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/stijl.css?v=182094462006151">
   <link rel="stylesheet" href="assets/css/licht.css?v=96851711867088">
@@ -215,7 +233,7 @@
     for (i = 0; i < q.length; i++) if (q[i] && !/^(utm_[a-z_]+|gclid|fbclid|msclkid|srsltid|gad_source|gbraid|wbraid|proef)=/i.test(q[i])) return;
     document.getElementById('app').innerHTML = t.innerHTML; h.className += ' wz-klaar'; } catch (e) {} })();</script>
   <script>/* KOOPKNOP (12-11-2026): kwam je via 'Koop nu' (eerst 'Bekijk bij …') op een productkaart (?naar=winkel), dan meteen door naar de winkel, met de partnerlink van deze pagina. */
-  (function () { if (!/[?&]naar=winkel(&|$)/.test(location.search)) return; var a = document.querySelector('#app a[data-winkel][href^="http"]'); if (a) location.replace(a.href); else { var h = document.documentElement; h.className = h.className.replace(/ ?naar-winkel/, ''); } })();</script>
+  (function () { if (!/[?&]naar=winkel(&|$)/.test(location.search)) return; var m = location.pathname.match(/\/p\/([^\/?#]+)/); if (!window.LK_NAAR_OK || !window.LK_NAAR_OK(m ? m[1] : '')) return; var a = document.querySelector('#app a[data-winkel][data-uit^="http"]') || document.querySelector('#app a[data-winkel][href^="http"]'); if (a) { try { localStorage.removeItem('lk-naar'); } catch (e) {} location.replace(a.getAttribute('data-uit') || a.href); } else { var h = document.documentElement; h.className = h.className.replace(/ ?naar-winkel/, ''); } })();</script>
 
   <footer class="footer">
     <div class="binnen">
@@ -301,8 +319,8 @@
     (function () { var s = "assets/js/cadeauziel.js?v=33219534090059"; if (!/^\/(p|gids|zoek|lootjes-trekken|sint-rijmmachine|woordzoeker|dobbelspel|vonk|favorieten|tiktok)\//.test(location.pathname)) document.write('<script src="' + s + '"><\/script>'); })();</script>
   <!-- ETALAGES (3-12-2026, testversie): de gegevens van de vijf etalages, alleen op de homepage en /etalage/ (klein bestand). -->
   <script>(function () { if (/^\/(etalage\/?)?$/.test(location.pathname)) document.write('<script src="assets/js/etalages.js?v=24862157008310"><\/script>'); })();</script>
-  <script src="assets/js/straat.js?v=272930597782808"></script>
-  <script src="assets/js/app.js?v=17839618927979"></script>
+  <script src="assets/js/straat.js?v=67558083720078"></script>
+  <script src="assets/js/app.js?v=171753789128374"></script>
   <script src="assets/js/goudmijn.js?v=137315781777399"></script>
   <!-- Bezoekersteller: GoatCounter (Nederlands, gratis, zonder cookies, bewaart geen persoonsgegevens).
        Telt de eerste pagina zelf; elke volgende pagina binnen de site telt app.js via 'lk-route'. -->

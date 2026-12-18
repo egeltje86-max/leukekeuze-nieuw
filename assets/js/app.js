@@ -3538,7 +3538,7 @@
     $$('[data-kleur-stap]').forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === i)); });
     $$('[data-variant-prijs]').forEach(function (e) { e.innerHTML = LK.euro(v.prijs); });
     var link = winkelLink(v);
-    if (link) $$('a[data-winkel]').forEach(function (a) { a.href = link; });
+    if (link) $$('a[data-winkel]').forEach(function (a) { a.setAttribute('data-uit', link); }); /* ROBOTS BUITEN 18-12-2026 */
   }
 
   /* 2.0: winkellinks, specs en noten staan in een apart bestand dat pas op een productpagina laadt (sneller op de telefoon). */
@@ -3632,7 +3632,7 @@
     zetTitel(pTitel);
     var fav = LK.isFavoriet(p.id);
     var knop = (p.url && !p.voorbeeld)
-      ? '<a class="knop knop-goud" data-winkel href="' + esc(winkelLink(p)) + '" target="_blank" rel="sponsored nofollow noopener" aria-label="' + esc(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Bekijk bij ' + esc(p.shop) + ' ' + ic('pijl') + '</a>' /* 13-12-2026 weer Bekijk bij; 2-12-2026 (Marius): 'Koop nu', was 'Bekijk bij <winkel>' */
+      ? '<a class="knop knop-goud" data-winkel href="/p/' + esc(p.id) + '/?naar=winkel" data-uit="' + esc(winkelLink(p)) + '" target="_blank" rel="sponsored nofollow noopener" aria-label="' + esc(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Bekijk bij ' + esc(p.shop) + ' ' + ic('pijl') + '</a>' /* 13-12-2026 weer Bekijk bij; 2-12-2026 (Marius): 'Koop nu', was 'Bekijk bij <winkel>' */
       : (!heeftDetails(p) && !p.voorbeeld ? '<span class="knop knop-goud uit" aria-disabled="true">Bekijk bij ' + esc(p.shop) + '…</span>'
       : '<span class="knop knop-goud uit" aria-disabled="true">Voorbeeld – nog geen winkellink</span>');
 
@@ -3674,7 +3674,7 @@
           '<p class="prijsnoot' + (prijsOud(p) ? ' oud' : '') + '">' + (prijsOud(p) ? ((p.gecontroleerd || p.sinds) ? 'Prijs van ' + datumNL(p.gecontroleerd || p.sinds) + ', kan' : 'De prijs kan') + ' inmiddels veranderd zijn. <strong>Bekijk de actuele prijs bij ' + esc(p.shop) + '.</strong>' : 'Prijs gecontroleerd op ' + datumNL(p.gecontroleerd || p.sinds) + '. De actuele prijs zie je bij de winkel.') + '</p>' +
           /* Mobiel: als de knop uit beeld is gescrold, blijft onderin een smalle balk met prijs en knop staan. */
           (p.url && !p.voorbeeld ? '<div class="product-plak" data-plak aria-hidden="true"><div class="binnen"><span class="prijs" data-variant-prijs>' + LK.euro(p.prijs) + '</span>' +
-            '<a class="knop knop-goud" data-winkel href="' + esc(winkelLink(p)) + '" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-label="' + esc(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Bekijk bij ' + esc(p.shop) + ' ' + ic('pijl') + '</a></div></div>' : '') +
+            '<a class="knop knop-goud" data-winkel href="/p/' + esc(p.id) + '/?naar=winkel" data-uit="' + esc(winkelLink(p)) + '" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-label="' + esc(LK.koopLabel(p.titel, p.shop, p.prijs)) + '">Bekijk bij ' + esc(p.shop) + ' ' + ic('pijl') + '</a></div></div>' : '') +
           winkelSter(p) + bezorgBlok(p) + /* WINKELHULP 18-11-2026 */
           gedichtKnop(p) + /* KOOPGEDRAG 18-11-2026 */
           (p.waarom ? '<div class="waarom"><h2>' + ic('ster') + 'Waarom wij dit kozen</h2><p>' + esc(p.waarom) + '</p></div>' : '') +
@@ -10566,7 +10566,7 @@
           $$('[data-maat]', box).forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); });
           var mn = $('[data-maat-naam]', box); if (mn) mn.textContent = mm.maat;
           if (mm.prijs) $$('[data-variant-prijs]').forEach(function (el) { el.innerHTML = LK.euro(mm.prijs); });
-          var ml = winkelLink(mm); if (ml) $$('a[data-winkel]').forEach(function (a) { a.href = ml; });
+          var ml = winkelLink(mm); if (ml) $$('a[data-winkel]').forEach(function (a) { a.setAttribute('data-uit', ml); }); /* ROBOTS BUITEN 18-12-2026 */
         }
       }
       return;
