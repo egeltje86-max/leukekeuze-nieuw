@@ -5260,6 +5260,7 @@
   /* 17-11-2026: de Amazon Storefront (ideeënlijsten), met partnercode. Gebruikt op /tiktok, in het menu en op de homepage. */
   var AMZ_SHOP = 'https://www.amazon.nl/shop/leukekeuze?tag=leukekeuze-21';
   var TIKTOK_REELS = [
+    { vanaf: '2026-12-19', datum: '19 december', kop: 'Familie die nooit samenwerkt? Dit doolhof helpt', tekst: 'Een houten doolhof dat je met z\'n tweeën of vieren vasthoudt en samen kantelt tot de bal in het midden ligt. Leuk voor kerst met de hele familie.', ids: ['dvzn-49bb2362fd'], naar: '/zoek?q=doolhof', naarTekst: 'Meer doolhoven' },
     { vanaf: '2026-12-18', datum: '18 december', kop: 'Saai badje? Discobadje!', tekst: 'Een waterdichte discolamp die in bad drijft en het hele bad rood, blauw en paars kleurt.', ids: ['cg-underwater-light-show'], naar: '/zoek?q=discolamp', naarTekst: 'Meer discolampen' },
     { vanaf: '2026-12-14', datum: '14 december', kop: 'Wat ze zeggen vs. wat ze écht bedoelen', tekst: 'Vijf cadeaus voor wat iemand eigenlijk bedoelt als hij zegt dat hij niks nodig heeft.', ids: ['knufp-ce77d9bc35', 'dvzn-b9804588f7', 'dvzn-9fa32eee7e', 'dvzn-195987', 'dvzn-530181'] },
     { vanaf: '2026-12-14', datum: '14 december', kop: 'Nog 11 nachtjes tot kerst', tekst: 'Acht kerstcadeaus onder € 15.', ids: ['superz-cb3df466a2', 'dvzn-2ac54b6d6d', 'dvzn-704963', 'dvzn-8301e7ef8f', 'dvzn-2bdaf68398', 'coolgi-098cedb937', '999g-999wrw01', 'bol-9300000285102373'] },
