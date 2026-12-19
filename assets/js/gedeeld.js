@@ -361,6 +361,8 @@
     function isDier(p) { return p.afd === 'dieren' && !MENS_DIER.test(p.titel || ''); }
     /* Toelating: 'ok', 'laag' (naar onderaan) of 'uit' (niet op deze pagina), met de reden. */
     function toelaat(p, c) {
+      /* 19-12-2026 (GO Marius, uit 16-12): geen drank, drankspellen of messen bij kinderen, tieners en baby. */
+      if (c && c.jong && (p.drank || /^(bier-sterke-drank|wijn-bubbels|drankaccessoires)$/.test(p.groep) || p.vak === 'messen-multitools' || /drankspel|drinkspel|drinkopoly|bierpong|beer[ -]?pong|drinking game|shotjes|shotglas|bierbrouw|(?:wijn|bier|whisk[e]?y)proeverij|whisk[e]?y|wijnglas|bierglas|wijnkoeler|zakmes|bijlwerpen/i.test(p.titel || ''))) return { u: 'uit', r: 'drank of mes bij kinderen of tieners' };
       if (!c || BESCHERMD[p.id]) return { u: 'ok' };
       var t = p.titel || '';
       /* Eigen afdeling (Dark Nova 24-11): een apparaat of gereedschap hoort niet in de etalage van de hele afdeling (fondueset op plek 2 bij Koken & tafelen,

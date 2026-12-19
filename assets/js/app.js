@@ -757,7 +757,7 @@
      Vanaf 4 december tot 1 november staat hij in 'Aanbevolen' achteraan en komt hij niet in de Keuzehulp, behalve waar iemand
      er zelf om vraagt (zoekwoord of pagina met 'advent'). Uit: window.LK_ADVENT_LAAT = false. */
   function adventLaat() { if (window.LK_ADVENT_LAAT === false) return false; var n = new Date(), md = (n.getMonth() + 1) * 100 + n.getDate(); return md >= 1204 || md < 1101; }
-  function isAdvent(p) { return /advent/i.test(p.titel || '') || /adventskalender/.test(p.vak || p.sub || ''); }
+  function isAdvent(p) { return /\badvents?[\s-]*(kalender|calendar|puzzel)/i.test(p.titel || '') || /adventskalender/.test(p.vak || p.sub || ''); }
   function adventAchter(l, sleutel) {
     if (!adventLaat() || /advent/i.test(String(sleutel || '') + ' ' + location.pathname + ' ' + decodeURIComponent(location.search))) return l;
     var voor = [], na = []; l.forEach(function (p) { (isAdvent(p) ? na : voor).push(p); });
@@ -3887,6 +3887,7 @@
     scheikunde: 'scheikunde|chemie|experiment', scheikundedoos: 'scheikunde|chemie|experiment', chemie: 'chemie|scheikunde', goochelen: 'goochel', goochel: 'goochel', goocheldoos: 'goochel', goochelset: 'goochel', goocheltruc: 'goochel', fidget: 'fidget|stressbal|pop it|popit', bear: 'beer|teddy|knuffelbeer', teddybear: 'teddy|knuffelbeer|teddybeer', /* 2-12-2026: 'teddy bear' vond 1 */ knus: 'plaid|kruik|warmtekussen|sloffen|pantoffel|huissokken|snuggle|hoodie-deken|deken', knusse: 'plaid|kruik|warmtekussen|sloffen|pantoffel|huissokken|snuggle|hoodie-deken|deken', fidgets: 'fidget|stressbal|pop it|popit',
     beker: 'beker|mok', mok: 'mok|beker', kado: 'cadeau', gift: 'cadeau', sieradenmaken: 'sieraden-maken', kralen: 'kralen|sieraden-maken', lego: 'lego', jbl: 'jbl', airpod: 'airpods|oordopjes' };
   function zoekWoorden(tekst) {
+    tekst = (tekst || '').replace(/\bfiest\b/gi, 'fiets'); /* 19-12-2026 (GO Marius, uit 16-12): tikfout 'fiest' vond 'First' */
     var v = vouw(tekst);
     Object.keys(ZINALT).forEach(function (z) { if (v.indexOf(z) !== -1) v = v.split(z).join(' ' + ZINALT[z] + ' '); });
     var w = v.split(/[^a-z0-9-]+/).filter(Boolean).map(function (x) { return x.replace(/^-+|-+$/g, ''); }).filter(Boolean);
@@ -4231,7 +4232,7 @@
     }
     var zb = zoekBudget(q.q || '');
     /* 12-11-2026: een leeftijd van een kind ('lego 8 jaar') is een filter, geen woord: alleen wat voor die leeftijd is (of geen leeftijd heeft). */
-    var lm = zb.tekst.match(/\b(\d{1,2})\s*(?:jaar|jr|jarige|jarig)\b/i), lft = lm && +lm[1] <= 17 ? +lm[1] : null;
+    var lm = zb.tekst.match(/\b(\d{1,2})\s*(?:jaar|jr|jarige|jarig)\b/i), lft = lm && !drankRijping(zb.tekst) && +lm[1] <= 17 ? +lm[1] : null;
     var tipWoorden = zoekWoorden(zb.tekst);
     var woorden = lft !== null ? zoekWoorden(zb.tekst.replace(lm[0], ' ')) : tipWoorden;
     if (lft !== null && !woorden.length) { woorden = tipWoorden; lft = null; }
@@ -4662,7 +4663,7 @@
     VL_MOMENT.some(function (r) { if (r[0].test(t)) { q.moment = r[1]; return true; } return false; });
     /* Leeftijd: 'van 7', '7 jaar', 'wordt 10' */
     if ((m = t.match(/\b(\d{1,2})\s*(jaar|jarige|jr)\b|\bwordt (\d{1,2})\b|\bvan (\d{1,2})\b(?! ?(euro|eur))/))) {
-      var jr = +(m[1] || m[3] || m[4]);
+      var jr = drankRijping(t) ? 99 : +(m[1] || m[3] || m[4]);
       if (jr <= 12 && (!q.voor || q.voor === 'kind')) { q.voor = 'kind'; q.leeftijd = jr <= 2 ? '0-2' : jr <= 5 ? '3-5' : jr <= 8 ? '6-8' : '9-12'; }
       else if (jr >= 13 && jr <= 17 && (!q.voor || q.voor === 'kind')) q.voor = 'tiener';
     }
@@ -10902,7 +10903,13 @@
   /* EERSTE INDRUK (11-12-2026, opdracht Marius en Nova): één route voor het zoekvak én voor een link naar /zoek?q=... (Google, ChatGPT).
      Eerst gaf een link 'cadeau voor vader' 4.005 losse resultaten met een kerststal bovenaan; via het zoekvak kwam je wel goed uit.
      Een cadeauvraag (ontvanger, leeftijd, gelegenheid, bedrag, interesse) gaat naar de Keuzehulp, met de passende gids erbij. */
+  /* 19-12-2026 (GO Marius, uit 16-12): 'whisky 12 jaar' is de leeftijd van de drank, niet van een kind (ging naar de Keuzehulp voor een kind van 9 tot 12, met niets). */
+  function drankRijping(t) {
+    return /\b(?:whisk[e]?y|rum|cognac|port|armagnac|calvados)\s+(?:van\s+)?\d{1,2}\s*(?:jaar|jr|years?)(?: oud)?\b/i.test(t || '') &&
+      !/\b(?:kind|kinderen|tieners?|jongen|meisje|baby|zoon|dochter|jarige|wordt)\b/i.test(t || '');
+  }
   function zoekRoute(q) {
+    if (drankRijping(q)) return null;
     var r = zoekRoute0(q), lf = (q.match(/\b(\d{1,2})\s*(jaar|jr)?\b/) || [])[1];
     /* 11-12-2026: een tiener of 13+ nooit naar Voor kinderen of baby ('cadeau tiener jongen 14' ging door het woord 'jongen' naar kinderen). */
     if (r && /^\/voor\/(kinderen|baby)/.test(r) && (/tiener|puber/i.test(q) || (lf && +lf >= 13 && +lf <= 19)))
