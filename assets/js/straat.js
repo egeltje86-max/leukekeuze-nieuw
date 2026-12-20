@@ -724,7 +724,9 @@
       '<p>' + (ult ? 'Loop een winkel binnen: elke winkel heeft zijn eigen soort cadeaus, met de mooiste vooraan.' : 'Kies voor wie je zoekt. De straat zet dan alleen de winkels en cadeaus voor die persoon klaar.') + '</p></section>';
     /* ULTIEM (30-11-2026): op de homepage eerst de categorieën, dan meteen de vraag voor wie en hoeveel, dan pas het welkomstbord van de straat */
     var h = opt.voor ? '<a class="terug" href="/">‹ Naar de hele Cadeaustraat</a>' + kop + geld :
-      ult ? boven + kiezer(st, true) + naKies + welkom + kop : boven + welkom + kiezer(st) + naKies + kop;
+      ult ? boven : boven + welkom + kiezer(st) + naKies + kop;
+    /* 20-12-2026 (keuring Marius): op de homepage staat de etalage 'Onze tips' vóór het welkomstbord en 'Alle winkels' (was helemaal onderaan) */
+    var etVoor = ult && !opt.voor;
     if (st.etalage.length) {
       h += '<section class="gang top-etalage"><div class="gang-kop"><img src="' + novaRond(st.pr.ic) + '" alt="" loading="lazy">' +
         '<div><small>De etalage</small><h2>' + esc(st.pr.wie ? 'Onze tips ' + st.pr.tekst : 'Onze tips van dit moment') /* 2-12-2026 (Marius: 'we bieden geen beste aan'): was 'Onze beste cadeaus …' */ + (st.max ? ' ' + esc(tekstBedrag(st.max)) : '') + '</h2></div></div>' +
@@ -732,6 +734,7 @@
         '<div class="gang-voet">' + (st.etalage.length > PER_KEER ? '<button class="sh-meer" type="button" data-sh-meer="top">Laat er nog ' + Math.min(STAP, Math.min(st.etalage.length, MAX_IN_GANG) - PER_KEER) + ' zien</button>' : '') +
         '</div></section>'; /* 22-11-2026 (Marius: 'ik heb niet gevraagd om een knop naar alle cadeaus'): geen link 'Alle cadeaus voor …' meer; je bent al in de straat voor die persoon */
     }
+    if (etVoor) h += kiezer(st, true) + naKies + welkom + kop; /* 20-12-2026: de etalage direct na categorieën en uitleg, daarna voor wie */
     h += haak('LK_STRAAT_NA_ETALAGE');
     if (kraamAan(st)) h += kraampjes(st);
     else {
@@ -1138,10 +1141,40 @@
     if (gekozen.length < 5) return '';
     return toonKeuzes(gekozen, kop, hand, reden);
   }
+  /* SEIZOEN BOVENAAN (20-12-2026, keuring Marius: 'het eerste scherm van de homepage verkoopt niets'): op de homepage eerst cadeaus die nu nog kunnen.
+     Tot en met 21-12 de hand-keuzes van 'Nog op tijd voor kerst', 22 t/m 24-12 cadeaus die per mail komen, daarna niets. Uit: window.LK_HOME_SEIZOEN_UIT = true. */
+  window.LK_HOME_SEIZOEN = function () {
+    window.LK_HOME_SEIZOEN_NAAR = null;
+    if (window.LK_HOME_SEIZOEN_UIT) return '';
+    var d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate(), ids, kop, naar, tekst;
+    if (md >= 1206 && md <= 1221) { ids = TOP5_IDS['/collectie/op-tijd-voor-kerst']; kop = 'Nog op tijd voor kerst'; naar = '/collectie/op-tijd-voor-kerst/'; tekst = 'Alle cadeaus die nog op tijd komen'; }
+    else if (md >= 1222 && md <= 1226) { ids = ['bierch-39dea6c2d9', 'dk-9393c6d57b', 'dk-1a1d8d2d06', 'goodfu-d70c1a19e4', 'dk-15d8cc0fbd']; kop = md <= 1224 ? 'Te laat om te bestellen? Geef het per mail' : 'Te laat? Cadeaubon of uitje per mail'; naar = '/collectie/last-minute-kerstcadeau/'; tekst = 'Alle cadeaus per mail'; }
+    else if (md >= 1227 || md <= 115) {
+      /* 27-12 t/m 15-1: kerst is voorbij, dan verjaardagen: vier uit de vaste top van Verjaardag, elk uit een ander vakje, onder de € 60 */
+      var vt = (window.LK_TOPVAST && window.LK_TOPVAST['/gelegenheid/verjaardag']) || [], vk = {}, al = Object.create(null);
+      LK.zichtbaar().forEach(function (p) { if (p.prijs > 0) al[p.id] = p; });
+      ids = vt.filter(function (id) { var p = al[id]; if (!p || p.prijs > 60 || !p.beeld || vk[p.vak]) return false; vk[p.vak] = 1; return true; }).slice(0, 4);
+      kop = 'Jarig in de nieuwe week?'; naar = '/gelegenheid/verjaardag/'; tekst = 'Alle verjaardagscadeaus';
+    }
+    else return '';
+    var aanbod = Object.create(null); LK.zichtbaar().forEach(function (p) { if (p.prijs > 0) aanbod[p.id] = p; });
+    var lijst = ids.map(function (id) { return aanbod[id]; }).filter(Boolean);
+    window.LK_HOME_SEIZOEN_NAAR = null;
+    if (lijst.length < 3) return '';
+    window.LK_HOME_SEIZOEN_NAAR = naar;
+    return '<section class="gang cb-seizoen-top" data-tel="homeseizoen"><h2>' + esc(kop) + '</h2><div class="sh-schap">' + lijst.slice(0, 4).map(kaart).join('') + '</div><p class="cb-seizoen-meer"><a href="' + naar + '">' + tekst + ' ›</a></p></section>';
+  };
+  var RECENT_NU = null;
+  try { fetch('/assets/data/recent-verkocht.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && Array.isArray(d.dagen) && d.dagen.length) RECENT_NU = d.dagen; }).catch(function () {}); } catch (e) {}
   window.LK_RECENT = function () {
     // Alleen bevestigde artikelen, nieuwste verkoopdag eerst. Geen klikreferenties.
-    var dagen = [
-      ['2026-12-14', ['bol-9300000246164481', 'dk-9393c6d57b', 'cg-f41fe38476']],
+    /* 20-12-2026: de prijswacht op de laptop zet elke dag de verkopen van de laatste 7 dagen in assets/data/recent-verkocht.json; zonder dat bestand deze lijst */
+    var dagen = RECENT_NU || [
+      ['2026-12-19', ['nedg-12936ebf4d']],
+      ['2026-12-18', ['megaga-b0f9c25fe7', 'hema-8c25c71c2b']],
+      ['2026-12-16', ['dvzn-228023']],
+      ['2026-12-15', ['topdri-09b2bf7e22', 'mega-cf15325c3b']],
+      ['2026-12-14', ['bol-9300000246164481', 'dk-9393c6d57b', 'cg-f41fe38476', 'dk-00007580']],
       ['2026-12-13', ['cg-rocking-whisky-glazen', 'cg-useless-box']],
       ['2026-12-09', ['cg-useless-box']]
     ];
@@ -1153,7 +1186,8 @@
       if (!(tijd >= 0 && tijd < 7 * 86400000)) return;
       rij[1].forEach(function (id) { if (aanbod[id]) { producten.push(aanbod[id]); delete aanbod[id]; } });
     });
-    return producten.length ? toonKeuzes(producten, 'Recent verkocht') : '';
+    /* 20-12-2026: compact, vier kaartjes zoals de rest van de straat (was een lange lijst grote kaarten) */
+    return producten.length ? '<section class="gang cb-seizoen-top cb-recent"><h2>Recent verkocht via LeukeKeuze</h2><div class="sh-schap">' + producten.slice(0, 4).map(kaart).join('') + '</div></section>' : '';
   };
   function toonKeuzes(gekozen, kop, hand, reden) {
     function bz(p) {

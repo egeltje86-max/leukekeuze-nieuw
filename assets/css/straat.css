@@ -847,4 +847,8 @@ html.donker .sh .top5-noot{color:#a3aaba}
 .fr-grill{gap:0;text-align:center}
 .fr-ingang span{font-size:17px}
 }
-@media(max-width:355px){.fr-hof .prodgrid{grid-template-columns:1fr}}
+@media(max-width:355px){.fr-hof .prodgrid{grid-template-columns:1fr}}/* SEIZOEN BOVENAAN (20-12-2026): wat nu nog kan staat als eerste op de homepage */
+.cb-seizoen-top{margin:6px 0 18px}
+html.combi .sh .cb-seizoen-top h2,.cb-seizoen-top h2{font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.2;margin:4px 0 10px;color:#141A2A}
+.cb-seizoen-meer{margin:8px 0 0;text-align:center}
+.cb-seizoen-meer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-weight:800;color:#8F6620;text-decoration:underline;text-underline-offset:3px}

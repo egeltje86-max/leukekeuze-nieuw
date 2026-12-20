@@ -1799,6 +1799,8 @@ html.donker .donker .fr-hof{color:#fff3dc}
 @media(max-width:760px){
 html.donker .fr-hof .fr-intro div{background:linear-gradient(85deg,#140903ef,#14090393)}
 }
+html.donker.combi .sh .cb-seizoen-top h2,html.donker .cb-seizoen-top h2{color:#eee7da}
+html.donker .cb-seizoen-meer a{color:#e7c893}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}

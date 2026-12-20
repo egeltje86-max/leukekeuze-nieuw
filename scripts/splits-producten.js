@@ -228,7 +228,15 @@ function splits() {
   /* GIDS ADVIES (26-11-2026, Operatie AI-vindbaarheid 001): 'voor wie' en 'liever niet als' van de cadeaus in de gidsen, apart, alleen op /gids/ geladen
      (sjabloon.html). Zo staat het advies in de gebouwde gids (ook zonder JavaScript) zonder dat elke pagina het grote detailbestand nodig heeft. */
   const ga = {}; lean.forEach(l => { const d = det[l.id]; if (!l.status && GIDS_IDS.has(l.id) && d && d.advies && (d.advies.voor || d.advies.niet)) ga[l.id] = [d.advies.voor || '', d.advies.niet || '']; });
-  fs.writeFileSync(path.join(ROOT, 'assets/js/gidsadvies.js'), '/* Gemaakt door scripts/splits-producten.js – niet met de hand bewerken. */\nwindow.LK_GIDS_ADVIES_DATA = ' + JSON.stringify(ga) + ';\n');
+  /* 20-12-2026 (keuring Marius: 'Bijgewerkt november 2026' op kerstgidsen): de datum waarop de gids echt veranderde, uit scripts/seo/lastmod.json */
+  function gidsDatum() {
+    const M = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+    let lm = {}; try { lm = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/seo/lastmod.json'), 'utf8')); } catch (e) {}
+    const uit = {};
+    Object.keys(lm).forEach(k => { const m = k.match(/^\/gids\/([a-z0-9-]+)\/$/), d = lm[k] && lm[k].d; if (m && /^\d{4}-\d\d-\d\d$/.test(d || '')) uit[m[1]] = +d.slice(8) + ' ' + M[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4); });
+    return 'window.LK_GIDS_DATUM = ' + JSON.stringify(uit) + ';\n';
+  }
+  fs.writeFileSync(path.join(ROOT, 'assets/js/gidsadvies.js'), '/* Gemaakt door scripts/splits-producten.js – niet met de hand bewerken. */\nwindow.LK_GIDS_ADVIES_DATA = ' + JSON.stringify(ga) + ';\n' + gidsDatum());
   return lean.length;
 }
 if (require.main === module) console.log(splits(), 'producten gesplitst');

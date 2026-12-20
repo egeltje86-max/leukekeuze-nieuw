@@ -4809,8 +4809,9 @@
     /* 27-11-2026 (keuze Marius: 'Categorieën weer bovenaan'): de 15 categorieën staan weer bovenaan de homepage, de straat eronder.
        Cijfers 13-19 nov tegen 22-26 nov: bezoeken aan categoriepagina's van 29 naar 17 per dag, kliks vanaf de homepage van 0,7 naar 0 per dag. */
     /* 3-12-2026 (werklijst S03, klanttest): twee duidelijke routes boven de categorieën: zelf zoeken of de Keuzehulp. Uit: window.LK_TWEE_ROUTES = false */
-    var tweeRoutes = function () { return window.LK_TWEE_ROUTES === false ? '' : '<p class="cb-belofte">Het juiste cadeau, zonder keuzestress. Wij zeggen ook wat je níet moet geven.</p><div class="cb-twee cb-een" data-tel="homeroute"><a class="cb-route cb-route-goud" href="/vonk/">' + ic('vonk') + '<span>Help mij kiezen</span></a></div>' + seizoenLinks().map(function (l) { return '<a class="cb-lootlink" href="' + l[0] + '" data-tel="homeroute-' + l[2] + '">' + l[1] + ' ›</a>'; }).join(''); }; /* FASE 1 (12-12-2026, Muse): belofte en lootjes binnen één tik */
-    window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + waaromRegel() + '<div class="cb-blok cb-beleef-top">' + belevenisBalk() + '</div>' + tweeRoutes() + (window.LK_RECENT ? window.LK_RECENT() : '') + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
+    var tweeRoutes = function () { return window.LK_TWEE_ROUTES === false ? '' : '<p class="cb-belofte">Het juiste cadeau, zonder keuzestress. Wij zeggen ook wat je níet moet geven.</p><div class="cb-twee cb-een" data-tel="homeroute"><a class="cb-route cb-route-goud" href="/vonk/">' + ic('vonk') + '<span>Help mij kiezen</span></a></div>' + seizoenLinks().filter(function (l) { return l[0] !== window.LK_HOME_SEIZOEN_NAAR; }).map(function (l) { return '<a class="cb-lootlink" href="' + l[0] + '" data-tel="homeroute-' + l[2] + '">' + l[1] + ' ›</a>'; }).join(''); }; /* FASE 1 (12-12-2026, Muse): belofte en lootjes binnen één tik */
+    /* 20-12-2026 (keuring Marius): eerst wat nu nog kan (seizoen), dan de categorieën, daarna pas uitleg, de Keuzehulp, recent verkocht en de belevenissen */
+    window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + (window.LK_HOME_SEIZOEN ? window.LK_HOME_SEIZOEN() : '') + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + waaromRegel() + tweeRoutes() + (window.LK_RECENT ? window.LK_RECENT() : '') + '<div class="cb-blok cb-beleef-top">' + belevenisBalk() + '</div>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
     window.LK_STRAAT_NA_KIES = opHome(function () { var r = rijmBlok('home'); return laatstBekekenStraat() + (r ? '<div class="cb-rijm">' + r + '</div>' : '') + '<div class="cb-blok cb-seizoen">' + seizoenBlok(bfBordAan()) + '</div>'; });
     /* Wat met de straat van de homepage was verdwenen en goed werkte (Marius 22-11-2026: 'blijven opletten dat er geen dingen verloren gaan die goed zijn'):
        het blok Belevenissen met de Lamborghini-race (best verdienende cadeau), de topwinkels, de eigen kleurboeken en 'zo werkt het'. */
@@ -9781,7 +9782,7 @@
     var woorden = (g.intro + ' ' + g.delen.map(function (d) { return d.tekst + ' ' + (d.lijst || []).concat(d.stappen || []).join(' '); }).join(' ')).split(/\s+/).length + aantal * 22;
     var meta = '<p class="gids-meta"><span>' + ic('klok') + Math.max(2, Math.round(woorden / 200)) + ' min lezen</span>' +
       (aantal ? '<span>' + ic('cadeau') + aantal + ' cadeaus' + (gidsBereik(g) ? ', ' + gidsBereik(g).replace('Van', 'van').replace('.', '') : '') + '</span>' : '') +
-      '<span>' + ic('vink') + 'Bijgewerkt ' + (g.bijgewerkt || 'november 2026') + '</span></p>';
+      '<span>' + ic('vink') + 'Bijgewerkt ' + (g.bijgewerkt || (window.LK_GIDS_DATUM && window.LK_GIDS_DATUM[g.slug]) || 'november 2026') + '</span></p>';
     var h = paginakop({ titel: gTitel, kruimel: [{ tekst: 'Cadeaugidsen', naar: '/gids' }, { tekst: gTitel }] }) +
       '<div class="binnen' + (G3 ? ' gids3' : '') + (F ? ' gids-feest' : '') + '">' + (F ? gidsKop(gidsThema(g.slug), true) : '') + '<article class="tekstpagina gids">' + meta + (G3 ? gidsBeelden(g, delenMet) : '') + '<p class="gids-intro">' + esc(introKort) + '</p>' +
       (introRest ? '<details class="lees-verder"><summary>Lees verder</summary><p>' + esc(introRest) + '</p></details>' : '') + '</article>' +
@@ -10086,6 +10087,24 @@
     }
     while (o) { w = o; o = o.nextSibling; oud.removeChild(w); }
   }
+  /* PLAKBALK (20-12-2026, keuring Marius): ook bij binnenkomst, want op productpagina's laadt de productlijst (en dus toon()) pas bij tikken of scrollen. */
+  function plakWacht(app) {
+  var plak = $('[data-plak]', app), acties = $('[data-acties]', app);
+  if (plak && plak.__lkPlak) { var u0 = !!plak.__lkUit; plak.classList.toggle('zichtbaar', u0); plak.setAttribute('aria-hidden', String(!u0)); document.body.classList.toggle('plak-open', u0); return; } /* morph zette de klasse terug */
+  if (plak && acties && 'IntersectionObserver' in window) {
+    /* 20-12-2026 (keuring Marius): ook tonen als de echte knop (half) achter de onderbalk zit, niet pas als hij boven uit beeld is */
+    var ob = $('.onderbalk'), obH = ob && ob.offsetHeight ? ob.getBoundingClientRect().height : (window.innerWidth < 1024 ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 66 : 0); /* de onderbalk staat er soms nog niet als dit draait */
+    new IntersectionObserver(function (es) {
+      var uitBeeld = !(es[0].isIntersecting && es[0].intersectionRatio > 0.98);
+      plak.__lkUit = uitBeeld;
+      plak.classList.toggle('zichtbaar', uitBeeld); plak.setAttribute('aria-hidden', String(!uitBeeld));
+      document.body.classList.toggle('plak-open', uitBeeld);
+      $$('a', plak).forEach(function (x) { x.tabIndex = uitBeeld ? 0 : -1; });
+    }, { threshold: [0, 0.5, 0.98, 1], rootMargin: '0px 0px -' + Math.round(obH) + 'px 0px' }).observe(acties);
+  }
+    if (plak) plak.__lkPlak = 1;
+  }
+  try { (function () { var a0 = document.getElementById('app'); var pl = a0 && a0.querySelector('[data-plak]'); if (pl && !pl.__lkPlak) plakWacht(a0); })(); } catch (e) {}
   function toon() {
     if (!window.LK_PRODUCTEN) return; /* de productlijst is er nog niet: de HTML van de pagina staat er al */
     var stil = STIL, oudMeer = stil ? MEER_LIJSTEN.map(function (m) { return m.getoond; }) : null; STIL = false;
@@ -10210,15 +10229,7 @@
         { rootMargin: '-' + (psKopH + 1) + 'px 0px 0px 0px', threshold: 0 }).observe(psW);
     }
     /* Plakbalk op de productpagina: alleen tonen als de echte knop uit beeld is (en alleen op kleine schermen, zie css). */
-    var plak = $('[data-plak]', app), acties = $('[data-acties]', app);
-    if (plak && acties && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        var uitBeeld = es[0].boundingClientRect.bottom < 0 && !es[0].isIntersecting;
-        plak.classList.toggle('zichtbaar', uitBeeld); plak.setAttribute('aria-hidden', String(!uitBeeld));
-        document.body.classList.toggle('plak-open', uitBeeld);
-        $$('a', plak).forEach(function (x) { x.tabIndex = uitBeeld ? 0 : -1; });
-      }, { threshold: 0 }).observe(acties);
-    }
+    plakWacht(app);
 
     var fk = $('.filterknop[data-filter-open]', app), wb = $('.werkbalk', app);
     if (soortDoel) soortOpenNaKlik(); /* NOVA-010 */

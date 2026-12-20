@@ -151,8 +151,9 @@ def main():
     except Exception: LOG = []
     LOG = (LOG + [sam])[-60:]
     json.dump(LOG, open(LOG_PAD, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    recent_schrijven(nu.date())
     if geen_push: return
-    git('add', 'assets/data/prijzen-nu.json', 'keurkamer/nazorg/prijswacht-laatste.json', 'keurkamer/nazorg/prijswacht-log.json', 'scripts/boom/sterren.json')
+    git('add', 'assets/data/prijzen-nu.json', 'assets/data/recent-verkocht.json', 'keurkamer/nazorg/prijswacht-laatste.json', 'keurkamer/nazorg/prijswacht-log.json', 'scripts/boom/sterren.json')
     c, t = git('diff', '--cached', '--quiet')
     if c == 0: print('PRIJSWACHT: niets veranderd'); return
     git('commit', '-q', '-m', 'Prijswacht %s: %d prijzen anders, %d niet meer te koop (%d nagekeken)' % (sam['tijd'], len(prijs), len(weg), len(O)))
@@ -161,6 +162,28 @@ def main():
         if c == 0: print('PRIJSWACHT: live gezet'); return
         git('pull', '--rebase', '-q'); time.sleep(5)
     print('PRIJSWACHT: pushen mislukt:', t.strip()[-200:])
+
+
+RECENT_PAD = os.path.join(ROOT, 'assets', 'data', 'recent-verkocht.json')
+VERDIENSTEN = os.path.join(os.path.expanduser('~'), 'Documents', 'LeukeKeuze-Ochtendoverzicht', 'verdiensten.json')
+
+
+def recent_schrijven(vandaag):
+    """20-12-2026 (keuring Marius): 'Recent verkocht' op de homepage vult zichzelf. Leest alleen verdiensten.json (zonder sleutels):
+    per dag de product-id's (ref) van de laatste 7 dagen, niet afgekeurd. Geen bedragen, geen winkels, geen klanten."""
+    try: d = json.load(open(VERDIENSTEN, encoding='utf-8'))
+    except Exception as e: print('recent: verdiensten.json niet te lezen', e); return
+    grens = (vandaag - datetime.timedelta(days=7)).isoformat(); dagen = collections.OrderedDict()
+    for net in (d.get('netwerken') or {}).values():
+        for t in (net or {}).get('transacties') or []:
+            dag, ref = str(t.get('datum') or '')[:10], str(t.get('ref') or '').strip()
+            if not ref or dag < grens or str(t.get('status')) in ('af', 'afgekeurd') or not re.match(r'^[a-z0-9][a-z0-9-]{2,60}$', ref): continue
+            dagen.setdefault(dag, [])
+            if ref not in dagen[dag]: dagen[dag].append(ref)
+    uit = {'gemaakt': vandaag.isoformat(), 'dagen': [[k, dagen[k]] for k in sorted(dagen, reverse=True)]}
+    os.makedirs(os.path.dirname(RECENT_PAD), exist_ok=True)
+    json.dump(uit, open(RECENT_PAD, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('recent: %d dagen' % len(uit['dagen']))
 
 
 if __name__ == '__main__':
