@@ -3877,7 +3877,8 @@
   /* Zoekbalk slimmer (5-11-2026, GO Marius): Engelse woorden en woorden die erop lijken ('teapot' vindt theepotten,
      'kokmes' vindt koksmessen). Een woord met '|' betekent: een van deze woorden is goed. */
   var ZINALT = { 'oorbellen maken': 'sieraden-maken', 'sieraden maken': 'sieraden-maken', 'kettingen maken': 'sieraden-maken', 'armbandjes maken': 'sieraden-maken' };
-  var ALT = { vodka: 'vodka|wodka', wodka: 'wodka|vodka', teapot: 'theepot|teapot', tea: 'thee', mug: 'mok|beker', cup: 'mok|beker|kop', kokme: 'koksmes|keukenmes|messenset|koksme', kokmes: 'koksmes|keukenmes|messenset', koksme: 'koksmes|keukenmes|messenset', keukenme: 'keukenmes|koksmes|messenset',
+  var ALT = { /* 20-12-2026 (ronde 2 Muse, GO Marius) */ whiskey: 'whisky|whiskey', dumbel: 'dumbbell|halter', dumbels: 'dumbbell|halter', dumbbells: 'dumbbell|halter', electrische: 'elektrische', football: 'voetbal', starwars: 'star wars', theeset: 'theeset|thee', kosmos: 'sterren|heelal|kosmos', ritual: 'rituals', retroconsole: 'spelcomputer|retro', opener: 'flesopener|opener', pan: 'pan|koekenpan|braadpan', pannen: 'pan|koekenpan|braadpan', schoonmaakset: 'schoonmaak',
+    vodka: 'vodka|wodka', wodka: 'wodka|vodka', teapot: 'theepot|teapot', tea: 'thee', mug: 'mok|beker', cup: 'mok|beker|kop', kokme: 'koksmes|keukenmes|messenset|koksme', kokmes: 'koksmes|keukenmes|messenset', koksme: 'koksmes|keukenmes|messenset', keukenme: 'keukenmes|koksmes|messenset',
     knife: 'mes|messen', zakme: 'zakmes|multitool', zakmes: 'zakmes|multitool', scarf: 'sjaal', candle: 'kaars', watch: 'horloge', earring: 'oorbel', necklace: 'ketting', bracelet: 'armband', ring: 'ring',
     bag: 'tas', backpack: 'rugzak', wallet: 'portemonnee', headphone: 'koptelefoon', earbud: 'oordop|oordopjes', perfume: 'parfum', puzzle: 'puzzel', toy: 'speelgoed', book: 'boek', sock: 'sokken|sok',
     blanket: 'plaid|deken', deken: 'deken|plaid', plaid: 'plaid|deken', slipper: 'slof|pantoffel', sloffen: 'slof|pantoffel', slof: 'slof|pantoffel', pantoffel: 'pantoffel|slof', sweater: 'trui', jumper: 'trui',
@@ -10790,11 +10791,16 @@
      3. VONK alleen bij een echte vraag: een bedrag, een leeftijd, of een persoon/moment samen met iets anders ('oma max 25', 'lego 8 jaar').
      Test: scratchpad zoek2/route.js (typ, Enter, waar kom je uit). Uit: window.LK_ZOEK2 = false. */
   var ZOEK_DIRECT = [
+    ['/c/wonen/kaarsen-geur', 'kaars|kaarsen|geurkaars|geurkaarsen'], /* 20-12-2026 ronde 2 */
+    ['/c/christelijk/bijbels-boeken/christelijke-boeken', 'christelijk boek|christelijke boeken|bijbels boek'],
+    ['/c/elektronica/gaming', 'gamen|gaming|game cadeau'],
+    ['/collectie/kleine-cadeautjes', 'cadeauset 10|cadeauset tot 10'],
+    ['/', 'leuke keuze.nl|leukekeuze.nl|leuke keuze'],
     ['/collectie/last-minute-kerstcadeau', 'cadeaubon per mail|belevenis per mail|cadeau per mail|digitaal cadeau|digitale cadeaubon|e-voucher|evoucher|te laat cadeau|kerstcadeau per mail'],
     ['/collectie/op-tijd-voor-kerst', 'op tijd voor kerst|kerst op tijd|kerstcadeau op tijd|last minute kerst|last minute kerstcadeau|nog op tijd|snel in huis|morgen in huis|last minute cadeau|lastminute cadeau'],
     ['/collectie/op-tijd-voor-pakjesavond', 'op tijd voor pakjesavond|last minute sinterklaas'],
     ['/collectie/schoencadeautjes', 'schoencadeau|schoencadeautje|schoen cadeau|schoen cadeautje|schoen kado|schoenkado|schoenkadootje|cadeautje voor in de schoen|cadeau voor in de schoen|cadeautjes voor in de schoen|iets voor in de schoen|voor in de schoen|in de schoen|schoen zetten|schoentje zetten|schoentje|schoen vullen'],
-    ['/lootjes-trekken', 'lootjes trekken|lootje trekken|lootjestrekken|lootjes|lootje|loten trekken|loting|lootjes maken|namen trekken|secret santa|lootjes app'],
+    ['/lootjes-trekken', 'wie heb ik getrokken|lootje kwijt|ik kan niet zien wie ik heb getrokken|lootjes trekken|lootje trekken|lootjestrekken|lootjes|lootje|loten trekken|loting|lootjes maken|namen trekken|secret santa|lootjes app'],
     ['/sint-rijmmachine', 'sinterklaasgedicht|sinterklaas gedicht|sintgedicht|sint gedicht|gedicht|gedichten|gedichtje|rijm|rijmpje|rijmen|rijmmachine|gedicht maken|gedicht schrijven|sinterklaasrijm'],
     ['/gids/surprise-maken', 'surprise|surprise maken|surprise ideeen|surprise idee|surprises|suprise|surprice'],
     ['/gids/cadeau-50-jaar', '50 jaar|abraham|sarah|vijftig jaar|50ste verjaardag|50e verjaardag|man 50 jaar|vrouw 50 jaar|50 jaar man|50 jaar vrouw|abraham cadeau|sarah cadeau'],
