@@ -125,3 +125,4 @@ Elke regel is één dagelijkse run. Meer details staan in de commit van die dag.
 - 2026-12-20 21:51: Piloot 2026-12-20: 0 prijzen bijgewerkt, 0 uitverkocht van de lijsten, 0 bij bol niet meer te koop, 0 weer te koop, prijswacht 231 prijzen en 7 weg; controle schoon, live gezet.
 - 2026-12-21 00:37: Piloot 2026-12-21: 0 prijzen bijgewerkt, 0 uitverkocht van de lijsten, 0 bij bol niet meer te koop, 0 weer te koop, prijswacht 0 prijzen en 0 weg; controle schoon, live gezet.
 - 2026-12-21 16:12: Piloot 2026-12-21 (met tak nova-seo-aantal-20261221): 418 prijzen bijgewerkt, 20 uitverkocht van de lijsten, 1 bij bol niet meer te koop, 29 weer te koop, prijswacht 74 prijzen en 13 weg; controle schoon, live gezet.
+- 2026-12-21 21:28: Piloot 2026-12-21: 0 prijzen bijgewerkt, 0 uitverkocht van de lijsten, 0 bij bol niet meer te koop, 0 weer te koop, prijswacht 196 prijzen en 3 weg; controle schoon, live gezet.
