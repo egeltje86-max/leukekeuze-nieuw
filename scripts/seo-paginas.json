@@ -1,5 +1,5 @@
 {
- "_uitleg": "9-11-2026 (GO Marius, Sitewacht): eigen Google-titel en -omschrijving voor pagina's die Google vaak toont maar waar weinig op geklikt wordt. Alleen wat in Google staat verandert; de pagina zelf niet. {datum} = laatste prijscontrole van het product. maak-paginas.js leest dit bestand. 12-11-2026: korte Google-titels voor de antwoordpagina's per leeftijd (de titel op de pagina was te lang en werd afgekapt). 12-11-2026: korte Google-titels voor de vier kerstgidsen (moeder, vader, vriend, vriendin). 14-11-2026: Google-titels voor de Sint-rijmmachine (zoekwoord sinterklaas gedicht) en Lootjes trekken. 14-11-2026: surprise-maken gericht op het zoekwoord surprise ideeën (9.900 per maand). 14-11-2026: kerstcadeau-voor-haar/-hem gericht op kerstcadeau vrouw/man. 14-11-2026: gids verlanglijstje-maken. 23-11-2026 (Sitewacht, Marius: 'alles voor betere verkopen en meer klanten'): productpagina's die Google op plek 4 tot 10 toont maar waar niemand op klikt, kregen een titel die zegt wat wij extra geven: 'ons advies + prijs' en in de omschrijving voor wie het leuk is en voor wie niet. Zo heeft iemand die de productnaam zoekt een reden om naast de winkel ook ons aan te klikken. De prijs volgt altijd de echte prijs. Uitverkochte producten krijgen geen eigen titel meer (stond nog '€17,56 bij bol' bij een uitverkocht product). 24-11-2026 (Google-herstel, GO Marius): nieuwe titels voor kerstcadeau-vader, afscheidscadeau-collega, cadeau-voor-moeder, surprise-maken, Cadeaupakketten en Pantoffels & sloffen, op de zoekwoorden waarvoor Google ze al op plek 55 tot 95 liet zien.",
+ "_uitleg": "9-11-2026 (GO Marius, Sitewacht): eigen Google-titel en -omschrijving voor pagina's die Google vaak toont maar waar weinig op geklikt wordt. Alleen wat in Google staat verandert; de pagina zelf niet. {datum} = laatste prijscontrole van het product. maak-paginas.js leest dit bestand. 12-11-2026: korte Google-titels voor de antwoordpagina's per leeftijd (de titel op de pagina was te lang en werd afgekapt). 12-11-2026: korte Google-titels voor de vier kerstgidsen (moeder, vader, vriend, vriendin). 14-11-2026: Google-titels voor de Sint-rijmmachine (zoekwoord sinterklaas gedicht) en Lootjes trekken. 14-11-2026: surprise-maken gericht op het zoekwoord surprise ideeën (9.900 per maand). 14-11-2026: kerstcadeau-voor-haar/-hem gericht op kerstcadeau vrouw/man. 14-11-2026: gids verlanglijstje-maken. 23-11-2026 (Sitewacht, Marius: 'alles voor betere verkopen en meer klanten'): productpagina's die Google op plek 4 tot 10 toont maar waar niemand op klikt, kregen een titel die zegt wat wij extra geven: 'ons advies + prijs' en in de omschrijving voor wie het leuk is en voor wie niet. Zo heeft iemand die de productnaam zoekt een reden om naast de winkel ook ons aan te klikken. De prijs volgt altijd de echte prijs. Uitverkochte producten krijgen geen eigen titel meer (stond nog '€17,56 bij bol' bij een uitverkocht product). 24-11-2026 (Google-herstel, GO Marius): nieuwe titels voor kerstcadeau-vader, afscheidscadeau-collega, cadeau-voor-moeder, surprise-maken, Cadeaupakketten en Pantoffels & sloffen, op de zoekwoorden waarvoor Google ze al op plek 55 tot 95 liet zien. 21-12-2026: 24 bestaande cadeaupagina’s gericht op concrete cadeauvragen en onderscheidende Google-omschrijvingen.",
  "/p/bol-9300000252262265/": {
   "titel": "Peekimo interactieve ketting (5-10 jaar): ons advies + prijs",
   "omschrijving": "Is de Peekimo-ketting een goed cadeau? Voor wie het leuk is en voor wie niet, de prijs (€0 bij bol, gecontroleerd op {datum}) en wat erop lijkt."
@@ -470,5 +470,101 @@
  },
  "/gelegenheid/bedankt/": {
   "omschrijving": "Een bedankje voor de juf, buur, vrijwilliger of collega? Vind kleine cadeaus zoals een snoepblikje, brievenbusrozen of stroopwafels."
+ },
+ "/": {
+  "titel": "Originele cadeaus vinden voor ieder budget | LeukeKeuze",
+  "omschrijving": "Vind originele, grappige en persoonlijke cadeaus voor elk budget. Vergelijk uitgezochte tips, prijzen en bekende winkels of gebruik gratis de Keuzehulp."
+ },
+ "/c/koken-tafelen/mokken-glazen/": {
+  "titel": "Mokken en glazen cadeau geven | LeukeKeuze",
+  "omschrijving": "Geef een mok, theeglas of bijzonder drinkglas cadeau. Ontdek persoonlijke, grappige en thematische ontwerpen met prijs en winkel erbij."
+ },
+ "/c/koken-tafelen/mokken-glazen/mokken-theeglazen/": {
+  "titel": "Grappige en originele mokken cadeau | LeukeKeuze",
+  "omschrijving": "Zoek je een leuke mok voor je collega, opa of een gamefan? Bekijk uitgezochte mokken en theeglazen, met prijs en winkel erbij."
+ },
+ "/c/wonen/verlichting/sfeerlampen/": {
+  "titel": "Bijzondere lampjes cadeau: sfeerlampen en fanlampen",
+  "omschrijving": "Van lavalampen tot lampjes voor film- en gamefans: ontdek bijzondere sfeerverlichting voor een bureau, slaapkamer of gamehoek. Met prijs en winkel."
+ },
+ "/c/speelgoed/poppen-knuffels/": {
+  "titel": "Knuffels en poppen cadeau: speelgoed voor kinderen",
+  "omschrijving": "Ontdek knuffels, poppen en poppenhuizen om cadeau te geven. Kijk wat bij de leeftijd en interesses van het kind past, met prijs en winkel."
+ },
+ "/c/speelgoed/poppen-knuffels/knuffels/": {
+  "titel": "Leuke knuffels cadeau: dieren, figuren en favorieten",
+  "omschrijving": "Knuffels voor kinderen en verzamelaars: van zachte dieren tot bekende film- en gamefiguren. Vergelijk cadeautips, prijzen en winkels."
+ },
+ "/c/speelgoed/poppen-knuffels/squishmallows/": {
+  "titel": "Squishmallows cadeau: zachte knuffels en figuren",
+  "omschrijving": "Ontdek zachte Squishmallows-knuffels in verschillende vormen en uitvoeringen. Vergelijk cadeautips, prijzen en winkels."
+ },
+ "/c/belevenissen/": {
+  "titel": "Belevenis cadeau geven: bijzondere uitjes en activiteiten",
+  "omschrijving": "Geef een herinnering cadeau: kies uit droomauto rijden, dieren kijken, escape rooms, workshops of bijzondere overnachtingen. Met prijs en winkel."
+ },
+ "/gids/belevenis-cadeau/": {
+  "titel": "Belevenis cadeau geven? Zo kies je een bijzonder uitje",
+  "omschrijving": "Welke belevenis past bij de ontvanger? Vergelijk uitjes voor durfals, natuurliefhebbers en koppels. Cadeautips, prijzen en aandachtspunten op één plek."
+ },
+ "/voor/hem/belevenissen/": {
+  "titel": "Belevenis cadeau voor hem: van racen tot een dagje uit",
+  "omschrijving": "Geef hem een ervaring in plaats van spullen. Bekijk droomauto rijden, helikoptervluchten en andere uitjes. Let op locatie, duur en aantal personen."
+ },
+ "/voor/haar/belevenissen/": {
+  "titel": "Belevenis cadeau voor haar: samen iets bijzonders doen",
+  "omschrijving": "Een nachtje weg, een avontuurlijk dagje uit of een verrassende activiteit: ontdek beleveniscadeaus voor haar, met prijs en informatie over het uitje."
+ },
+ "/p/dvzn-746890/": {
+  "titel": "Harry Potter Hedwig lamp – cadeau voor Hogwarts-fans",
+  "omschrijving": "De Hedwig-lamp in de vorm van Harry Potters witte uil is een leuk cadeau voor fans. Bekijk onze cadeautip en de prijs bij Ditverzinjeniet."
+ },
+ "/p/dvzn-8cd9a3bdbb/": {
+  "titel": "Minecraft Allay lampje – leuk cadeau voor Minecraft-fans",
+  "omschrijving": "Een lampje in de vorm van Allay uit Minecraft, voor het nachtkastje of bureau. Bekijk onze cadeautip en de prijs bij Ditverzinjeniet."
+ },
+ "/p/cg-useless-box/": {
+  "titel": "Useless Box: de nutteloze doos als grappig cadeau",
+  "omschrijving": "Een doos die zichzelf uitzet zodra je hem aanzet: een absurd cadeau voor iemand met humor. Lees onze cadeautip en bekijk de prijs bij CoolGift."
+ },
+ "/p/bol-9200000072365497/": {
+  "titel": "Toiletgastenboek bij bol – grappig cadeau voor thuis",
+  "omschrijving": "Een gastenboek voor op het toilet: een grappig cadeau voor een nieuw huis of voor iemand met humor. Bekijk onze tip en de prijs bij bol."
+ },
+ "/p/boekw-cd096a770d/": {
+  "titel": "Toiletgastenboek bij Boekenwereld – gebonden editie",
+  "omschrijving": "Het gebonden Toiletgastenboek is een originele grap voor op de wc. Lees voor wie dit cadeau leuk is en bekijk de prijs bij Boekenwereld.com."
+ },
+ "/p/dk-e3f4ac2c89/": {
+  "titel": "Escape room Eindhoven voor 2 personen | LeukeKeuze",
+  "omschrijving": "Los samen puzzels en raadsels op in een escape room in Eindhoven. Een beleveniscadeau voor 2 personen. Controleer de duur en voorwaarden bij Doenkado."
+ },
+ "/p/dk-f69947b4d7/": {
+  "titel": "Escape room Eindhoven voor 6 personen | LeukeKeuze",
+  "omschrijving": "Geef een gezamenlijk escape room-avontuur in Eindhoven aan een groep van 6 personen. Bekijk de prijs, spelinformatie en voorwaarden bij Doenkado."
+ },
+ "/p/dk-15d8cc0fbd/": {
+  "titel": "Escape room Amsterdam voor 2 personen | LeukeKeuze",
+  "omschrijving": "Samen ontsnappen uit een escape room in Amsterdam: een belevenis voor 2 personen die graag puzzelen. Bekijk de prijs en voorwaarden bij Doenkado."
+ },
+ "/p/dk-486ee4688b/": {
+  "titel": "Escape room Amsterdam voor 4 personen | LeukeKeuze",
+  "omschrijving": "Los met 4 personen spannende puzzels en raadsels op in Amsterdam. Een gezamenlijk uitje om cadeau te geven. Bekijk de voorwaarden bij Doenkado."
+ },
+ "/p/dk-3336fea059/": {
+  "titel": "Escape rooms Amsterdam voor 3 personen | LeukeKeuze",
+  "omschrijving": "Een escape room naar keuze in Amsterdam voor 3 personen. Een gezamenlijk cadeautje voor puzzelliefhebbers. Bekijk prijs en spelinformatie bij Doenkado."
+ },
+ "/p/dk-9fa06ea357/": {
+  "titel": "Escape rooms Amsterdam voor 5 personen | LeukeKeuze",
+  "omschrijving": "Ontdek een escape room in Amsterdam met 5 personen. Een beleveniscadeau voor vrienden of familie die graag samenwerken. Bekijk de prijs bij Doenkado."
+ },
+ "/c/spellen-puzzels/kinderspellen/": {
+  "titel": "Kinderspellen cadeau: bord- en kaartspellen",
+  "omschrijving": "Ontdek bordspellen, kaartspellen en andere spellen voor kinderen. Kies op leeftijd en aantal spelers en bekijk de prijs bij bekende winkels."
+ },
+ "/c/spellen-puzzels/kinderspellen/kinderspellen/": {
+  "titel": "Kinderspellen voor thuis: leuke spelletjes voor kinderen",
+  "omschrijving": "Bekijk de kinderspellen in deze afdeling, waaronder junior-edities van bekende spellen. Kies iets dat past bij de leeftijd en het aantal spelers."
  }
 }
