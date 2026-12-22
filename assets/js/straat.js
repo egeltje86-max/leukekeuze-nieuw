@@ -391,7 +391,7 @@
        Ze zijn met de hand gekozen, dus de drankregel van de etalage geldt hier niet. Terug naar de oude etalage: window.LK_HOME_ETALAGE_HAND = false. */
     if (!pr.slug && window.LK_HOME_ETALAGE_HAND !== false) {
       /* 22:10 (Marius: 'doe gouden snaai en auto erbij'): ook de Gouden Snaai-lamp en de Lamborghini-race, allebei verkocht */
-      var hand = (inSeizoen(['10-15', '12-05']) ? ['bierch-0325fb0395'] : []).concat(['dvzn-746890', 'mmf-63b16f5c97', 'dk-9393c6d57b', 'bierch-39dea6c2d9', 'bierch-64e888b69d']);
+      var hand = (inSeizoen(['10-15', '12-05']) ? ['bierch-0325fb0395'] : []).concat(['dvzn-746890', 'goodfu-f6ece9f6bc', 'dk-9393c6d57b', 'bierch-39dea6c2d9', 'dk-37c999652e']);
       var handL = hand.map(function (id) { return K.PER[id]; }).filter(function (p) { return p && (!max || p.prijs <= max); });
       /* 13-12-2026 (visuele inspectie: 'Tot € 15' gaf maar 2 tips): met een bedrag vullen de gewone tips onder dat bedrag aan */
       if (max && handL.length < 8) { var inH = {}; handL.forEach(function (p) { inH[p.id] = 1; }); handL = handL.concat(et.filter(function (p) { return !inH[p.id] && p.prijs <= max; })).slice(0, Math.max(8, handL.length)); }
