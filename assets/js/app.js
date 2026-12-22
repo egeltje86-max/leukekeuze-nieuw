@@ -311,7 +311,7 @@
   })());
   var RIJTJES_VOOR = ['hem', 'haar'];
   /* 17-11-2026 (nachtcontrole): grove grappen (mok 'Bakkie pleur op', middelvinger-paraplu) schuiven in de proef niet naar voren, behalve bij Grappige cadeaus */
-  var GROF_T = /f[u*]ck|\bkut\b|lekker pik|pleur op|sexy as hell|ben je dronken|piemel|borstmok|\bbitch(es)?\b|middelvinger|shit happens|bullshit|\bjoint\b/i;
+  var GROF_T = /f[u*]ck|\bkut\b|lekker pik|pleur op|sexy as hell|ben je dronken|piemel|\bpenis|borstmok|\bbitch(es)?\b|middelvinger|shit happens|bullshit|\bjoint\b/i;
   function zkMix(p, sleutel) { return MIX && p.zk && (!GROF_T.test(p.titel || '') || /grappig/.test(sleutel || '')); }
   function mengEigen(top, rest, sleutel) {
     var kand = rest.filter(function (p) { return zkMix(p, sleutel) && p.beeld; });
@@ -8026,7 +8026,7 @@
         { kop: "Warm en knus", tekst: "Voor koude avonden op de bank.", ids: ["hema-efaa95f521", "hema-84afebb566", "dvzn-2a6f553405", "hema-32d780c657"] },
         { kop: "Lampjes en sfeer", tekst: "Een leeslampje, lichtjes voor foto's of bloemen die nooit verwelken.", ids: ["dvzn-99610b59d5", "dvzn-8e1b865150", "dvzn-8301e7ef8f", "lego-40460"] },
         { kop: "Met een knipoog", tekst: "Voor een vriendin of collega met gevoel voor humor.", ids: ["dvzn-401757", "dvzn-91be613ae8", "cl-kat-kurkentrekker", "dvzn-06e0c194cf"] },
-        { kop: "Om van te genieten", tekst: "Voor bij de thee, iets lekkers of iets moois door de brievenbus.", ids: ["dvzn-995742", "cg-pers-monthflower-mug", "bp-l001", "cl-lindt-teddy"] },
+        { kop: "Om van te genieten", tekst: "Voor bij de thee, iets lekkers of iets moois door de brievenbus.", ids: ["hema-f6cec92895", "cg-pers-monthflower-mug", "bp-l303", "dk-00030960"] },
         { kop: "Spelletjes en zelf maken", tekst: "Een kaartspel voor een avond met vriendinnen of zelf kaarsen maken.", ids: ["cl-flip7", "cl-lama", "amz-b09sg9bb7m", "cl-uno"] }
       ],
       slot: "Iets meer te besteden? Kijk bij <a href=\"/gids/cadeau-25-euro\">Cadeau van 25 euro</a> of <a href=\"/gids/cadeau-voor-vrouw\">Cadeau voor een vrouw</a>. Meer kleine cadeaus vind je bij <a href=\"/collectie/kleine-cadeautjes/haar\">kleine cadeautjes voor haar</a>." },
@@ -8184,7 +8184,7 @@
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Vraag wat er op de verlanglijst staat: op deze leeftijd weten ze vaak precies wat ze willen.", "Een game? Vraag eerst welke spelcomputer er staat.", "Iets voor de kamer (een lamp, een deken) wordt elke dag gebruikt.", "Een geurtje of verzorging? Kies iets frisses dat bij de leeftijd past."] },
         { kop: "Lampen voor de kamer", tekst: "Voor sfeer op de slaapkamer.", ids: ["dvzn-87965e50f5", "dvzn-154853", "amz-b0bkv168nr", "dvzn-880877"] },
         { kop: "Gamen", tekst: "Voor wie altijd achter de console zit.", ids: ["cl-spiderman2", "cl-mario-party", "amz-b0cx9gt83j", "tf-106481001"] },
-        { kop: "Muziek en foto", tekst: "Oordopjes, een instant camera en licht voor selfies en filmpjes.", ids: ["bol-9300000189466514", "bol-9300000303263562", "dvzn-6109bcaff3", "dvzn-82c9fc5824"] },
+        { kop: "Muziek en foto", tekst: "Oordopjes, een instant camera en licht voor selfies en filmpjes.", ids: ["cl-airpods5", "bol-9300000303263562", "dvzn-6109bcaff3", "dvzn-82c9fc5824"] },
         { kop: "Geur en verzorging", tekst: "Een lekkere mist of een eerste parfum.", ids: ["bol-9300000094076886", "cl-ariana-cloud", "cl-eilish", "parfum-80840d7cc9"] },
         { kop: "Spellen met vrienden", tekst: "Snel uit te leggen en altijd lachen.", ids: ["dgsw-f8d291bf6b", "999g-999wiz01b", "cl-uno", "dvzn-airhockey"] },
         { kop: "Knus en grappig", tekst: "Voor op de bank of in bed.", ids: ["hema-fff75ba577", "cl-capibara-warm", "nedg-7c1aa8ede0", "dvzn-4eb73fa3d5"] }
@@ -8239,7 +8239,7 @@
         { kop: "Darten en voetbal", tekst: "Voor de sportieve broer, ook als hij alleen op de bank meekijkt.", ids: ["cl-winmau-neutron", "grotek-57e49bc6a4", "dvzn-4863c18136", "cg-toilet-football"] },
         { kop: "Voor bij een biertje", tekst: "Een vilten tas voor zes flesjes, glazen met jullie foto of een flesopener die zijn biertjes telt.", ids: ["dvzn-5718c70e17", "smartp-1ed3987d88", "cg-pratende-flessenopener", "fiftie-b848fd6c6e"] },
         { kop: "Om te lachen", tekst: "Gekke cadeaus waar hij nog lang over praat.", ids: ["cg-useless-box", "dvzn-dcf2cec7a7", "dvzn-a003b63b40", "t2-cadeau-nl-31dfd27d21"] },
-        { kop: "Muziek en handig", tekst: "Goede oordopjes, een speaker of een oplaadbare zaklamp.", ids: ["coolbl-718443b45b", "bol-9300000189466514", "bol-9300000167137761", "bol-9300000234717251"] }
+        { kop: "Muziek en handig", tekst: "Goede oordopjes, een speaker of een oplaadbare zaklamp.", ids: ["coolbl-718443b45b", "cl-airpods5", "bol-9300000167137761", "bol-9300000234717251"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/voor/hem\">Cadeaus voor hem</a> en <a href=\"/voor/tieners\">Cadeaus voor tieners</a>. Zoek je iets voor je zus? Kijk bij <a href=\"/gids/cadeau-voor-zus\">Cadeau voor je zus</a>." },
     { slug: "cadeau-50-jaar", beeld: "massa-8de12f27af", vakken: ["cadeaus/voor-hem", "cadeaus/voor-haar"],
@@ -8276,7 +8276,7 @@
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Haalt de jarige zijn of haar rijbewijs? Dan is iets voor de eerste auto een leuk cadeau.", "Gaat de jarige op kamers? Kies iets handigs of gezelligs voor de eigen kamer.", "Muziek en foto’s zijn bij deze leeftijd bijna altijd raak.", "Geef je met de hele familie? Dan kun je samen iets groters kiezen, zoals AirPods of een Instax."] },
         { kop: "Om de dag te vieren", tekst: "Een kaars, een kaart die blijft zingen of een poster van de dag.", ids: ["massa-9195e5bedc", "cg-57a56fb762", "ptm-9", "dvzn-6e4b6990db"] },
         { kop: "Voor het rijbewijs en de eerste auto", tekst: "Voor wie net mag rijden.", ids: ["bol-9300000256481937", "dvzn-86c555b6d6", "bol-9300000124265945", "lgt-a800e3c953"] },
-        { kop: "Muziek en foto", tekst: "Oordopjes, een speaker of een camera voor alle mooie momenten.", ids: ["bol-9300000303263562", "bol-9300000167137761", "cl-airpods5", "bol-9300000189466514"] },
+        { kop: "Muziek en foto", tekst: "Oordopjes, een speaker of een camera voor alle mooie momenten.", ids: ["bol-9300000303263562", "bol-9300000167137761", "cl-airpods5"] },
         { kop: "Voor op kamers", tekst: "Licht, een deken met mouwen en een grote kruik voor koude avonden op kamers.", ids: ["coolgi-29be901732", "dvzn-b584c30354", "cl-diy-neon", "cg-xxl-warmwaterkruik"] },
         { kop: "Samen lachen", tekst: "Spellen voor op een feestje of met vrienden.", ids: ["cl-hitster", "cl-exploding", "cl-beanboozled", "dvzn-814850"] },
         { kop: "Om te verwennen", tekst: "Verzorging en iets warms voor thuis.", ids: ["bol-9300000060629305", "cl-laneige-glaze", "hema-efaa95f521", "dvzn-dcd93d79e7"] }
@@ -8579,7 +8579,7 @@
         { kop: 'Voor de gamer', tekst: 'Een goede controller, een nieuwe game of een lamp die de kamer meteen cooler maakt.',
           ids: ['joybuy-6a6fbf11cb', 'cb-sonic-racing', 't2-nedgame-4639e1bcd1', 'tt-dvzn-d0fc92f962'] },
         { kop: 'Muziek en filmpjes maken', tekst: 'Oordopjes van een echt audiomerk, karaoke voor op een feestje of een instant camera voor foto’s die je meteen in handen hebt.',
-          ids: ['bol-9300000189466514', 'hema-1976c559e6', 'bol-9300000303263562', 'fiftie-c634bd1714'] },
+          ids: ['cl-airpods5', 'hema-1976c559e6', 'bol-9300000303263562', 'fiftie-c634bd1714'] },
         { kop: 'Voor haar: stijl en zelf maken', tekst: 'Een gouden kettinkje met haar beginletter, armbandjes maken met vriendinnen, een make-upspiegel met licht of een verwenpakket.',
           ids: ['pry-zh2x', 'boeken-b4ca80eae9', 'dvzn-380a317e19', 'bol-9300000162839311'] },
         { kop: 'Handig (en stiekem cool)', tekst: 'Een piepklein cameraatje aan je sleutelbos, een activity tracker of een LEGO-auto voor op de kamer: praktisch, maar wel leuk om te krijgen.',
@@ -9372,7 +9372,7 @@
     "cadeau-kind-10-jaar": { top: [["Onze topkeuze", "cl-lego-f1"], ["Onder de 10 euro", "cl-pk-booster"], ["Voor het hele gezin", "cl-exploding"]], faq: [["Wat geef je een kind van 10 jaar?", "Iets dat niet kinderachtig is: LEGO Speed Champions of Technic, een knikkerbaan, een spel voor met vrienden, een proefjesdoos of een game."], ["Wat is een leuk cadeau voor een jongen van 10?", "LEGO Speed Champions, een bestuurbare auto, een voetbal, Pokémon of een game. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 10?", "Iets om te maken zoals diamond painting of kristallen kweken, een proefjesdoos, een kaartspel of iets van haar favoriete game. Kijk vooral naar waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 10?", "Dat bepaal je zelf. Voor een klasgenootje kiezen veel mensen iets van 10 tot 15 euro, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
     "cadeau-kind-11-jaar": { top: [["Onze topkeuze", "cl-minecraft"], ["Klein cadeau", "cl-the-mind"], ["Voor het hele gezin", "cl-exploding"]], faq: [["Wat geef je een kind van 11 jaar?", "Iets voor de eigen hobby: een game, LEGO Speed Champions, een kaartspel voor met vrienden, tekenspullen, een spannend boek of iets om buiten mee te sporten."], ["Wat is een leuk cadeau voor een jongen van 11?", "Een game, LEGO Speed Champions, een bestuurbare auto, een Nerf-blaster of een spannend boek. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 11?", "Tekenspullen zoals Stabilo-stiften, FIMO-klei, een kaartspel, een boek of een game. Kijk vooral naar waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 11?", "Dat bepaal je zelf. Voor een klasgenootje kiezen veel mensen iets van 10 tot 15 euro, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
     "cadeau-kind-12-jaar": { top: [["Onze topkeuze", "cl-minecraft"], ["Klein cadeau", "cl-lama"], ["Voor het hele gezin", "cl-exploding"]], faq: [["Wat geef je een kind van 12 jaar?", "Iets dat bij een bijna-tiener past: een game, een spel voor met vrienden zoals Hitster, manga, LEGO Speed Champions, tekenspullen of iets om buiten mee te sporten."], ["Wat is een leuk cadeau voor een jongen van 12?", "Een game of controller, LEGO Speed Champions, een bestuurbare auto, manga of een Nerf-blaster. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 12?", "Tekenspullen, FIMO-klei, manga, een spel voor met vriendinnen zoals Hitster of een game. Kijk vooral naar waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 12?", "Dat bepaal je zelf. Voor een vriend of vriendin kiezen veel mensen iets van 15 tot 20 euro, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
-    'kerstcadeau-tiener': { top: [['Onze topkeuze', 'bol-9300000189466514'], ['Voor de gamer', 'joybuy-6a6fbf11cb'], ['Voor haar', 'pry-zh2x']], faq: [
+    'kerstcadeau-tiener': { top: [['Onze topkeuze', 'cl-airpods5'], ['Voor de gamer', 'joybuy-6a6fbf11cb'], ['Voor haar', 'pry-zh2x']], faq: [
       ['Wat geef je een tiener die alles al heeft?', 'Iets voor hun eigen kamer of hun hobby: een lamp, oordopjes van een bekend merk of iets voor het gamen. Of iets van een film of serie waar ze nu fan van zijn.'],
       ['Is geld geven aan een tiener een goed idee?', 'Veel tieners vinden geld prima, maar het voelt minder persoonlijk. Een tussenweg: een klein cadeau dat bij ze past, met wat geld erbij voor iets groters.'],
       ['Wat kost een goed kerstcadeau voor een tiener?', 'In deze gids lopen de cadeaus van 15 tot 79 euro. Rond de 25 tot 50 euro vind je al echte merkspullen, zoals oordopjes of een controller.']] },
