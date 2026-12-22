@@ -6,6 +6,11 @@
 name: Piloot dagelijks
 
 on:
+  # 22-12-2026: GitHub voert geplande beurten vaak uren te laat uit (21 en 22-12 pas 's nachts). Daarom start de piloot nu ook
+  # meteen zodra de laptop het ochtendrapport naar GitHub stuurt (de ochtendrun, rond 09:30). De geplande tijden blijven als reserve.
+  push:
+    branches: [main]
+    paths: ['keurkamer/nazorg/wacht-laatste.json']
   schedule:
     - cron: '47 9 * * *'
     - cron: '47 12 * * *'
@@ -97,7 +102,10 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ "${{ inputs.inhaal }}" = "true" ] && [ -z "$LK_TAK" ]; then EXTRA=--inhaal; else EXTRA=; fi
             if [ "${{ inputs.alleen_testen }}" = "true" ]; then EXTRA="$EXTRA --niet-pushen"; fi
-          elif [ "$UUR" -ge 12 ]; then EXTRA=--inhaal; else EXTRA=; fi
+          elif [ "${{ github.event_name }}" = "push" ]; then EXTRA=
+          # 22-12-2026: een geplande beurt die GitHub te laat uitvoert (bijv. 's nachts) is alleen een inhaalbeurt; een volle beurt
+          # alleen tussen 9 en 12 uur. Zo bouwt een verlate beurt niet zinloos opnieuw.
+          elif [ "$UUR" -ge 9 ] && [ "$UUR" -lt 12 ]; then EXTRA=; else EXTRA=--inhaal; fi
           set +e
           python3 scripts/piloot/dag.py $EXTRA | tee "$RUNNER_TEMP/piloot-uit.txt"
           CODE=${PIPESTATUS[0]}
