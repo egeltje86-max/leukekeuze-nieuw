@@ -391,7 +391,7 @@
        Ze zijn met de hand gekozen, dus de drankregel van de etalage geldt hier niet. Terug naar de oude etalage: window.LK_HOME_ETALAGE_HAND = false. */
     if (!pr.slug && window.LK_HOME_ETALAGE_HAND !== false) {
       /* 22:10 (Marius: 'doe gouden snaai en auto erbij'): ook de Gouden Snaai-lamp en de Lamborghini-race, allebei verkocht */
-      var hand = (inSeizoen(['10-15', '12-05']) ? ['bierch-0325fb0395'] : []).concat(['dvzn-746890', 'mmf-63b16f5c97', 'dk-9393c6d57b', 'bierch-39dea6c2d9', 'bierch-64e888b69d']);
+      var hand = ['dvzn-746890', 'mmf-63b16f5c97', 'dk-9393c6d57b', 'goodfu-f6ece9f6bc', 'dvzn-8cd9a3bdbb']; // 22-12: tijdelijk geen Biercheque op de homepage
       var handL = hand.map(function (id) { return K.PER[id]; }).filter(function (p) { return p && (!max || p.prijs <= max); });
       /* 13-12-2026 (visuele inspectie: 'Tot € 15' gaf maar 2 tips): met een bedrag vullen de gewone tips onder dat bedrag aan */
       if (max && handL.length < 8) { var inH = {}; handL.forEach(function (p) { inH[p.id] = 1; }); handL = handL.concat(et.filter(function (p) { return !inH[p.id] && p.prijs <= max; })).slice(0, Math.max(8, handL.length)); }
@@ -1148,7 +1148,7 @@
     if (window.LK_HOME_SEIZOEN_UIT) return '';
     var d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate(), ids, kop, naar, tekst;
     if (md >= 1206 && md <= 1221) { ids = TOP5_IDS['/collectie/op-tijd-voor-kerst']; kop = 'Nog op tijd voor kerst'; naar = '/collectie/op-tijd-voor-kerst/'; tekst = 'Alle cadeaus die nog op tijd komen'; }
-    else if (md >= 1222 && md <= 1226) { ids = ['bierch-39dea6c2d9', 'dk-9393c6d57b', 'dk-1a1d8d2d06', 'goodfu-d70c1a19e4', 'dk-15d8cc0fbd']; kop = md <= 1224 ? 'Te laat om te bestellen? Geef het per mail' : 'Te laat? Cadeaubon of uitje per mail'; naar = '/collectie/last-minute-kerstcadeau/'; tekst = 'Alle cadeaus per mail'; }
+    else if (md >= 1222 && md <= 1226) { ids = ['goodfu-eec7b1df9d', 'dk-9393c6d57b', 'dk-1a1d8d2d06', 'goodfu-d70c1a19e4', 'dk-15d8cc0fbd']; kop = md <= 1224 ? 'Te laat om te bestellen? Geef het per mail' : 'Te laat? Cadeaubon of uitje per mail'; naar = '/collectie/last-minute-kerstcadeau/'; tekst = 'Alle cadeaus per mail'; }
     else if (md >= 1227 || md <= 115) {
       /* 27-12 t/m 15-1: kerst is voorbij, dan verjaardagen: vier uit de vaste top van Verjaardag, elk uit een ander vakje, onder de € 60 */
       var vt = (window.LK_TOPVAST && window.LK_TOPVAST['/gelegenheid/verjaardag']) || [], vk = {}, al = Object.create(null);
