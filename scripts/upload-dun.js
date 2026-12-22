@@ -1,3 +1,60 @@
+/* LeukeKeuze publicatie: dezelfde bestaande bezoekersinhoud voor iedereen.
+   Alleen de uploadkopie wordt aangepast; het assortiment en de generator blijven intact. */
+(function aiStandaard() {
+'use strict';
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const guard = " || navigator.webdriver || /bot|crawl|spider|slurp|google|bing|lighthouse|headless/i.test(navigator.userAgent)";
+const selector = "sessionStorage.getItem('lkwijzer-uit') === '1'";
+const appGuard = "      if (navigator.webdriver || /bot|crawl|spider|slurp|google|bing|lighthouse|headless/i.test(navigator.userAgent)) return 'a';";
+const main = /(<main id="app" tabindex="-1">)([\s\S]*?)(<\/main>\s*)<template id="app-b">([\s\S]*?)<\/template>/;
+const swap = /<script>\(function \(\) \{ try \{ var h = document\.documentElement, t = document\.getElementById\('app-b'\), q, i;[\s\S]*?\}\s*catch \(e\) \{\}\s*\}\)\(\);<\/script>/;
+const replacement = [
+  "<script>(function () { try { var h = document.documentElement, t = document.getElementById('app-a'), q, i, oud = !/(^| )wz-b[hw]?( |$)/.test(h.className) || window.LK_WIJZER === false;",
+  "  if (!t) return;",
+  "  q = location.search.replace(/^\\?/, '').split('&');",
+  "  for (i = 0; i < q.length; i++) if (q[i] && !/^(utm_[a-z_]+|gclid|fbclid|msclkid|srsltid|gad_source|gbraid|wbraid|proef)=/i.test(q[i])) oud = true;",
+  "  if (oud) document.getElementById('app').innerHTML = t.innerHTML; else h.className += ' wz-klaar';",
+  "} catch (e) {} })();</script>"
+].join('\n');
+function decode(s) { return s.replace(/<[^>]*>/g, '').replace(/&(?:amp|lt|gt|quot|apos|nbsp|#39|#\d+|#x[0-9a-f]+);/gi, t => {
+  const n=t.slice(1,-1); if(n[0]==='#') { const cp=n[1].toLowerCase()==='x'?parseInt(n.slice(2),16):Number(n.slice(1));return cp<=0x10ffff?String.fromCodePoint(cp):t; }
+  return ({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '})[n.toLowerCase()]||t;
+}).replace(/\s+/g,' ').trim(); }
+function items(html){const found=[],seen=new Set();for(const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)){const h=/\bhref="(\/p\/[^"/?#]+\/)"/.exec(m[1]);if(!h||seen.has(h[1]))continue;const t=/<span class="pk-t">([\s\S]*?)<\/span>/.exec(m[2]);let name=t?decode(t[1]):(!/<(?:img|svg|button|div|span)\b/i.test(m[2])?decode(m[2]):'');if(!name||name.length<3||/^(bekijk|bewaren|meer|koop)/i.test(name))continue;seen.add(h[1]);found.push({'@type':'ListItem',position:found.length+1,name,url:'https://leukekeuze.nl'+h[1]});if(found.length===24)break;}return found;}
+function convert(s, version, file) {
+  // Alleen de specifieke oude WIJZER-keuze voor zoekrobots verwijderen.
+  s=s.replace(selector+guard,selector);
+  if(version)s=s.replace(/assets\/js\/app\.js\?v=[\w.-]+/g,'assets/js/app.js?v='+version);
+  const m=main.exec(s);
+  if(!m){if(/<template id="app-b">\s*</.test(s))throw new Error('Afwijkende bezoekers-template: '+file);return {s,changed:false};}
+  if(!swap.test(s)||!m[4].trim())throw new Error('Afwijkende bezoekers-template: '+file);
+  const b=m[4], a=m[2];
+  s=s.replace(main,()=>m[1]+b+m[3]+'<template id="app-a">'+a+'</template>').replace(swap,()=>replacement);
+  // Houd een eventueel bestaand ItemList-schema gelijk aan de zichtbare productselectie.
+  const lijst=items(b);
+  s=s.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(all,raw)=>{
+    let j;try{j=JSON.parse(raw);}catch(e){return all;}
+    if(j['@type']!=='ItemList')return all;
+    if(!lijst.length)return '';
+    j.numberOfItems=lijst.length;j.itemListElement=lijst;
+    return '<script type="application/ld+json">'+JSON.stringify(j).replace(/</g,'\\u003c')+'</script>';
+  });
+  return {s,changed:true};
+}
+function prepare(root){
+  root=path.resolve(root);const f=path.join(root,'assets/js/app.js');const old=fs.readFileSync(f,'utf8');
+  const app=old.replace(appGuard,'      // Publieke inhoud is gelijk voor bezoekers en crawlers.');
+  const version=app===old?null:crypto.createHash('sha256').update(app).digest('hex').slice(0,16);
+  let count=0,files=0;
+  function scan(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory()){if(!['images','assets','keurkamer','pins','.git'].includes(e.name))scan(p);continue;}if(!e.name.endsWith('.html'))continue;const original=fs.readFileSync(p,'utf8');const r=convert(original,version,p);if(r.changed)count++;if(r.s!==original){fs.writeFileSync(p,r.s);files++;}}}
+  scan(root);
+  if(count && app===old)throw new Error('WIJZER-keuzeregel ontbreekt; controleer de bezoekers-templates en app.js');
+  if(app!==old)fs.writeFileSync(f,app);
+  console.log('AI-standaard: '+count+' bezoekerspagina’s als statische HTML; '+files+' bijgewerkte pagina’s.');
+}
+prepare(process.argv[2]||'_site');
+})();
+
 // 11-12-2026: haalt uit de upload-map (_site) de productfoto's die nergens meer gebruikt worden:
 // van producten die afgekeurd zijn of niet meer in de productlijst staan, en die door geen enkele
 // pagina, script of zoekbestand genoemd worden. In de repo blijven ze staan. Zo blijft de upload onder 1 GB.
