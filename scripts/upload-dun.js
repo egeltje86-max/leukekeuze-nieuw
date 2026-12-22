@@ -1,3 +1,4 @@
+require('./kwaliteit-live').prepare(process.argv[2]||'_site');
 /* LeukeKeuze publicatie: dezelfde bestaande bezoekersinhoud voor iedereen.
    Alleen de uploadkopie wordt aangepast; het assortiment en de generator blijven intact. */
 (function aiStandaard() {
