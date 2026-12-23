@@ -2,6 +2,20 @@
  "uitleg": "Elk product dat ooit in een fotoreel stond. Kies voor een nieuwe reel nooit een id uit deze lijst (Marius 23-11-2026: geen herhalingen, geen eentonige reels; kies ook niet steeds hetzelfde thema of hetzelfde soort product). Na elke reel: een regel bovenaan erbij (datum, kop, thema, ids). Reels van eind oktober tot 11 november staan hier niet in; kies bij twijfel producten met sinds vanaf 2026-11-16. Nakijken: node scripts/reels/gebruikt.js <id> ...",
  "reels": [
   {
+   "datum": "2026-12-23",
+   "kop": "Klaar met de kerststress? Gewoon mooie spullen voor hem",
+   "thema": "mannen, mooie spullen, na kerst",
+   "ids": [
+    "cl-memphis-lava",
+    "cl-casio-a168",
+    "tt-dvzn-d0fc92f962",
+    "cl-muse-mt201",
+    "bol-9300000271848241",
+    "bol-9300000015405237",
+    "cl-emberton3"
+   ]
+  },
+  {
    "datum": "2026-12-19",
    "kop": "Familie die nooit samenwerkt? Dit doolhof helpt",
    "thema": "echt productfilmpje, familie, kerst, spel",
