@@ -3598,3 +3598,62 @@ html.donker .zoek .zoek-tips button.zt-dicht { color: #eee7da; }
 .vo-vrij { background: #F2CB74; font-weight: 800; }
 .vo-lijst { padding-left: 1.4em; display: grid; gap: 8px; line-height: 1.5; }
 @media (min-width: 700px) { .vo-vak { min-height: 96px; font-size: .92rem; } }
+
+/* ================== WENSKAARTEN (23-12-2026): kerstwensen en verjaardagswensen als echte kaarten (kwn... in app.js). .kwn- blijft gelijk in het donker (BEHOUD). ================== */
+.kwn-held { position: relative; overflow: hidden; color: #FFFFFF; text-align: center; background: linear-gradient(#0B1A42, #5F7CC0 92%); padding: 14px 0 184px; }
+.kwn-held::before { content: ""; position: absolute; inset: 0 0 35%; background: radial-gradient(circle 1.5px at 4% 12%, #FFFFFF 98%, transparent), radial-gradient(circle 1px at 9% 52%, #FFFFFF 98%, transparent), radial-gradient(circle 2px at 93% 9%, #FFD98A 98%, transparent), radial-gradient(circle 1px at 90% 46%, #FFFFFF 98%, transparent), radial-gradient(circle 1.5px at 92% 58%, #FFFFFF 98%, transparent), radial-gradient(circle 1px at 60% 7%, #FFFFFF 98%, transparent), radial-gradient(circle 1.5px at 6% 74%, #FFFFFF 98%, transparent); }
+.kwn-held .binnen { position: relative; z-index: 1; }
+.kwn-held .kruimel, .kwn-held .kruimel * { color: #DCE4F7; }
+.kwn-held .kruimel { text-align: left; }
+.kwn-held h1 { margin: 16px 0 6px; font: 700 clamp(34px, 9vw, 58px)/1.1 var(--f-kop); color: #FFFFFF; }
+.kwn-intro { margin: 0 auto; max-width: 34ch; font-size: 17px; line-height: 1.5; color: #FFFFFF; }
+.kwn-dorp { position: absolute; left: 0; bottom: 0; width: 100%; height: 176px; object-fit: cover; object-position: 50% 100%; }
+.kwn-show { margin: 22px auto 0; max-width: 460px; }
+.kwn-naam { display: flex; align-items: center; justify-content: center; height: 84px; font: 700 72px/1 var(--f-kop); color: #FFD98A; text-shadow: 0 0 26px rgba(255, 190, 80, .55); white-space: nowrap; }
+.kwn-show label { display: block; margin: 8px 0 10px; font: 700 17px Manrope, Arial, sans-serif; color: #FFFFFF; }
+.kwn-veld { display: flex; padding: 5px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 12px 34px rgba(5, 12, 40, .4); }
+.kwn-veld input { flex: 1; min-width: 0; min-height: 48px; border: 0; padding: 0 12px; border-radius: 12px; background: #FFFFFF; color: #141A2A; font: 600 17px Manrope, Arial, sans-serif; }
+.kwn-veld button { min-height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B3202F; color: #FFFFFF; font: 800 16px Manrope, Arial, sans-serif; cursor: pointer; }
+.kwn-veld button:hover { background: #97172A; }
+.kwn-show p { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #FFFFFF; text-shadow: 0 1px 4px rgba(11, 26, 66, .7); }
+.kwn-show a { color: #FFE3A6; text-decoration: underline; }
+.kwn-held.kwn-jarig { background: linear-gradient(#7A1F4B, #C2486B); padding-bottom: 46px; }
+.kwn-jarig::before { inset: 0; background: radial-gradient(circle 4px at 5% 26%, #FFD98A 98%, transparent), radial-gradient(circle 5px at 95% 20%, #8FD6D2 98%, transparent), radial-gradient(circle 3px at 93% 60%, #FFD98A 98%, transparent), radial-gradient(circle 4px at 12% 92%, #FFFFFF 98%, transparent), radial-gradient(circle 3px at 94% 86%, #FFFFFF 98%, transparent), radial-gradient(circle 4px at 5% 58%, #8FD6D2 98%, transparent); }
+.kw-kiezer { padding: 26px 0 6px; }
+.kw-kiezer h2, .kw-rijkop h2 { margin: 0; font: 700 clamp(25px, 6.4vw, 34px)/1.15 var(--f-kop); color: #141A2A; }
+.kw-kiezer > div { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kw-kiezer a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 86px; padding: 10px 4px; border-radius: 16px; background: #FFFCF7; border: 1px solid #E5D7BE; color: #141A2A; font: 700 14px/1.2 Manrope, Arial, sans-serif; text-align: center; text-decoration: none; }
+.kw-kiezer a:hover { border-color: #B8862E; }
+.kw-kiezer svg { width: 30px; height: 30px; fill: none; stroke: #B3202F; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 759px) { .kw-kiezer a:last-child:nth-child(3n+1) { grid-column: 1 / -1; min-height: 56px; flex-direction: row; } }
+@media (min-width: 760px) { .kw-kiezer > div { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.kw-rijblok { padding-top: 34px; }
+.kw-rijkop { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.kw-rijkop p { margin: 6px 0 0; color: #5F667A; font-size: 16px; line-height: 1.45; max-width: 60ch; }
+.kw-pijlen { display: flex; gap: 6px; flex: none; }
+.kw-pijlen button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E5D7BE; background: #FFFCF7; color: #8F6620; font: 700 26px/1 Manrope, Arial, sans-serif; padding: 0 0 4px; cursor: pointer; }
+.kw-hoeveel { margin: 2px 0 0; font-size: 14px; color: #5F667A; }
+.kwn-rij { list-style: none; margin: 0 -16px; padding: 16px 16px 18px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; scrollbar-width: none; }
+.kwn-rij::-webkit-scrollbar { display: none; }
+.kwn-kaart.kw-wens { position: relative; flex: 0 0 min(76vw, 290px); min-height: 350px; scroll-snap-align: start; border: 0; border-radius: 10px; padding: 34px 26px 24px; gap: 14px; align-items: center; text-align: center; background: var(--b); color: var(--t); box-shadow: 0 10px 24px rgba(20, 26, 42, .2); }
+.kwn-kaart::after { content: ""; position: absolute; inset: 10px; border: 1.5px solid var(--g); border-radius: 5px; opacity: .75; pointer-events: none; }
+.kwn-k0 { --b: #8E1B2A; --t: #FFF6E6; --g: #F2CB74; }
+.kwn-k1 { --b: #FBF3E2; --t: #7A1824; --g: #B8862E; }
+.kwn-k2 { --b: #17472F; --t: #FFF6E6; --g: #F2CB74; }
+.kwn-k3 { --b: #1B2A56; --t: #FFFFFF; --g: #F2CB74; }
+.kwn-k4 { --b: #E9F0EA; --t: #17472F; --g: #8F6620; }
+.kw[data-kw-tel="verjaardagswensen"] .kwn-k0 { --b: #A32C5C; }
+.kw[data-kw-tel="verjaardagswensen"] .kwn-k1 { --b: #FFF1DC; --t: #8A2450; }
+.kw[data-kw-tel="verjaardagswensen"] .kwn-k2 { --b: #0F5659; }
+.kw[data-kw-tel="verjaardagswensen"] .kwn-k4 { --b: #DFF1EF; --t: #0F4A4D; }
+.kwn-sier { width: 54px; height: 43px; flex: none; fill: none; stroke: var(--g); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.kwn-kaart.kw-wens p { margin: auto 0; font: 600 24px/1.35 var(--f-kop); color: var(--t); text-wrap: balance; }
+.kwn-l.kw-wens p { font-size: 20px; }
+.kwn-xl.kw-wens p { font-size: 17px; line-height: 1.45; }
+.kwn-knoppen { position: relative; z-index: 1; display: flex; gap: 8px; width: 100%; justify-content: center; }
+.kwn-knoppen > * { flex: 1; appearance: none; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; border: 1.5px solid var(--g); padding: 0 8px; background: transparent; color: var(--t); font: 700 15px Manrope, Arial, sans-serif; text-decoration: none; cursor: pointer; }
+.kwn-knoppen .kwn-wa { background: var(--t); border-color: var(--t); color: var(--b); }
+.kwn-knoppen svg { width: 18px; height: 18px; flex: none; }
+.kw .sectie h2 { font-family: var(--f-kop); font-weight: 700; }
+@media (min-width: 760px) { .kwn-held { padding-bottom: max(330px, min(30vw, 480px)); } .kwn-held.kwn-jarig { padding-bottom: 60px; } .kwn-dorp { height: min(27vw, 440px); min-height: 300px; } .kwn-intro { max-width: none; } .kwn-rij { margin: 0; padding-inline: 4px; scroll-padding-left: 4px; } }
+@media (max-width: 350px) { .kwn-veld button { padding: 0 12px; font-size: 15px; } .kw-pijlen button:first-child { display: none; } }

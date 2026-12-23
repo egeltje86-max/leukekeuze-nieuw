@@ -1,72 +1,5 @@
 [
 {
-"tijd": "2026-12-02T16:30",
-"deel": "1",
-"nagekeken": 3919,
-"gelezen": 2870,
-"klopt": 2579,
-"prijs": 258,
-"weg": 32,
-"groteSprong": 1,
-"twijfel": [],
-"opSite": 388,
-"seconden": 879
-},
-{
-"tijd": "2026-12-02T20:30",
-"deel": "2",
-"nagekeken": 3897,
-"gelezen": 2851,
-"klopt": 2555,
-"prijs": 263,
-"weg": 30,
-"groteSprong": 3,
-"twijfel": [],
-"opSite": 494,
-"seconden": 892
-},
-{
-"tijd": "2026-12-03T12:30",
-"deel": "0",
-"nagekeken": 3977,
-"gelezen": 2911,
-"klopt": 2628,
-"prijs": 240,
-"weg": 36,
-"groteSprong": 2,
-"twijfel": [
-"Favoshop"
-],
-"opSite": 486,
-"seconden": 1000
-},
-{
-"tijd": "2026-12-03T16:30",
-"deel": "1",
-"nagekeken": 3884,
-"gelezen": 2853,
-"klopt": 2744,
-"prijs": 91,
-"weg": 17,
-"groteSprong": 1,
-"twijfel": [],
-"opSite": 206,
-"seconden": 938
-},
-{
-"tijd": "2026-12-03T20:30",
-"deel": "2",
-"nagekeken": 3859,
-"gelezen": 2843,
-"klopt": 2732,
-"prijs": 90,
-"weg": 19,
-"groteSprong": 2,
-"twijfel": [],
-"opSite": 109,
-"seconden": 955
-},
-{
 "tijd": "2026-12-04T12:30",
 "deel": "0",
 "nagekeken": 3932,
@@ -850,5 +783,83 @@
 ],
 "opSite": 84,
 "seconden": 821
+},
+{
+"tijd": "2026-12-22T16:30",
+"deel": "1",
+"nagekeken": 3697,
+"gelezen": 2652,
+"klopt": 2518,
+"prijs": 72,
+"weg": 9,
+"groteSprong": 4,
+"twijfel": [
+"Kado-versturen",
+"eu.fragrance.com"
+],
+"opSite": 153,
+"seconden": 756
+},
+{
+"tijd": "2026-12-22T20:30",
+"deel": "2",
+"nagekeken": 3689,
+"gelezen": 2653,
+"klopt": 2568,
+"prijs": 25,
+"weg": 10,
+"groteSprong": 4,
+"twijfel": [
+"eu.fragrance.com"
+],
+"opSite": 170,
+"seconden": 741
+},
+{
+"tijd": "2026-12-23T12:30",
+"deel": "0",
+"nagekeken": 3723,
+"gelezen": 2681,
+"klopt": 2524,
+"prijs": 89,
+"weg": 16,
+"groteSprong": 6,
+"twijfel": [
+"Favoshop",
+"eu.fragrance.com"
+],
+"opSite": 185,
+"seconden": 824
+},
+{
+"tijd": "2026-12-23T16:30",
+"deel": "1",
+"nagekeken": 3697,
+"gelezen": 2623,
+"klopt": 2458,
+"prijs": 97,
+"weg": 15,
+"groteSprong": 4,
+"twijfel": [
+"Kado-versturen",
+"eu.fragrance.com"
+],
+"opSite": 204,
+"seconden": 771
+},
+{
+"tijd": "2026-12-23T20:30",
+"deel": "2",
+"nagekeken": 3689,
+"gelezen": 2618,
+"klopt": 2513,
+"prijs": 41,
+"weg": 14,
+"groteSprong": 4,
+"twijfel": [
+"eu.fragrance.com"
+],
+"opSite": 203,
+"seconden": 776
 }
 ]

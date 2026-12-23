@@ -6282,6 +6282,69 @@
       '<a class="kw-knop kw-wa" href="https://wa.me/?text=' + encodeURIComponent(w) + '" target="_blank" rel="noopener" data-kw-wa="' + s.slug + '" aria-label="Stuur deze kerstwens via WhatsApp">' + ic('whatsapp') + '<span>WhatsApp</span></a>' +
       '</div></li>';
   }
+  /* ===== WENSKAARTEN (23-12-2026, Marius: 'deze hele pagina ziet er goedkoop en lelijk uit'): kerstwensen en verjaardagswensen als echte kaarten.
+     Per soort een rij kaarten om te vegen (of met de pijlen), bovenaan een feestelijke kop. Alle wensen blijven gewoon in de pagina staan (Google).
+     Kerst: in de kop typ je een naam, die gaat mee naar de show (localStorage ksshow of njshow). Stijl: blok WENSKAARTEN onderaan licht.css. */
+  var KWN_IC = {
+    kort: '<path d="M4 5h16v11H11l-5 4v-4H4z"/>', lief: '<path d="M12 20S4 15 4 9.5A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 20 9.5C20 15 12 20 12 20z"/>',
+    lach: '<circle cx="12" cy="12" r="8.5"/><path d="M8 14c2 3 6 3 8 0M9 9.5v.5M15 9.5v.5"/>', ster: '<path d="M12 3l2.6 6 6.4.6-4.8 4.300 1.400 6.300L12 17l-5.600 3.200 1.400-6.300L3 9.600 9.400 9z"/>',
+    huis: '<path d="M4 11l8-7 8 7v9h-5v-5H9v5H4z"/>', proost: '<path d="M5 4h6l-1 7a2 2 0 0 1-4 0zM8 13v6M5.500 20h5M14 6h6l-1 7a2 2 0 0 1-4 0zM17 15v4M14.500 20h5"/>',
+    tas: '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>', stal: '<path d="M12 2.500v5M9.500 5h5M5 20v-7l7-5 7 5v7M9.500 20v-4a2.500 2.500 0 0 1 5 0v4"/>',
+    knal: '<path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.600 5.600L9 9M15 15l3.400 3.400M18.400 5.600L15 9M9 15l-3.400 3.400"/>', veer: '<path d="M4 20C6 12 11 5 20 4c0 8-5 12-11 12M4 20l8-9"/>',
+    kaars: '<path d="M8.500 12h7v8h-7zM12 12V9.500M12 3c2 2.500 2 4.500 0 6-2-1.500-2-3.500 0-6zM5 20h14"/>', bel: '<path d="M6 17c1.500-2 1.500-4 1.500-6a4.500 4.500 0 0 1 9 0c0 2 0 4 1.500 6zM10.500 20h3M12 6.500V4"/>',
+    ballon: '<path d="M12 16c-3.500 0-5.500-3.200-5.500-6.200a5.500 5.500 0 0 1 11 0c0 3-2 6.200-5.500 6.200zM12 16v5"/>', klok: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',
+    kroon: '<path d="M4 18V7l4.500 4L12 5l3.500 6L20 7v11z"/>', taart: '<path d="M4 20v-8h16v8zM4 15.500c2 2 3.500 2 5.300 0 1.800 2 3.600 2 5.400 0 1.800 2 3.300 2 5.300 0M12 12V8M12 3.500c1.300 1.500 1.300 2.700 0 3.500-1.300-.800-1.300-2 0-3.500z"/>'
+  };
+  var KWN_SOORT = { kort: 'kort', warm: 'lief', lief: 'lief', grappig: 'lach', origineel: 'ster', familie: 'huis', vrienden: 'proost', zakelijk: 'tas', collega: 'tas', christelijk: 'stal', rijm: 'veer', rijmpjes: 'veer', gedicht: 'veer', moeilijk: 'kaars', sterkte: 'kaars', engels: 'bel', kroonjaar: 'kroon', 'als-het': 'kaars', steun: 'kaars', kind: 'ballon', opa: 'huis', oma: 'huis', ouders: 'lief', mama: 'lief', laat: 'klok' };
+  function kwnIc(slug, val) { var k = KWN_SOORT[slug]; if (!k) Object.keys(KWN_SOORT).some(function (x) { if (slug.indexOf(x) > -1) { k = KWN_SOORT[x]; return true; } }); return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (KWN_IC[k] || (/jaar/.test(slug) ? KWN_IC.knal : KWN_IC[val])) + '</svg>'; }
+  var KWN_SIER = {
+    kerst: ['<path d="M24 3l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M4 34h40"/>', '<path d="M24 2L13 17h6l-9 11h11v6h6v-6h11L29 17h6z"/>', '<path d="M8 27c4-4 4-8 4-12a12 12 0 0 1 24 0c0 4 0 8 4 12zM20 31a4 4 0 0 0 8 0"/>', '<path d="M24 34C10 34 4 24 3 12c10 1 18 5 21 14 3-9 11-13 21-14-1 12-7 22-21 22z"/><circle cx="24" cy="8" r="4"/>', '<path d="M24 2v32M10 10l28 16M38 10L10 26M19 5l5 5 5-5M19 31l5-5 5 5"/>'],
+    jarig: ['<path d="M10 34V20h28v14zM10 26c5 4 9 4 14 0 5 4 9 4 14 0M24 20v-8M24 3c3 4 3 6 0 8-3-2-3-4 0-8z"/>', '<path d="M24 26c-7 0-11-6-11-12a11 11 0 0 1 22 0c0 6-4 12-11 12zM24 26v9M21 30l3-4 3 4"/>', '<path d="M9 16h30v18H9zM6 10h36v6H6zM24 10v24M24 10c-10 0-10-9-4-8 3 .500 4 5 4 8 0-3 1-7.500 4-8 6-1 6 8-4 8z"/>', '<path d="M24 34S5 24 5 13a9.500 9.500 0 0 1 19-3 9.500 9.500 0 0 1 19 3c0 11-19 21-19 21z"/>', '<path d="M2 6c14 8 30 8 44 0M8 9l4 12 6-10M21 12l4 12 5-12M33 11l6 10 3-13"/>']
+  };
+  function kwnKaart(s, w, i, thema) {
+    var l = w.length, sier = KWN_SIER[thema];
+    return '<li class="kw-wens kwn-kaart kwn-k' + (i % 5) + (l > 190 ? ' kwn-xl' : l > 95 ? ' kwn-l' : '') + '"><svg class="kwn-sier" viewBox="0 0 48 38" aria-hidden="true">' + sier[(i * 2 + s.slug.length) % sier.length] + '</svg>' +
+      '<p data-kw-tekst>' + esc(w).replace(/\n/g, '<br>') + '</p><div class="kwn-knoppen">' +
+      '<a class="kwn-wa" href="https://wa.me/?text=' + encodeURIComponent(w) + '" target="_blank" rel="noopener" data-kw-wa="' + s.slug + '" aria-label="Stuur deze wens via WhatsApp">' + ic('whatsapp') + '<span>Stuur</span></a>' +
+      '<button type="button" class="kwn-kop" data-kw-kopieer="' + s.slug + '" aria-label="Kopieer deze wens"><span>Kopieer</span></button></div></li>';
+  }
+  function kwnSoort(s, i, thema) {
+    var k = s.kaarten ? kpProducten(s.kaarten, 4) : '';
+    return '<section class="kw-soort kw-rijblok" id="' + s.slug + '"><div class="kw-rijkop"><div><h2>' + esc(s.titel) + '</h2><p>' + esc(s.tekst) + '</p></div>' +
+      '<div class="kw-pijlen"><button type="button" data-kwn-pijl="-1" aria-label="Vorige wensen">‹</button><button type="button" data-kwn-pijl="1" aria-label="Volgende wensen">›</button></div></div>' +
+      '<ul class="kwn-rij" tabindex="0" aria-label="' + esc(s.titel) + '">' + s.wensen.map(function (w, j) { return kwnKaart(s, w, i + j, thema); }).join('') + '</ul>' +
+      '<p class="kw-hoeveel">' + s.wensen.length + ' wensen · veeg opzij voor meer</p>' +
+      (k ? '<h3 class="kw-kaartkop">Papieren kaarten die hierbij passen</h3><div class="prodgrid">' + k + '</div>' : '') + '</section>';
+  }
+  function kwnKiezer(lijst, pad, thema) {
+    return '<nav class="kw-kiezer" aria-label="Kies een soort wens"><h2>Wat voor wens zoek je?</h2><div>' + lijst.map(function (s) {
+      return '<a href="' + pad + '#' + s.slug + '" data-kw-naar="' + s.slug + '">' + kwnIc(s.slug, thema === 'kerst' ? 'ster' : 'taart') + '<span>' + esc(s.naam) + '</span></a>';
+    }).join('') + '</div></nav>';
+  }
+  function kwnHeld(o) {
+    return '<section class="kwn-held kwn-' + o.thema + '"><div class="binnen">' + kruimel(o.kruimel) + '<h1>' + esc(o.titel) + '</h1><p class="kwn-intro">' + esc(o.tekst) + '</p>' + (o.extra || '') + '</div>' +
+      (o.thema === 'kerst' ? '<img class="kwn-dorp" src="/images/kerstwensen/dorp.svg" alt="" width="1200" height="360">' : '') + '</section>';
+  }
+  function kwnShow() {
+    var k = wensShow('kerst'), j = wensShow('nieuwjaar'); if (!k && !j) return '';
+    return '<form class="kwn-show" data-kwn-show="' + (k ? 'kerst' : 'nieuwjaar') + '"><output class="kwn-naam" aria-hidden="true">Oma</output><label for="kwn-naam">' + (k ? 'Zet een naam in kerstlichtjes' : 'Laat een naam knallen in vuurwerk') + '</label>' +
+      '<div class="kwn-veld"><input id="kwn-naam" name="naam" maxlength="22" autocomplete="off" placeholder="Typ een naam"><button type="submit">Maak de wens</button></div>' +
+      '<p>Gratis versturen via WhatsApp' + (k && j ? ' · <a href="/nieuwjaarswensen/">Liever een nieuwjaarswens met vuurwerk?</a>' : '') + '</p></form>';
+  }
+  document.addEventListener('input', function (e) {
+    if (e.target.id !== 'kwn-naam') return; var o = document.querySelector('.kwn-naam'); if (o) { o.textContent = e.target.value.trim() || 'Oma'; o.style.fontSize = o.textContent.length > 7 ? Math.max(30, 72 * 7 / o.textContent.length) + 'px' : ''; }
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target.closest && e.target.closest('[data-kwn-show]'); if (!f) return; e.preventDefault();
+    var k = f.getAttribute('data-kwn-show') === 'kerst', n = f.querySelector('input').value.trim(), sl = k ? 'ksshow' : 'njshow';
+    try { var s = JSON.parse(localStorage.getItem(sl) || 'null') || {}; if (n) { s.n = n; localStorage.setItem(sl, JSON.stringify(s)); } } catch (x) {}
+    kwTel('kerstwensen/naar-show/' + (n ? 'met-naam' : 'zonder-naam'));
+    location.href = k ? '/kerstwens-versturen/' : '/nieuwjaarswensen/';
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-kwn-pijl]'); if (!b) return;
+    var rij = b.closest('.kw-rijblok').querySelector('.kwn-rij'); rij.scrollBy({ left: +b.getAttribute('data-kwn-pijl') * Math.max(260, rij.clientWidth * .8), behavior: 'smooth' });
+  });
   function kerstwensenPagina() {
     var n = kwAantal();
     var hk = (location.hash || '').slice(1);
@@ -6300,19 +6363,10 @@
     var kaart = function (ids, max) { return kpProducten(ids, max); };
     var cadeaus = kpProducten(((window.LK_TOPVAST || {})['/c/cadeaus/kerst'] || []), 8);
     var algemeen = kaart(KW_KAARTEN, 8);
-    return paginakop({ titel: 'Kerstwensen 2026', tekst: intro, kruimel: [{ tekst: 'Kerst', naar: '/c/cadeaus/kerst' }, { tekst: 'Kerstwensen' }] }) +
-      '<div class="binnen kw">' + gidsKop('kerst', true) + wensShowBlok() +
-        '<nav class="kw-soorten" aria-label="Kies een soort kerstwens">' + KW_SOORT.map(function (s) {
-          return '<a class="chip" href="/kerstwensen/#' + s.slug + '" data-kw-naar="' + s.slug + '">' + esc(s.naam) + ' <small>' + s.wensen.length + '</small></a>';
-        }).join('') + '</nav>' +
-        KW_SOORT.map(function (s, i) {
-          var k = s.kaarten ? kaart(s.kaarten, 4) : '';
-          return (i === 3 && algemeen ? '<section class="sectie kw-kaarten"><h2>Kerstkaarten om je wens op te zetten</h2><p>Bij Kaartje2go kies je een kaart, typ je je eigen tekst erin en sturen zij hem voor je op.</p><div class="prodgrid">' + algemeen + '</div></section>' : '') +
-            '<section class="sectie kw-soort" id="' + s.slug + '"><h2>' + esc(s.titel) + '</h2><p>' + esc(s.tekst) + '</p>' +
-            '<ul class="kw-lijst">' + s.wensen.map(function (w, j) { return kwWens(s, w, j); }).join('') + '</ul>' +
-            (k ? '<h3 class="kw-kaartkop">Kaarten die hierbij passen</h3><div class="prodgrid">' + k + '</div>' : '') +
-            '</section>';
-        }).join('') +
+    return '<div class="kw">' + kwnHeld({ thema: 'kerst', titel: 'Kerstwensen 2026', tekst: n + ' kerstwensen voor je kaart of een appje. Kort, lief, grappig of christelijk.', kruimel: [{ tekst: 'Kerst', naar: '/c/cadeaus/kerst' }, { tekst: 'Kerstwensen' }], extra: kwnShow() }) +
+      '<div class="binnen">' + kwnKiezer(KW_SOORT, '/kerstwensen/', 'kerst') +
+        KW_SOORT.map(function (s, i) { return kwnSoort(s, i, 'kerst'); }).join('') +
+        (algemeen ? '<section class="sectie kw-kaarten"><h2>Liever een kaart op papier?</h2><p>Bij Kaartje2go kies je een kaart, typ je je eigen tekst erin en sturen zij hem voor je op.</p><div class="prodgrid">' + algemeen + '</div></section>' : '') +
         '<section class="sectie kw-tips"><h2>Zo maak je je kerstkaart persoonlijk</h2><ul>' +
           '<li><strong>Begin met de naam.</strong> ‘Lieve opa’ of ‘Hoi Tim’ leest meteen warmer dan alleen een wens.</li>' +
           '<li><strong>Noem één ding van dit jaar.</strong> Een uitje, een verhuizing, een nieuwe baan: één zin is genoeg.</li>' +
@@ -6323,7 +6377,7 @@
           '<p class="wzk-verder"><a href="/c/cadeaus/kerst">Alle kerstcadeaus</a> · <a href="/gids/kerstcadeau-voor-haar/">Kerstcadeau voor haar</a> · <a href="/gids/kerstcadeau-voor-hem/">Kerstcadeau voor hem</a> · <a href="/gids/kerstcadeau-collega/">Voor een collega</a> · <a href="/gids/kerstcadeau-onder-25/">Onder € 25</a> · <a href="/gids/secret-santa/">Secret Santa</a></p></section>' : '') +
         '<section class="sectie kp-ook"><h2>Meer voor de kerst</h2><p class="wzk-verder"><a href="/lootjes-trekken/">Lootjes trekken</a> · <a href="/kleurplaten/kerst/">Kerstkleurplaten</a> · <a href="/woordzoeker/">Woordzoeker</a> · <a href="/dobbelspel/">Dobbelspel met cadeautjes</a></p></section>' +
         '<section class="sectie wzk-vragen"><h2>Vragen over kerstwensen</h2>' + faq.map(kpVraag).join('') + kpLd(faq) + '</section>' +
-      '</div>';
+      '</div></div>';
   }
   function kwKopieerTekst(tekst, klaar) {
     var oud = function () {
@@ -6528,20 +6582,11 @@
     var kaart = function (ids, max) { return kpProducten(ids, max); };
     var T = window.LK_TOPVAST || {};
     var cadeaus = kpProducten((T['/gelegenheid/verjaardag'] || []), 8);
-    return paginakop({ titel: 'Verjaardagswensen', tekst: intro, kruimel: [{ tekst: 'Verjaardag', naar: '/gelegenheid/verjaardag' }, { tekst: 'Verjaardagswensen' }] }) +
-      '<div class="binnen kw" data-kw-tel="verjaardagswensen" data-kw-naam="Verjaardagswens">' + gidsKop('moment', true) +
-        '<nav class="kw-soorten" aria-label="Kies een soort verjaardagswens">' + VJ_SOORT.map(function (s) {
-          return '<a class="chip" href="/verjaardagswensen/#' + s.slug + '" data-kw-naar="' + s.slug + '">' + esc(s.naam) + ' <small>' + s.wensen.length + '</small></a>';
-        }).join('') + '</nav>' +
-        VJ_SOORT.map(function (s, i) {
-          var k = s.kaarten ? kaart(s.kaarten, 4) : '';
-          return (i === 3 && cadeaus ? '<section class="sectie kw-cadeaus"><h2>Nog een cadeau nodig?</h2><p>Een paar verjaardagscadeaus die vaak gekozen worden. Bestel bij de winkel en het komt meestal binnen een paar dagen.</p><div class="prodgrid">' + cadeaus + '</div>' +
+    return '<div class="kw" data-kw-tel="verjaardagswensen" data-kw-naam="Verjaardagswens">' + kwnHeld({ thema: 'jarig', titel: 'Verjaardagswensen', tekst: n + ' wensen voor op de kaart of in een appje. Lief, grappig of als rijmpje.', kruimel: [{ tekst: 'Verjaardag', naar: '/gelegenheid/verjaardag' }, { tekst: 'Verjaardagswensen' }] }) +
+      '<div class="binnen">' + kwnKiezer(VJ_SOORT, '/verjaardagswensen/', 'jarig') +
+        VJ_SOORT.map(function (s, i) { return kwnSoort(s, i, 'jarig'); }).join('') +
+        (cadeaus ? '<section class="sectie kw-cadeaus"><h2>Nog een cadeau nodig?</h2><p>Een paar verjaardagscadeaus die vaak gekozen worden. Bestel bij de winkel en het komt meestal binnen een paar dagen.</p><div class="prodgrid">' + cadeaus + '</div>' +
             '<p class="wzk-verder"><a href="/gelegenheid/verjaardag">Alle verjaardagscadeaus</a> · <a href="/gelegenheid/verjaardag/haar">Voor haar</a> · <a href="/gelegenheid/verjaardag/hem">Voor hem</a> · <a href="/gelegenheid/verjaardag/kinderen">Voor kinderen</a> · <a href="/gelegenheid/verjaardag/collega">Voor een collega</a></p></section>' : '') +
-            '<section class="sectie kw-soort" id="' + s.slug + '"><h2>' + esc(s.titel) + '</h2><p>' + esc(s.tekst) + '</p>' +
-            '<ul class="kw-lijst">' + s.wensen.map(function (w, j) { return kwWens(s, w, j); }).join('') + '</ul>' +
-            (k ? '<h3 class="kw-kaartkop">Kaarten die hierbij passen</h3><div class="prodgrid">' + k + '</div>' : '') +
-            '</section>';
-        }).join('') +
         '<section class="sectie kw-tips"><h2>Zo maak je je verjaardagskaart persoonlijk</h2><ul>' +
           '<li><strong>Begin met de naam.</strong> ‘Lieve oma’ of ‘Hoi Tim’ leest meteen warmer dan alleen een wens.</li>' +
           '<li><strong>Noem één herinnering.</strong> Een uitje, een grap of iets waar je die persoon dankbaar voor bent.</li>' +
@@ -6550,7 +6595,7 @@
         '</ul></section>' +
         '<section class="sectie kp-ook"><h2>Meer voor een verjaardag</h2><p class="wzk-verder"><a href="/buren-briefje/">Briefje voor de buren maken</a> · <a href="/gids/cadeau-30-jaar/">Cadeau 30 jaar</a> · <a href="/gids/cadeau-40-jaar/">Cadeau 40 jaar</a> · <a href="/gids/cadeau-50-jaar/">Cadeau 50 jaar</a> · <a href="/gids/cadeau-18-jaar/">Cadeau 18 jaar</a> · <a href="/vonk/">Keuzehulp</a></p></section>' +
         '<section class="sectie wzk-vragen"><h2>Vragen over verjaardagswensen</h2>' + faq.map(kpVraag).join('') + kpLd(faq) + '</section>' +
-      '</div>';
+      '</div></div>';
   }
   /* ================== VRIJGEZELLENFEEST-OPDRACHTEN (23-12-2026, Marius: 'speel in op vrijgezellenfeesten'): /vrijgezellenfeest-opdrachten/ ==================
      Opdrachten trekken en een bingokaart om te printen. Alleen grappig, nooit gemeen: geen vernedering, geen alcohol moeten, niemand aanraken. */
@@ -8385,7 +8430,7 @@
           ids: ['bol-9300000320406800', 'bol-9300000042944655', 'cl-sinterklaas-voorlees'] }
       ],
       slot: 'Maak je er ook een surprise bij? Lees dan <a href="/gids/surprise-maken">Surprise maken: 25 ideeën</a>. Zoek je nog een cadeautje? Kijk bij <a href="/gids/sinterklaas-onder-15">Sinterklaascadeaus onder de €15</a> en <a href="/gids/schoencadeautjes">Schoencadeautjes</a>.' },
-    { slug: 'adventskalender-kiezen', beeld: 'dw-7622202032967', vakken: ['cadeaus/kerst', 'eten-drinken/adventskalenders', 'eten-drinken/chocolade-snoep', 'wonen/kerstdecoratie'],
+    { slug: 'adventskalender-kiezen', beeld: 'bol-9300000186028245', vakken: ['cadeaus/kerst', 'eten-drinken/adventskalenders', 'eten-drinken/chocolade-snoep', 'wonen/kerstdecoratie'],
       titel: 'Adventskalender kopen: de leukste kalenders van 2026', kort: 'Chocolade, thee, popcorn of een kaars: 24 dagen aftellen naar Kerst. Van €7 tot €65.',
       intro: 'Vanaf 1 december elke dag een vakje openmaken: een adventskalender maakt van het wachten op Kerst een klein feestje. Vroeger zat er alleen een plaatje of een chocolaatje in, nu is er voor iedereen wat: thee voor je moeder, popcorn voor filmavonden, een puzzelverhaal dat je in 24 dagen oplost. Het is ook een heel dankbaar cadeau, want je geeft eigenlijk 24 cadeautjes tegelijk. Ik zette de leukste op een rij, van klein tot flink uitpakken. Eén tip vooraf: bestel vóór eind november, want op 1 december wil je beginnen en de populairste kalenders zijn dan op.',
       delen: [
@@ -8397,8 +8442,8 @@
             'Voor kinderen: kies iets zonder kleine onderdelen voor de allerkleinsten, en koop voor elk kind dezelfde soort, dat voorkomt ruzie.',
             'Bestel op tijd: een adventskalender die op 3 december binnenkomt, mist precies waar hij voor bedoeld is.'
           ] },
-        { kop: 'De chocolade-klassiekers', tekst: 'Je kunt niet misgaan met chocolade. Dit zijn de bekende merken, van Tony’s tot Lindt.',
-          ids: ['dw-8410031977936', 'dw-4260611772017', 'kantine-7101f4d048', 'dw-7622202032967'] },
+        { kop: 'De chocolade-klassiekers', tekst: 'Je kunt niet misgaan met chocolade. Dit zijn de bekende merken, van Tony’s tot Mars.',
+          ids: ['dw-8410031977936', 'dw-4260611772017', 'kantine-7101f4d048', 'bol-9300000186028245'] },
         { kop: 'Net even anders', tekst: 'Voor wie elk jaar al een chocoladekalender krijgt: mini-puzzels, thee, popcorn, geurkaarsjes of een puzzelverhaal dat je in 24 dagen oplost.',
           ids: ['bol-9300000224606020', 'bol-9300000360844904', 'mindf-6e1985bec2', 'wwk-2280887', '999g-999exi30'] },
         { kop: 'Voor kinderen', tekst: 'Elke ochtend een vakje voor het naar school gaan. Deze zijn gemaakt voor kleine handen.',
@@ -8442,7 +8487,7 @@
         { kop: "Iets lekkers", tekst: "Pralines, marsepein, boterkoek of warme chocolade: iets voor bij de koffie of na het eten.", ids: ["dk-00030960", "dw-4000161100379", "bp-l303", "cl-dk-cacao"] },
         { kop: "Sfeer in huis", tekst: "Een geurkaars of geurstokjes voor een warm huis in de wintermaanden.", ids: ["cl-impressions", "parfum-6aae891b32", "parfum-ab22c2229e", "parfum-981dabec99"] },
         { kop: "Met een persoonlijk tintje", tekst: "Een cadeau dat laat zien dat het echt voor háár is.", ids: ["cg-pers-namesinwordmug-mug", "mmf-bf15b7d49c", "grotek-d62dc6e0c2", "cadeau-9aedd672f2"] },
-        { kop: "Voor haar hobby", tekst: "Koken, puzzelen of lezen: iets voor haar vaste vrije uurtjes.", ids: ["bol-9300000258651028", "dvzn-791023", "cl-wasgij", "bol-9300000277719246"] }
+        { kop: "Voor haar hobby", tekst: "Koken, puzzelen of lezen: iets voor haar vaste vrije uurtjes.", ids: ["bol-9300000258651028", "999g-sch58877", "cl-wasgij", "bol-9300000277719246"] }
       ],
       slot: "Meer ideeën vind je bij <a href=\"/gids/kerstcadeau-voor-haar\">Kerstcadeau voor haar</a> en <a href=\"/voor/haar\">Cadeaus voor haar</a>. Zoek je ook iets voor je vader? Kijk bij <a href=\"/gids/kerstcadeau-vader\">Kerstcadeau voor je vader</a>." },
     { slug: "kerstcadeau-vader", beeld: "dvzn-648493", vakken: ['cadeaus/kerst'],
@@ -8451,7 +8496,7 @@
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kijk naar wat hij elke week doet: barbecueën, darten, lezen, klussen. Een cadeau dat daarbij past wordt gebruikt.", "Drank is een veilige keus. Kies iets dat hij zelf niet zo snel koopt.", "Iets persoonlijks, zoals een invulboek of een plankje met zijn naam, maakt het speciaal.", "Bestel op tijd: rond Kerst duren pakketjes vaak langer."] },
         { kop: "Voor bij een goed glas", tekst: "Mooie whiskyglazen, een karaf of een set om zijn whisky een rooksmaak te geven.", ids: ["dvzn-648493", "cg-rocking-whisky-glazen", "smartp-48b3d1162c", "dvzn-332357"] },
-        { kop: "Iets lekkers", tekst: "Iets lekkers voor bij de koffie of na het eten.", ids: ["cl-beanboozled", "cl-lindt-pralines", "bol-9300000158510566", "cl-dlh-kaaspakket"] },
+        { kop: "Iets lekkers", tekst: "Iets lekkers voor bij de koffie of na het eten.", ids: ["cl-beanboozled", "cl-lindt-pralines", "bol-9300000419074993", "cl-dlh-kaaspakket"] },
         { kop: "Handig voor elke dag", tekst: "Een goed zakmes of iets voor de barbecue: dingen die hij echt gebruikt.", ids: ["cl-vx-huntsman", "dvzn-386854", "dvzn-859756", "dvzn-611"] },
         { kop: "Warm en knus", tekst: "Sloffen, sokken en een plaid voor de koude avonden.", ids: ["cl-hema-teddy", "bt-51963303362899", "cl-pizza-sokken", "bol-9300000187227306"] },
         { kop: "Met een persoonlijk tintje", tekst: "Een cadeau met zijn naam of zijn verhaal erin.", ids: ["cl-pap-vertel-eens", "mmf-63b50c895d", "bol-9300000156021043", "mmf-b99ea99ff6"] },
@@ -8477,10 +8522,10 @@
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kijk naar zijn hobby: gamen, darten, buiten zijn of een biertje. Daar zit het beste cadeau.", "Iets om samen te doen geeft jullie een extra avond samen.", "Een geurtje? Kies er een die hij nog niet heeft, of geef een verzorgingsset.", "Een game? Vraag eerst welke spelcomputer hij heeft, als je het niet zeker weet."] },
         { kop: "Samen doen", tekst: "Een spel voor twee of een uitje: een avond samen als cadeau.", ids: ["bol-9300000227831932", "bgs-9e0ca975e5", "dk-15d8cc0fbd", "bol-9300000242642159"] },
-        { kop: "Voor bij een goed glas", tekst: "Bierglazen met jullie foto, een cocktailshaker of een whiskyset.", ids: ["smartp-1ed3987d88", "cadeau-aa0550d68e", "cl-shaker-recepten", "dvzn-208667"] },
+        { kop: "Voor bij een goed glas", tekst: "Bierglazen met jullie foto, een cocktailshaker of een whiskyset.", ids: ["smartp-1ed3987d88", "dvzn-332357", "cl-shaker-recepten", "dvzn-208667"] },
         { kop: "Gadgets en muziek", tekst: "Een speaker of een grappige gadget voor op zijn bureau.", ids: ["cg-useless-box", "cg-pratende-flessenopener", "cg-rock-on-koptelefoonhouder", "bol-9300000167137756"] },
         { kop: "Gamen", tekst: "Een game of controller. Weet je niet welke spelcomputer hij heeft? Vraag het eerst even.", ids: ["cl-dualsense", "cl-spiderman2", "cl-gt7", "cl-joycon-laad"] },
-        { kop: "Verzorging", tekst: "Een geurtje of verzorgingsset van een bekend merk.", ids: ["cl-kingc-starter", "cl-le-male", "cl-ysl-y", "eufr-33f397f05d"] },
+        { kop: "Verzorging", tekst: "Een geurtje of verzorgingsset van een bekend merk.", ids: ["cl-kingc-starter", "cl-le-male", "cl-ysl-y", "cl-rit-homme"] },
         { kop: "Voor zijn hobby", tekst: "Darten, kamperen of buiten zijn: iets voor zijn vrije uurtjes.", ids: ["bol-9300000177612715", "dvzn-549082", "dvzn-456925", "grotek-57e49bc6a4"] }
       ],
       slot: "Meer ideeën vind je bij <a href=\"/gids/kerstcadeau-voor-hem\">Kerstcadeau voor hem</a> en <a href=\"/c/cadeaus/kerst\">alle kerstcadeaus</a>. Voor haar: <a href=\"/gids/kerstcadeau-vriendin\">Kerstcadeau voor je vriendin</a>." },
@@ -8492,9 +8537,9 @@
       delen: [
         { kop: "Zo kies je een klein cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kijk naar zijn hobby: gamen, F1, darten, de barbecue of een biertje. Daar zit bijna altijd een leuk klein cadeau.", "Een grap werkt goed bij lootjes of een collega, zolang het niet gemeen is.", "Iets lekkers gaat altijd op: nougat, drop of goede koffiebonen.", "Doe er een kaartje of een gedichtje bij. Dat maakt een klein cadeau persoonlijk."] },
         { kop: "Om te lachen", tekst: "Voor een man met gevoel voor humor.", ids: ["dvzn-1a61ae70d9", "cg-toilet-football", "dvzn-dcc8e0b22d", "dvzn-7ed319ef34"] },
-        { kop: "Voor bij een biertje", tekst: "Een tegeltje met een knipoog, een flesopener of een tas voor zes flesjes.", ids: ["dvzn-c15dcffb40", "dvzn-0b435dbafd", "dvzn-5718c70e17", "dvzn-60b44dfc7a"] },
+        { kop: "Voor bij een biertje", tekst: "Een tegeltje met een knipoog, een flesopener of een tas voor zes flesjes.", ids: ["dvzn-c15dcffb40", "dvzn-0b435dbafd", "mega-b51f052462", "dvzn-60b44dfc7a"] },
         { kop: "Voor de gamer en de F1-fan", tekst: "Van een Game Boy-mok tot een Mario Kart-mok.", ids: ["superz-f16bbf44cc", "dvzn-660eedfb42", "parfum-4b477c5c6c", "dvzn-726291"] },
-        { kop: "Iets lekkers", tekst: "Nougat, drop, koffie of iets voor de barbecue.", ids: ["dw-4000161210283", "dw-5400265034324", "cl-hema-kerstbonen", "dk-00040236"] },
+        { kop: "Iets lekkers", tekst: "Nougat, drop, koffie of iets voor de barbecue.", ids: ["dw-4000161210283", "dw-5400265034324", "cl-hema-kerstbonen", "cl-olijfolie-proef"] },
         { kop: "Spelletjes", tekst: "Kaartspellen voor een avond met vrienden of de familie.", ids: ["cl-flip7", "cl-lama", "bol-1004004005605390", "cl-uno"] },
         { kop: "Handig en knus", tekst: "Warme sokken, iets voor in de keuken of op het bureau.", ids: ["hema-a7c1cc7068", "dvzn-56f047311d", "dvzn-279882", "grotek-57e49bc6a4"] }
       ],
@@ -8504,7 +8549,7 @@
       intro: "Een klein cadeautje voor een vrouw: voor lootjes, een collega, een vriendin of als bedankje. Het hoeft niet duur te zijn om haar blij te maken. Vrouwen vinden een klein cadeau vaak het leukst als het iets is om even te verwennen of het thuis gezellig te maken: een fijne geur, iets warms, een lampje of iets met een knipoog. Alles in deze gids kost 15 euro of minder; de prijs controleren we en de actuele prijs zie je bij de winkel. Hieronder staan 24 ideeën in zes soorten.",
       delen: [
         { kop: "Zo kies je een klein cadeautje", tekst: "Vier dingen die helpen:", lijst: ["Iets om even te verwennen gaat bijna altijd op: een handcrème, een bodyscrub of iets voor in bad.", "Iets warms voor de winter, zoals huissokken of een warmtekussen, wordt echt gebruikt.", "Een lampje of lichtjes maken het thuis meteen gezellig.", "Doe er een kaartje of een gedichtje bij. Dat maakt een klein cadeau persoonlijk."] },
-        { kop: "Even verwennen", tekst: "Een fijne geur, iets voor de huid of iets leuks voor in bad.", ids: ["dk-00045266", "dvzn-43cb3e6645", "cadeau-f102403119", "parfum-5519078921"] },
+        { kop: "Even verwennen", tekst: "Een fijne geur, iets voor de huid of iets leuks voor in bad.", ids: ["dk-00045266", "dvzn-43cb3e6645", "cl-gr-gin", "parfum-5519078921"] },
         { kop: "Warm en knus", tekst: "Voor koude avonden op de bank.", ids: ["hema-efaa95f521", "hema-84afebb566", "dvzn-2a6f553405", "hema-32d780c657"] },
         { kop: "Lampjes en sfeer", tekst: "Een leeslampje, lichtjes voor foto's of bloemen die nooit verwelken.", ids: ["dvzn-99610b59d5", "dvzn-8e1b865150", "dvzn-8301e7ef8f", "lego-40460"] },
         { kop: "Met een knipoog", tekst: "Voor een vriendin of collega met gevoel voor humor.", ids: ["dvzn-401757", "dvzn-91be613ae8", "cl-kat-kurkentrekker", "dvzn-06e0c194cf"] },
@@ -8532,7 +8577,7 @@
         { kop: "Zo kies je een cadeau van 15 euro", tekst: "Vier dingen die helpen:", lijst: ["Bij lootjes is 15 euro een veelgebruikt bedrag. Een spel of iets grappigs doet het dan vaak goed.", "Een gezelschapsspel is een cadeau voor de hele familie: je speelt het samen.", "Voor een collega: iets voor op het bureau of iets lekkers voor bij de koffie.", "Doe er een kaartje of een gedichtje bij. Dat maakt een klein cadeau persoonlijk."] },
         { kop: "Voor kinderen", tekst: "Om mee te spelen of te lachen.", ids: ["dvzn-8607c53284", "superz-20e81fdb0d", "bol-9300000273887351", "dw-6931722318439"] },
         { kop: "Grappig", tekst: "Voor lootjes of iemand met gevoel voor humor.", ids: ["superz-f16bbf44cc", "cg-toilet-basketball", "dvzn-7317cbf13a", "cl-beanboozled"] },
-        { kop: "Iets lekkers", tekst: "Truffels, chocolade, boterkoek door de brievenbus of Italiaanse warme chocolade.", ids: ["bol-9300000224227519", "bol-9200000117297651", "bp-l303", "cl-dk-cacao"] },
+        { kop: "Iets lekkers", tekst: "Truffels, chocolade, boterkoek door de brievenbus of Italiaanse warme chocolade.", ids: ["bol-9300000224227519", "cl-merci-bedankt", "bp-l303", "cl-dk-cacao"] },
         { kop: "Verwennen en knus", tekst: "Een fijne geur in de douche, warme sloffen of iets leuks voor in bad.", ids: ["cg-eenhoorn-sloffen", "dvzn-43cb3e6645", "cl-gr-gin", "parfum-18c6d9dd8c"] },
         { kop: "Iets moois voor in huis", tekst: "Bloemen die nooit verwelken, een mini-zentuin of een lampje om bij te lezen.", ids: ["lego-40460", "dvzn-810911", "dvzn-582187", "dvzn-5a4a71bc8a"] },
         { kop: "Spellen", tekst: "Kaartspellen die je met het hele gezin of met vrienden speelt.", ids: ["bol-9200000073803176", "bol-1004004005605390", "999g-999wrw01", "dgsw-f8d291bf6b"] }
@@ -8544,11 +8589,11 @@
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kijk naar wat hij graag doet: de tuin, puzzelen, een spelletje, muziek of een borrel.", "Iets met de kleinkinderen raakt bijna altijd: een foto, hun namen of een fotoboek.", "Kies iets dat makkelijk is in gebruik, zonder lastige knopjes.", "Woont opa alleen? Een spel of puzzel geeft een reden om samen iets te doen."] },
         { kop: "Met de kleinkinderen", tekst: "Een foto, hun namen of een boek vol herinneringen.", ids: ["mmf-63b16f5c97", "cg-37e1269b65", "myka-1101583402", "cl-pf-hardcover"] },
-        { kop: "Buiten en in de tuin", tekst: "Voor de opa die graag naar de vogels kijkt of in de tuin bezig is.", ids: ["dk-00007580", "countr-24ef57ce36", "cl-24943", "dvzn-499560"] },
-        { kop: "Puzzelen en spelen", tekst: "Om rustig aan te bouwen, of om samen met de familie te spelen.", ids: ["dg-311a752fd8", "bol-1004004000008403", "grotek-e10d77bab5", "dgsw-5c21b285d9"] },
+        { kop: "Buiten en in de tuin", tekst: "Voor de opa die graag naar de vogels kijkt of in de tuin bezig is.", ids: ["warent-64e9cda230", "countr-24ef57ce36", "cl-24943", "dvzn-499560"] },
+        { kop: "Puzzelen en spelen", tekst: "Om rustig aan te bouwen, of om samen met de familie te spelen.", ids: ["dg-311a752fd8", "bol-1004004000008403", "999g-sch58877", "dgsw-5c21b285d9"] },
         { kop: "Een borrel en iets lekkers", tekst: "Voor bij de open haard. De drank zelf koop je los.", ids: ["cg-rocking-whisky-glazen", "cadeau-8662e89ec8", "dvzn-243456", "dw-4101730003029"] },
         { kop: "Warm en makkelijk", tekst: "Warme voeten en een warme stoel: daar is elke opa blij mee in de winter.", ids: ["cg-magnetron-sloffen", "bt-51963303362899", "coolgi-29be901732", "ex-inventum-hb185"] },
-        { kop: "Voor in huis", tekst: "Een radio met bluetooth, goede koffie en iets om te lezen.", ids: ["fs-crosley-tribute", "dvzn-284527", "bol-9200000105015747", "bol-9300000178939057"] }
+        { kop: "Voor in huis", tekst: "Een radio met bluetooth, goede koffie en iets om te lezen.", ids: ["fs-crosley-tribute", "dvzn-614881", "bol-9200000105015747", "dvzn-995742"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/voor/opa-oma\">Cadeaus voor opa en oma</a>, in de gids <a href=\"/gids/cadeau-voor-oma\">Cadeau voor oma</a> en bij <a href=\"/gids/kerstcadeau-opa-oma\">Kerstcadeau voor opa en oma</a>." },
     { slug: "cadeau-voor-vriend", beeld: "dvzn-648493", vakken: ["cadeaus/voor-hem"],
@@ -8561,7 +8606,7 @@
         { kop: "Gadgets", tekst: "Handig, grappig of gewoon heel gaaf om te hebben.", ids: ["cg-b320632dae", "cg-useless-box", "cl-atari-arcade", "tt-dvzn-d0fc92f962"] },
         { kop: "Om te lachen", tekst: "Voor de vriend die overal een grap van maakt.", ids: ["dvzn-c15dcffb40", "dvzn-0b435dbafd", "cg-toilet-football", "dvzn-9fa32eee7e"] },
         { kop: "Iets persoonlijks", tekst: "Iets van jullie twee: de sterrenhemel van jullie dag, jullie plek of een gegraveerde heupfles.", ids: ["ptm-9", "ptm-15546", "smartp-11ee960dc1", "dvzn-70adc8c50c"] },
-        { kop: "Verzorging en geur", tekst: "Een geurtje, een scheerset of baardolie.", ids: ["cl-le-male", "cl-kingc-starter", "bol-9300000236995064", "parfum-79e274528c"] }
+        { kop: "Verzorging en geur", tekst: "Een geurtje, een scheerset of baardolie.", ids: ["cl-le-male", "cl-kingc-starter", "cl-boss-bottled", "parfum-79e274528c"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/voor/hem\">Cadeaus voor hem</a> en <a href=\"/gids/kerstcadeau-vriend\">Kerstcadeau voor je vriend</a>. Zoek je iets voor haar? Kijk bij <a href=\"/gids/cadeau-voor-vriendin\">Cadeau voor je vriendin</a>." },
     { slug: "cadeau-voor-man", beeld: "dvzn-63fc8fc0bd", vakken: ["cadeaus/voor-hem"],
@@ -8569,9 +8614,9 @@
       intro: "Wat geef je een man? Op de verlanglijstjes van mannen staat een drankpakket bovenaan, daarna verzorging, gereedschap, een kookboek en een geurtje (Lootjestrekken.nl, 2,2 miljoen lijstjes). Daar sluiten deze 24 ideeën op aan, in zes soorten: een goed glas, de barbecue, darten en F1, iets handigs, iets om te lachen en verzorging. Voor je man, vader, broer, collega of zwager, van huissokken van 10 euro tot een compleet dartbord.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kijk naar zijn hobby: darten, F1, de barbecue, gamen of een biertje. Daar zit bijna altijd het beste cadeau.", "Een man die alles al heeft? Kies iets om te doen of iets lekkers: dat raakt nooit op de verkeerde manier op.", "Grappig mag, zolang hij er zelf om kan lachen.", "Twijfel je over een geurtje of een maat? Kies dan iets anders, of iets waarvan hij de kleur zelf kan kiezen."] },
-        { kop: "Voor bij een goed glas", tekst: "Whiskyglazen, een karaf of een set in een doos die klaar is om te geven.", ids: ["dvzn-63fc8fc0bd", "cadeau-aa0550d68e", "hobbym-cc513083ec", "dvzn-332357"] },
-        { kop: "Voor de barbecue", tekst: "Voor de man die de baas is bij de barbecue.", ids: ["butchery-8ba201a540", "butchery-26811de868", "dvzn-1deadb3602", "toptui-01755b8b2e"] },
-        { kop: "Darten, F1 en gamen", tekst: "Om te bouwen, te gooien of te spelen.", ids: ["coolbl-9e1184c3a9", "cl-cg-max", "bol-9300000163354878", "tf-465bd8d2c7"] },
+        { kop: "Voor bij een goed glas", tekst: "Whiskyglazen, een karaf of een set in een doos die klaar is om te geven.", ids: ["dvzn-63fc8fc0bd", "smartp-11ee960dc1", "hobbym-cc513083ec", "dvzn-332357"] },
+        { kop: "Voor de barbecue", tekst: "Voor de man die de baas is bij de barbecue.", ids: ["butchery-8ba201a540", "butchery-26811de868", "dvzn-859756", "toptui-01755b8b2e"] },
+        { kop: "Darten, F1 en gamen", tekst: "Om te bouwen, te gooien of te spelen.", ids: ["coolbl-9e1184c3a9", "legoshop-a80ecdee52", "bol-9300000163354878", "tf-465bd8d2c7"] },
         { kop: "Handig om te hebben", tekst: "Een multitool en goed geluid: dingen die hij elke week gebruikt.", ids: ["cl-vx-huntsman", "cl-lm-skeletool", "cl-emberton3", "bol-9300000164314619"] },
         { kop: "Om te lachen", tekst: "Kleine grappen waar hij nog lang over praat.", ids: ["dvzn-c15dcffb40", "dvzn-a003b63b40", "cg-pratende-flessenopener", "dvzn-dcf2cec7a7"] },
         { kop: "Verzorging en warm", tekst: "Een geurtje, een scheerset, een verzorgingsset of warme sokken.", ids: ["cl-kingc-starter", "bol-9300000322634443", "hema-a7c1cc7068", "parfum-79e274528c"] }
@@ -8584,8 +8629,8 @@
       delen: [
         { kop: "Zo kies je voor een man die alles heeft", tekst: "Vier dingen die helpen:", lijst: ["Iets om te doen blijft het langst hangen: een rit, een vlucht of een speurtocht door de stad.", "Iets dat opgaat, zoals iets lekkers, neemt geen ruimte in en heeft hij nooit al.", "Kies een mooiere versie van iets dat hij elke week gebruikt, zoals een zakmes of barbecuegerei.", "Persoonlijk maakt het verschil: een naam, een datum of een eigen foto."] },
         { kop: "Iets om te beleven", tekst: "Een cadeaubon voor een belevenis: hij kiest zelf de datum.", ids: ["dk-9393c6d57b", "dk-85478160d2", "dk-904317b4e5", "dk-37c999652e"] },
-        { kop: "Iets lekkers dat opgaat", tekst: "Voor bij de borrel of de barbecue, en nooit dubbel.", ids: ["bol-9300000250399375", "butchery-488fcb5be7", "butchery-8ba201a540", "dw-4000161210283"] },
-        { kop: "Mooier dan wat hij al heeft", tekst: "Dingen die hij elke week gebruikt, maar dan net wat mooier.", ids: ["soella-e86097f404", "butchery-0ccacfe2d7", "dvzn-1deadb3602", "fiftie-34d2b3ccc1"] },
+        { kop: "Iets lekkers dat opgaat", tekst: "Voor bij de borrel of de barbecue, en nooit dubbel.", ids: ["bol-9300000224681818", "butchery-488fcb5be7", "butchery-8ba201a540", "dw-4000161210283"] },
+        { kop: "Mooier dan wat hij al heeft", tekst: "Dingen die hij elke week gebruikt, maar dan net wat mooier.", ids: ["soella-e86097f404", "butchery-0ccacfe2d7", "dvzn-611", "fiftie-34d2b3ccc1"] },
         { kop: "Om te lachen", tekst: "Kleine grappen waar hij nog lang over praat.", ids: ["cg-useless-box", "cg-pratende-flessenopener", "dvzn-9fa32eee7e", "cg-goudstaaf-deurstop"] },
         { kop: "Voor zijn bureau of mancave", tekst: "Om naar te kijken, te bouwen of mee te spelen.", ids: ["tt-dvzn-d0fc92f962", "fiftie-8d57ad4469", "cl-lego-f1", "cl-atari-arcade"] },
         { kop: "Iets persoonlijks", tekst: "Met een naam, een datum of een eigen foto: dat heeft hij nog niet.", ids: ["ptm-9", "smartp-1ed3987d88", "bol-9300000152299678", "mmf-63b16f5c97"] }
@@ -8601,7 +8646,7 @@
         { kop: "Een bonnen- of invulboekje dat je zelf invult", tekst: "Klaar om in te vullen: jij voegt het persoonlijke toe.", ids: ["bol-9300000051191617", "bol-9300000148166468", "dvzn-675363", "bol-9300000238233607"] },
         { kop: "Zelf kaarsen of zeep maken", tekst: "Om zelf te maken en weg te geven, of om samen te doen.", ids: ["hema-d1e85c2ec7", "cl-ses-kaars", "bol-9300000250059690", "bol-9300000221675784"] },
         { kop: "Iets laten groeien", tekst: "Een cadeau dat over een paar weken pas echt klaar is.", ids: ["warent-e00a7dcdea", "nature-f5f9378fe2", "grotek-03fefe346e", "dvzn-221671"] },
-        { kop: "Haken en borduren", tekst: "Voor wie graag iets met de handen maakt, ook voor beginners.", ids: ["dvzn-17603ca83b", "cl-hoooked-kat", "bol-9300000259059844", "cl-vervaco-cactus"] },
+        { kop: "Haken en borduren", tekst: "Voor wie graag iets met de handen maakt, ook voor beginners.", ids: ["dvzn-17603ca83b", "dvzn-702314", "bol-9300000259059844", "cl-vervaco-cactus"] },
         { kop: "Invulboeken om samen te vullen", tekst: "Het boek is af als jullie het samen hebben ingevuld.", ids: ["bol-1001004011507179", "bol-9300000017199069", "invul-a54a1cb76a", "bol-9200000073455959"] },
         { kop: "Een cadeau om zelf te maken", tekst: "Geef het pakket: de ander maakt het zelf.", ids: ["t2-cadeau-nl-6e2c684cbd", "cl-diy-neon", "dvzn-a033ba49e7", "bol-9300000154931905"] }
       ],
@@ -8615,7 +8660,7 @@
         { kop: "Tot 10 euro", tekst: "Klein, maar je moet er wel om lachen.", ids: ["dvzn-1a61ae70d9", "dvzn-22f0aff1dc", "mega-a6823ad51f", "bol-9300000192994012"] },
         { kop: "Tot 15 euro", tekst: "Het budget dat op het werk het vaakst wordt afgesproken.", ids: ["cg-7fbf7836d1", "dvzn-afce12f961", "dvzn-befe32d2ff", "dvzn-268544"] },
         { kop: "Tot 25 euro", tekst: "Voor de familie of de vriendengroep.", ids: ["cl-hitster", "dvzn-561478", "cg-useless-box", "cg-b320632dae"] },
-        { kop: "Voor een collega", tekst: "Voor op het bureau of bij de koffie.", ids: ["coolgi-098cedb937", "dvzn-279882", "dvzn-aea1a3388a", "cadeau-13138252a6"] },
+        { kop: "Voor een collega", tekst: "Voor op het bureau of bij de koffie.", ids: ["coolgi-098cedb937", "dvzn-279882", "dvzn-aea1a3388a", "cl-mok-spiegelei"] },
         { kop: "Warm en knus", tekst: "Valt bijna altijd goed in december.", ids: ["hema-32d780c657", "dvzn-2a6f553405", "dvzn-29043e5ee8", "dvzn-34abc02c79"] },
         { kop: "Om samen te spelen", tekst: "Voor na het kerstdiner of de borrel.", ids: ["g999-209abf9b99", "999g-999wrw01", "cl-exploding", "bol-9300000285102373"] }
       ],
@@ -8629,7 +8674,7 @@
         { kop: "Knus en warm", tekst: "Voor lange avonden op de bank.", ids: ["hema-efaa95f521", "dvzn-29043e5ee8", "hema-84afebb566", "cl-medisana-mc600"] },
         { kop: "Iets lekkers", tekst: "Om samen te eten, een cocktail te maken of thee te proeven.", ids: ["dvzn-801397", "dvzn-196608", "cl-shaker-recepten", "dk-cd1e8497b2"] },
         { kop: "Voor in huis", tekst: "Een fijne geur, zacht licht en een plantje dat nooit verwelkt.", ids: ["dvzn-158179", "dvzn-99610b59d5", "bol-9300000187249569", "parfum-ab22c2229e"] },
-        { kop: "Zelf maken", tekst: "Voor wie graag iets met haar handen doet.", ids: ["dvzn-310643", "bol-9300000042460003", "grotek-f6f917e2bb", "dvzn-221671"] },
+        { kop: "Zelf maken", tekst: "Voor wie graag iets met haar handen doet.", ids: ["dvzn-310643", "dvzn-606537", "grotek-f6f917e2bb", "dvzn-221671"] },
         { kop: "Iets persoonlijks", tekst: "Met haar naam, haar foto of haar eigen tekst.", ids: ["ptm-9", "cl-sp-fb-large", "cl-diy-neon", "bp-l087"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/voor/haar\">Cadeaus voor haar</a>, <a href=\"/gids/kerstcadeau-voor-haar\">Kerstcadeau voor haar</a> en <a href=\"/gids/cadeau-voor-moeder\">Cadeau voor je moeder</a>. Is ze je partner? Kijk ook bij <a href=\"/gids/cadeau-voor-vriendin\">Cadeau voor je vriendin</a>." },
@@ -8640,10 +8685,10 @@
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Geef samen: met het hele team kun je iets mooiers kiezen, en een invulboek of fotoboek laat zien wat ze voor jullie betekende.", "Een knipoog mag: een mok of tegeltje over het afscheid wordt vaak het cadeau dat ze bewaart.", "Weet je waar ze naartoe gaat? Iets voor de nieuwe baan of het nieuwe bureau is een leuk gebaar.", "Gaat ze met pensioen? Kies iets voor de vrije tijd die eraan komt: de tuin, reizen of een puzzel."] },
         { kop: "Met een knipoog", tekst: "Mokken en tegeltjes over het afscheid, om te lachen en te bewaren.", ids: ["cadeau-1fb7b37cfb", "hobbym-4bfbcff9e0", "amz-b0g3hmpmjf", "bol-9300000242745735"] },
         { kop: "Van het hele team", tekst: "Iedereen schrijft iets, plakt een foto of deelt een recept.", ids: ["amz-9465708399", "bol-9300000095312857", "bol-9300000132871111", "cl-sp-fb-large"] },
-        { kop: "Iets lekkers", tekst: "Iets lekkers om samen van te genieten op de laatste dag.", ids: ["bp-l303", "bol-9300000245107849", "dk-00043581", "cl-dk-cacao"] },
+        { kop: "Iets lekkers", tekst: "Iets lekkers om samen van te genieten op de laatste dag.", ids: ["bp-l303", "bol-9300000245107849", "cl-filmpakket", "cl-dk-cacao"] },
         { kop: "Iets blijvends", tekst: "Voor op het nieuwe bureau of thuis.", ids: ["bol-9300000131876375", "smartp-48b3d1162c", "cg-ledwordclock", "parfum-6aae891b32"] },
-        { kop: "Een klein bedankje", tekst: "Voor als je alleen iets kleins wilt geven.", ids: ["cl-merci-bedankt", "hema-8eff9a5ada", "bp-l001", "coolgi-098cedb937"] },
-        { kop: "Met pensioen", tekst: "Voor de collega die na al die jaren stopt met werken.", ids: ["coolgi-7ce683a16c", "cadeau-09b838b56a", "bp-bloomparty-pensioen", "bol-9300000317113944"] }
+        { kop: "Een klein bedankje", tekst: "Voor als je alleen iets kleins wilt geven.", ids: ["cl-merci-bedankt", "hema-8eff9a5ada", "bp-zaden-bedankt", "coolgi-098cedb937"] },
+        { kop: "Met pensioen", tekst: "Voor de collega die na al die jaren stopt met werken.", ids: ["coolgi-7ce683a16c", "cadeau-09b838b56a", "bp-bloomemory-pensioen", "bol-9300000317113944"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/gelegenheid/afscheid-pensioen/collega\">Afscheid voor een collega</a>, <a href=\"/gids/cadeau-voor-pensioen\">Cadeau voor iemand met pensioen</a> en <a href=\"/gids/cadeau-voor-collega\">Cadeau voor een collega</a>." },
     { slug: "kerstcadeau-ideeen", beeld: "dvzn-746890", vakken: ["cadeaus/kerst"],
@@ -8651,7 +8696,7 @@
       intro: "Op zoek naar een kerstcadeau? Kerst 2026 valt op vrijdag 25 en zaterdag 26 december. Hieronder staan 24 ideeën in zes soorten: kleine cadeautjes onder de 15 euro, iets voor haar, iets voor hem, voor kinderen en tieners, spellen om samen te spelen met kerst en iets persoonlijks. Van Christmas crackers van 7 euro tot een instant camera.",
       delen: [
         { kop: "Zo kies je het goede kerstcadeau", tekst: "Vier dingen die helpen:", lijst: ["Spreek een bedrag af met de familie of vrienden, dan is het voor iedereen eerlijk.", "Bestel op tijd: rond kerst duurt bezorgen vaak langer.", "Een spel geeft iets extra's: dan heb je met kerst meteen iets om samen te doen.", "Lootjes trekken met de familie? Dat kan gratis bij ons op de pagina Lootjes trekken, en niemand ziet wie wie heeft."] },
-        { kop: "Kleine cadeautjes onder de 15 euro", tekst: "Voor onder de boom of naast het bord.", ids: ["hema-57f8ed0fec", "hema-9330c9dee9", "cl-lindt-teddy", "dkam-4ad5b1cc61"] },
+        { kop: "Kleine cadeautjes onder de 15 euro", tekst: "Voor onder de boom of naast het bord.", ids: ["hema-57f8ed0fec", "hema-9330c9dee9", "cl-lindt-pralines", "dkam-4ad5b1cc61"] },
         { kop: "Voor haar", tekst: "Een geur voor in huis, bloemen die nooit verwelken en iets lekkers.", ids: ["bol-9300000131876375", "cl-25949", "dvzn-801397", "parfum-981dabec99"] },
         { kop: "Voor hem", tekst: "Sokken in een ginfles, whiskyglazen, een foute trui of iets om te bouwen.", ids: ["dvzn-506744c169", "cg-rocking-whisky-glazen", "tt-bellatio-880a93e375", "bol-9300000237345417"] },
         { kop: "Voor kinderen en tieners", tekst: "Lampjes, een kersttrui en een knuffel.", ids: ["dvzn-746890", "lego-27b82426d9", "t2-nedgame-8b7f297dc1", "hema-8c25c71c2b"] },
@@ -8664,7 +8709,7 @@
       intro: "Wat geef je iemand van 16? Op die leeftijd hangen ze veel op hun kamer, met vrienden of achter een scherm. Een lamp die sfeer maakt, een game, oordopjes, een geurtje of een spel voor met vrienden doet het bijna altijd goed. Hieronder staan 24 ideeën in zes soorten, voor jongens en meisjes, van een UNO-spel van 6 euro tot een gaming-headset.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Vraag wat er op de verlanglijst staat: op deze leeftijd weten ze vaak precies wat ze willen.", "Een game? Vraag eerst welke spelcomputer er staat.", "Iets voor de kamer (een lamp, een deken) wordt elke dag gebruikt.", "Een geurtje of verzorging? Kies iets frisses dat bij de leeftijd past."] },
-        { kop: "Lampen voor de kamer", tekst: "Voor sfeer op de slaapkamer.", ids: ["dvzn-87965e50f5", "dvzn-154853", "amz-b0bkv168nr", "dvzn-880877"] },
+        { kop: "Lampen voor de kamer", tekst: "Voor sfeer op de slaapkamer.", ids: ["dvzn-87965e50f5", "dvzn-334815", "amz-b0bkv168nr", "dvzn-880877"] },
         { kop: "Gamen", tekst: "Voor wie altijd achter de console zit.", ids: ["cl-spiderman2", "cl-mario-party", "amz-b0cx9gt83j", "tf-106481001"] },
         { kop: "Muziek en foto", tekst: "Oordopjes, een instant camera en licht voor selfies en filmpjes.", ids: ["cl-airpods5", "bol-9300000303263562", "dvzn-6109bcaff3", "dvzn-82c9fc5824"] },
         { kop: "Geur en verzorging", tekst: "Een lekkere mist of een eerste parfum.", ids: ["bol-9300000094076886", "cl-ariana-cloud", "cl-eilish", "parfum-80840d7cc9"] },
@@ -8694,8 +8739,8 @@
         { kop: "Voor hem", tekst: "Gin-sokken, een whiskyglas met eigen tekst of iets voor bij het voetbal.", ids: ["dvzn-506744c169", "smartp-48b3d1162c", "dvzn-4863c18136", "cg-ijsblok-bierkoeler"] },
         { kop: "Voor tieners", tekst: "Lampjes, een grote beker en een spelcomputer aan je sleutelbos.", ids: ["dvzn-82c9fc5824", "gadget-e762958c34", "amz-b0cx9gt83j", "dvzn-6aa21edc9a"] },
         { kop: "Voor kinderen", tekst: "Om te bouwen, te spelen en voor bij het slapen.", ids: ["dgsw-6b47c22e1d", "dvzn-cf771f14a8", "dvzn-762707", "grotek-32bd78a6c3"] },
-        { kop: "Voor een collega", tekst: "Voor op het bureau of voor de vrijdagmiddag.", ids: ["dvzn-339379", "dvzn-147958", "dvzn-362282", "cg-pratende-flessenopener"] },
-        { kop: "Om te lachen", tekst: "Gekke cadeaus waar iedereen om moet lachen.", ids: ["dvzn-34abc02c79", "dvzn-f9a524b9f9", "cg-goudstaaf-deurstop", "cg-geitenyoga-partyspel"] }
+        { kop: "Voor een collega", tekst: "Voor op het bureau of voor de vrijdagmiddag.", ids: ["dvzn-339379", "cl-lama", "dvzn-362282", "cg-pratende-flessenopener"] },
+        { kop: "Om te lachen", tekst: "Gekke cadeaus waar iedereen om moet lachen.", ids: ["dvzn-34abc02c79", "dvzn-f9a524b9f9", "cg-goudstaaf-deurstop", "cl-exploding"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/gids/cadeau-15-euro\">Cadeau van 15 euro</a>, <a href=\"/gids/cadeau-50-euro\">Cadeau van 50 euro</a> en <a href=\"/c/cadeaus?prijs=tot25\">Alle cadeaus tot €25</a>." },
     { slug: "cadeau-50-euro", beeld: "dvzn-195987", vakken: [], max: 50,
@@ -8704,11 +8749,11 @@
       delen: [
         { kop: "Zo kies je een cadeau van 50 euro", tekst: "Vier dingen die helpen:", lijst: ["Voor 50 euro kun je iets kiezen dat lang meegaat: een goed spel, een lamp of een set glazen.", "Geef je samen? Dan wordt 50 euro al snel een groot cadeau voor iemand.", "Let op de verzendkosten: die komen er bij sommige winkels nog bij.", "Wordt een cadeau duurder dan 50 euro, dan halen we het hier vanzelf weg."] },
         { kop: "Voor haar", tekst: "Een geur voor in huis, een boeklamp, een heerlijke bodycrème of een mooi spel.", ids: ["dvzn-614881", "bol-9300000060629305", "999g-999win01", "parfum-ab22c2229e"] },
-        { kop: "Voor hem", tekst: "Een wijnset, cocktails, een whiskeyset of goede dartpijlen.", ids: ["dvzn-243456", "cl-mixology-kit", "cadeau-aa0550d68e", "bol-9300000320060897"] },
+        { kop: "Voor hem", tekst: "Een wijnset, cocktails, een whiskeyset of goede dartpijlen.", ids: ["dvzn-243456", "cl-mixology-kit", "dvzn-648493", "bol-9300000320060897"] },
         { kop: "Voor tieners", tekst: "Karaoke, LEGO, muziek en licht voor de kamer.", ids: ["dvzn-814850", "cl-lego-f1", "fiftie-c634bd1714", "dvzn-403290"] },
-        { kop: "Voor kinderen", tekst: "LEGO, een spel en een lamp.", ids: ["lego-72151", "legoshop-82a1d4cf31", "999g-999kol23b", "dvzn-848628"] },
-        { kop: "Iets origineels", tekst: "Cadeaus die je niet overal ziet.", ids: ["dvzn-195987", "cl-wrebbit-hp-express", "cg-kattendeurbel", "fiftie-a1c52250e5"] },
-        { kop: "Om samen te spelen", tekst: "Voor spelletjesavonden met familie of vrienden.", ids: ["cl-ttr-europe", "999g-giggcqa", "grotek-e10d77bab5", "bol-9200000073684225"] }
+        { kop: "Voor kinderen", tekst: "LEGO, een spel en een lamp.", ids: ["cl-pk-battledeck", "legoshop-82a1d4cf31", "999g-999kol23b", "dvzn-848628"] },
+        { kop: "Iets origineels", tekst: "Cadeaus die je niet overal ziet.", ids: ["dvzn-195987", "dg-311a752fd8", "cg-kattendeurbel", "fiftie-a1c52250e5"] },
+        { kop: "Om samen te spelen", tekst: "Voor spelletjesavonden met familie of vrienden.", ids: ["cl-ttr-europe", "999g-giggcqa", "bol-1004004000008403", "bol-9200000073684225"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/gids/cadeau-25-euro\">Cadeau van 25 euro</a>, <a href=\"/gids/cadeau-15-euro\">Cadeau van 15 euro</a> en <a href=\"/collectie/originele-cadeaus\">Originele cadeaus</a>." },
     { slug: "cadeau-voor-broer", beeld: "cl-lego-f1", vakken: ["cadeaus/voor-hem"],
@@ -8719,7 +8764,7 @@
         { kop: "Gamen", tekst: "Voor de broer die altijd achter de console zit.", ids: ["cl-dualsense", "dvzn-a4ed4f69b9", "superz-f16bbf44cc", "dvzn-9688f84b76"] },
         { kop: "LEGO en F1", tekst: "Om te bouwen, of voor aan de muur.", ids: ["cl-lego-f1", "coolbl-26e9618309", "coolbl-9e1184c3a9", "legoshop-1b397d4e06"] },
         { kop: "Darten en voetbal", tekst: "Voor de sportieve broer, ook als hij alleen op de bank meekijkt.", ids: ["cl-winmau-neutron", "grotek-57e49bc6a4", "dvzn-4863c18136", "cg-toilet-football"] },
-        { kop: "Voor bij een biertje", tekst: "Een vilten tas voor zes flesjes, glazen met jullie foto of een flesopener die zijn biertjes telt.", ids: ["dvzn-5718c70e17", "smartp-1ed3987d88", "cg-pratende-flessenopener", "fiftie-b848fd6c6e"] },
+        { kop: "Voor bij een biertje", tekst: "Een vilten tas voor zes flesjes, glazen met jullie foto of een flesopener die zijn biertjes telt.", ids: ["dvzn-2bdaf68398", "smartp-1ed3987d88", "cg-pratende-flessenopener", "fiftie-b848fd6c6e"] },
         { kop: "Om te lachen", tekst: "Gekke cadeaus waar hij nog lang over praat.", ids: ["cg-useless-box", "dvzn-dcf2cec7a7", "dvzn-a003b63b40", "t2-cadeau-nl-31dfd27d21"] },
         { kop: "Muziek en handig", tekst: "Goede oordopjes, een speaker of een oplaadbare zaklamp.", ids: ["coolbl-718443b45b", "cl-airpods5", "bol-9300000167137756", "bol-9300000234717251"] }
       ],
@@ -8730,7 +8775,7 @@
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Een grap over 50 jaar mag, zolang de jarige er zelf om kan lachen.", "Geef je met de hele familie of het werk? Kies dan iets groters, zoals een uitje of een goede fles.", "Iets om te onthouden blijft het langst: een fotoboek, een poster of een tegeltje met een foto.", "Kom je op het feest? Neem iets kleins mee voor erbij, zoals de quiz Hoera 50 jaar."] },
         { kop: "Abraham en Sarah", tekst: "Met een knipoog naar de 50.", ids: ["massa-d13af0c18e", "massa-8de12f27af", "fiftie-4f16994756", "dvzn-9c6e6309c6"] },
-        { kop: "Voor het feest", tekst: "Een spel, LEGO-cijfers of een taart van marsepein.", ids: ["massa-b14fda081d", "legoshop-f13ef33683", "legoshop-8e65b8eaee", "dw-4000161470748"] },
+        { kop: "Voor het feest", tekst: "Een spel, LEGO-cijfers of een taart van marsepein.", ids: ["massa-b14fda081d", "legoshop-f13ef33683", "cl-lindt-pralines", "dw-4000161470748"] },
         { kop: "Voor bij een goed glas", tekst: "Mooie champagneglazen, een whiskyset of iets met een eigen tekst erop.", ids: ["cl-26772", "smartp-11ee960dc1", "smartp-48b3d1162c", "dc-2163335415"] },
         { kop: "Iets om te onthouden", tekst: "Een poster, een fotoboek of een tegeltje met een foto.", ids: ["ptm-9", "cl-pf-hardcover", "mmf-63b16f5c97", "cg-37e1269b65"] },
         { kop: "Samen erop uit", tekst: "Een uitje als cadeau: iets wat je nooit vergeet.", ids: ["dk-dd67a6f2bc", "dk-904317b4e5", "dk-78c5a18049", "dk-2cf3416932"] },
@@ -8820,7 +8865,7 @@
       intro: "Veertig worden vieren veel mensen groot. Een cadeau mag dan ook iets meer zijn dan normaal: een rit in een sportwagen, een whiskyset, LEGO voor volwassenen of een poster van de sterrenhemel op de dag van de geboorte. Hieronder staan 24 ideeën in zes soorten, van een zingende kaart tot een helikoptervlucht.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Een whiskyglas of heupfles met een eigen tekst en het jaartal: dat onthoudt iedereen.", "Iets om te doen (een uitje, een bouwpakket) is vaak leuker dan nog een spullen-cadeau.", "Geef je met de hele familie of het werk? Kies dan een uitje of een goede fles.", "Iets persoonlijks zoals een fotoboek of een poster blijft het langst."] },
-        { kop: "Voor het feest", tekst: "Iets geks voor op de verjaardag zelf.", ids: ["legoshop-f13ef33683", "legoshop-8e65b8eaee", "cg-1b56c4d8b5", "cg-57a56fb762"] },
+        { kop: "Voor het feest", tekst: "Iets geks voor op de verjaardag zelf.", ids: ["legoshop-f13ef33683", "cl-lindt-pralines", "cg-1b56c4d8b5", "cg-57a56fb762"] },
         { kop: "Voor bij een goed glas", tekst: "Een whiskyset, een heupfles of glas met eigen tekst, of een rookmaker voor cocktails.", ids: ["cl-26772", "smartp-11ee960dc1", "smartp-48b3d1162c", "dvzn-208667"] },
         { kop: "Iets om te bouwen", tekst: "LEGO en bouwpakketten voor volwassenen.", ids: ["lego-10348", "bol-9300000131876375", "lego-31214", "cl-cb-midsummer"] },
         { kop: "Een uitje", tekst: "Iets wat je nooit vergeet.", ids: ["dk-85478160d2", "dk-904317b4e5", "dk-cd1e8497b2", "dk-3336fea059"] },
@@ -8835,7 +8880,7 @@
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Heeft de jarige alles al? Kies iets dat op gaat of iets om samen te doen.", "Iets met de (klein)kinderen raakt bijna altijd: een foto, hun namen of een fotoboek.", "Kijk naar de hobby: de tuin, puzzelen, een borrel of muziek.", "Geef je met de familie? Dan kun je samen een uitje of iets groters kiezen."] },
         { kop: "Om de dag te vieren", tekst: "Een kaart die blijft zingen, een geurkaars of een marsepeintaart.", ids: ["cg-57a56fb762", "massa-9195e5bedc", "dw-4000161470748", "cadeau-21b87d357f"] },
         { kop: "Voor bij een goed glas", tekst: "Mooie glazen, een whiskyset of een wijnset in een boek.", ids: ["dc-2163335415", "cl-26772", "cg-rocking-whisky-glazen", "dvzn-243456"] },
-        { kop: "Voor de tuin", tekst: "Voor wie graag naar de vogels kijkt of in de tuin bezig is.", ids: ["dvzn-794561", "dk-00007580", "cl-24943", "grotek-f441549887"] },
+        { kop: "Voor de tuin", tekst: "Voor wie graag naar de vogels kijkt of in de tuin bezig is.", ids: ["dvzn-794561", "warent-64e9cda230", "cl-24943", "grotek-f441549887"] },
         { kop: "Puzzelen en spelen", tekst: "Voor de lange avonden en met de familie.", ids: ["dg-311a752fd8", "cl-wasgij", "999g-giggcqa", "bol-1004004000008403"] },
         { kop: "Iets om te onthouden", tekst: "Een fotoboek, een poster of een tegeltje met een foto.", ids: ["cl-pf-hardcover", "cg-37e1269b65", "mmf-63b16f5c97", "ptm-9"] },
         { kop: "Een uitje of iets voor thuis", tekst: "Een rondvaart, een theeproeverij of een radio met bluetooth.", ids: ["dk-c4e8d984dc", "dk-cd1e8497b2", "fs-crosley-tribute", "coolgi-29be901732"] }
@@ -8847,7 +8892,7 @@
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Een bal: maat 5 is de gewone maat vanaf ongeveer 12 jaar. Voor jongere kinderen zijn er kleinere ballen; kijk bij de winkel welke maat het is.", "Keepershandschoenen hebben een maat. Weet je die niet, vraag het dan even of kies iets anders.", "Een game? Vraag eerst welke spelcomputer hij of zij heeft.", "Speelt iemand bij een club, dan heeft hij vaak al een bal. Iets om thuis mee te oefenen is dan een goede keus."] },
         { kop: "Een goede bal", tekst: "Voor op het veldje, de straat of het schoolplein.", ids: ["cl-adidas-bal", "cl-nike-bal", "dgsw-tiro"] },
-        { kop: "Trainen in de tuin", tekst: "Een lichtgevende voetbal, een interactieve trainer en keepershandschoenen: zo oefen je ook thuis.", ids: ["bol-9200000079164901", "bol-9300000262196770", "cl-reusch-keeper", "fitwin-e415c046b1"] },
+        { kop: "Trainen in de tuin", tekst: "Een lichtgevende voetbal, een interactieve trainer en keepershandschoenen: zo oefen je ook thuis.", ids: ["bol-9200000079164901", "bol-9300000262196770", "cl-reusch-keeper", "dgsw-5c2312daba"] },
         { kop: "Binnen voetballen", tekst: "Tafelvoetbal en voetbalspellen voor als het regent.", ids: ["mega-322134bc0a", "cl-umbro-mini", "bol-9300000262242074", "cl-cougar-world"] },
         { kop: "Gamen en spellen", tekst: "Voetbal op de spelcomputer, aan tafel of in een puzzelboek.", ids: ["bol-9300000341079798", "dgsw-d39d3ac317", "cl-denksport-voetbal"] },
         { kop: "Grappig en persoonlijk", tekst: "Een lamp met zijn of haar naam, of een doeltje voor op de wc.", ids: ["bol-9300000426946863", "cg-toilet-football", "cl-nivea-realmadrid", "mmf-b99ea99ff6"] }
@@ -8859,8 +8904,8 @@
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Geef iets om samen te doen: een fondue voor de kerstavond of een puzzel voor de dagen erna.", "Iets met de kinderen of kleinkinderen raakt bijna altijd: een foto op een tegeltje, een familieposter of een fotoboek.", "Ken je de smaak van je schoonouders nog niet goed? Kies iets wat opgaat, zoals iets lekkers of een geur voor in huis.", "Geef je samen met je broers of zussen? Dan kan het iets groters zijn, zoals een digitale fotolijst die jullie allemaal kunnen vullen."] },
         { kop: "Gezellig samen met de kerstdagen", tekst: "Voor de kerstavond aan tafel of een avondje muziek.", ids: ["dk-00022238", "dvzn-801397", "cl-lp-mariah", "bol-9300000165463791"] },
-        { kop: "Samen puzzelen en spelen", tekst: "Voor de dagen tussen Kerst en oud en nieuw.", ids: ["dgsw-af39be86e2", "bol-1004004000008403", "999g-sch57989", "cadeau-23f791e50f"] },
-        { kop: "Iets lekkers", tekst: "Marsepein, bonbons, een pakket om zelf kruidenboter te maken of kaas.", ids: ["dw-4000161470748", "dk-00040236", "dw-4101730003029", "cadeau-8662e89ec8"] },
+        { kop: "Samen puzzelen en spelen", tekst: "Voor de dagen tussen Kerst en oud en nieuw.", ids: ["dgsw-af39be86e2", "bol-1004004000008403", "999g-sch57989", "999g-sch58877"] },
+        { kop: "Iets lekkers", tekst: "Marsepein, bonbons, een pakket om zelf kruidenboter te maken of kaas.", ids: ["dw-4000161470748", "cl-olijfolie-proef", "dw-4101730003029", "cadeau-8662e89ec8"] },
         { kop: "Warm en knus", tekst: "Voor de koude avonden op de bank.", ids: ["cg-magnetron-sloffen", "coolgi-29be901732", "ex-inventum-hb185", "dk-00044258"] },
         { kop: "Voor in huis en tuin", tekst: "Een fijne geur in huis, iets voor de vogels, of kerstsfeer.", ids: ["countr-24ef57ce36", "cl-24943", "country-0fd006d070", "parfum-ab22c2229e"] },
         { kop: "Met de (klein)kinderen", tekst: "Een cadeau met jullie foto of namen erop.", ids: ["mmf-63b16f5c97", "cg-37e1269b65", "cl-pf-hardcover", "bol-9300000123980541"] }
@@ -8872,13 +8917,13 @@
       delen: [
         { kop: "Zo kies je het goede kerstpakket", tekst: "Vier dingen die helpen:", lijst: ["Een pakket voor collega's? Kies iets dat iedereen kan gebruiken; niet iedereen drinkt alcohol.", "Iets om samen te doen, zoals een filmavond of een borrel, maakt er een gezellige avond van.", "Een brievenbuspakket hoeft niet thuis afgehaald te worden: het past door de brievenbus.", "Bestel op tijd: rond Kerst is het druk bij de bezorgers."] },
         { kop: "Verwenpakketten", tekst: "Een cadeauset met zeep, douchegel en lotion: om van te genieten.", ids: ["gestr-fe3d14ff38", "bol-9300000241034185", "parfum-7e28f46e8a", "parfum-45d8b68540"] },
-        { kop: "Zoet en lekker", tekst: "Chocolade en karamel om te delen.", ids: ["bol-9300000251768734", "bol-9200000117297651", "bol-9300000158510566", "bol-9300000000837154"] },
-        { kop: "Borrelpakketten", tekst: "Voor bij de borrel, de barbecue of een pastadiner: hapjes, sauzen en truffel.", ids: ["bol-9300000245107849", "bp-l229", "cl-jackdaniels-bbq", "bol-9300000250399375"] },
-        { kop: "Echte kerstpakketten", tekst: "Kant-en-klaar in een mooie doos: voor collega's, familie of vrienden.", ids: ["bol-9300000444859249", "bol-9300000245107849", "bol-9300000057001441", "bol-9300000442610569"] },
+        { kop: "Zoet en lekker", tekst: "Chocolade en karamel om te delen.", ids: ["bol-9300000251768734", "bol-9200000117297651", "bol-9300000419074993", "bol-9300000173197156"] },
+        { kop: "Borrelpakketten", tekst: "Voor bij de borrel, de barbecue of een pastadiner: hapjes, sauzen en truffel.", ids: ["bol-9300000245107849", "bp-l229", "cl-jackdaniels-bbq", "bol-9300000224681818"] },
+        { kop: "Echte kerstpakketten", tekst: "Kant-en-klaar in een mooie doos: voor collega's, familie of vrienden.", ids: ["bol-9300000133981901", "bol-9300000245107849", "bol-9300000057001441", "bol-9300000068141417"] },
         { kop: "Voor je personeel of klanten", tekst: "Iets wat iedereen lust, zonder alcohol en onder de 25 euro, zodat je er makkelijk tien of twintig van bestelt. De brievenbuspakketten worden thuis bezorgd, ook bij wie thuiswerkt. Bestel ruim op tijd: bij grote aantallen kijk je bij de winkel of er genoeg op voorraad is.", ids: ["bol-9300000183768479", "bol-9300000240085621", "bol-9300000257112864", "bp-l303"] },
         { kop: "Voor de bierliefhebber", tekst: "Een bierbon van Biercheque: de ontvanger kiest zelf speciaalbier, een bierpakket of een proeverij. Je kiest zelf het bedrag, van 10 tot 150 euro. De kerstbon verstuur je meteen per mail, ook zakelijk voor je personeel. Alleen voor wie 18 jaar of ouder is.", ids: ["bierch-39dea6c2d9", "bierch-64e888b69d"] },
-        { kop: "Bij de thee en koffie", tekst: "Thee, koekjes of iets om zelf te bakken.", ids: ["bol-9300000274596871", "bol-9300000257112864", "dk-00043581", "hema-8eff9a5ada"] },
-        { kop: "Samen thuis", tekst: "Een filmavond, iets voor de Formule 1-fan of een fondue.", ids: ["cg-retro-popcorn-machine", "cl-filmpakket", "cl-lego-f1", "dvzn-801397"] }
+        { kop: "Bij de thee en koffie", tekst: "Thee, koekjes of iets om zelf te bakken.", ids: ["bol-9300000274596871", "bol-9300000257112864", "bol-9300000182901246", "hema-8eff9a5ada"] },
+        { kop: "Samen thuis", tekst: "Een filmavond, iets voor de Formule 1-fan of een fondue.", ids: ["bol-9300000231852443", "cl-filmpakket", "cl-lego-f1", "dvzn-801397"] }
       ],
       slot: "Meer ideeën vind je bij <a href=\"/c/cadeaus/kerst\">alle kerstcadeaus</a>, <a href=\"/gids/kerstcadeau-moeder\">Kerstcadeau voor je moeder</a> en <a href=\"/gids/kerstcadeau-vader\">Kerstcadeau voor je vader</a>." },
     { slug: "cadeau-kind-1-jaar", beeld: "cl-vtech-speeltafel", vakken: [], leeftijd: 1,
@@ -8902,7 +8947,7 @@
         { kop: "Duwen, rijden en lopen", tekst: "Een loopfiets of loopwagen: een cadeau waar ze jaren mee spelen.", ids: ["cl-vtech-sorteerwagen", "cl-bol-janod-ezel", "cl-puky-lino", "bol-9300000154284828"] },
         { kop: "Poppen en knuffels", tekst: "Een pop om te verzorgen of een knuffel om mee te slapen.", ids: ["hema-d2cd56c14b", "cl-steiff-trex", "cl-hema-knuffel", "cl-nijntje-ld"] },
         { kop: "Boekjes", tekst: "Voorlezen is op deze leeftijd een van de leukste dingen. Stevige boekjes met grote plaatjes.", ids: ["cl-nijntje", "cl-rupsje-nooitgenoeg", "cl-dikkie-dik-bad"] },
-        { kop: "Muziek en luisteren", tekst: "Speelgoed om op te trommelen, te tikken en te spelen.", ids: ["bol-9200000059681670", "cl-hape-piano", "cl-fp-muziektafel", "cl-fp-xylofoon"] }
+        { kop: "Muziek en luisteren", tekst: "Speelgoed om op te trommelen, te tikken en te spelen.", ids: ["bol-9200000059681670", "bol-9300000166820750", "cl-fp-muziektafel", "cl-fp-xylofoon"] }
       ],
       slot: "Veel meer staat bij <a href=\"/voor/kinderen\">Cadeaus voor kinderen</a> en <a href=\"/voor/baby\">Cadeaus voor baby's</a>. Iets jonger of ouder? Kijk bij <a href=\"/gids/cadeau-kind-1-jaar\">een kind van 1</a> en <a href=\"/gids/cadeau-kind-3-jaar\">een kind van 3</a>." },
     { slug: "cadeau-kind-3-jaar", beeld: "cl-k-miele", vakken: [], leeftijd: 3,
@@ -8910,12 +8955,12 @@
       intro: "Wat geef je een kind van 3? Iets om te doen alsof. Een kind van 3 heeft veel fantasie: het kookt in een speelkeuken, is dokter of dierenarts, bouwt een treinbaan en laat dino's en paarden praten. Ook kleuren, kleien en een eerste step zijn nu leuk. Hieronder staan 24 ideeën in zes soorten.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Doen alsof is het leukste spel op deze leeftijd: een keukentje, dokterskoffer of dierenartsset.", "Speelgoed met kleine onderdelen kan vanaf 3 jaar, maar let op als er jongere broertjes of zusjes zijn.", "Kies iets dat het kind zelf kan, zonder hulp. Dan blijft het leuk.", "Een step of loopfiets is een cadeau voor jaren."] },
-        { kop: "Doen alsof", tekst: "Koken, dokter spelen of de pop verzorgen: spelen wat grote mensen doen.", ids: ["cl-k-miele", "cl-bb-nacht", "cl-k-hape-fornuis", "bol-9200000091570802"] },
+        { kop: "Doen alsof", tekst: "Koken, dokter spelen of de pop verzorgen: spelen wat grote mensen doen.", ids: ["cl-k-miele", "cl-bb-nacht", "cl-k-hape-fornuis", "bol-9300000111132305"] },
         { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["bol-9300000224716751", "cl-brio-bluey", "bol-9300000187249539", "cl-duplo-10447"] },
         { kop: "Dieren en dino's", tekst: "Dieren en dino's van Schleich: stevig, echt en voor jaren.", ids: ["dg-73874cdb55", "cl-sl-stal", "bol-9300000263559033", "bol-9200000088621923"] },
         { kop: "Buiten", tekst: "Voor het kind dat niet stil kan zitten.", ids: ["cl-gl-goup", "cl-ba-retro", "bol-9300000220460976", "cl-pustefix"] },
-        { kop: "Kleuren en kleien", tekst: "Kleuren, tekenen en kleien: iets maken om te laten zien.", ids: ["bol-9200000107080642", "cl-pd-8", "cl-ses-vingerverf", "bol-9200000088209209"] },
-        { kop: "Luisteren en leren", tekst: "Speelgoed dat praat en uitlegt: spelenderwijs letters, cijfers en woorden leren.", ids: ["bol-9300000264938785", "bol-9300000244025531", "cl-tt-nijntje", "bol-9300000099544553"] }
+        { kop: "Kleuren en kleien", tekst: "Kleuren, tekenen en kleien: iets maken om te laten zien.", ids: ["cl-kleur-paw-patrol", "cl-pd-8", "cl-ses-vingerverf", "bol-9200000088209209"] },
+        { kop: "Luisteren en leren", tekst: "Speelgoed dat praat en uitlegt: spelenderwijs letters, cijfers en woorden leren.", ids: ["bol-9300000264938785", "bol-9300000244025531", "bol-9300000178263903", "bol-9300000099544553"] }
       ],
       slot: "Veel meer staat bij <a href=\"/voor/kinderen\">Cadeaus voor kinderen</a> en <a href=\"/collectie/schoencadeautjes\">Schoencadeautjes</a>. Iets jonger of ouder? Kijk bij <a href=\"/gids/cadeau-kind-2-jaar\">een kind van 2</a> en <a href=\"/gids/cadeau-kind-4-jaar\">een kind van 4</a>." },
     { slug: "cadeau-kind-4-jaar", beeld: "dg-73874cdb55", vakken: [], leeftijd: 4,
@@ -8928,7 +8973,7 @@
         { kop: "Eerste spelletjes en puzzels", tekst: "Korte spelletjes om samen te spelen, waarbij geluk ook meetelt.", ids: ["bol-9300000280626381", "bol-9300000167890550", "cl-stratego-jr", "bol-9300000277602217"] },
         { kop: "Kleuren, kleien en knutselen", tekst: "Iets maken met de handen: kleuren, kleien of punniken.", ids: ["dgsw-2befde714d", "cl-pd-8", "dk-00025947", "bol-9200000088209209"] },
         { kop: "Buiten", tekst: "Voor het kind dat niet stil kan zitten.", ids: ["cl-gl-goup", "bol-9300000220460976", "cl-pustefix", "cl-skippy"] },
-        { kop: "Luisteren en leren", tekst: "Speelgoed dat praat en uitlegt: spelenderwijs letters, cijfers en woorden leren.", ids: ["bol-9300000264938785", "bol-9300000179596483", "bol-9300000244025531", "cl-tt-nijntje"] }
+        { kop: "Luisteren en leren", tekst: "Speelgoed dat praat en uitlegt: spelenderwijs letters, cijfers en woorden leren.", ids: ["bol-9300000264938785", "bol-9300000179596483", "bol-9300000244025531", "bol-9300000178263903"] }
       ],
       slot: "Veel meer staat bij <a href=\"/voor/kinderen\">Cadeaus voor kinderen</a> en <a href=\"/collectie/schoencadeautjes\">Schoencadeautjes</a>. Iets jonger of ouder? Kijk bij <a href=\"/gids/cadeau-kind-3-jaar\">een kind van 3</a> en <a href=\"/gids/cadeau-kind-5-jaar\">een kind van 5</a>." },
     { slug: "cadeau-kind-5-jaar", beeld: "cl-lego-60481", vakken: [], leeftijd: 5,
@@ -8936,7 +8981,7 @@
       intro: "Wat geef je een kind van 5? Iets om zelf te bouwen of te spelen. Een kind van 5 zit in groep 2, kan al goed met de handen en wil dingen zelf doen. De eerste kleine LEGO-sets van City en Friends passen nu, net als Playmobil, verkleedspullen en spelletjes met eenvoudige regels. Hieronder staan 24 ideeën in zes soorten.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kleine LEGO-sets van City en Friends staan op de doos vaak 'vanaf 4' of 'vanaf 5'. Een grote set is nog lastig.", "Kies spelletjes die kort duren en die het kind kan winnen.", "Verkleden en doen alsof blijft heel populair.", "Voor een feestje uit de klas: in elke soort staat ook iets van rond de 10 euro of minder."] },
-        { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["cl-lego-60481", "bol-9300000157956337", "bol-9300000266727739", "bol-9300000266727667"] },
+        { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["cl-lego-60481", "lego-60312", "bol-9300000266727739", "bol-9300000266727667"] },
         { kop: "Spelen met figuren", tekst: "Figuurtjes met een huis, stal of voertuig: daar spelen ze hele verhalen mee.", ids: ["bol-9300000248152371", "bol-9200000088621923", "dg-73874cdb55", "bol-9300000261530226"] },
         { kop: "Doen alsof en verkleden", tekst: "Even iemand anders zijn: brandweerman, prinses of kok.", ids: ["cl-k-miele", "cl-k-janod", "dgsw-1a95066695", "cl-v-chase"] },
         { kop: "Eerste spelletjes", tekst: "Korte spelletjes om samen te spelen, waarbij geluk ook meetelt.", ids: ["bol-9300000280626381", "bol-9300000281033787", "bol-9300000167890550", "999g-999jak04"] },
@@ -8951,7 +8996,7 @@
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Een kind van 6 leert lezen. Een spel met een beetje lezen of rekenen is nu leuk, en het oefent ongemerkt.", "Kies een LEGO-set die het kind zelf kan bouwen; op de doos staat vanaf welke leeftijd.", "Vraag de ouders waar het kind nu fan van is. Pokémon, Stitch of een serie valt bijna altijd goed.", "Voor een feestje van een klasgenootje: in elke soort staat ook iets van rond de 10 euro of minder."] },
         { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["bol-9300000266727667", "cl-lego-60481", "bol-9300000237345419", "cl-mc-pikachu"] },
         { kop: "Spellen", tekst: "Spellen om samen te spelen, met het gezin of met vriendjes.", ids: ["cl-uno", "cl-mens-erger", "bol-9300000280626381", "bol-9300000002863037"] },
-        { kop: "Knutselen en maken", tekst: "Kraskaarten, klei en slijm: iets maken dat je daarna kunt laten zien.", ids: ["cl-scratch-gabby", "cl-pd-supercolor", "dgsw-c1b652e703", "woewoe-7c880d8044"] },
+        { kop: "Knutselen en maken", tekst: "Kraskaarten, klei en slijm: iets maken dat je daarna kunt laten zien.", ids: ["cl-scratch-gabby", "cl-kleur-minecraft", "dgsw-c1b652e703", "woewoe-7c880d8044"] },
         { kop: "Figuren en fans", tekst: "Pokémon en Squishmallows: als je weet waar een kind fan van is, zit je goed.", ids: ["cl-sq-eevee", "cl-pk-booster", "cl-sq-stitch20", "cl-pk-charizard-tin"] },
         { kop: "Ontdekken", tekst: "Proefjes en ontdekken: iets waarbij echt iets gebeurt.", ids: ["bol-9300000253114953", "bol-9300000023573892", "cl-ko-stuiter", "cl-cl-bruis"] },
         { kop: "Buiten", tekst: "Voor het kind dat niet stil kan zitten.", ids: ["cl-adidas-bal", "cl-nerf-target", "cl-gl-goup", "bol-9300000220460976"] }
@@ -8964,7 +9009,7 @@
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Een kind van 7 bouwt zelf. LEGO Mario Kart staat op de doos 'vanaf 7'.", "Verzamelen is op deze leeftijd heel populair: Pokémonkaarten, Squishmallows of figuurtjes.", "Kies een spel dat het hele gezin kan spelen, dan wordt het vaak gespeeld.", "Voor een feestje van een klasgenootje: in elke soort staat ook iets van rond de 10 euro of minder."] },
         { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["bol-9300000237345490", "bol-9300000266727667", "bol-9300000266727692", "cl-maxbricks"] },
         { kop: "Spellen", tekst: "Spellen om samen te spelen, met het gezin of met vriendjes.", ids: ["cl-uno", "bol-9300000280626381", "bol-9300000002863037", "bol-9300000281033787"] },
-        { kop: "Knutselen en maken", tekst: "Klei, slijm en zeepjes: iets maken dat je daarna kunt laten zien.", ids: ["cl-pd-supercolor", "bol-9300000138803498", "dgsw-d88cc64fa3", "hema-d1e85c2ec7"] },
+        { kop: "Knutselen en maken", tekst: "Klei, slijm en zeepjes: iets maken dat je daarna kunt laten zien.", ids: ["cl-scratch-gabby", "bol-9300000138803498", "dgsw-d88cc64fa3", "hema-d1e85c2ec7"] },
         { kop: "Figuren en fans", tekst: "Pokémon en Squishmallows: als je weet waar een kind fan van is, zit je goed.", ids: ["cl-sq-eevee", "cl-pk-booster", "cl-pk-charizard-tin", "cl-pk-battledeck"] },
         { kop: "Ontdekken", tekst: "Proefjes en ontdekken: iets waarbij echt iets gebeurt.", ids: ["bol-9300000253114953", "bol-9300000007240539", "cl-ko-stuiter", "cl-cl-bruis"] },
         { kop: "Buiten", tekst: "Voor het kind dat niet stil kan zitten.", ids: ["cl-adidas-bal", "cl-nerf-target", "cl-gl-goup", "bol-9300000220460976"] }
@@ -8982,7 +9027,7 @@
             'Voor een feestje van een klasgenootje: in elke soort hieronder staat ook iets van rond de 10 euro of minder.'
           ] },
         { kop: 'Bouwen', tekst: 'Een kind van 8 bouwt al zelf, met het boekje erbij. Een knikkerbaan of een auto die echt rijdt houdt het lang leuk.',
-          ids: ['legoshop-8fbee4b220', 'bol-9300000237345490', 'bol-9300000157956303', 'cl-bol-gravitrax-start'] },
+          ids: ['legoshop-8fbee4b220', 'bol-9300000237345490', 'bol-9300000237345467', 'cl-bol-gravitrax-start'] },
         { kop: 'Spellen voor het hele gezin', tekst: 'Snelle spellen die een kind van 8 zelf kan winnen, ook van de grote mensen.',
           ids: ['cl-uno', 'bol-9300000276376648', 'bol-9300000002863037', 'bol-9200000111976144'] },
         { kop: 'Proefjes en ontdekken', tekst: 'Slijm, stuiterballen en toverdrankjes: proefjes waarbij echt iets gebeurt.',
@@ -9000,10 +9045,10 @@
       intro: "Wat geef je een kind van 9? Iets met een uitdaging. Een kind van 9 zit in groep 6 en wil iets dat niet te makkelijk is: een knikkerbaan om zelf te ontwerpen, een spel waarbij je moet nadenken, een echte proefjesdoos of een game. Pokémon en Minecraft zijn nog altijd populair. Hieronder staan 24 ideeën in zes soorten.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kies iets met een uitdaging. Op deze leeftijd is 'vanaf 8' of 'vanaf 9' op de doos precies goed.", "Spellen als Exploding Kittens en Ticket to Ride zijn ook leuk voor de grote mensen.", "Een game? Vraag eerst welke spelcomputer het kind heeft.", "Voor een feestje van een klasgenootje: in elke soort staat ook iets van rond de 10 tot 15 euro."] },
-        { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["cl-bol-gravitrax-start", "legoshop-8fbee4b220", "bol-9300000157956303", "cl-bol-gravitrax-pro"] },
+        { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["cl-bol-gravitrax-start", "legoshop-8fbee4b220", "bol-9300000237345508", "cl-bol-gravitrax-pro"] },
         { kop: "Spellen", tekst: "Spellen om samen te spelen, met het gezin of met vriendjes.", ids: ["cl-exploding", "cl-uno", "cl-ttr-europe", "cl-mens-erger"] },
         { kop: "Proefjes en techniek", tekst: "Kristallen kweken, triops uitbroeden of toverdrankjes maken: proefjes die echt werken.", ids: ["bol-9300000031046461", "bol-9200000032539667", "cl-ko-stuiter", "cl-ko-triops"] },
-        { kop: "Zelf iets maken", tekst: "Iets maken dat je daarna kunt laten zien of weggeven.", ids: ["dgsw-ded7cea22a", "bol-9300000229072135", "cl-scratch-maskers", "bol-9300000190133273"] },
+        { kop: "Zelf iets maken", tekst: "Iets maken dat je daarna kunt laten zien of weggeven.", ids: ["dgsw-ded7cea22a", "bol-9300000229072135", "cl-scratch-maskers", "bol-9300000277687709"] },
         { kop: "Gamen en fans", tekst: "Pokémon, Minecraft en Mario: grote favorieten op het schoolplein.", ids: ["cl-pk-booster", "cl-minecraft", "cl-legends-za", "cl-mkw"] },
         { kop: "Buiten", tekst: "Voor het kind dat niet stil kan zitten.", ids: ["cl-adidas-bal", "cl-nerf-target", "cl-exost-rocket", "dgsw-bcb99cad72"] }
       ],
@@ -9012,8 +9057,8 @@
       titel: "Cadeau voor een jongen of meisje van 10 jaar: 24 ideeën", kort: "Voor je kind, kleinkind, neefje, nicht of een klasgenootje uit groep 7.",
       intro: "Wat geef je een kind van 10? Iets dat niet kinderachtig is. Een kind van 10 zit in groep 7 en wil serieus bouwen, gamen of iets echts maken. LEGO-sets 'vanaf 10' zoals Speed Champions passen nu, net als spellen voor met vrienden, proefjes en een bestuurbare auto. Hieronder staan 24 ideeën in zes soorten.",
       delen: [
-        { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Speelgoed met 'vanaf 10' op de doos past nu, zoals LEGO Speed Champions en de Minecraft Enderdraak.", "Kinderachtig is op deze leeftijd het ergste wat er is. Kies liever iets een beetje te moeilijk.", "Een game? Vraag eerst welke spelcomputer het kind heeft.", "Kaartspellen als LAMA en The Mind zijn klein, goedkoop en ook leuk voor de rest van het gezin."] },
-        { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["cl-lego-f1", "bol-9300000157956303", "cl-bol-gravitrax-start", "lego-21595"] },
+        { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Speelgoed met 'vanaf 10' op de doos past nu, zoals LEGO Speed Champions.", "Kinderachtig is op deze leeftijd het ergste wat er is. Kies liever iets een beetje te moeilijk.", "Een game? Vraag eerst welke spelcomputer het kind heeft.", "Kaartspellen als LAMA en The Mind zijn klein, goedkoop en ook leuk voor de rest van het gezin."] },
+        { kop: "Bouwen", tekst: "Iets bouwen en daarna mee spelen.", ids: ["cl-lego-f1", "bol-9300000237345508", "cl-bol-gravitrax-start", "lego-77243"] },
         { kop: "Spellen", tekst: "Spellen om samen te spelen, met het gezin of met vriendjes.", ids: ["cl-exploding", "cl-ttr-europe", "cl-lama", "cl-the-mind"] },
         { kop: "Proefjes en techniek", tekst: "Kristallen kweken, triops uitbroeden of toverdrankjes maken: proefjes die echt werken.", ids: ["cl-ko-spy", "cl-ko-triops", "bol-9300000277687709", "cl-ko-brain"] },
         { kop: "Zelf iets maken", tekst: "Iets maken dat je daarna kunt laten zien of weggeven.", ids: ["dgsw-b144f9952d", "cl-ses-hp-diamond", "bol-9200000021822286", "hema-d1e85c2ec7"] },
@@ -9027,7 +9072,7 @@
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Vraag naar de hobby. Op deze leeftijd heeft een kind vaak al één ding waar het helemaal in zit.", "Een game of controller? Vraag eerst welke spelcomputer het kind heeft.", "Tekenspullen van een echt merk (zoals Stabilo of Tombow) voelen als een cadeau voor grote mensen.", "Een goed boek blijft een mooi cadeau. Kies een serie, dan weet je het volgende cadeau ook."] },
         { kop: "Gamen", tekst: "Games en een controller. Vraag eerst welke spelcomputer het kind heeft.", ids: ["cl-minecraft", "cl-legends-za", "cl-mkw", "cl-dualsense"] },
-        { kop: "Bouwen en techniek", tekst: "Serieuze bouwsets en een bestuurbare auto: niet kinderachtig.", ids: ["cl-lego-f1", "lego-21595", "bol-9300000157956303", "cl-exost-rocket"] },
+        { kop: "Bouwen en techniek", tekst: "Serieuze bouwsets en een bestuurbare auto: niet kinderachtig.", ids: ["cl-lego-f1", "lego-77243", "legoshop-a80ecdee52", "cl-exost-rocket"] },
         { kop: "Spellen met vrienden", tekst: "Snelle spellen om te spelen met vrienden of de hele familie.", ids: ["cl-exploding", "cl-lama", "cl-the-mind", "cl-flip7"] },
         { kop: "Zelf iets maken", tekst: "Iets maken dat je daarna kunt laten zien of weggeven.", ids: ["dvzn-114084", "bol-9300000291508370", "cl-fimo-effect-24", "cl-tombow-manga"] },
         { kop: "Lezen", tekst: "Spannende en grappige boeken om zelf te lezen.", ids: ["cl-griezelbus-1", "cl-alex-tweelingbroer", "cl-waterpark", "cl-loser-20"] },
@@ -9040,7 +9085,7 @@
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kinderachtig is het ergste wat er is. Kies iets dat ook een tiener zou willen.", "Spellen als Hitster en 30 Seconds zijn leuk op een feestje of met de hele familie.", "Manga zoals Demon Slayer en Jujutsu Kaisen is spannend en soms best heftig. Vraag even of het kind het al leest.", "Een game of controller? Vraag eerst welke spelcomputer het kind heeft."] },
         { kop: "Gamen", tekst: "Games en een controller. Vraag eerst welke spelcomputer het kind heeft.", ids: ["cl-minecraft", "cl-legends-za", "cl-mkw", "cl-dualsense"] },
-        { kop: "Bouwen en techniek", tekst: "Serieuze bouwsets en een bestuurbare auto: niet kinderachtig.", ids: ["cl-lego-f1", "lego-21595", "bol-9300000157956303", "cl-bol-gravitrax-pro"] },
+        { kop: "Bouwen en techniek", tekst: "Serieuze bouwsets en een bestuurbare auto: niet kinderachtig.", ids: ["cl-lego-f1", "lego-77243", "legoshop-a80ecdee52", "cl-bol-gravitrax-pro"] },
         { kop: "Spellen met vrienden", tekst: "Snelle spellen om te spelen met vrienden of de hele familie.", ids: ["cl-exploding", "cl-hitster", "cl-30seconds", "cl-lama"] },
         { kop: "Zelf iets maken", tekst: "Iets maken dat je daarna kunt laten zien of weggeven.", ids: ["dvzn-606537", "dgsw-dea8de843c", "cl-fimo-effect-24", "cl-tombow-manga"] },
         { kop: "Lezen", tekst: "Spannende en grappige boeken om zelf te lezen.", ids: ["cl-demon-slayer-1", "cl-jujutsu-kaisen-1", "cl-griezelbus-1", "cl-alex-tweelingbroer"] },
@@ -9063,7 +9108,7 @@
         { kop: 'Muziek en filmpjes maken', tekst: 'Oordopjes van een echt audiomerk, karaoke voor op een feestje of een instant camera voor foto’s die je meteen in handen hebt.',
           ids: ['cl-airpods5', 'hema-1976c559e6', 'bol-9300000303263562', 'fiftie-c634bd1714'] },
         { kop: 'Voor haar: stijl en zelf maken', tekst: 'Een gouden kettinkje met haar beginletter, armbandjes maken met vriendinnen, een make-upspiegel met licht of een verwenpakket.',
-          ids: ['pry-zh2x', 'boeken-b4ca80eae9', 'dvzn-380a317e19', 'bol-9300000162839311'] },
+          ids: ['pry-zh2x', 'boeken-b4ca80eae9', 'dvzn-849140', 'bol-9300000162839311'] },
         { kop: 'Handig (en stiekem cool)', tekst: 'Een piepklein cameraatje aan je sleutelbos, een activity tracker of een LEGO-auto voor op de kamer: praktisch, maar wel leuk om te krijgen.',
           ids: ['bol-9300000249442089', 'cb-galaxy-fit3', 'coolbl-26e9618309', 'bol-9300000234717251'] }
       ],
@@ -9173,12 +9218,12 @@
     { slug: 'kerstcadeau-onder-25', beeld: 'hema-10bdca1c6e', vakken: ['cadeaus/kerst', 'cadeaus/onder-15', 'eten-drinken', 'wonen/kerst'], titel: 'Kerstcadeaus onder de €25', kort: 'Mooie cadeaus voor onder de boom die niet veel kosten. Van €10 tot €24.',
       intro: 'Met Kerst geef je vaak aan meer mensen tegelijk. Dan is het fijn als een cadeau niet te duur is, maar wel echt leuk om te krijgen. Deze cadeaus kosten allemaal minder dan 25 euro.',
       delen: [
-        { kop: 'Lekkers voor onder de boom', tekst: 'Koffie, thee, chocolade of truffelsaus in een mooie verpakking. Altijd goed, voor iedereen.',
-          ids: ['bol-9300000240085621', 'bol-9300000008252018', 'bol-9300000251768734', 'bol-9300000241393562', 'bol-9300000250399375'] },
+        { kop: 'Lekkers voor onder de boom', tekst: 'Koffie, thee, chocolade of olijfolie in een mooie verpakking. Altijd goed, voor iedereen.',
+          ids: ['bol-9300000240085621', 'bol-9300000008252018', 'bol-9300000251768734', 'bol-9300000241393562', 'bol-9300000224681818'] },
         { kop: 'Gezellig in huis', tekst: 'Lichtjes, een kandelaar of kerstbekers: cadeaus waar je de hele decembermaand wat aan hebt.',
           ids: ['bol-9300000229498501', 'hema-e9c1e6219b', 'hema-10bdca1c6e', 'dvzn-291755'] },
         { kop: 'Samen aan tafel', tekst: 'Een puzzel of spel voor de dagen tussen Kerst en Oud en Nieuw.',
-          ids: ['bol-9300000172981367', 'bol-9300000133136276', 'bol-9300000227351956'] }
+          ids: ['999g-sch58877', 'bol-9300000133136276', 'bol-9300000227351956'] }
       ],
       slot: 'Meer goedkope cadeaus vind je bij <a href="/c/cadeaus/onder-15">Cadeaus onder €15</a>. Alle kerstcadeaus staan bij <a href="/c/cadeaus/kerst">Kerst</a>.' },
     /* 14-11-2026 (GO Marius, zoekwoorden 'kerstcadeau vrouw' 8.100 en 'kerstcadeau man' 6.600 per maand): 24 cadeaus in zes soorten, met de hand gekozen. */
@@ -9210,12 +9255,12 @@
       intro: 'Wat geef je een vrouw met Kerst? Iets waar ze even van geniet: een fijne geur, iets warms voor de winteravonden, iets lekkers of iets moois voor in huis. Hieronder staan 24 ideeën in zes soorten, van een hoodie-deken van 12 euro tot iets moois voor de kersttafel. Zoek je iets voor je moeder of je vriendin? Daar hebben we aparte lijstjes voor.',
       delen: [
         { kop: 'Zo kies je het goede cadeau', tekst: 'Vier dingen die helpen:', lijst: ['Denk aan wat ze in de winter graag doet: op de bank met een plaid, in bad, puzzelen of koken.', 'Iets dat op gaat valt bijna altijd goed: verzorging, iets lekkers of een geurkaars.', 'Persoonlijk raakt vaak meer dan duur: een mok met haar geboortebloem of een tegeltje met een foto.', 'Bestel op tijd: rond Kerst duren pakketjes vaak langer.'] },
-        { kop: 'Even verwennen', tekst: 'Verzorging en iets om even bij te komen.', ids: ['bloom-f6daaba72c', 'dk-00045266', 'cadeau-f102403119', 'parfum-45dbbae7b4'] },
+        { kop: 'Even verwennen', tekst: 'Verzorging en iets om even bij te komen.', ids: ['bloom-f6daaba72c', 'dk-00045266', 'cl-gr-gin', 'parfum-45dbbae7b4'] },
         { kop: 'Warm en knus', tekst: 'Voor de koude avonden op de bank.', ids: ['cg-magnetron-sloffen', 'hema-efaa95f521', 'bt-46901990228307', 'cl-heatable-hot'] },
-        { kop: 'Kerstsfeer in huis', tekst: 'Een geurkaars, lichtjes of iets moois voor de kersttafel.', ids: ['hema-2d64a8f6d4', 'dk-00045045', 'country-b8fd99e550', 'bp-p0061ke'] },
-        { kop: 'Iets lekkers', tekst: 'Voor bij de koffie of om samen te proosten.', ids: ['dw-4000161100379', 'bol-9300000020446164', 'dk-00043581', 'dc-2163335415'] },
+        { kop: 'Kerstsfeer in huis', tekst: 'Een geurkaars, lichtjes of iets moois voor de kersttafel.', ids: ['hema-2d64a8f6d4', 'hema-36f500cd52', 'country-b8fd99e550', 'bp-p0061ke'] },
+        { kop: 'Iets lekkers', tekst: 'Voor bij de koffie of om samen te proosten.', ids: ['dw-4000161100379', 'bol-9300000020446164', 'cl-filmpakket', 'dc-2163335415'] },
         { kop: 'Met een persoonlijk tintje', tekst: 'Een cadeau dat laat zien dat het echt voor háár is.', ids: ['cg-pers-monthflower-mug', 'mmf-63b16f5c97', 'bol-9300000181912357', 'dvzn-70adc8c50c'] },
-        { kop: 'Om te maken of te spelen', tekst: 'Voor de vrije dagen tussen Kerst en oud en nieuw.', ids: ['t2-cadeau-nl-6e2c684cbd', 'lego-10348', 'cl-azul', 'amz-b09sg9bb7m'] }
+        { kop: 'Om te maken of te spelen', tekst: 'Voor de vrije dagen tussen Kerst en oud en nieuw.', ids: ['t2-cadeau-nl-6e2c684cbd', 'lego-10348', 'cl-ttr-europe', 'amz-b09sg9bb7m'] }
       ],
       slot: 'Meer ideeën vind je bij <a href="/gids/kerstcadeau-moeder">Kerstcadeau voor je moeder</a>, <a href="/gids/kerstcadeau-vriendin">Kerstcadeau voor je vriendin</a> en <a href="/c/cadeaus/kerst?voor=haar">alle kerstcadeaus voor haar</a>. Zoek je iets voor hem? Kijk bij <a href="/gids/kerstcadeau-voor-hem">Kerstcadeau voor een man</a>.' },
     { slug: 'kerstcadeau-voor-hem', beeld: 'dvzn-332357', vakken: ['cadeaus/kerst', 'cadeaus/voor-hem'],
@@ -9227,19 +9272,19 @@
         { kop: 'Om te lachen', tekst: 'Voor de man die overal een grap van maakt.', ids: ['cl-kersttrui', 'dvzn-fef9e43e90', 'cg-useless-box', 'dvzn-0b435dbafd'] },
         { kop: 'Gadgets en muziek', tekst: 'Handige en leuke snufjes.', ids: ['cg-b320632dae', 'cl-emberton3', 'cl-atari-arcade', 'dvzn-a4ed4f69b9'] },
         { kop: 'Bouwen en spelen', tekst: 'Voor de vrije dagen: LEGO voor volwassenen of een spel voor twee.', ids: ['cl-lego-f1', 'lego-10363', 'lego-75439', '999g-999skt01'] },
-        { kop: 'Voor de keuken en de barbecue', tekst: 'Voor de man die graag kookt of buiten grilt.', ids: ['dvzn-1deadb3602', 'butchery-8ba201a540', 'dvzn-9fa32eee7e', 'cl-hema-kerstbonen'] },
-        { kop: 'Verzorging en warm', tekst: 'Een geurtje, een verzorgingsset of warme sloffen.', ids: ['dvzn-fdd7c310b4', 'bol-9300000236995064', 'hema-a7c1cc7068', 'parfum-79e274528c'] }
+        { kop: 'Voor de keuken en de barbecue', tekst: 'Voor de man die graag kookt of buiten grilt.', ids: ['dvzn-859756', 'butchery-8ba201a540', 'dvzn-9fa32eee7e', 'cl-hema-kerstbonen'] },
+        { kop: 'Verzorging en warm', tekst: 'Een geurtje, een verzorgingsset of warme sloffen.', ids: ['dvzn-fdd7c310b4', 'cl-boss-bottled', 'hema-a7c1cc7068', 'parfum-79e274528c'] }
       ],
       slot: 'Meer ideeën vind je bij <a href="/gids/kerstcadeau-vader">Kerstcadeau voor je vader</a>, <a href="/gids/kerstcadeau-vriend">Kerstcadeau voor je vriend</a> en <a href="/c/cadeaus/kerst?voor=hem">alle kerstcadeaus voor hem</a>. Zoek je iets voor haar? Kijk bij <a href="/gids/kerstcadeau-voor-haar">Kerstcadeau voor een vrouw</a>.' },
     { slug: 'kerstcadeau-collega', beeld: 'hema-8eff9a5ada', vakken: ['cadeaus/kerst', 'cadeaus/collega'], titel: 'Kerstcadeau voor een collega of het hele team', kort: 'Echte cadeaus die ze blijven gebruiken: van een mooie pen tot een verwenset.',
       intro: 'Een kerstcadeau voor een collega moet niet te persoonlijk zijn en ook niet te duur. Maar het mag wel een echt cadeau zijn: iets wat ze elke werkdag gebruiken, of iets om thuis van te genieten. Dus geen zak chips of een reep chocola die je zo in de supermarkt koopt, maar iets waar ze nog lang aan terugdenken. Geef je met het hele team? Dan kun je wat groter denken.',
       delen: [
         { kop: 'Klein bedankje (tot €15)', tekst: 'Voor de collega die je iets wilt geven, zonder dat het gek wordt. Klein, maar ze gebruiken het echt.',
-          ids: ['hema-8eff9a5ada', 'bol-9300000338660274', 'dk-00025723', 'cadeau-f102403119'] },
+          ids: ['hema-8eff9a5ada', 'bol-9300000338660274', 'dk-00025723', 'cl-gr-gin'] },
         { kop: 'Iets moois voor op het bureau of thuis (€15 tot €25)', tekst: 'Een goede pen, een plantje dat bijna niet dood kan, een fijne geur of iets lekkers voor in de keuken: daar heeft iemand de hele winter plezier van.',
-          ids: ['dvzn-172862', 'dvzn-4652542799', 'dvzn-562225', 'bol-9300000250399375'] },
+          ids: ['dvzn-172862', 'cl-diy-neon', 'dvzn-562225', 'bol-9300000224681818'] },
         { kop: 'Met het hele team (€25 en meer)', tekst: 'Als je met z’n allen iets geeft, bijvoorbeeld aan de baas of aan iemand die weggaat: een verwenset of iets van een topmerk.',
-          ids: ['bol-9300000023740845', 'bol-9300000247524836', 'dvzn-814850', 'bol-9300000172779296', 'bol-9300000021869451'] }
+          ids: ['bol-9300000023740845', 'parfum-45dbbae7b4', 'dvzn-814850', 'bol-9300000172779296', 'bol-9300000021869451'] }
       ],
       slot: 'Meer ideeën staan bij <a href="/voor/collega">Cadeau voor collega</a> en in de gids <a href="/gids/cadeau-voor-collega">Cadeau voor een collega: 12 ideeën</a>.' },
     { slug: 'kerststal-kopen', beeld: 'bol-9300000161906004', vakken: ['christelijk/kerststal-engelen', 'christelijk/kerst', 'christelijk/voor-kinderen', 'cadeaus/kerst'],
@@ -9259,7 +9304,7 @@
         { kop: 'Sfeervolle kerststallen voor in de kamer', tekst: 'Voor op de kast, de schoorsteenmantel of onder de kerstboom.',
           ids: ['dk-00017031', 'bol-9300000354379582', 'bol-9300000354373407', 'bol-9300000168431338', 'bl-10203173', 'bol-9300000237391244'] },
         { kop: 'Klein en bijzonder', tekst: 'Voor in de vensterbank, als cadeautje, of voor wie weinig ruimte heeft.',
-          ids: ['bol-9300000409796863', 'bol-9300000251343822', 'bol-9200000045618541', 'bol-9300000197109186'] },
+          ids: ['bol-9300000409796863', 'bol-9300000379643146', 'bol-9200000045618541', 'bol-9300000197109186'] },
         { kop: 'Voor een leven lang: Ostheimer', tekst: 'Met de hand gemaakt in Duitsland, van massief hout. Duurder, maar zo’n stal geef je later door aan je kinderen.',
           ids: ['bol-9200000045615078', 'bol-9200000045616978', 'bol-9200000045616830'] }
       ],
@@ -9301,9 +9346,9 @@
         { kop: 'Layeren en parfumbalsems', tekst: 'Een parfumolie of balsem draag je los of over je eigen parfum. Vaak ook nog voordelig.',
           ids: ['bol-9300000003438540', 'bol-9300000240443530', 'bol-9300000318870515'] },
         { kop: 'Klassiekers voor haar', tekst: 'Deze flesjes herkent iedereen. Een cadeau waar je nooit mee misgaat.',
-          ids: ['bol-9300000266921937', 'bol-9300000170836066', 'cl-alien', 'bol-9300000238825117'] },
+          ids: ['eufr-dd9224d518', 'bol-9300000170836066', 'cl-alien', 'bol-9300000236208265'] },
         { kop: 'Klassiekers voor hem', tekst: 'Stoere geuren die mannen echt dragen, vaak als set met douchegel of deo.',
-          ids: ['bol-9300000228928212', 'cl-set-acqua', 'bol-9300000247496139', 'bol-9300000265211555'] }
+          ids: ['bol-9300000228928212', 'cl-set-acqua', 'bol-9300000247496139', 'cl-ysl-y'] }
       ],
       slot: 'Alle geuren vind je bij <a href="/c/geuren-verzorging/geuren">Geuren</a>. Tip: twijfel je? Kies een ontdekkingsset, dan kan de ander zelf de favoriet uitzoeken.' },
     { slug: 'sinterklaas-onder-15', beeld: 'cl-kpop', vakken: ['cadeaus/sinterklaas', 'cadeaus/sint-onder-15', 'speelgoed/knutselen-kleuren'], titel: 'Sinterklaascadeaus onder de €15', kort: 'Leuke surprises en kleine cadeautjes voor pakjesavond, zonder dat het veel kost.',
@@ -9323,7 +9368,7 @@
         { kop: 'Kleine bedankjes (tot €20)', tekst: 'Iets lekkers of een klein plantje voor op het bureau. Niet te veel, wel attent.',
           ids: ['bol-9300000017147055', 'bol-9300000239566022', 'bp-l114', 'hobbym-c698125695'] },
         { kop: 'Voor op de werkplek', tekst: 'Praktisch en toch een cadeau: dingen waar iemand elke werkdag plezier van heeft.',
-          ids: ['cg-d0e947b38d', 'gt-lexon-usb-lamp', 'dvzn-4652542799', 'dvzn-c15dcffb40'] },
+          ids: ['cg-d0e947b38d', 'gt-lexon-usb-lamp', 'cl-diy-neon', 'dvzn-c15dcffb40'] },
         { kop: 'Afscheid met een knipoog', tekst: 'Gaat een collega weg? Een grappig cadeau maakt het afscheid luchtiger. Leuk om met het hele team te geven.',
           ids: ['dvzn-990557', 'amz-b0dcw33ywj', 'bol-9300000225912982', 'amz-b0g3hmpmjf'] }
       ],
@@ -9398,7 +9443,7 @@
         { kop: 'Sieraden die ze elke dag draagt', tekst: 'Een sieraad zie je terug, elke dag weer. Kies iets fijns en eenvoudigs, dan past het bij alles.',
           ids: ['bp-l310', 'cl-myka-naam-hart', 'louiz-c49b9a4a17', 'cl-guess-moon'] },
         { kop: 'Even helemaal verwend', tekst: 'Een fijne geur, een bad vol bruisballen of een kaars voor lange avonden: een moment voor haarzelf.',
-          ids: ['gestr-fe3d14ff38', 'eufr-cb9957ae0a', 'dvzn-43cb3e6645', 'cl-ww-trilogy'] },
+          ids: ['gestr-fe3d14ff38', 'eufr-cb9957ae0a', 'dvzn-43cb3e6645', 'cl-impressions'] },
         { kop: 'Iets om samen te doen', tekst: 'Een spel voor jullie twee of met vrienden, of mooie glazen om op iets te proosten.',
           ids: ['999g-999win01', 'cl-ttr-europe', 'cl-the-mind', 'dc-2163335415'] },
         { kop: 'Mooi voor in huis', tekst: 'Bloemen die nooit verwelken, een lamp die overdag zonlicht opslaat en een camera voor alle mooie momenten.',
@@ -9419,9 +9464,9 @@
         { kop: 'Iets persoonlijks', tekst: 'Een armband met de geboortestenen van haar kinderen, een fotoboek of een camera voor nieuwe herinneringen.',
           ids: ['cl-myka-mama', 'cl-pf-hardcover', 'bp-l310', 'bol-9300000303263562'] },
         { kop: 'Om even tot rust te komen', tekst: 'Warm, zacht en lekker ruikend: helemaal goed voor een avond op de bank.',
-          ids: ['dk-00044258', 'cl-ww-trilogy', 'cl-beurer-fb12', 'gestr-fe3d14ff38'] },
+          ids: ['dk-00044258', 'cl-impressions', 'cl-beurer-fb12', 'gestr-fe3d14ff38'] },
         { kop: 'Voor de keuken en bij de thee', tekst: 'Een kookboek dat ze echt gebruikt, een doos fijne thee of iets lekkers om uit te delen.',
-          ids: ['bol-9300000258651028', 'bol-9300000182901246', 'bol-9300000274596871', 'bol-9300000158510566'] },
+          ids: ['bol-9300000258651028', 'bol-9300000182901246', 'bol-9300000274596871', 'bol-9300000419074993'] },
         { kop: 'Bloemen die blijven', tekst: 'Bloemen van LEGO om samen te bouwen, of droogbloemen die gewoon door de brievenbus passen.',
           ids: ['bol-9300000131876375', 'bp-l087', 'lego-40460'] }
       ],
@@ -9464,8 +9509,8 @@
           ids: ['dk-00044258', 'shoesb-440e5ca055', 'cl-beurer-fb12', 'bol-9200000075452260'] },
         { kop: 'Herinneringen', tekst: 'Een album om foto’s in te plakken of een fotolijst waar de familie zelf nieuwe foto’s naartoe stuurt.',
           ids: ['cl-pf-linnen', 'bol-9300000167329318'] },
-        { kop: 'Iets lekkers bij de koffie', tekst: 'Marsepein, boterkoek door de brievenbus, stroopwafels of een pakket om zelf koekmannetjes te bakken.',
-          ids: ['dw-4000161470748', 'bp-l303', 'dk-00043581', 'hema-8eff9a5ada'] }
+        { kop: 'Iets lekkers bij de koffie', tekst: 'Marsepein, boterkoek door de brievenbus, een brownie of stroopwafels.',
+          ids: ['dw-4000161470748', 'bp-l303', 'bp-l305', 'hema-8eff9a5ada'] }
       ],
       slot: 'Meer ideeën staan bij <a href="/voor/opa-oma">Cadeaus voor opa en oma</a>. Is het voor Kerst? Lees dan <a href="/gids/kerstcadeau-opa-oma">Kerstcadeau voor opa en oma</a>.' },
     { slug: 'cadeau-voor-zus', beeld: 'bol-9300000147583964', vakken: ['cadeaus/voor-haar'],
@@ -9475,7 +9520,7 @@
         { kop: 'Iets van jullie twee', tekst: 'Een invulboek om samen te maken, een ketting met een knipoog of een boek over zussen.',
           ids: ['bol-9300000147583964', 'cl-lucardi-sister', 'bol-9200000089454350'] },
         { kop: 'Om haar te verwennen', tekst: 'Een fijne geur, bruisballen voor in bad en een kaars die heerlijk ruikt.',
-          ids: ['gestr-fe3d14ff38', 'cl-ch-goodgirl', 'dvzn-43cb3e6645', 'cl-ww-trilogy'] },
+          ids: ['gestr-fe3d14ff38', 'cl-ch-goodgirl', 'dvzn-43cb3e6645', 'cl-impressions'] },
         { kop: 'Samen spelen', tekst: 'Een spel voor jullie twee, of voor de hele familie tijdens de feestdagen.',
           ids: ['cl-the-mind', 'cl-pictionary', 'cl-ttr-europe'] },
         { kop: 'Mooi voor in huis', tekst: 'Bloemen die blijven, een lamp op zonne-energie en een camera voor jullie mooiste momenten.',
@@ -9638,7 +9683,7 @@
         { kop: 'Voor het hondenbad', tekst: 'Wassen wordt bijna leuk: een spa-setje, een badborstel en zelfs een bruisbal speciaal voor honden.',
           ids: ['dvzn-443774', 'dvzn-421666', 'dvzn-833231'] },
         { kop: 'De hond overal in huis', tekst: 'Een deken met een portret van de eigen hond, een kruik in de vorm van een hond of een deurmat met een bulldog: voor wie zijn hond overal wil zien.',
-          ids: ['cg-pers-fineartpetblanket-blanket-plush', 'dvzn-228023', 'cadeau-b46e89dfcc', 'countr-8c41e8241e'] },
+          ids: ['cg-pers-fineartpetblanket-blanket-plush', 'dvzn-b4ffdedc00', 'cadeau-b46e89dfcc', 'cadeau-79e6f9e5c1'] },
         { kop: 'Voor het baasje', tekst: 'Een voerbak die mooi staat in de keuken, een riem vol worstjes of een mok voor bij het aaien: hier zie je de hondenliefde vanaf.',
           ids: ['ww-dgg43412153851', 'dvzn-376007', 'dvzn-358202', 'dvzn-401757'] }
       ],
@@ -9679,7 +9724,7 @@
       intro: 'Iemand met groene vingers maak je blij met iets om te kweken, iets moois voor in de tuin of iets voor de vogels. In de winter is een kweekset voor binnen of een vogelhuisje juist leuk, want dan kan er buiten weinig. Let even op of diegene een tuin, een balkon of alleen een vensterbank heeft, dan kies je iets wat past. Ik zette de leukste ideeën op een rij.',
       delen: [
         { kop: 'Zelf kweken en zaaien', tekst: 'Een kweekset, zaadjes of een moestuinkalender: leuk om mee te beginnen, ook binnen.',
-          ids: ['bol-9200000056314395', 'dk-00018018', 'dvzn-221671', 'dk-00043272'] },
+          ids: ['bol-9200000056314395', 'cl-buzzy-superfood', 'dvzn-221671', 'dk-00043272'] },
         { kop: 'Mooi op het balkon of in de tuin', tekst: 'Een bloempot met pit, een kruik die de planten zelf water geeft of een plantenlamp.',
           ids: ['dvzn-738626', 'dk-00041645', 'dvzn-172862', 'gestr-13567ce9db'] },
         { kop: 'Handig gereedschap', tekst: 'Een nette set gereedschap en een goede snoeischaar gaan jaren mee.',
@@ -9873,7 +9918,7 @@
       ['Is een geurkaars niet te standaard?', 'Niet als je een bijzondere geur kiest, zoals salted caramel. Met een grappig gedicht erbij wordt het meteen persoonlijk.'],
       ['Wat is een leuk sinterklaascadeau voor je moeder?', 'Iets wat alleen voor haar is: een verzorgingsset, marsepein of een koekjespakket voor bij de koffie. In deze gids staan vier ideeën speciaal voor je moeder.'],
       ['Wat geef je een volwassen vrouw voor Sinterklaas?', 'Iets om te verwennen of iets voor in huis, met een gedicht dat haar een beetje plaagt. Een klein cadeau met een goed gedicht valt vaak beter dan een duur cadeau zonder.']] },
-    'adventskalender-kiezen': { top: [['Onze topkeuze', 'dw-7622202032967'], ['Net even anders', 'bol-9300000224606020'], ['Voor kinderen', 'amz-b0gr96fwxr']], faq: [
+    'adventskalender-kiezen': { top: [['Onze topkeuze', 'bol-9300000186028245'], ['Net even anders', 'bol-9300000224606020'], ['Voor kinderen', 'amz-b0gr96fwxr']], faq: [
       ['Wanneer begint een adventskalender?', 'Op 1 december. De meeste kalenders hebben 24 vakjes en lopen tot kerstavond. Sommige hebben er 25, tot en met eerste kerstdag.'],
       ['Wanneer moet ik een adventskalender bestellen?', 'Liefst vóór eind november. Dan heb je hem zeker op tijd, en de populairste kalenders zijn in december vaak uitverkocht.'],
       ['Is advent hetzelfde als de adventskalender?', 'Niet helemaal. Advent zijn de vier zondagen voor Kerst; daar hoort de adventskrans met vier kaarsen bij. De adventskalender telt de dagen af vanaf 1 december.']] },

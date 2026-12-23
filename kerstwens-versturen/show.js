@@ -104,6 +104,6 @@ const n=new Date(),d=Math.round(((KERST?new Date(2026,11,25):new Date(2027,0,1))
 
 const begin=()=>{maat();let o=null;if(location.hash.startsWith('#w-'))try{o=uitpak(location.hash.slice(3))}catch(e){}
  if(o){nu=o;decor();groot();$('bnaam').textContent=nu.n;$('begin').hidden=false;$('toneel').classList.add('donker')}
- else{try{const s=JSON.parse(localStorage.getItem(KERST?'ksshow':'njshow'));if(s)vul(net(s))}catch(e){}lees();rust?stil():start(true)}requestAnimationFrame(beeldje)};
+ else{try{const s=JSON.parse(localStorage.getItem(KERST?'ksshow':'njshow'));if(s){if(s.t==null)s.t=$('tekst').defaultValue;vul(net(s))}}catch(e){}lees();rust?stil():start(true)}requestAnimationFrame(beeldje)};
 Promise.race([document.fonts?document.fonts.load('700 80px "Playfair Display"').catch(()=>0):0,new Promise(r=>setTimeout(r,1500))]).then(begin);
 }
