@@ -24,7 +24,11 @@ const teken={
  lach(x,w,h){x.translate(w/2,h/2);x.lineWidth=h*.07;x.lineCap='round';x.beginPath();x.arc(0,0,h*.44,0,7);x.stroke();x.beginPath();x.arc(0,h*.03,h*.25,.25,Math.PI-.25);x.stroke();for(const s of[-1,1]){x.beginPath();x.arc(s*h*.16,-h*.12,h*.05,0,7);x.fill()}},
  proost(x,w,h){x.lineWidth=h*.055;x.lineCap=x.lineJoin='round';for(const s of[-1,1]){x.save();x.translate(w/2+s*h*.27,h*.53);x.rotate(-s*.24);x.beginPath();x.moveTo(-h*.12,-h*.42);x.lineTo(-h*.09,-h*.02);x.quadraticCurveTo(0,h*.12,h*.09,-h*.02);x.lineTo(h*.12,-h*.42);x.closePath();x.stroke();x.beginPath();x.moveTo(0,h*.07);x.lineTo(0,h*.38);x.moveTo(-h*.12,h*.39);x.lineTo(h*.12,h*.39);x.stroke();x.beginPath();x.moveTo(-h*.09,-h*.2);x.lineTo(h*.09,-h*.2);x.stroke();x.restore()}}};
 const punten=(soort,s)=>{const w=Math.round(Math.min(W,1000)),h=Math.round(H*(vol?.36:W>799?.34:.5)),o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d',{willReadFrequently:true});x.fillStyle=x.strokeStyle='#fff';teken[soort](x,w,h,s);const d=x.getImageData(0,0,w,h).data;let n=0;for(let i=3;i<d.length;i+=16)if(d[i]>120)n++;const stap=Math.max(3,Math.sqrt(n*4/850)),p=[];
- for(let y=0,r=0;y<h;y+=stap,r++)for(let q=r%2*stap/2;q<w;q+=stap)if(d[((y|0)*w+(q|0))*4+3]>120)p.push([q+(W-w)/2,y+H*(vol?.13:.07)]);return{p,stap}};
+ for(let y=0,r=0;y<h;y+=stap,r++)for(let q=r%2*stap/2;q<w;q+=stap)if(d[((y|0)*w+(q|0))*4+3]>120)p.push([q+(W-w)/2,y+H*(vol?.13:.07)]);return{p,stap,w,h}};
+// SCHERP (23-12-2026, Marius: 'de letters zijn te wazig'): zodra de lichtjes op hun plek staan, komt er een strakke volle letter onder met kleine scherpe lampjes erin.
+const VOL={goud:'#ffd98a',kerst:'#fff3d6',roze:'#ffb3cd',ijs:'#c9efff',bont:'#fff3d6'},LAMP={goud:['#fff','#e09a2b'],kerst:['#d9263a','#168a4c','#e09a2b'],roze:['#fff','#e8397c'],ijs:['#fff','#2f97dd'],bont:['#e8397c','#2f97dd','#e09a2b']};
+const strak=(soort,s,q)=>{const d=cv.width/W,o=document.createElement('canvas');o.width=q.w*d;o.height=q.h*d;const x=o.getContext('2d');x.scale(d,d);x.fillStyle=x.strokeStyle=VOL[nu.k];x.save();teken[soort](x,q.w,q.h,s);x.restore();x.globalCompositeOperation='source-atop';const ox=(W-q.w)/2,oy=H*(vol?.13:.07),L=LAMP[nu.k];q.p.forEach(([a,b],i)=>{if(i%2)return;x.fillStyle=L[(i>>1)%L.length];x.beginPath();x.arc(a-ox,b-oy,Math.max(1.1,q.stap*.24),0,7);x.fill()});return{o,x:ox,y:oy,w:q.w,h:q.h}};
+const legStrak=(g,a)=>{c.globalAlpha=a;c.drawImage(g.o,g.x,g.y,g.w,g.h);c.globalAlpha=1};
 
 // --- geluid, zonder bestanden
 let ac=null,mas=null,ruis=null,aan=true;
@@ -37,7 +41,7 @@ const kies=a=>a[Math.random()*a.length|0], kleur=()=>kies(KL[nu.k]);
 const bloem=(x,y,m=1)=>{const k=kleur(),k2=kleur(),n=Math.round((KERST?44:72)*m),r=Math.min(W*1.25,H)*.78*m;for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.1,s=r*(i%3?1:.62)*(.9+Math.random()*.2);vonk.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:0,d:1.3+Math.random()*.7,k:i%3?k:k2})}flits=Math.max(flits,.5*m);knal(.35*m,380,.8)};
 const schiet=(x,y,m)=>pijl.push({x:x+(Math.random()-.5)*40,y:H*.72,tx:x,ty:y,l:0,d:.55,m});
 const zij=(m=.7)=>{const r=Math.random()<.5;schiet(W*(r?.03+Math.random()*.2:.77+Math.random()*.2),H*(.1+Math.random()*.34),m)};
-const beeld=(soort,s,duur,groot)=>{const q=punten(soort,s),cx=W/2,cy=H*(vol?.31:W>799?.24:.32);naamP={t:0,duur,r:Math.min(9,Math.max(4,q.stap*1.05)),p:q.p.map(([x,y])=>({x0:cx,y0:cy,x,y,k:kleur(),w:Math.random()*6.3,z:Math.random()*.12,vx:(Math.random()-.5)*50,vy:20+Math.random()*60}))};flits=1;knal(groot?.9:.6,groot?600:420,groot?1.4:.9)};
+const beeld=(soort,s,duur,groot)=>{const q=punten(soort,s),cx=W/2,cy=H*(vol?.31:W>799?.24:.32);naamP={t:0,duur,g:strak(soort,s,q),r:Math.min(9,Math.max(4,q.stap*1.05)),p:q.p.map(([x,y])=>({x0:cx,y0:cy,x,y,k:kleur(),w:Math.random()*6.3,z:Math.random()*.12,vx:(Math.random()-.5)*50,vy:20+Math.random()*60}))};flits=1;knal(groot?.9:.6,groot?600:420,groot?1.4:.9)};
 
 const start=(klein)=>{plan=[];pijl=[];vonk=[];naamP=null;t0=0;const p=(t,f)=>plan.push([t,f]);let t=.2;
  if(!klein){p(0,()=>$('toneel').classList.add('donker'));p(.3,()=>$('toneel').classList.remove('donker'));t=1.7;for(const n of['3','2','1']){p(t,()=>{beeld('tekst',n,.55);klok(392)});t+=1.05}
@@ -47,15 +51,16 @@ const start=(klein)=>{plan=[];pijl=[];vonk=[];naamP=null;t0=0;const p=(t,f)=>pla
  if(klein){p(t+.4,()=>start(true))}else{p(t,()=>{$('wens').hidden=false;[523,659,784].forEach((f,i)=>setTimeout(()=>klok(f,.16),i*170))});for(let i=0;i<14;i++)p(t+.4+i*.8,()=>zij(.75))}
  plan.sort((a,b)=>a[0]-b[0])};
 const stip=(k,x,y,r,a)=>{c.globalAlpha=a;c.drawImage(gloed(k),x-r,y-r,r*2,r*2)};
-const stil=()=>{if(!W)return;const q=punten('tekst',nu.n||'Jij');c.clearRect(0,0,W,H);for(const[x,y]of q.p)stip(KL[nu.k][0],x,y,Math.max(4,q.stap*1.05),1);c.globalAlpha=1};
+const stil=()=>{if(!W)return;const q=punten('tekst',nu.n||'Jij');c.clearRect(0,0,W,H);legStrak(strak('tekst',nu.n||'Jij',q),1)};
 const beeldje=nw=>{requestAnimationFrame(beeldje);if(rust||!W)return;const dt=Math.min(.04,(nw-vorige)/1000||0);vorige=nw;if(!vol&&scrollY>H+200)return;t0+=dt;while(plan.length&&plan[0][0]<=t0)plan.shift()[1]();
  c.clearRect(0,0,W,H);if(flits>.02){c.globalAlpha=flits*.35;c.drawImage(gloed(KL[nu.k][0]),-W*.3,-H*.5,W*1.6,H*1.7);flits*=.92}
  c.globalCompositeOperation='lighter';
  pijl=pijl.filter(p=>{p.l+=dt;const k=Math.min(1,p.l/p.d),e=1-(1-k)*(1-k);for(let i=0;i<5;i++){const j=Math.max(0,e-i*.03);stip('#ffd98a',p.x+(p.tx-p.x)*j,p.y+(p.ty-p.y)*j,5-i*.7,1-i*.18)}if(k>=1){if(p.m>.5)bloem(p.tx,p.ty,p.m);return false}return true});
  const dim=naamP&&naamP.t<naamP.duur+.4?.72:1;
  vonk=vonk.filter(p=>{p.l+=dt;if(p.l>p.d)return false;const w=Math.exp(-2.4*dt);p.vx*=w;p.vy=p.vy*w+(KERST?26:46)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const a=(1-p.l/p.d)*dim;c.globalAlpha=a*.7;c.strokeStyle=p.k;c.lineWidth=2;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*.13,p.y-p.vy*.13);c.stroke();stip(p.k,p.x,p.y,5.5,a);return true});
- if(naamP){const n=naamP;n.t+=dt;const uit=n.t-n.duur-.5;for(const p of n.p){const k=Math.max(0,Math.min(1,(n.t-p.z)/.55)),e=1-Math.pow(1-k,4);let x=p.x0+(p.x-p.x0)*e,y=p.y0+(p.y-p.y0)*e,a=.82+.18*Math.sin(n.t*9+p.w);if(uit>0){x+=p.vx*uit;y+=p.vy*uit+70*uit*uit;a*=Math.max(0,1-uit/.9)}if(a>0)stip(p.k,x,y,n.r,a)}if(uit>.9)naamP=null}
- c.globalCompositeOperation='source-over';if(KERST||nu.s==='winter'){if(!sneeuw.length)for(let i=0;i<70;i++)sneeuw.push([Math.random(),Math.random(),1+Math.random()*2.2,Math.random()*6]);c.fillStyle='#fff';c.globalAlpha=.75;for(const q of sneeuw){q[1]=(q[1]+dt*q[2]*.028)%1;c.beginPath();c.arc(q[0]*W+Math.sin(nw/1400+q[3])*9,q[1]*H,q[2],0,7);c.fill()}}c.globalAlpha=1};
+ c.globalCompositeOperation='source-over';if(KERST||nu.s==='winter'){if(!sneeuw.length)for(let i=0;i<70;i++)sneeuw.push([Math.random(),Math.random(),1+Math.random()*2.2,Math.random()*6]);c.fillStyle='#fff';c.globalAlpha=.75;for(const q of sneeuw){q[1]=(q[1]+dt*q[2]*.028)%1;c.beginPath();c.arc(q[0]*W+Math.sin(nw/1400+q[3])*9,q[1]*H,q[2],0,7);c.fill()}}c.globalAlpha=1;c.globalCompositeOperation='lighter';
+ if(naamP){const n=naamP;n.t+=dt;const uit=n.t-n.duur-.5,vast=uit>0?Math.max(0,1-uit/.12):Math.max(0,Math.min(1,(n.t-.5)/.22));if(vast>0){c.globalCompositeOperation='source-over';legStrak(n.g,vast);c.globalCompositeOperation='lighter'}if(vast<1)for(const p of n.p){const k=Math.max(0,Math.min(1,(n.t-p.z)/.55)),e=1-Math.pow(1-k,4);let x=p.x0+(p.x-p.x0)*e,y=p.y0+(p.y-p.y0)*e,a=.82+.18*Math.sin(n.t*9+p.w);if(uit>0){x+=p.vx*uit;y+=p.vy*uit+70*uit*uit;a*=Math.max(0,1-uit/.9)}if(a>0)stip(p.k,x,y,n.r,a)}if(uit>.9)naamP=null}
+ c.globalCompositeOperation='source-over';c.globalAlpha=1};
 
 // --- maken, bekijken, versturen
 const velden=['naam','tekst','van'];let mt;
