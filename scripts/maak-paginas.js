@@ -306,7 +306,7 @@ function maakPagina(info, lade, mega, aftel, zoekrij) {
       window.LK.ga(pad, true);
       const app = document.querySelector('#app').cloneNode(true);
       const links = Array.from(document.querySelectorAll('a[href^="/"]')).map(a => a.getAttribute('href'))
-        .filter(h => h.indexOf('//') !== 0 && h.indexOf('?') === -1 && h.indexOf('#') === -1); /* 2-12-2026 (keuring): geen '#'-adressen als losse pagina (kerstwensen/#kort/ stond in de sitemap) */
+        .filter(h => h.indexOf('//') !== 0 && h.indexOf('?') === -1 && h.indexOf('#') === -1 && !/^\/(nieuwjaarswensen|kerstwens-versturen)(\/|$)/.test(h)); /* 23-12-2026: de wensshows zijn losse pagina's (scripts/wensshow/) */ /* 2-12-2026 (keuring): geen '#'-adressen als losse pagina (kerstwensen/#kort/ stond in de sitemap) */
       /* Stap 3 indeling: alleen de eerste 24 kaarten staan in de pagina; het echte aantal staat in het filterblok ('1409 producten'). */
       const aantalEl = app.querySelector('.werkbalk .aantal');
       const aantal = aantalEl ? (parseInt(aantalEl.textContent.replace(/\D/g, ''), 10) || 0) : app.querySelectorAll('.prodkaart').length;
@@ -521,6 +521,9 @@ function maakPagina(info, lade, mega, aftel, zoekrij) {
     return d;
   };
   const urls = paginas.filter(p => !p.geenIndex && !(p.prod && p.prod.status === 'uitverkocht') && !HOOFDPAGINA[p.pad] && verhuisdPaden.indexOf(p.pad) === -1).map(p => '  <url><loc>' + SITE + p.pad + '</loc><lastmod>' + lastmod(p) + '</lastmod></url>');
+  /* WENSSHOWS (23-12-2026): losse pagina's, wel in de sitemap; de kerstshow alleen in december t/m tweede kerstdag. */
+  for (const [pad, mag, d] of [['/nieuwjaarswensen/', true, '2026-12-23'], ['/kerstwens-versturen/', vandaag.slice(5) >= '12-01' && vandaag.slice(5) <= '12-26', '2026-12-23']])
+    if (mag && fs.existsSync(path.join(ROOT, pad, 'index.html'))) urls.push('  <url><loc>' + SITE + pad + '</loc><lastmod>' + d + '</lastmod></url>');
   try { const k = Object.keys(LM).sort(); fs.writeFileSync(LM_F, '{\n' + k.map(x => JSON.stringify(x) + ':' + JSON.stringify(LM[x])).join(',\n') + '\n}\n'); } catch (e) { console.error('lastmod.json niet bewaard:', e.message); }
   { const tel = {}; urls.forEach(u => { const d = (u.match(/<lastmod>([^<]+)/) || [])[1]; tel[d] = (tel[d] || 0) + 1; }); console.log('sitemap lastmod (alleen bij echte verandering): vandaag ' + (tel[vandaag] || 0) + ' van ' + urls.length + ' adressen'); }
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join('\n') + '\n</urlset>\n');

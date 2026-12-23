@@ -106,7 +106,7 @@ fieldset{{border:0;padding:0;margin:0}}legend{{font-weight:700;padding:0;margin-
 @media(max-width:680px){{form{{grid-template-columns:1fr}}textarea{{height:104px}}}}
 </style>
 <style>.kiesst{{background:var(--navy);color:#fff;padding-block:14px 16px}}.kiesst fieldset .rail{{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}}.kiesst legend{{margin-bottom:10px;font-size:17px}}
-.stijl{{position:relative;cursor:pointer;display:grid;gap:4px;text-align:center;font-weight:600;font-size:15px}}.stijl input{{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}}.stijl svg{{width:100%;height:clamp(74px,10vw,120px);border-radius:12px;border:2px solid #ffffff40;display:block}}
+.stijl{{position:relative;cursor:pointer;display:grid;gap:4px;text-align:center;font-weight:600;font-size:15px}}.stijl input{{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}}.stijl svg{{width:100%;height:auto;aspect-ratio:3/2;border-radius:12px;border:2px solid #ffffff40;display:block}}
 .stijl:has(:checked) svg{{border-color:#f0c56a;box-shadow:0 0 0 2px #f0c56a}}.stijl:has(:checked) span{{color:#f0c56a}}.stijl:has(:focus-visible) svg{{outline:3px solid #fff;outline-offset:3px}}@media(max-width:680px){{.kiesst fieldset .rail{{grid-template-columns:repeat(3,1fr)}}}}</style>
 <div class="kiesst"><div class="b"><fieldset><legend>Kies je stijl</legend><div class="rail">{stijlen}</div></fieldset></div></div>
 <div class="maak"><div class="b"><h1>{T["h1"]}</h1><p class="lead">{T["lead"]}</p>

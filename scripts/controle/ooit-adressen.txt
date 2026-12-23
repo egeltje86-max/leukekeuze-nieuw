@@ -1101,6 +1101,7 @@
 /info/over-ons/
 /info/privacy/
 /info/voorwaarden/
+/kerstwens-versturen/
 /kerstwensen/
 /kleurplaten/
 /kleurplaten/dino/
@@ -1109,6 +1110,7 @@
 /kleurplaten/winter/
 /lootjes-trekken/
 /nachtje-weg/
+/nieuwjaarswensen/
 /p/1dag-b495b19402/
 /p/999g-048e0e6e80/
 /p/999g-999bom01/

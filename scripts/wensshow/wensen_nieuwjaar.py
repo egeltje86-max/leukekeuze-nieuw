@@ -88,7 +88,7 @@ W = [
 "Het oude jaar gaat zachtjes dicht,\nhet nieuwe geeft weer ruimte en licht.",
 "De oliebollen zijn haast op,\nde kurk springt vrolijk van de dop.\nProost op alles wat straks begint,\nen op geluk dat jou steeds vindt!",
 "Een beetje geluk, een beetje geduld,\nen dat 2027 je wensen vervult.",
-"Twaalf slagen klinken door de nacht,\neen heel nieuw jaar dat op ons wacht.\nIk wens je vrede, lef en geluk,\nen niets wat valt dat gaat ook stuk.",
+"Twaalf slagen klinken door de nacht,\neen heel nieuw jaar dat op ons wacht.\nIk hoop dat het je brengt, heel zacht,\nnog meer geluk dan je had verwacht.",
 "Geen lange tekst, geen groot gebaar,\ngewoon van mij: een heel mooi jaar.",
 "Voor buurman, tante, vriend of nicht:\neen jaar vol warmte en vol licht."]),
 ("steun","Na een zwaar jaar","Als het afgelopen jaar zwaar was","Voor iemand die verdriet heeft, ziek is of een moeilijk jaar achter zich laat. Vrolijke uitroeptekens laten we hier weg.",[

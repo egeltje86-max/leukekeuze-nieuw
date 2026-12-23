@@ -25,6 +25,22 @@
     try { localStorage.setItem('skipgc', 't'); } catch (e) {}
     try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])eigen=1&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
   }
+  /* WENSSHOWS (23-12-2026, GO Marius): /kerstwens-versturen/ en /nieuwjaarswensen/ zijn losse pagina's (scripts/wensshow/), dus gewoon laden en niet via de app.
+     De kerstshow staat t/m 26-12 in de links, de nieuwjaarsshow t/m 10-1. Uit: window.LK_WENSSHOW = false. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="/kerstwens-versturen/"],a[href^="/nieuwjaarswensen/"]');
+    if (a) e.stopPropagation();
+  }, true);
+  function wensShow(soort) {
+    if (window.LK_WENSSHOW === false) return false;
+    var d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
+    return soort === 'kerst' ? md >= 1201 && md <= 1226 : md >= 1220 || md <= 110;
+  }
+  function wensShowBlok() {
+    var k = function (naar, kop, tekst) { return '<a href="' + naar + '" style="display:block;margin:14px 0 0;padding:16px 18px;border-radius:18px;background:#1b2647;border:1px solid #e4b75a;color:#fff;text-decoration:none"><strong style="display:block;font:600 21px/1.2 var(--f-kop);color:#f7d77f">' + kop + '</strong><span style="display:block;margin-top:4px;font-size:16px;color:#fff">' + tekst + ' ›</span></a>'; };
+    return (wensShow('kerst') ? k('/kerstwens-versturen/', 'Stuur een kerstwens met lichtjes', 'Iemands naam in kerstlichtjes aan de hemel, met jouw wens. Gratis via WhatsApp') : '') +
+      (wensShow('nieuwjaar') ? k('/nieuwjaarswensen/', 'Nieuwjaarswens met vuurwerk', 'Iemands naam knalt in de lucht, met jouw wens. Gratis via WhatsApp') : '');
+  }
   /* Oude adressen met # (bijv. leukekeuze.nl/#/c/wonen) omzetten naar het echte adres */
   if (/^#\//.test(location.hash)) {
     try { history.replaceState(null, '', netjes(location.hash.slice(1))); } catch (e) {}
@@ -4887,6 +4903,13 @@
     if (window.LK_SEIZOENLINK === false) return loot;
     var d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
     var wens = ['/kerstwensen/', 'Kerstwensen om te sturen: kopieer of deel via WhatsApp', 'kerstwensen', 'Kerstwensen'];
+    var kShow = ['/kerstwens-versturen/', 'Stuur gratis een kerstwens met lichtjes: iemands naam aan de hemel', 'kerstshow', 'Kerstwens met lichtjes'];
+    var nShow = ['/nieuwjaarswensen/', 'Stuur gratis een nieuwjaarswens met vuurwerk: iemands naam in de lucht', 'nieuwjaarshow', 'Nieuwjaarswens met vuurwerk'];
+    if (window.LK_WENSSHOW !== false) {
+      if (md >= 1222 && md <= 1224) return [['/collectie/last-minute-kerstcadeau/', 'Te laat om te bestellen? Geef een cadeau per mail', 'permail', 'Cadeau per mail'], kShow];
+      if (md >= 1225 && md <= 1226) return [kShow, nShow];
+      if (md >= 1227 || md <= 106) return [nShow, ['/collectie/last-minute-kerstcadeau/', 'Nog een cadeau nodig? Geef het per mail', 'permail', 'Cadeau per mail']];
+    }
     if (md >= 1206 && md <= 1221) return [['/collectie/op-tijd-voor-kerst/', 'Nog op tijd voor kerst? Cadeaus die snel in huis zijn', 'optijdkerst', 'Nog op tijd voor kerst'], wens];
     if (md >= 1222 && md <= 1224) return [['/collectie/last-minute-kerstcadeau/', 'Te laat om te bestellen? Geef een cadeau per mail', 'permail', 'Cadeau per mail'], wens];
     if (md >= 1225 && md <= 1231) return [['/kerstwensen/#nieuwjaar', 'Wensen voor kerst en nieuwjaar: kopieer of deel via WhatsApp', 'kerstwensen', 'Kerst- en nieuwjaarswensen'], ['/collectie/last-minute-kerstcadeau/', 'Nog een cadeau nodig? Geef het per mail', 'permail', 'Cadeau per mail']];
@@ -6278,7 +6301,7 @@
     var cadeaus = kpProducten(((window.LK_TOPVAST || {})['/c/cadeaus/kerst'] || []), 8);
     var algemeen = kaart(KW_KAARTEN, 8);
     return paginakop({ titel: 'Kerstwensen 2026', tekst: intro, kruimel: [{ tekst: 'Kerst', naar: '/c/cadeaus/kerst' }, { tekst: 'Kerstwensen' }] }) +
-      '<div class="binnen kw">' + gidsKop('kerst', true) +
+      '<div class="binnen kw">' + gidsKop('kerst', true) + wensShowBlok() +
         '<nav class="kw-soorten" aria-label="Kies een soort kerstwens">' + KW_SOORT.map(function (s) {
           return '<a class="chip" href="/kerstwensen/#' + s.slug + '" data-kw-naar="' + s.slug + '">' + esc(s.naam) + ' <small>' + s.wensen.length + '</small></a>';
         }).join('') + '</nav>' +
@@ -10416,7 +10439,7 @@
       '<div class="lade-label">Acties</div><div class="lade-links">' + collectiesVan('acties').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       '<div class="lade-label">Cadeau-ideeën</div><div class="lade-links">' + collectiesVan('ideeen').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       (ULT ? filmLade : '') +
-      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'Keuzehulp') + link('/gids', 'Cadeaugidsen') + link('/etalage/', 'De etalage') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + link('/kerstwensen/', 'Kerstwensen') + link('/verjaardagswensen/', 'Verjaardagswensen') + link('/buren-briefje/', 'Briefje voor de buren') + link('/vrijgezellenfeest-opdrachten/', 'Vrijgezellenfeest-opdrachten') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
+      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'Keuzehulp') + link('/gids', 'Cadeaugidsen') + link('/etalage/', 'De etalage') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + (wensShow('kerst') ? link('/kerstwens-versturen/', 'Kerstwens met lichtjes') : '') + (wensShow('nieuwjaar') ? link('/nieuwjaarswensen/', 'Nieuwjaarswens met vuurwerk') : '') + link('/kerstwensen/', 'Kerstwensen') + link('/verjaardagswensen/', 'Verjaardagswensen') + link('/buren-briefje/', 'Briefje voor de buren') + link('/vrijgezellenfeest-opdrachten/', 'Vrijgezellenfeest-opdrachten') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
   }
   /* Collecties in twee groepen: acties (kortingen) en cadeau-ideeën. Verborgen collecties blijven bereikbaar via hun adres. */
   var COLLECTIE_ACTIES = ['black-friday', 'aanbiedingen', 'kortingscodes'];
