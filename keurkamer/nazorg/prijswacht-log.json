@@ -1,20 +1,5 @@
 [
 {
-"tijd": "2026-12-03T12:30",
-"deel": "0",
-"nagekeken": 3977,
-"gelezen": 2911,
-"klopt": 2628,
-"prijs": 240,
-"weg": 36,
-"groteSprong": 2,
-"twijfel": [
-"Favoshop"
-],
-"opSite": 486,
-"seconden": 1000
-},
-{
 "tijd": "2026-12-03T16:30",
 "deel": "1",
 "nagekeken": 3884,
@@ -855,5 +840,21 @@
 ],
 "opSite": 170,
 "seconden": 741
+},
+{
+"tijd": "2026-12-23T12:30",
+"deel": "0",
+"nagekeken": 3723,
+"gelezen": 2681,
+"klopt": 2524,
+"prijs": 89,
+"weg": 16,
+"groteSprong": 6,
+"twijfel": [
+"Favoshop",
+"eu.fragrance.com"
+],
+"opSite": 185,
+"seconden": 824
 }
 ]
