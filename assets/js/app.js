@@ -9679,13 +9679,13 @@
       ],
       slot: 'Meer romantische ideeën staan bij <a href="/c/valentijn">Liefde & Valentijn</a>. Zoek je iets voor hem? Lees dan <a href="/gids/valentijnscadeau-voor-hem">Valentijnscadeau voor hem</a>.' },
     { slug: 'valentijnscadeau-voor-hem', beeld: 'cl-casio-a168', vakken: ['valentijn/voor-hem', 'valentijn', 'cadeaus/voor-hem'],
-      titel: 'Valentijnscadeau voor hem: romantisch, maar niet zoetsappig', kort: 'Een horloge, een leren armband, iets met zijn naam of een avond samen. Van €22 tot €80.',
-      intro: 'Een valentijnscadeau voor hem vinden is lastig. Veel mannen houden niet van roze hartjes, maar vinden een romantisch gebaar stiekem wel heel fijn. Kies daarom iets wat hij echt gebruikt en wat toch iets van jou zegt: een mooi horloge, een armband die hij elke dag draagt of een avond samen. Hier zijn de beste ideeën.',
+      titel: 'Valentijnscadeau voor hem: romantisch, maar niet zoetsappig', kort: 'Een horloge, een lekkere geur, iets met zijn naam of een avond samen. Van €24 tot €83.',
+      intro: 'Een valentijnscadeau voor hem vinden is lastig. Veel mannen houden niet van roze hartjes, maar vinden een romantisch gebaar stiekem wel heel fijn. Kies daarom iets wat hij echt gebruikt en wat toch iets van jou zegt: een mooi horloge, een geur die bij hem past of een avond samen. Hier zijn de beste ideeën.',
       delen: [
-        { kop: 'Iets om elke dag te dragen', tekst: 'Een horloge of een stoere armband. Elke keer dat hij erop kijkt, denkt hij aan jou.',
-          ids: ['bol-9200000107690810', 'cl-casio-a168', 'bol-9300000267824769', 'bol-9300000047747066', 'myka-11003216232'] },
-        { kop: 'Met zijn naam erop', tekst: 'Persoonlijk en toch stoer: een gegraveerde heupfles, een sleutelhanger of armband met een naam, of een bierglas met een tekening van jullie foto.',
-          ids: ['smartp-11ee960dc1', 'myka-1101505104', 'myka-11003446256', 'mmf-63b50c895d'] },
+        { kop: 'Iets om elke dag te dragen', tekst: 'Een horloge of een lekkere geur. Elke keer dat hij erop kijkt of hem ruikt, denkt hij aan jou.',
+          ids: ['bol-9200000107690810', 'cl-casio-a168', 'cl-le-male', 'bol-9200000106871502', 'cl-boss-bottled'] },
+        { kop: 'Met zijn naam erop', tekst: 'Persoonlijk en toch stoer: een gegraveerde heupfles of een bierglas met een tekening van jullie foto.',
+          ids: ['smartp-11ee960dc1', 'mmf-63b50c895d', 'mmf-63b16f5c97'] },
         { kop: 'Voor de man die van mooie spullen houdt', tekst: 'Een cocktailset voor een avond samen, een goede scheerset of een leren portemonnee.',
           ids: ['bol-9300000170256799', 'dvzn-208667', 'bol-9300000272321914', 'lookin-f777c5ca61'] },
         { kop: 'Tip: plan er iets bij', tekst: 'Mannen vinden een gezamenlijke activiteit vaak het leukste cadeau. Geef bij je cadeau een plan: samen uit eten, een avond cocktails maken of een dagje weg.' }
@@ -9996,8 +9996,8 @@
       ['Wat geef je je vriendin voor Valentijn?', 'Een sieraad met een hartje, rozen die niet verwelken of een verwenmoment. Met een handgeschreven kaartje erbij zegt het meer dan een duur cadeau.'],
       ['Wanneer is het Valentijnsdag?', 'Elk jaar op 14 februari.'],
       ['Hoeveel geef je uit aan een valentijnscadeau?', 'Dat bepaal je zelf. In deze gids lopen de ideeën van ongeveer 10 tot 180 euro, dus er is voor elk budget iets.']] },
-    'valentijnscadeau-voor-hem': { top: [['Onze topkeuze', 'bol-9300000267824769'], ['Om samen te gebruiken', 'bol-9300000170256799'], ['Om uit te pakken', 'cl-casio-a168']], faq: [
-      ['Wat geef je je vriend voor Valentijn?', 'Iets wat hij elke dag gebruikt en dat toch iets van jou zegt: een horloge, een armband of iets met zijn naam erop.'],
+    'valentijnscadeau-voor-hem': { top: [['Onze topkeuze', 'cl-le-male'], ['Om samen te gebruiken', 'bol-9300000170256799'], ['Om uit te pakken', 'cl-casio-a168']], faq: [
+      ['Wat geef je je vriend voor Valentijn?', 'Iets wat hij elke dag gebruikt en dat toch iets van jou zegt: een horloge, een lekkere geur of iets met zijn naam erop.'],
       ['Is een romantisch cadeau voor een man niet te zoetsappig?', 'Niet als je iets kiest wat bij hem past. Laat de roze hartjes weg en kies voor leer, hout of iets om samen te doen.'],
       ['Wanneer moet ik een cadeau met naam bestellen?', 'Op tijd: sieraden met een gravure worden vaak speciaal gemaakt en hebben een paar dagen nodig. Kijk bij de winkel naar de levertijd.']] },
     'cadeau-1-jaar-samen': { top: [['Onze topkeuze', 'bol-9300000074464628'], ['Om samen te doen', 'bol-9300000226609761'], ['Klein gebaar', 'bol-9300000084984419']], faq: [
