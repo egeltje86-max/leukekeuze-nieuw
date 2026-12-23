@@ -50,10 +50,10 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-600-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-500-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="preload" as="script" href="assets/js/app.js?v=71737037753193" fetchpriority="high">
-  <link rel="preload" as="script" href="assets/js/data.js?v=86807935774515" fetchpriority="high">
+  <link rel="preload" as="script" href="assets/js/app.js?v=17455191722510" fetchpriority="high">
+  <link rel="preload" as="script" href="assets/js/data.js?v=21866673996685" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/stijl.css?v=182094462006151">
-  <link rel="stylesheet" href="assets/css/licht.css?v=96851711867088">
+  <link rel="stylesheet" href="assets/css/licht.css?v=203659218115131">
   <link rel="stylesheet" href="assets/css/straat.css?v=72603343247983">
   <!-- Snelheid (31-10-2026): de grote productlijst laadt los van de pagina (async, lage prioriteit): de tekst en foto's staan al in de HTML.
        app.js start pas als de lijst er is (seintje 'lk-producten' aan het eind van het bestand). -->
@@ -86,7 +86,7 @@
       if (!d || !d.p) return; N = d.p; var laat = alles();
       if (laat && window.LK_HERTEKEN) window.LK_HERTEKEN();
       if (document.readyState === 'loading') addEventListener('DOMContentLoaded', scherm); else scherm(); }).catch(function () {}); } catch (x) {} })();</script>
-  <script>(function () { var s = "assets/js/producten-site.js?v=98506345896168", t = "assets/js/topkeuze.js?v=171369824234799";
+  <script>(function () { var s = "assets/js/producten-site.js?v=1946731026639", t = "assets/js/topkeuze.js?v=171369824234799";
     function zet(src, prio, klaar, mis) { var e = document.createElement('script'); e.src = src; e.async = true; if (prio) e.setAttribute('fetchpriority', prio); if (klaar) e.onload = klaar; if (mis) e.onerror = mis; document.head.appendChild(e); }
     function laad() { if (laad.k) return; laad.k = 1; zet(s, 'low'); zet(t, 'low', function () { try { window.dispatchEvent(new Event('lk-top')); } catch (x) {} }); }
     window.LK_LAAD_VOL = laad;
@@ -118,7 +118,7 @@
        Eerst alleen met ?proef=combi, nu voor iedereen (zie hieronder): de kop zoals hij was (aftellen, menu, logo, hartje, onderbalk) met de winkels eronder,
        en een donkere versie die de instelling van de telefoon of computer volgt (keuze in het menu: Automatisch, Licht of Donker; ook ?thema=donker|licht|auto).
        Het donkere bestand laadt alleen als de donkere versie aan staat. -->
-  <meta name="lk-donker" content="assets/css/donker.css?v=49720728947848">
+  <meta name="lk-donker" content="assets/css/donker.css?v=146336366315394">
   <!-- LIVE voor iedereen sinds 22-11-2026 09:18 (Marius: 'Dit is fantastisch go'). Zelf de lichte kop van 21-11 zien: ?proef=combi-uit (blijft onthouden; weer aan: ?proef=combi).
        Helemaal uit: window.LK_COMBI = false. -->
   <!-- IEDEREEN LICHT (30-11-2026, Marius: 'ik wil weer de lichte versie op de site'; 'ik vind dat toch mooier'): de lichte site is weer de standaard.
@@ -179,7 +179,7 @@
   <!-- Toegankelijkheid (31-10-2026): met de tab-toets meteen naar de inhoud springen. Onzichtbaar tot je ernaartoe tabt. -->
   <a class="spring" href="#app">Naar de inhoud</a>
 
-  <div class="aftel aftel3" data-aftel="" role="navigation" aria-label="Aftellen"><a class="a3 a3-kerst" href="/c/cadeaus/kerst/"><span class="a3-r"><span class="a3-getal">3</span><small>dagen tot</small></span><b>Kerst</b></a></div>
+  <div class="aftel aftel3" data-aftel="" role="navigation" aria-label="Aftellen"><a class="a3 a3-kerst" href="/c/cadeaus/kerst/"><span class="a3-r"><span class="a3-getal">2</span><small>dagen tot</small></span><b>Kerst</b></a></div>
 
   <div class="topbalk">
     <div class="binnen">
@@ -311,7 +311,7 @@
   <div class="toast" data-toast role="status" aria-live="polite"></div>
 
   <script>window.LK_DETAILS_DEEL={"kado-463d51a4db":{"url":"https://partner.kado-versturen.nl/c?c=13055&m=466600&a=516846&r=&u=https%3A%2F%2Fwww.kado-versturen.nl%2Fproduct%2F10319111%2Fcadeau-zus-set-fleece-plaid-deken-panter-print-met-zus-jij-bent-de-liefste-mok.html","winkelUrl":"https://partner.kado-versturen.nl/c?c=13055&m=466600&a=516846&r=&u=https%3A%2F%2Fwww.kado-versturen.nl%2Fproduct%2F10319111%2Fcadeau-zus-set-fleece-plaid-deken-panter-print-met-zus-jij-bent-de-liefste-mok.html","subVast":true,"gecontroleerd":"2026-11-17","herkomst":"kieslijst","uitverkochtSinds":"2026-11-05","waarom":"Fleece plaid met panterprint plus een mok met \"Zus, jij bent de liefste\"."}};</script>
-  <script src="assets/js/data.js?v=86807935774515"></script>
+  <script src="assets/js/data.js?v=21866673996685"></script>
   <script src="assets/js/teksten.js?v=75701365470467"></script>
   <script src="assets/js/gedeeld.js?v=121361129975847"></script>
   <script src="assets/js/etalage.js?v=43403425713168"></script><!-- ETALAGEKEURMEESTER (29-11-2026): Nova's keuze per pagina, zie gedeeld.js -->
@@ -320,9 +320,9 @@
   <!-- ETALAGES (3-12-2026, testversie): de gegevens van de vijf etalages, alleen op de homepage en /etalage/ (klein bestand). -->
   <script>(function () { if (/^\/(etalage\/?)?$/.test(location.pathname)) document.write('<script src="assets/js/etalages.js?v=24862157008310"><\/script>'); })();</script>
   <script>/* GIDSEN (20-12-2026): datum van de laatste echte verandering en het advies per cadeau, alleen op /gids/ */
-    (function () { if (/^\/gids\//.test(location.pathname)) document.write('<script src="assets/js/gidsadvies.js?v=199147324685507"><\/script>'); })();</script>
+    (function () { if (/^\/gids\//.test(location.pathname)) document.write('<script src="assets/js/gidsadvies.js?v=242593744105436"><\/script>'); })();</script>
   <script src="assets/js/straat.js?v=188372635175297"></script>
-  <script src="assets/js/app.js?v=71737037753193"></script>
+  <script src="assets/js/app.js?v=17455191722510"></script>
   <script src="assets/js/goudmijn.js?v=137315781777399"></script>
   <!-- Bezoekersteller: GoatCounter (Nederlands, gratis, zonder cookies, bewaart geen persoonsgegevens).
        Telt de eerste pagina zelf; elke volgende pagina binnen de site telt app.js via 'lk-route'. -->

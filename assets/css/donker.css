@@ -1459,6 +1459,19 @@ html.donker .zoek .zoek-tips .zt-chips a{border:1px solid rgba(217,168,72,0.3);b
 html.donker .zoek .zoek-tips .zt-chips a svg{color:#e7c893}
 html.donker.donker .zoek .zoek-tips .zt-bovenrij{background:#223359;color:#eee7da}
 html.donker.donker .zoek .zoek-tips button.zt-dicht{color:#eee7da}
+html.donker .bb-form{background:#1c263c;border:1px solid rgba(217,168,72,0.3)}
+html.donker .bb-form label{color:#eee7da}
+html.donker .bb-form label small{color:#a3aaba}
+html.donker .bb-form input:not([type=checkbox]):not([type=radio]),html.donker .bb-form select{border:1px solid rgba(217,168,72,0.3);background:#1c263c;color:#eee7da}
+html.donker .bb-vink input{accent-color:#eee7da}
+html.donker .bb-toon legend{color:#eee7da}
+html.donker .bb-toon .chip input{accent-color:#eee7da}
+html.donker .bb-brief{background:#1c263c;border:1px solid rgba(217,168,72,0.3);color:#eee7da;box-shadow:0 6px 20px rgba(0,0,0,0.158)}
+html.donker .bb-noot{color:#a3aaba}
+html.donker .vo-kaart{border:1px solid rgba(217,168,72,0.3);background:#1c263c;color:#eee7da}
+html.donker .vo-bingo{border:2px solid #2e406b}
+html.donker .vo-vak{border:1px solid rgba(217,168,72,0.3);background:#1c263c;color:#eee7da}
+html.donker .vo-vrij{background:#f2cb74}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}

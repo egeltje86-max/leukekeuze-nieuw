@@ -1,4 +1,5 @@
 /
+/buren-briefje/
 /c/beauty-verzorging/
 /c/beauty-verzorging/bad-douche/
 /c/beauty-verzorging/bad-douche/bad-doucheproducten/
@@ -656,6 +657,7 @@
 /c/spellen-puzzels/kaart-partyspellen/partyspellen/
 /c/spellen-puzzels/kinderspellen/
 /c/spellen-puzzels/kinderspellen/kinderspellen/
+/c/spellen-puzzels/partyspellen/
 /c/spellen-puzzels/pokemon-verzamelkaarten/
 /c/spellen-puzzels/pokemon-verzamelkaarten/andere-verzamelkaarten/
 /c/spellen-puzzels/pokemon-verzamelkaarten/boxen-collecties/
@@ -845,6 +847,7 @@
 /c/wonen/woonaccessoires/
 /c/wonen/woondecoratie/
 /c/wonen/woondecoratie/beelden-decoratie/
+/c/wonen/woondecoratie/feestversiering/
 /c/wonen/woondecoratie/klokken/
 /c/wonen/woondecoratie/opbergen-dienbladen/
 /c/wonen/woondecoratie/spaarpotten/
@@ -1048,6 +1051,7 @@
 /gids/cadeau-wijnliefhebber/
 /gids/cadeau-zelf-maken/
 /gids/cadeau-zwangere-vrouw/
+/gids/dry-january/
 /gids/geuren-trends-2026/
 /gids/housewarming-cadeau/
 /gids/hypes-2026/
@@ -1087,6 +1091,7 @@
 /gids/valentijnscadeau-voor-hem/
 /gids/verlanglijstje-maken/
 /gids/virale-cadeaus-2026/
+/gids/vrijgezellenfeest/
 /gids/weekendje-weg-cadeau/
 /info/colofon/
 /info/contact/
@@ -1739,6 +1744,10 @@
 /p/bbqkop-bf458bb562/
 /p/bbqkop-e5adec0dcb/
 /p/bbqkop-f5aee3d850/
+/p/beauti-0c66c55189/
+/p/beauti-3051fb8f99/
+/p/beauti-4a9389b7f6/
+/p/beauti-9c3a97e549/
 /p/beauti-df0f2d6adb/
 /p/beauty-02ccc9f5c9/
 /p/beauty-0628c634d2/
@@ -2020,8 +2029,10 @@
 /p/bloom-fa44bdf226/
 /p/bloompost-305235d16a/
 /p/boeken-0ae0425e14/
+/p/boeken-29abb5820f/
 /p/boeken-77576e7700/
 /p/boeken-b4ca80eae9/
+/p/boeken-c5513a7f1c/
 /p/boeken-ebcfb9c1a9/
 /p/boekw-00223886cb/
 /p/boekw-0c564d3e0f/
@@ -2111,6 +2122,7 @@
 /p/boekw-f4d6189cfb/
 /p/boekw-f63c379e31/
 /p/boekw-f97acb7544/
+/p/bol-0a195a09ed/
 /p/bol-1000004003218771/
 /p/bol-1000004005698820/
 /p/bol-1000004007411823/
@@ -2225,11 +2237,14 @@
 /p/bol-1004004013408530/
 /p/bol-1004004013420572/
 /p/bol-1004004013638652/
+/p/bol-30007dffbc/
+/p/bol-47823a6de7/
 /p/bol-666777555/
 /p/bol-666778924/
 /p/bol-666877180/
 /p/bol-666877182/
 /p/bol-666877184/
+/p/bol-7a75144802/
 /p/bol-9000000011158007/
 /p/bol-9000000011421062/
 /p/bol-9000000012387629/
@@ -12468,6 +12483,7 @@
 /p/coppen-c8790cf699/
 /p/coppen-d50aa8de85/
 /p/coppens-010f47deb8/
+/p/coppens-03664e862b/
 /p/coppens-06015895c1/
 /p/coppens-0df6ce7047/
 /p/coppens-137dc19905/
@@ -12485,9 +12501,11 @@
 /p/coppens-47558f1b59/
 /p/coppens-4847149ddd/
 /p/coppens-497174bc7f/
+/p/coppens-4a0e35c8f8/
 /p/coppens-4c7edbccfd/
 /p/coppens-4d0a837a29/
 /p/coppens-4d8bdfd0aa/
+/p/coppens-5095668fee/
 /p/coppens-521f053c28/
 /p/coppens-5879347ada/
 /p/coppens-5a8a0f1135/
@@ -12517,6 +12535,7 @@
 /p/coppens-a730ec566a/
 /p/coppens-a9303a3047/
 /p/coppens-b221bf51a6/
+/p/coppens-b6846f51aa/
 /p/coppens-ba34071c25/
 /p/coppens-baae66425a/
 /p/coppens-be921e917d/
@@ -14251,6 +14270,7 @@
 /p/dvzn-357166/
 /p/dvzn-358202/
 /p/dvzn-3583f90c36/
+/p/dvzn-3597258aff/
 /p/dvzn-35d91b12fb/
 /p/dvzn-362282/
 /p/dvzn-363bb0eb04/
@@ -14568,6 +14588,7 @@
 /p/dvzn-783693/
 /p/dvzn-784562/
 /p/dvzn-78c24d82bd/
+/p/dvzn-78cb0bad85/
 /p/dvzn-791023/
 /p/dvzn-791146a6e2/
 /p/dvzn-794561/
@@ -15612,6 +15633,7 @@
 /p/foodim-254edfb272/
 /p/foodim-27daa38e92/
 /p/foodim-401509f439/
+/p/foodim-4d1a621517/
 /p/foodim-57085f597a/
 /p/foodim-6fa5373db8/
 /p/foodim-7442e5e4fa/
@@ -15782,8 +15804,10 @@
 /p/goodfu-0ae440705b/
 /p/goodfu-188ad65e34/
 /p/goodfu-19a7cb1c2e/
+/p/goodfu-20024790d3/
 /p/goodfu-28150a616d/
 /p/goodfu-2bbc671bd8/
+/p/goodfu-302de7536e/
 /p/goodfu-34ff908750/
 /p/goodfu-3c261a47ec/
 /p/goodfu-40f54e9006/
@@ -16192,6 +16216,7 @@
 /p/hema-21967bbed6/
 /p/hema-22014fd170/
 /p/hema-242c9fc831/
+/p/hema-25c3507138/
 /p/hema-25fc5cf4ad/
 /p/hema-26d4841077/
 /p/hema-27310077d5/
@@ -16211,6 +16236,7 @@
 /p/hema-3bbc996968/
 /p/hema-3c25674700/
 /p/hema-3c2c0a86d3/
+/p/hema-3eb5952ca2/
 /p/hema-3f0c9f514c/
 /p/hema-3f2f9e7cee/
 /p/hema-3f5c3c1a76/
@@ -16237,6 +16263,7 @@
 /p/hema-4e5f57602c/
 /p/hema-4f711f0ecd/
 /p/hema-4fc7b80dd5/
+/p/hema-4fd24defa3/
 /p/hema-50ef22a166/
 /p/hema-521a727d68/
 /p/hema-558e0ea494/
@@ -16372,6 +16399,7 @@
 /p/hema-b3719f140c/
 /p/hema-b3d21fd98d/
 /p/hema-b464603a82/
+/p/hema-b57bccad94/
 /p/hema-b596197caa/
 /p/hema-b5de796ac4/
 /p/hema-b6111e4e84/
@@ -16421,6 +16449,7 @@
 /p/hema-d6fb696345/
 /p/hema-d8416d5900/
 /p/hema-d8877fbcc3/
+/p/hema-d89ee9f242/
 /p/hema-d8cb03a416/
 /p/hema-d8f42713f8/
 /p/hema-d9618f33c7/
@@ -16683,6 +16712,8 @@
 /p/invul-1e7547a35d/
 /p/invul-27a15b45db/
 /p/invul-2e7d362218/
+/p/invul-3a5c9ad4bf/
+/p/invul-4d71b57459/
 /p/invul-4dbb6019c7/
 /p/invul-4f443d8bb8/
 /p/invul-583768469f/
@@ -16690,6 +16721,7 @@
 /p/invul-5f7b962ea8/
 /p/invul-688b9c5e60/
 /p/invul-6af635bc58/
+/p/invul-6b33604136/
 /p/invul-706bdf9da3/
 /p/invul-70cc1a56d7/
 /p/invul-731358af7e/
@@ -16701,12 +16733,14 @@
 /p/invul-98e900db69/
 /p/invul-9d487ba07b/
 /p/invul-9ebae6e003/
+/p/invul-a54542bcbe/
 /p/invul-a54a1cb76a/
 /p/invul-ab5b9913b2/
 /p/invul-ad95c16552/
 /p/invul-c0623a48ce/
 /p/invul-c1d20d9a6d/
 /p/invul-c27b2ed978/
+/p/invul-c50a768b59/
 /p/invul-cfb61847b3/
 /p/invul-d0b9267317/
 /p/invul-dab5722972/
@@ -17945,6 +17979,7 @@
 /p/megaga-d03d4974c4/
 /p/meubel-42c861c8ba/
 /p/meubel-f810f9d809/
+/p/mindf-5b4c8317fd/
 /p/mindf-6e1985bec2/
 /p/miscot-50154fd205/
 /p/miscota-50154fd205/
@@ -19209,11 +19244,21 @@
 /p/presta-3f1126d9bd/
 /p/presta-659366693b/
 /p/presta-953610dc90/
+/p/primod-00872c99f9/
+/p/primod-10da5fb31d/
 /p/primod-14d6dd5546/
+/p/primod-337e953586/
+/p/primod-37b75e35ff/
+/p/primod-44857e71ea/
 /p/primod-6b22c374ef/
+/p/primod-7ca8fa8723/
+/p/primod-8b60bbdcc0/
 /p/primod-983a7b6f71/
 /p/primod-ca52eb59c7/
+/p/primod-cf367c4bd2/
 /p/primod-df30f7eeb3/
+/p/primod-e2a3c962c8/
+/p/primod-e77beee6f2/
 /p/profot-24c030da55/
 /p/pry-g5412/
 /p/pry-k102/
@@ -20210,6 +20255,8 @@
 /p/toptui-def2de6751/
 /p/toptui-f14f848eb7/
 /p/trendm-09764ceb4f/
+/p/trendm-12a59de8e7/
+/p/trendm-274bda2f7a/
 /p/trendm-39b3047a63/
 /p/trendm-3ab6f9e0b7/
 /p/trendm-3b5d8fbb1f/
@@ -20220,17 +20267,21 @@
 /p/trendm-62b5131d21/
 /p/trendm-64dfbd8273/
 /p/trendm-6a7495fab2/
+/p/trendm-7075708087/
 /p/trendm-7d10a12abb/
 /p/trendm-868e092805/
 /p/trendm-8afea5bcfd/
 /p/trendm-8c44ec3807/
 /p/trendm-910f91a292/
 /p/trendm-a5eb9e38b8/
+/p/trendm-ac0960e80b/
 /p/trendm-b0933781c5/
+/p/trendm-b47781a7f3/
 /p/trendm-ccb03d4ecc/
 /p/trendm-d2ab160d2b/
 /p/trendm-d885ad10e5/
 /p/trendm-e2114e54a2/
+/p/trendm-eab1881f20/
 /p/trendm-f32fdf834a/
 /p/trendm-ff81e04a8c/
 /p/ts24-0f118a57d0/
@@ -20838,6 +20889,7 @@
 /p/westwing-ff826b515f/
 /p/westwing-fff7cfda46/
 /p/wijnkring-f931d1f82b/
+/p/wijnvo-1ce7e519b8/
 /p/wijnvo-310de2de95/
 /p/wijnvo-41714055ba/
 /p/wijnvo-440e07dec7/
@@ -21029,6 +21081,7 @@
 /p/ww-are21159289689/
 /p/ww-avz33357527004/
 /p/ww-b06e854bce/
+/p/ww-b19e5c367a/
 /p/ww-bao82316218483/
 /p/ww-biz23330946939/
 /p/ww-biz44789210918/
@@ -21058,6 +21111,7 @@
 /p/ww-caf578638d/
 /p/ww-camcam-hydrofiel/
 /p/ww-cbfcda3c64/
+/p/ww-cee9a62727/
 /p/ww-crt25086104213/
 /p/ww-cul65584203300/
 /p/ww-cum14853182640/
@@ -21464,6 +21518,7 @@
 /p/zv-owsc01549022uni/
 /sint-rijmmachine/
 /tiktok/
+/verjaardagswensen/
 /vonk/
 /voor/
 /voor/baby/
@@ -21594,5 +21649,6 @@
 /voor/tieners/sieraden/
 /voor/tieners/spellen-puzzels/
 /voor/tieners/sport-darts/
+/vrijgezellenfeest-opdrachten/
 /winkels/
 /woordzoeker/

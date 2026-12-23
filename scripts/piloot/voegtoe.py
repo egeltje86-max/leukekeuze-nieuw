@@ -29,6 +29,8 @@ PRE.update({'Looking Good Today': 'lgt', 'Westwing': 'ww', 'Pillowbuddies': 'pil
 PRE.update({'Bax Music': 'bax'})
 # 24-11-2026 (ERBIJ-lijst Awin): Nespresso en Yves Rocher
 PRE.update({'Nespresso': 'nesp', 'Yves Rocher': 'yr'})
+# 23-12-2026 (ERBIJ-lijst januari): zelfde voorvoegsel als de producten die er al staan
+PRE.update({'The Mindful Shop': 'mindf'})
 def DOEL_LEEG(l):
     """13-11-2026 (grote keuring): een partnerlink zonder adres bij de winkel (r=https://?channable=... in de feed van Massamarkt).
     De winkelknop komt dan nergens uit. Waar = de link noemt wel een doel, maar dat doel is leeg."""

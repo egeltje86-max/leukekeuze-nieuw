@@ -3572,3 +3572,29 @@ html.donker .zoek .zoek-tips button.zt-dicht { color: #eee7da; }
 /* 13-12-2026 (nachtcontrole): lange winkelnamen in de knop van een gids stonden 5 tot 11 px buiten het kader */
 .gi-knop{max-width:100%;min-width:0;white-space:normal;text-align:center;line-height:1.2}
 .gi-acties .gi-knop{flex:0 1 auto}
+
+/* ================== BRIEFJE VOOR DE BUREN (23-12-2026): /buren-briefje/ ================== */
+.bb-form{display:grid;gap:12px;background:#FFFCF7;border:1px solid #E5D7BE;border-radius:16px;padding:16px}
+.bb-form label{display:grid;gap:6px;font-weight:700;color:#141A2A;font-size:15px}
+.bb-form label small{font-weight:500;color:#5F667A}
+.bb-form input:not([type=checkbox]):not([type=radio]),.bb-form select{min-height:44px;border:1px solid #E5D7BE;border-radius:12px;padding:8px 12px;font:inherit;font-weight:500;background:#fff;color:#141A2A;width:100%;box-sizing:border-box}
+.bb-twee{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bb-form .bb-vink{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}
+.bb-vink input{width:22px;height:22px;accent-color:#1F2B48}
+.bb-toon{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.bb-toon legend{font-weight:700;margin-bottom:6px;color:#141A2A}
+.bb-toon .chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.bb-toon .chip input{accent-color:#1F2B48}
+.bb-brief{background:#fff;border:1px solid #E5D7BE;border-radius:16px;padding:22px 20px;font-size:16px;line-height:1.65;color:#141A2A;box-shadow:0 6px 20px rgba(10,16,32,.06)}
+.bb-knoppen{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.bb-knoppen .knop{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.bb-noot{font-size:14px;color:#5F667A;margin-top:10px}
+
+/* ===== VRIJGEZELLENFEEST-OPDRACHTEN (23-12-2026) ===== */
+.vo-keuze { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 14px; }
+.vo-kaart { min-height: 96px; padding: 20px; border: 1px solid #E5D7BE; border-radius: 16px; background: #FFFCF7; font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; line-height: 1.4; color: #141A2A; display: flex; align-items: center; }
+.vo-bingo { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 2px solid #1F2B48; border-radius: 12px; overflow: hidden; margin: 12px 0; }
+.vo-vak { border: 1px solid #E5D7BE; min-height: 74px; padding: 6px 4px; font-size: .78rem; line-height: 1.25; display: flex; align-items: center; justify-content: center; text-align: center; background: #fff; color: #141A2A; overflow-wrap: anywhere; hyphens: auto; }
+.vo-vrij { background: #F2CB74; font-weight: 800; }
+.vo-lijst { padding-left: 1.4em; display: grid; gap: 8px; line-height: 1.5; }
+@media (min-width: 700px) { .vo-vak { min-height: 96px; font-size: .92rem; } }

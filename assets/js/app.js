@@ -6249,7 +6249,8 @@
   ];
   /* Kerstkaarten van Kaartje2go voor iedereen (de christelijke en de sterkte-kaarten staan bij hun eigen soort). */
   var KW_KAARTEN = ['kaartj-42fead4d88', 'kaartj-1042f9d60b', 'kaartj-297d787222', 'kaartj-06813f9203', 'kaartj-894de4a575', 'kaartj-104d71c9ba', 'kaartj-93a9a33a52', 'kaartj-28233a8f91'];
-  function kwTel(pad) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: pad, title: 'Kerstwensen', event: true }); } catch (e) {} }
+  function kwTel(pad) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: pad, title: 'Wensen', event: true }); } catch (e) {} }
+  function kwPre(el) { var k = el && el.closest && el.closest('.kw'); return (k && k.getAttribute('data-kw-tel')) || 'kerstwensen'; }
   function kwAantal() { return KW_SOORT.reduce(function (n, s) { return n + s.wensen.length; }, 0); }
   function kwWens(s, w, i) {
     var html = esc(w).replace(/\n/g, '<br>');
@@ -6312,7 +6313,7 @@
     var naar = e.target.closest('[data-kw-naar]');
     if (naar) {
       var doel = document.getElementById(naar.getAttribute('data-kw-naar'));
-      if (doel && doel.scrollIntoView) { e.preventDefault(); e.stopPropagation(); doel.scrollIntoView({ behavior: 'smooth', block: 'start' }); kwTel('kerstwensen/naar/' + naar.getAttribute('data-kw-naar')); }
+      if (doel && doel.scrollIntoView) { e.preventDefault(); e.stopPropagation(); doel.scrollIntoView({ behavior: 'smooth', block: 'start' }); kwTel(kwPre(naar) + '/naar/' + naar.getAttribute('data-kw-naar')); }
       return;
     }
     var kop = e.target.closest('[data-kw-kopieer]');
@@ -6322,15 +6323,472 @@
       kwKopieerTekst(tekst, function (ok) {
         if (ok) { kop.classList.add('ok'); var sp = kop.querySelector('span'); if (sp) sp.textContent = 'Gekopieerd'; setTimeout(function () { kop.classList.remove('ok'); if (sp) sp.textContent = 'Kopieer'; }, 1800); }
         else { try { var r = document.createRange(); r.selectNodeContents(p); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (x) {} }
-        if (typeof rijmToast === 'function') rijmToast(ok ? 'Kerstwens gekopieerd' : 'Kopiëren lukt niet: de tekst is geselecteerd');
+        if (typeof rijmToast === 'function') rijmToast(ok ? ((kop.closest('.kw') && kop.closest('.kw').getAttribute('data-kw-naam')) || 'Kerstwens') + ' gekopieerd' : 'Kopiëren lukt niet: de tekst is geselecteerd');
       });
-      kwTel('kerstwensen/kopieer/' + kop.getAttribute('data-kw-kopieer'));
+      kwTel(kwPre(kop) + '/kopieer/' + kop.getAttribute('data-kw-kopieer'));
       return;
     }
     var wa = e.target.closest('[data-kw-wa]');
-    if (wa) kwTel('kerstwensen/whatsapp/' + wa.getAttribute('data-kw-wa'));
+    if (wa) kwTel(kwPre(wa) + '/whatsapp/' + wa.getAttribute('data-kw-wa'));
   }, true);
 
+  /* ================== VERJAARDAGSWENSEN (23-12-2026, Marius: 'site klaar voor januari, speel in op verjaardagen'): /verjaardagswensen/ ==================
+     Zelfde opzet als de kerstwensen (kwWens, klasse .kw, kopiëren en WhatsApp). Zoekwoorden (OpenSEO 23-12): verjaardagswensen 1.900, verjaardagskaart tekst 1.600,
+     verjaardag gedicht 480, gefeliciteerd tekst 260, felicitatie tekst verjaardag 140. Alle wensen zelf geschreven; Bijbelteksten uit de Statenvertaling.
+     Telling: verjaardagswensen/kopieer|whatsapp|naar/<soort>. Uit: window.LK_VERJAARDAGSWENSEN = false. */
+  var VJ_SOORT = [
+    { slug: 'kort', naam: 'Kort', titel: 'Korte verjaardagswensen', tekst: 'Voor een appje, een kaartje met weinig ruimte of onder een foto.', wensen: [
+      'Gefeliciteerd! Maak er een prachtige dag van.',
+      'Hoera, je bent jarig! Geniet ervan.',
+      'Van harte gefeliciteerd en een heel fijn nieuw levensjaar!',
+      'Proost op jou! Fijne verjaardag.',
+      'Alle goeds voor je nieuwe jaar. Gefeliciteerd!',
+      'Een dag vol taart, cadeaus en lieve mensen. Gefeliciteerd!',
+      'Gefeliciteerd! Op naar een jaar vol mooie momenten.',
+      'Jarig? Dan mag je vandaag alles. Gefeliciteerd!',
+      'Fijne verjaardag! Je verdient het allemaal.',
+      'Weer een jaartje wijzer. Van harte!',
+      'Een hele dikke felicitatie voor de jarige!',
+      'Gefeliciteerd, en dat er nog vele mogen volgen!'
+    ]},
+    { slug: 'lief', naam: 'Lief', titel: 'Lieve verjaardagswensen', tekst: 'Voor de mensen die je echt iets wilt zeggen.', wensen: [
+      'Gefeliciteerd! Ik ben zo blij dat jij in mijn leven bent. Ik hoop dat je vandaag net zo verwend wordt als je verdient.',
+      'Van harte gefeliciteerd! Bedankt voor alle lach, alle steun en alle gezellige momenten. Op naar nog veel meer.',
+      'Lieve jarige, ik wens je een jaar vol rust, plezier en mensen die je laten zien hoe bijzonder je bent.',
+      'Gefeliciteerd! Je maakt de wereld een stukje mooier, gewoon door jezelf te zijn.',
+      'Ik wens je vandaag veel liefde, lekker eten en een moment voor jezelf. Fijne verjaardag!',
+      'Een nieuw jaar, nieuwe kansen. Ik hoop dat al je wensen uitkomen. Gefeliciteerd!',
+      'Gefeliciteerd! Ik hoop dat je vandaag voelt hoeveel mensen om je geven, want dat zijn er veel.',
+      'Op jouw verjaardag wil ik je even laten weten: wat ben ik blij met jou. Maak er een mooie dag van.',
+      'Lieve jarige, ik wens je een jaar met veel gezondheid, kleine geluksmomentjes en grote dromen.',
+      'Gefeliciteerd! Ik denk vandaag extra aan je, ook al kan ik er niet bij zijn.',
+      'Van harte! Je bent een kanjer en dat mag vandaag best even gezegd worden.',
+      'Ik hoop dat dit jaar je mooiste wordt. Je verdient alle geluk van de wereld. Gefeliciteerd!'
+    ]},
+    { slug: 'grappig', naam: 'Grappig', titel: 'Grappige verjaardagswensen', tekst: 'Voor wie van een lach houdt. Zonder grove grappen, dus ook voor de kaart naar je tante.', wensen: [
+      'Gefeliciteerd! Je bent niet ouder geworden, je bent gewoon een upgrade.',
+      'Weer een jaar ouder, maar gelukkig nog geen dag wijzer. Gefeliciteerd!',
+      'Gefeliciteerd! Maak je geen zorgen over je leeftijd: de kaarsjes zijn gewoon goed voor de verwarming.',
+      'Hoera, jarig! Vandaag tellen de calorieën van de taart niet mee. Dat is wetenschappelijk bewezen. Ongeveer.',
+      'Je bent nu officieel te oud om te zeggen dat je jong bent, en te jong om te zeggen dat je oud bent. Gefeliciteerd!',
+      'Gefeliciteerd! Je bent als een goede wijn: hoe ouder, hoe meer mensen er vroeg naar huis willen.',
+      'Leeftijd is maar een getal. In jouw geval wel een behoorlijk groot getal. Gefeliciteerd!',
+      'Gefeliciteerd! Ik had een cadeau voor je, maar ik kon het niet loslaten.',
+      'Weer een jaar ouder? Kijk het van de zonnige kant: je bent nog steeds jonger dan je volgende verjaardag.',
+      'Gefeliciteerd! Volgens mij zie je er geen dag ouder uit dan gisteren.',
+      'Proficiat! De kaarsjes kosten inmiddels meer dan de taart, maar jij bent het waard.',
+      'Gefeliciteerd! Nog even en je krijgt korting bij de kapper. Of was dat al zo?',
+      'Op je verjaardag mag je alles. Behalve de afwas laten staan. Grapje, vandaag ook dat. Gefeliciteerd!',
+      'Gefeliciteerd! Ik heb je leeftijd even opgezocht, en ik zeg het tegen niemand.'
+    ]},
+    { slug: 'ouders', naam: 'Mama en papa', titel: 'Verjaardagswensen voor mama of papa', tekst: 'Voor je moeder, vader of schoonouders.', wensen: [
+      'Lieve mama, gefeliciteerd! Bedankt voor alles wat je elke dag voor ons doet. Je bent de allerbeste.',
+      'Lieve papa, van harte gefeliciteerd! Ik ben trots dat jij mijn vader bent.',
+      'Gefeliciteerd mam! Je bent mijn voorbeeld, mijn steun en mijn favoriete kok. Geniet van je dag.',
+      'Gefeliciteerd pap! Je grappen worden met het jaar slechter, maar ik zou ze voor geen goud willen missen.',
+      'Lieve mama, op jouw verjaardag wil ik je één ding zeggen: dankjewel. Voor alles.',
+      'Lieve papa, gefeliciteerd! Ik hoop dat je vandaag eens lekker achterover leunt. Je hebt het verdiend.',
+      'Gefeliciteerd lieve ouder! Ik wens je een jaar vol gezondheid, rust en heel veel gezelligheid.',
+      'Gefeliciteerd schoonmama! Bedankt dat je me zo warm in de familie hebt opgenomen.',
+      'Gefeliciteerd schoonpapa! Fijn dat je er bent, en bedankt voor alle goede raad.',
+      'Lieve mam en pap, op deze dag denk ik extra aan jullie. Gefeliciteerd!'
+    ]},
+    { slug: 'vrienden', naam: 'Vriend en vriendin', titel: 'Verjaardagswensen voor een vriend of vriendin', tekst: 'Voor je beste vriendin, je maatje of je partner.', wensen: [
+      'Gefeliciteerd bestie! Zonder jou zou mijn leven een stuk saaier zijn. Op naar nog veel meer avonturen.',
+      'Gefeliciteerd maat! Vanavond trakteer jij, dat is de regel.',
+      'Lieve vriendin, gefeliciteerd! Bedankt voor alle lachbuien, lange gesprekken en spontane plannen.',
+      'Gefeliciteerd! Echte vrienden zie je niet elke dag, maar ze zijn er altijd. Jij bent er zo één.',
+      'Gefeliciteerd lieverd! Ik ben zo blij met jou. Vandaag draait alles om jou.',
+      'Gefeliciteerd schat! Ik hou van je, vandaag en alle andere dagen ook.',
+      'Gefeliciteerd! Ik weet al je geheimen, dus ik denk dat je me dit jaar nog wel even moet houden.',
+      'Van harte! Op nog heel veel jaren vriendschap, slechte foto\'s en goede herinneringen.',
+      'Gefeliciteerd! Ik hoop dat je vandaag net zo hard lacht als wij altijd samen doen.',
+      'Lieve vriend, gefeliciteerd! Bedankt dat je altijd klaarstaat. Vandaag sta ik voor jou klaar.'
+    ]},
+    { slug: 'collega', naam: 'Collega', titel: 'Verjaardagswensen voor een collega', tekst: 'Voor op de kaart die rondgaat op het werk, of in de groepsapp.', wensen: [
+      'Gefeliciteerd! Fijn om met je samen te werken. Geniet van je dag en van de taart.',
+      'Van harte gefeliciteerd namens het hele team! Maak er een mooie dag van.',
+      'Gefeliciteerd! Bedankt voor je gezelligheid en je hulp. We wensen je een top jaar.',
+      'Hoera, jarig! Vandaag mag je de koffie laten halen. Gefeliciteerd!',
+      'Gefeliciteerd! Op een jaar met veel plezier, op het werk en daarbuiten.',
+      'Alle goeds voor je nieuwe levensjaar! Fijne verjaardag, van je collega\'s.',
+      'Gefeliciteerd met je verjaardag. Wij wensen u een prettige dag en een goed nieuw levensjaar.',
+      'Gefeliciteerd! Zonder jou zou de koffiehoek een stuk stiller zijn.'
+    ]},
+    { slug: 'kind', naam: 'Kind', titel: 'Verjaardagswensen voor een kind', tekst: 'Voor een zoon, dochter, neefje, nichtje of kleinkind.', wensen: [
+      'Hoera, je bent jarig! Gefeliciteerd, je bent een topper.',
+      'Gefeliciteerd! Ik hoop dat je heel veel cadeautjes krijgt en dat de taart héél lekker is.',
+      'Hiep hiep hoera, jij bent jarig vandaag! Heel veel plezier op je feestje.',
+      'Gefeliciteerd lieve schat! Wat word je groot. We zijn zo trots op je.',
+      'Gefeliciteerd! Je bent weer een jaartje ouder, sterker en slimmer. Geniet van je dag!',
+      'Lieve jarige, gefeliciteerd! Ik hoop dat al je wensen uitkomen.',
+      'Gefeliciteerd! Vandaag ben jij de baas. Nou ja, bijna.',
+      'Van harte gefeliciteerd met je verjaardag! Een dikke knuffel van mij.'
+    ]},
+    { slug: 'opa-oma', naam: 'Opa en oma', titel: 'Verjaardagswensen voor opa of oma', tekst: 'Voor de liefste opa\'s en oma\'s, ook van de kleinkinderen.', wensen: [
+      'Lieve oma, gefeliciteerd! Bij jou is het altijd gezellig. We houden van je.',
+      'Lieve opa, gefeliciteerd! Bedankt voor alle verhalen, spelletjes en wijze woorden.',
+      'Gefeliciteerd oma! Je bent de beste oma van de hele wereld, en dat weet iedereen.',
+      'Gefeliciteerd opa! Op nog heel veel jaren samen.',
+      'Lieve opa en oma, gefeliciteerd! We wensen je een jaar vol gezondheid en gezelligheid.',
+      'Van harte gefeliciteerd! We zijn zo blij met zo\'n lieve oma.',
+      'Gefeliciteerd opa! Je bent nog steeds de held van de kleinkinderen.',
+      'Lieve oma, gefeliciteerd! Bedankt voor alle knuffels en koekjes.'
+    ]},
+    { slug: 'kroonjaar', naam: '18, 30, 40, 50', titel: 'Verjaardagswensen voor een kroonjaar', tekst: 'Voor 18, 30, 40, 50 (Abraham of Sarah), 60 en ouder.', wensen: [
+      'Gefeliciteerd met je 18e! Volwassen op papier, maar blijf vooral jezelf.',
+      'Achttien! Rijbewijs, stemmen en zelf je afspraken bij de tandarts maken. Gefeliciteerd!',
+      'Gefeliciteerd met je 30e! De twintigers waren een warming-up, nu begint het echte werk.',
+      'Dertig en fantastisch. Gefeliciteerd met deze mijlpaal!',
+      'Gefeliciteerd met je 40e! Het leven begint bij veertig, dus jij bent eigenlijk net geboren.',
+      'Veertig jaar en nog steeds niet uitgeleerd. Gefeliciteerd!',
+      'Gefeliciteerd, je hebt Abraham gezien! Hij zag er trouwens prima uit voor zijn leeftijd.',
+      'Gefeliciteerd, je hebt Sarah gezien! Vijftig jaar en mooier dan ooit.',
+      'Een halve eeuw! Gefeliciteerd met je 50e. Op naar de volgende helft.',
+      'Gefeliciteerd met je 60e! Zestig jaar wijsheid, en nog steeds even gezellig.',
+      'Gefeliciteerd met je 65e! Tijd voor alles waar je nooit tijd voor had.',
+      'Gefeliciteerd met deze bijzondere verjaardag! Wat een prachtig aantal jaren vol verhalen.'
+    ]},
+    { slug: 'rijmpjes', naam: 'Rijmpjes', titel: 'Verjaardagsgedichtjes en rijmpjes', tekst: 'Korte gedichtjes voor op de kaart. Pas de naam of het aantal jaren gerust aan.', wensen: [
+      'Hiep hiep hoera, wat een dag,\nwaarop ik jou feliciteren mag!',
+      'Een jaartje ouder, een jaartje wijs,\nvoor jou vandaag de hoofdprijs!',
+      'Taart op tafel, kaarsjes aan,\nvandaag mag jij in het zonnetje staan.',
+      'Slingers aan de muur, ballonnen in de lucht,\nvandaag wordt het feest, van jou gaat de zucht.\nGefeliciteerd!',
+      'Weer een jaar voorbij gevlogen,\nmet veel lachen, soms wat zorgen.\nIk wens je nu een jaar vol licht,\nmet elke dag een blij gezicht.',
+      'Je bent een kanjer, je bent een held,\ndat wordt vandaag eens hardop verteld.\nGefeliciteerd!',
+      'Voor de jarige een dikke zoen,\nvandaag hoef je helemaal niets te doen!',
+      'Rozen zijn rood, de taart is zoet,\nik wens jou een verjaardag die je goed doet.',
+      'Een kaartje met een wens erop,\nvoor de jarige: jij bent top!',
+      'Kaarsjes uitblazen, wens erbij,\nik hoop dat hij uitkomt, voor jou en voor mij.'
+    ]},
+    { slug: 'te-laat', naam: 'Te laat', titel: 'Verjaardagswensen als je te laat bent', tekst: 'Vergeten? Het kan iedereen gebeuren. Met deze wensen maak je het goed.', wensen: [
+      'Ik ben te laat, maar mijn felicitatie is er niet minder om. Nog van harte gefeliciteerd!',
+      'Oeps, ik heb je verjaardag gemist. Nog heel veel geluk in je nieuwe jaar!',
+      'Beter laat dan nooit: gefeliciteerd! Ik hoop dat je een mooie dag hebt gehad.',
+      'Mijn agenda liet me in de steek, maar ik niet. Alsnog gefeliciteerd!',
+      'Ik vier je verjaardag gewoon wat langer. Nog van harte gefeliciteerd!'
+    ]},
+    { slug: 'christelijk', naam: 'Christelijk', titel: 'Christelijke verjaardagswensen', tekst: 'Met een zegenwens of een Bijbeltekst. De Bijbelteksten komen uit de Statenvertaling.', kaarten: ['k2g-262302', 'k2g-260248', 'k2g-297720'], wensen: [
+      'Gefeliciteerd! Ik wens je een jaar vol Gods zegen, kracht en vreugde.',
+      '‘De HEERE zegene u, en behoede u!’ (Numeri 6:24) Van harte gefeliciteerd met je verjaardag.',
+      '‘Dit is de dag, die de HEERE gemaakt heeft; laat ons op denzelve ons verheugen en verblijd zijn.’ (Psalm 118:24) Gefeliciteerd!',
+      'Gefeliciteerd! Dat God je dit nieuwe levensjaar mag leiden en bewaren.',
+      'Van harte gefeliciteerd. We danken God voor jou en wensen je een gezegend jaar.',
+      'Gefeliciteerd! Ik bid dat je dit jaar Gods liefde en nabijheid mag ervaren.'
+    ]},
+    { slug: 'engels', naam: 'Engels', titel: 'Engelse verjaardagswensen', tekst: 'Voor familie of vrienden in het buitenland.', wensen: [
+      'Happy birthday! Wishing you a day full of love and laughter.',
+      'Happy birthday! May all your wishes come true.',
+      'Cheers to another year of you! Happy birthday.',
+      'Happy birthday to someone who makes the world a little brighter.',
+      'Another year older, another year wiser. Happy birthday!',
+      'Have the best birthday ever! You deserve it.',
+      'Sending you a big birthday hug from far away.',
+      'Happy birthday! Let\'s celebrate soon.'
+    ]}
+  ];
+  function vjAantal() { return VJ_SOORT.reduce(function (n, s) { return n + s.wensen.length; }, 0); }
+  function verjaardagswensenPagina() {
+    var n = vjAantal();
+    var hk = (location.hash || '').slice(1);
+    if (hk && VJ_SOORT.some(function (s) { return s.slug === hk; })) setTimeout(function () { var el = document.getElementById(hk); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); }, 80);
+    zetTitel('Verjaardagswensen: ' + n + ' teksten voor de kaart of een appje');
+    var intro = n + ' verjaardagswensen voor de kaart of een appje: kort, lief, grappig, voor mama, papa, een vriendin, collega of kind, voor een kroonjaar en als rijmpje. Tik op een wens om hem te kopiëren, of stuur hem meteen via WhatsApp.';
+    window.LK_SEO = intro;
+    var faq = [
+      ['Wat schrijf je op een verjaardagskaart?', 'Begin met de naam (‘Lieve Sanne,’), schrijf een wens die bij die persoon past en sluit af met je naam. Een herinnering aan iets wat jullie samen deden maakt een gewone wens meteen persoonlijk.'],
+      ['Wat is een korte verjaardagswens?', 'Bijvoorbeeld: ‘Gefeliciteerd! Maak er een prachtige dag van.’ of ‘Proost op jou! Fijne verjaardag.’ Hierboven staan er nog veel meer bij ‘Korte verjaardagswensen’.'],
+      ['Wat schrijf je op een kaart voor een collega?', 'Houd het vriendelijk en kort: feliciteer, bedank voor de fijne samenwerking en wens een mooie dag. Bij een collega die je niet goed kent kun je ‘u’ schrijven. Voorbeelden staan bij ‘Verjaardagswensen voor een collega’.'],
+      ['Wat schrijf je als je een verjaardag vergeten bent?', 'Wees eerlijk en houd het luchtig, bijvoorbeeld: ‘Beter laat dan nooit: gefeliciteerd!’ Meer staat bij ‘Verjaardagswensen als je te laat bent’.'],
+      ['Mag ik deze verjaardagswensen gebruiken?', 'Ja. Je mag ze gratis gebruiken op je eigen kaarten, in een appje of op sociale media, en ze aanpassen zoals je wilt.']
+    ];
+    var kaart = function (ids, max) { return kpProducten(ids, max); };
+    var T = window.LK_TOPVAST || {};
+    var cadeaus = kpProducten((T['/gelegenheid/verjaardag'] || []), 8);
+    return paginakop({ titel: 'Verjaardagswensen', tekst: intro, kruimel: [{ tekst: 'Verjaardag', naar: '/gelegenheid/verjaardag' }, { tekst: 'Verjaardagswensen' }] }) +
+      '<div class="binnen kw" data-kw-tel="verjaardagswensen" data-kw-naam="Verjaardagswens">' + gidsKop('moment', true) +
+        '<nav class="kw-soorten" aria-label="Kies een soort verjaardagswens">' + VJ_SOORT.map(function (s) {
+          return '<a class="chip" href="/verjaardagswensen/#' + s.slug + '" data-kw-naar="' + s.slug + '">' + esc(s.naam) + ' <small>' + s.wensen.length + '</small></a>';
+        }).join('') + '</nav>' +
+        VJ_SOORT.map(function (s, i) {
+          var k = s.kaarten ? kaart(s.kaarten, 4) : '';
+          return (i === 3 && cadeaus ? '<section class="sectie kw-cadeaus"><h2>Nog een cadeau nodig?</h2><p>Een paar verjaardagscadeaus die vaak gekozen worden. Bestel bij de winkel en het komt meestal binnen een paar dagen.</p><div class="prodgrid">' + cadeaus + '</div>' +
+            '<p class="wzk-verder"><a href="/gelegenheid/verjaardag">Alle verjaardagscadeaus</a> · <a href="/gelegenheid/verjaardag/haar">Voor haar</a> · <a href="/gelegenheid/verjaardag/hem">Voor hem</a> · <a href="/gelegenheid/verjaardag/kinderen">Voor kinderen</a> · <a href="/gelegenheid/verjaardag/collega">Voor een collega</a></p></section>' : '') +
+            '<section class="sectie kw-soort" id="' + s.slug + '"><h2>' + esc(s.titel) + '</h2><p>' + esc(s.tekst) + '</p>' +
+            '<ul class="kw-lijst">' + s.wensen.map(function (w, j) { return kwWens(s, w, j); }).join('') + '</ul>' +
+            (k ? '<h3 class="kw-kaartkop">Kaarten die hierbij passen</h3><div class="prodgrid">' + k + '</div>' : '') +
+            '</section>';
+        }).join('') +
+        '<section class="sectie kw-tips"><h2>Zo maak je je verjaardagskaart persoonlijk</h2><ul>' +
+          '<li><strong>Begin met de naam.</strong> ‘Lieve oma’ of ‘Hoi Tim’ leest meteen warmer dan alleen een wens.</li>' +
+          '<li><strong>Noem één herinnering.</strong> Een uitje, een grap of iets waar je die persoon dankbaar voor bent.</li>' +
+          '<li><strong>Kies de toon die past.</strong> Grappig voor je maatje, lief voor je moeder, netjes voor een collega.</li>' +
+          '<li><strong>Zet je naam eronder.</strong> Bij een gezin: alle namen, of ‘de familie De Vries’.</li>' +
+        '</ul></section>' +
+        '<section class="sectie kp-ook"><h2>Meer voor een verjaardag</h2><p class="wzk-verder"><a href="/buren-briefje/">Briefje voor de buren maken</a> · <a href="/gids/cadeau-30-jaar/">Cadeau 30 jaar</a> · <a href="/gids/cadeau-40-jaar/">Cadeau 40 jaar</a> · <a href="/gids/cadeau-50-jaar/">Cadeau 50 jaar</a> · <a href="/gids/cadeau-18-jaar/">Cadeau 18 jaar</a> · <a href="/vonk/">Keuzehulp</a></p></section>' +
+        '<section class="sectie wzk-vragen"><h2>Vragen over verjaardagswensen</h2>' + faq.map(kpVraag).join('') + kpLd(faq) + '</section>' +
+      '</div>';
+  }
+  /* ================== VRIJGEZELLENFEEST-OPDRACHTEN (23-12-2026, Marius: 'speel in op vrijgezellenfeesten'): /vrijgezellenfeest-opdrachten/ ==================
+     Opdrachten trekken en een bingokaart om te printen. Alleen grappig, nooit gemeen: geen vernedering, geen alcohol moeten, niemand aanraken. */
+  var VO_OPDR = {
+    vrijgezel: [
+      'Laat een voorbijganger een goed huwelijksadvies opschrijven op een servetje.',
+      'Maak een groepsfoto waarop iedereen dezelfde gekke pose doet.',
+      'Zing het refrein van het lievelingsnummer van jullie als stel.',
+      'Vertel in één minuut hoe jullie elkaar hebben leren kennen. De groep raadt wat er niet klopt.',
+      'Bedenk een liefdesgedicht van vier regels over je partner en lees het voor.',
+      'Laat drie mensen raden wanneer je gaat trouwen.',
+      'Verzamel vijf handtekeningen van mensen met dezelfde voornaam als je partner, of met dezelfde eerste letter.',
+      'Bestel iets in een café of winkel met een accent naar keuze van de groep.',
+      'Doe een kort dansje op het nummer dat de groep kiest.',
+      'Maak een selfie met iemand die al langer dan 25 jaar getrouwd is.',
+      'Leer van een onbekende een woord in een andere taal en gebruik het de rest van de dag.',
+      'Beantwoord drie vragen over je partner. Fout? Dan kiest de groep jouw volgende liedje.',
+      'Spreek een korte videoboodschap in voor je partner, voor op de bruiloft.',
+      'Laat iemand je een compliment geven en geef er twee terug.',
+      'Maak met de groep een levend standbeeld van jullie trouwfoto.',
+      'Ruil een klein voorwerp met een onbekende en probeer het de hele dag te houden.',
+      'Vertel aan de groep wat je het leukste vindt aan je partner. Zonder te lachen.',
+      'Doe een imitatie van je partner en laat de groep raden wie het is.',
+      'Laat een onbekende jullie trouwdatum op je hand schrijven met een stift.',
+      'Bedenk met de groep een yell voor op de bruiloft.',
+      'Stuur je partner een appje met alleen emoji die jullie relatie beschrijven.',
+      'Vraag aan een ober of verkoper wat het geheim is van een goed huwelijk.',
+      'Maak een foto met iets dat dezelfde kleur heeft als de trouwkleding.',
+      'Vertel je gênantste date-moment. De groep stemt of het waar is.',
+      'Beloof drie dingen voor je huwelijk en laat de groep ze opschrijven.'
+    ],
+    groep: [
+      'Iedereen vertelt hoe hij of zij de vrijgezel heeft leren kennen.',
+      'Maak een foto waarop jullie samen een hart vormen.',
+      'Speel een rondje: wie kent de vrijgezel het best? Vijf vragen, de verliezer zingt.',
+      'Bedenk samen een teamnaam en roep hem bij elke foto.',
+      'Iedereen schrijft een wens voor het bruidspaar op en stopt die in een envelop.',
+      'Maak een groepsfoto met precies twaalf voeten op de grond, en niet meer.',
+      'Zoek iets dat begint met elke letter van de naam van de vrijgezel.',
+      'Doe samen de bekendste dans van een bruiloft na.',
+      'Maak een korte film van 15 seconden: de trailer van het huwelijk.',
+      'Iedereen noemt een eigenschap van de vrijgezel. Niemand mag er een herhalen.',
+      'Zing samen een liedje voor een onbekende die vandaag jarig is (als je die vindt).',
+      'Maak een foto waarop de vrijgezel het middelpunt is en de rest omhoog kijkt.',
+      'Raad om beurten een film met alleen gebaren. Thema: liefde.',
+      'Schrijf samen een grappige toespraak van zes zinnen voor op de bruiloft.',
+      'Zoek een plek met een mooi uitzicht en maak daar de echte groepsfoto.'
+    ]
+  };
+  var VO_BINGO = [
+    'Iemand geeft de vrijgezel een compliment', 'Een onbekende feliciteert ons', 'We zingen samen een liedje', 'Iemand lacht zo hard dat het pijn doet',
+    'Er wordt een groepsfoto gemaakt', 'Iemand vertelt een oud verhaal', 'De vrijgezel bloost', 'Iemand verliest iets',
+    'We dansen', 'Iemand belt of appt de partner', 'Een ober vraagt wat we vieren', 'Iemand zegt "ik ben moe"',
+    'Er wordt geproost (met of zonder alcohol)', 'We lopen een verkeerde kant op', 'Iemand doet een imitatie', 'Er valt iets op de grond',
+    'Iemand neemt een selfie', 'De vrijgezel noemt de naam van de partner', 'Iemand vertelt een mop', 'We zijn te laat ergens',
+    'Iemand pakt de telefoon voor een foto die niet lukt', 'Er klinkt een liefdesliedje', 'Iemand huilt van het lachen', 'We krijgen iets gratis',
+    'Iemand zegt "nog één dan"', 'Een onbekende doet mee met een spelletje', 'De vrijgezel zegt "dit vergeet ik nooit"', 'Iemand draagt iets verkeerd om',
+    'We maken een video', 'Iemand weet de weg niet'
+  ];
+  function voTel(w) { try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'vrijgezel-opdrachten/' + w, title: 'Vrijgezellenfeest-opdrachten', event: true }); } catch (e) {} }
+  function voMeng(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function voKaart(rnd) {
+    var a = rnd ? voMeng(VO_BINGO).slice(0, 24) : VO_BINGO.slice(0, 24);
+    a.splice(12, 0, '★ Vrij vakje ★');
+    return '<div class="vo-bingo" data-vo-bingo>' + a.map(function (t, i) { return '<div class="vo-vak' + (i === 12 ? ' vo-vrij' : '') + '">' + esc(t) + '</div>'; }).join('') + '</div>';
+  }
+  function vrijgezelOpdrachtenPagina() {
+    zetTitel('Vrijgezellenfeest opdrachten: 40 leuke opdrachten en een bingokaart');
+    var intro = 'Opdrachten voor een vrijgezellenfeest die grappig zijn en nooit gemeen. Trek er één voor de vrijgezel of voor de hele groep, en print een bingokaart voor onderweg. Gratis, zonder account, voor vrouwen en mannen.';
+    window.LK_SEO = intro;
+    var faq = [
+      ['Wat zijn leuke opdrachten voor een vrijgezellenfeest?', 'Opdrachten die over het stel gaan werken het best: vertellen hoe jullie elkaar ontmoetten, een gedicht voor de partner, advies vragen aan mensen die al lang getrouwd zijn. Zo lacht iedereen mee en draait het om de vrijgezel.'],
+      ['Hoe zorg je dat opdrachten niet gemeen worden?', 'Vraag de partner vooraf wat de vrijgezel echt niet leuk vindt. Geen opdrachten waarbij iemand zich moet schamen, iets gevaarlijks moet doen, onbekenden moet aanraken of alcohol moet drinken. Iedereen mag een opdracht overslaan.'],
+      ['Hoeveel opdrachten doe je op een vrijgezellenfeest?', 'Vijf tot tien is genoeg voor een dag. Verspreid ze tussen de activiteiten, dan blijft het leuk en wordt het niet te veel.'],
+      ['Hoe werkt de vrijgezellenbingo?', 'Print voor iedereen een kaart (elke kaart is anders als je op Nieuwe kaart drukt). Gebeurt er iets wat op je kaart staat, dan streep je het door. Wie het eerst een hele rij heeft, roept BINGO.'],
+      ['Wordt er iets bewaard?', 'Nee. Alles gebeurt op je eigen scherm. Er wordt niets bewaard of verstuurd.']
+    ];
+    var lijst = function (a) { return '<ol class="vo-lijst">' + a.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>'; };
+    var T = window.LK_TOPVAST || {};
+    var ids = ['beauti-4a9389b7f6', 'primod-00872c99f9', 'primod-cf367c4bd2', 'bol-0a195a09ed', 'invul-4d71b57459', 'hema-wegwerp-flits', 'cl-hitster', 'dk-00a888b1c8'];
+    var cadeaus = kpProducten(ids, 8);
+    return paginakop({ titel: 'Vrijgezellenfeest opdrachten', tekst: intro, kruimel: [{ tekst: 'Gidsen', naar: '/gids' }, { tekst: 'Vrijgezellenfeest', naar: '/gids/vrijgezellenfeest' }, { tekst: 'Opdrachten' }] }) +
+      '<div class="binnen vo">' +
+        '<section class="sectie vo-trek"><h2>Trek een opdracht</h2>' +
+          '<div class="vo-keuze" role="group" aria-label="Voor wie"><button type="button" class="knop knop-goud" data-vo-trek="vrijgezel">Voor de vrijgezel</button><button type="button" class="knop knop-rand" data-vo-trek="groep">Voor de hele groep</button></div>' +
+          '<div class="vo-kaart" data-vo-uit aria-live="polite">Tik op een knop en je krijgt een opdracht.</div>' +
+          '<p class="bb-noot">Iedereen mag een opdracht overslaan. Het is een feest, geen examen.</p>' +
+        '</section>' +
+        '<section class="sectie vo-bingosectie"><h2>Vrijgezellenbingo</h2><p>Gebeurt het, streep het door. Wie het eerst een hele rij heeft, wint. Druk op Nieuwe kaart voor elke speler een andere kaart.</p>' +
+          voKaart(false) +
+          '<div class="bb-knoppen"><button type="button" class="knop knop-goud" data-vo-print>Kaart printen</button><button type="button" class="knop knop-rand" data-vo-nieuw>Nieuwe kaart</button></div>' +
+        '</section>' +
+        '<section class="sectie"><h2>Alle opdrachten voor de vrijgezel</h2>' + lijst(VO_OPDR.vrijgezel) + '</section>' +
+        '<section class="sectie"><h2>Opdrachten voor de hele groep</h2>' + lijst(VO_OPDR.groep) + '</section>' +
+        (cadeaus ? '<section class="sectie kw-cadeaus"><h2>Spullen voor het vrijgezellenfeest</h2><div class="prodgrid">' + cadeaus + '</div><p class="wzk-verder"><a href="/gids/vrijgezellenfeest/">Gids vrijgezellenfeest</a> · <a href="/c/belevenissen">Uitjes voor de groep</a> · <a href="/c/wonen/woondecoratie/feestversiering">Feestversiering</a> · <a href="/buren-briefje/">Briefje voor de buren</a></p></section>' : '') +
+        '<section class="sectie wzk-vragen"><h2>Vragen over vrijgezellenfeest-opdrachten</h2>' + faq.map(kpVraag).join('') + kpLd(faq) + '</section>' +
+      '</div>';
+  }
+  function voPrint() {
+    var k = document.querySelector('[data-vo-bingo]'); if (!k) return;
+    var vak = document.getElementById('wzk-printvak');
+    if (!vak) { vak = document.createElement('div'); vak.id = 'wzk-printvak'; document.body.appendChild(vak); }
+    if (!document.getElementById('vo-printstijl')) {
+      var st = document.createElement('style'); st.id = 'vo-printstijl';
+      st.textContent = '#wzk-printvak{display:none}@media print{@page{size:A4;margin:14mm}html.wzk-print body>*:not(#wzk-printvak){display:none!important}html.wzk-print,html.wzk-print body{background:#fff!important}' +
+        'html.wzk-print #wzk-printvak{display:block!important;color:#000!important;font-family:Manrope,Arial,sans-serif}.vop h1{font-size:22pt;text-align:center;margin:0 0 6mm}.vop .vo-bingo{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid #000}.vop .vo-vak{border:1px solid #000;height:33mm;display:flex;align-items:center;justify-content:center;text-align:center;padding:2mm;font-size:10pt;line-height:1.25}.vop .vo-vrij{font-weight:700}.bbp-voet{margin-top:6mm;font-size:8pt;color:#666!important;text-align:center}}';
+      document.head.appendChild(st);
+    }
+    vak.innerHTML = '<div class="vop"><h1>Vrijgezellenbingo</h1>' + k.outerHTML + '</div><p class="bbp-voet">Gratis bingokaart van leukekeuze.nl/vrijgezellenfeest-opdrachten</p>';
+    document.documentElement.classList.add('wzk-print');
+    var weg = function () { document.documentElement.classList.remove('wzk-print'); window.removeEventListener('afterprint', weg); };
+    window.addEventListener('afterprint', weg);
+    try { window.print(); } catch (e) {}
+    setTimeout(weg, 60000);
+  }
+  var voVorige = {};
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-vo-trek],[data-vo-print],[data-vo-nieuw]'); if (!t || !t.closest('.vo')) return;
+    if (t.hasAttribute('data-vo-trek')) {
+      var w = t.getAttribute('data-vo-trek'), a = VO_OPDR[w], i;
+      do { i = Math.floor(Math.random() * a.length); } while (a.length > 1 && i === voVorige[w]);
+      voVorige[w] = i;
+      var uit = document.querySelector('[data-vo-uit]'); if (uit) uit.textContent = a[i];
+      voTel('trek/' + w);
+    } else if (t.hasAttribute('data-vo-nieuw')) {
+      var oud = document.querySelector('[data-vo-bingo]'); if (oud) oud.outerHTML = voKaart(true);
+      voTel('nieuwe-kaart');
+    } else { voPrint(); voTel('print'); }
+  });
+  /* ================== BRIEFJE VOOR DE BUREN (23-12-2026, Marius: 'speel in op verjaardagen'): /buren-briefje/ ==================
+     Zoekwoorden (OpenSEO 23-12): briefje buren feestje 5.400, brief buren feest 5.400, brief voor buren ivm feestje 1.600. Je vult in wat, wanneer en hoe laat;
+     de site maakt meteen een nette brief (netjes met u, gezellig of grappig), om te printen, te kopiëren of in de buurtapp te zetten. Niets wordt bewaard of verstuurd.
+     Telling: burenbriefje/print|kopieer|whatsapp|toon/<toon>. Uit: window.LK_BURENBRIEFJE = false. */
+  var BB_SOORT = [
+    ['verjaardag', 'Verjaardag'], ['feestje', 'Feestje'], ['housewarming', 'Housewarming'], ['tuinfeest', 'Tuinfeest of BBQ'],
+    ['kinderfeest', 'Kinderfeestje'], ['vrijgezellen', 'Vrijgezellenfeest'], ['jubileum', 'Jubileum of bruiloft'], ['oudnieuw', 'Oud en nieuw']
+  ];
+  var BB_NAAM = { verjaardag: 'een verjaardag', feestje: 'een feestje', housewarming: 'onze housewarming', tuinfeest: 'een tuinfeest', kinderfeest: 'een kinderfeestje', vrijgezellen: 'een vrijgezellenfeest', jubileum: 'een jubileum', oudnieuw: 'oud en nieuw' };
+  function bbTel(pad) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'burenbriefje/' + pad, title: 'Briefje voor de buren', event: true }); } catch (e) {} }
+  function bbZaterdag() { var d = new Date(); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7)); return d.toISOString().slice(0, 10); }
+  function bbLees(f) {
+    var v = function (n) { var el = f.querySelector('[name="' + n + '"]:checked') || f.querySelector('[name="' + n + '"]'); return el ? (el.type === 'checkbox' ? el.checked : (el.type === 'radio' && !el.checked ? '' : String(el.value || '').trim())) : ''; };
+    return { naam: v('naam'), adres: v('adres'), soort: v('soort') || 'feestje', leeftijd: v('leeftijd'), datum: v('datum'), van: v('van'), tot: v('tot'), buiten: v('buiten'), toon: v('toon') || 'netjes', welkom: v('welkom'), tel: v('tel') };
+  }
+  function bbDatum(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return '';
+    var d = new Date(s + 'T12:00:00');
+    try { return d.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return s; }
+  }
+  function bbUur(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? (+m[1] + (+m[2]) / 60) : null; }
+  function bbTekst(o) {
+    var u = o.toon === 'netjes', wat = BB_NAAM[o.soort] || 'een feestje';
+    if (o.soort === 'verjaardag' && o.leeftijd.replace(/[^0-9]/g, '')) wat = 'een ' + o.leeftijd.replace(/[^0-9]/g, '') + 'e verjaardag';
+    var tijd = function (t) { return String(t || '').replace(':', '.') + ' uur'; };
+    var dag = bbDatum(o.datum) || 'binnenkort', waar = o.buiten ? ' bij ons thuis en in de tuin' : ' bij ons thuis';
+    var r = [];
+    r.push(u ? 'Beste buren,' : (o.toon === 'grappig' ? 'Lieve buren,' : 'Hoi buren!'));
+    r.push('');
+    r.push((o.soort === 'oudnieuw' ? 'Op ' + dag + ' vieren wij oud en nieuw' + waar + '.' : 'Op ' + dag + ' vieren wij ' + wat + waar + '.') +
+      (o.van ? ' We beginnen om ' + tijd(o.van) + (o.tot ? ' en hopen rond ' + tijd(o.tot) + ' af te ronden.' : '.') : ''));
+    var laat = bbUur(o.tot), na23 = laat !== null && (laat > 23 || laat < 8);
+    if (u) r.push('Het kan die avond wat drukker en luider zijn dan u van ons gewend bent. We doen ons best om de overlast zo klein mogelijk te houden en vragen onze gasten rekening te houden met de buurt.' + (na23 ? ' Na 23.00 uur zetten we de muziek zachter.' : ''));
+    else if (o.toon === 'grappig') r.push('Het kan dus iets gezelliger (lees: luider) worden dan normaal. We beloven dat de muziek ' + (na23 ? 'na 23.00 uur zachter gaat' : 'niet de hele straat wakker houdt') + ' en dat niemand gaat karaoken in de voortuin. Nou ja, we doen ons best.');
+    else r.push('Het kan dus wat drukker en gezelliger worden dan normaal. We houden rekening met jullie' + (na23 ? ' en na 23.00 uur gaat de muziek zachter' : '') + '.');
+    if (o.tel) r.push(u ? 'Heeft u toch last van ons? Bel of app gerust naar ' + o.tel + ', of kom even aanbellen.' : 'Toch last van ons? App of bel gerust naar ' + o.tel + ', of kom even aanbellen.');
+    else r.push(u ? 'Heeft u toch last van ons? Kom dan gerust even aanbellen.' : 'Toch last van ons? Kom gerust even aanbellen.');
+    if (o.welkom) r.push(o.toon === 'grappig' ? 'En als je ons toch hoort: loop gerust even binnen voor een drankje. Dan ben je er zelf bij en heb je nergens last van.' : (u ? 'U bent van harte welkom om even binnen te lopen voor een drankje!' : 'Jullie zijn van harte welkom om even binnen te lopen voor een drankje!'));
+    r = [r[0], ''].concat(r.slice(2).join('\n\n').split('\n'));
+    r.push('');
+    r.push(u ? 'Alvast bedankt voor uw begrip.' : (o.toon === 'grappig' ? 'Alvast bedankt voor je begrip (en je oordopjes),' : 'Alvast bedankt en groetjes,'));
+    if (u) r.push('Met vriendelijke groet,');
+    r.push(o.naam || '(jullie namen)');
+    if (o.adres) r.push(o.adres);
+    return r.join('\n');
+  }
+  function bbVoorbeeld(f) {
+    var o = bbLees(f), t = bbTekst(o), vak = f.parentNode.querySelector('[data-bb-brief]');
+    if (vak) vak.innerHTML = esc(t).replace(/\n/g, '<br>');
+    var wa = f.parentNode.querySelector('[data-bb-wa]'); if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(t);
+    var lft = f.querySelector('[data-bb-lft]'); if (lft) lft.hidden = o.soort !== 'verjaardag';
+    return t;
+  }
+  function burenBriefjePagina() {
+    zetTitel('Briefje voor de buren over je feestje: maak hem in 1 minuut');
+    var intro = 'Geef je een feestje? Vul in wat je viert, wanneer en tot hoe laat, en je hebt meteen een nette brief voor de buren. Kies netjes, gezellig of grappig, en print hem of zet hem in de buurtapp. Gratis en zonder account.';
+    window.LK_SEO = intro;
+    var faq = [
+      ['Moet je de buren laten weten dat je een feestje geeft?', 'Het hoeft niet, maar het is wel zo netjes. Buren die het van tevoren weten, hebben veel minder snel last van een feestje. Een briefje in de bus of een berichtje in de buurtapp is genoeg.'],
+      ['Hoe lang van tevoren geef je de buren een briefje?', 'Ongeveer een week van tevoren is fijn. Dan kunnen ze er rekening mee houden, en vergeten ze het niet.'],
+      ['Wat zet je in een brief aan de buren over een feest?', 'De datum, hoe laat het begint en ongeveer eindigt, en een telefoonnummer voor als ze er toch last van hebben. Een uitnodiging voor een drankje maakt het nog gezelliger.'],
+      ['Tot hoe laat mag een feestje?', 'Daar is geen vaste landelijke tijd voor. Veel gemeenten hebben regels over geluidsoverlast in de nacht; kijk in de APV van je gemeente. Het is netjes om na 23.00 uur de muziek zachter te zetten.'],
+      ['Wordt mijn brief ergens bewaard?', 'Nee. De brief wordt alleen op je eigen scherm gemaakt. Er wordt niets bewaard of verstuurd.']
+    ];
+    var T = window.LK_TOPVAST || {};
+    var cadeaus = kpProducten((T['/gelegenheid/verjaardag'] || []), 8);
+    var opt = function (a, sel) { return a.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === sel ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join(''); };
+    var toon = [['netjes', 'Netjes (u)'], ['gezellig', 'Gezellig (je)'], ['grappig', 'Grappig']];
+    return paginakop({ titel: 'Briefje voor de buren', tekst: intro, kruimel: [{ tekst: 'Verjaardag', naar: '/gelegenheid/verjaardag' }, { tekst: 'Briefje voor de buren' }] }) +
+      '<div class="binnen bb">' +
+        '<form class="bb-form sectie" data-bb-form onsubmit="return false">' +
+          '<label>Wat vier je?<select name="soort">' + opt(BB_SOORT, 'verjaardag') + '</select></label>' +
+          '<label data-bb-lft>Hoe oud word je? <small>(mag leeg)</small><input name="leeftijd" inputmode="numeric" maxlength="3" placeholder="bijv. 40"></label>' +
+          '<label>Datum<input type="date" name="datum" value="' + bbZaterdag() + '"></label>' +
+          '<div class="bb-twee"><label>Begint om<input type="time" name="van" value="20:00"></label><label>Eindigt rond<input type="time" name="tot" value="01:00"></label></div>' +
+          '<label>Jullie namen<input name="naam" maxlength="80" placeholder="bijv. Sanne en Tim"></label>' +
+          '<label>Huisnummer of adres <small>(mag leeg)</small><input name="adres" maxlength="80" placeholder="bijv. nummer 12"></label>' +
+          '<label>Telefoonnummer voor als ze last hebben <small>(mag leeg)</small><input name="tel" type="tel" maxlength="20" placeholder="06-12345678"></label>' +
+          '<label class="bb-vink"><input type="checkbox" name="buiten"> Het feest is ook buiten of in de tuin</label>' +
+          '<label class="bb-vink"><input type="checkbox" name="welkom" checked> Nodig de buren uit voor een drankje</label>' +
+          '<fieldset class="bb-toon"><legend>Toon</legend>' + toon.map(function (x, i) { return '<label class="chip"><input type="radio" name="toon" value="' + x[0] + '"' + (i === 1 ? ' checked' : '') + '> ' + esc(x[1]) + '</label>'; }).join('') + '</fieldset>' +
+        '</form>' +
+        '<section class="sectie bb-uit"><h2>Jouw briefje</h2><div class="bb-brief" data-bb-brief>' + esc(bbTekst({ naam: '', adres: '', soort: 'verjaardag', leeftijd: '', datum: bbZaterdag(), van: '20:00', tot: '01:00', buiten: false, toon: 'gezellig', welkom: true, tel: '' })).replace(/\n/g, '<br>') + '</div>' +
+          '<div class="bb-knoppen"><button type="button" class="knop knop-goud" data-bb-print>Printen</button><button type="button" class="knop knop-rand" data-bb-kopieer><span>Kopieer de tekst</span></button>' +
+          '<a class="knop knop-rand" data-bb-wa href="https://wa.me/" target="_blank" rel="noopener">' + ic('whatsapp') + ' Buurtapp</a></div>' +
+          '<p class="bb-noot">De brief wordt alleen op je eigen scherm gemaakt. Er wordt niets bewaard of verstuurd.</p></section>' +
+        '<section class="sectie kw-tips"><h2>Tips voor een feest zonder gedoe met de buren</h2><ul>' +
+          '<li><strong>Een week van tevoren.</strong> Dan kunnen ze er rekening mee houden, of zelf een avondje weg plannen.</li>' +
+          '<li><strong>Zet een telefoonnummer erop.</strong> Liever een appje dan een klacht.</li>' +
+          '<li><strong>Muziek na 23.00 uur zachter.</strong> En rokers niet onder het slaapkamerraam van de buren.</li>' +
+          '<li><strong>Nodig ze uit.</strong> Buren die even binnen zijn gelopen, hebben bijna nooit last.</li>' +
+        '</ul></section>' +
+        (cadeaus ? '<section class="sectie kw-cadeaus"><h2>Nog een verjaardagscadeau nodig?</h2><div class="prodgrid">' + cadeaus + '</div><p class="wzk-verder"><a href="/gelegenheid/verjaardag">Alle verjaardagscadeaus</a> · <a href="/verjaardagswensen/">Verjaardagswensen</a> · <a href="/gids/vrijgezellenfeest/">Vrijgezellenfeest</a></p></section>' : '') +
+        '<section class="sectie wzk-vragen"><h2>Vragen over een briefje voor de buren</h2>' + faq.map(kpVraag).join('') + kpLd(faq) + '</section>' +
+      '</div>';
+  }
+  function bbPrint(tekst) {
+    var vak = document.getElementById('wzk-printvak');
+    if (!vak) { vak = document.createElement('div'); vak.id = 'wzk-printvak'; document.body.appendChild(vak); }
+    if (!document.getElementById('bb-printstijl')) {
+      var st = document.createElement('style'); st.id = 'bb-printstijl';
+      st.textContent = '#wzk-printvak{display:none}@media print{@page{size:A4;margin:22mm}html.wzk-print body>*:not(#wzk-printvak){display:none!important}html.wzk-print,html.wzk-print body{background:#fff!important}' +
+        'html.wzk-print #wzk-printvak{display:block!important;color:#000!important;background:#fff!important;font-family:Manrope,Arial,sans-serif;font-size:14pt;line-height:1.6}.bbp-voet{margin-top:18mm;font-size:8pt;color:#666!important}}';
+      document.head.appendChild(st);
+    }
+    vak.innerHTML = '<div class="bbp">' + esc(tekst).replace(/\n/g, '<br>') + '</div><p class="bbp-voet">Gemaakt met leukekeuze.nl/buren-briefje</p>';
+    document.documentElement.classList.add('wzk-print');
+    var weg = function () { document.documentElement.classList.remove('wzk-print'); window.removeEventListener('afterprint', weg); };
+    window.addEventListener('afterprint', weg);
+    try { window.print(); } catch (e) {}
+    setTimeout(weg, 60000);
+  }
+  ['input', 'change'].forEach(function (t) {
+    document.addEventListener(t, function (e) {
+      var f = e.target.closest && e.target.closest('[data-bb-form]'); if (!f) return;
+      bbVoorbeeld(f);
+      if (t === 'change' && e.target.name === 'toon') bbTel('toon/' + e.target.value);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.bb'); if (!b) return;
+    var f = b.querySelector('[data-bb-form]'); if (!f) return;
+    if (e.target.closest('[data-bb-print]')) { bbPrint(bbVoorbeeld(f)); bbTel('print'); return; }
+    var k = e.target.closest('[data-bb-kopieer]');
+    if (k) {
+      kwKopieerTekst(bbVoorbeeld(f), function (ok) {
+        var sp = k.querySelector('span'); if (sp) { sp.textContent = ok ? 'Gekopieerd' : 'Kopiëren lukt niet'; setTimeout(function () { sp.textContent = 'Kopieer de tekst'; }, 1800); }
+      });
+      bbTel('kopieer'); return;
+    }
+    if (e.target.closest('[data-bb-wa]')) { bbVoorbeeld(f); bbTel('whatsapp'); }
+  }, true);
   /* ================== NACHTJE WEG (30-11-2026, GO Marius: 'ja'; 'dit kan een pagina zijn in LeukeKeuze, precies zo'): /nachtje-weg/ ==================
      De avondsfeer van de voorbeeldsite (banner van Nova, warme nachtkleuren): 24 bijzondere overnachtingen en 8 uitjes, door Claude gekozen uit de
      feeds van Vipio, Good4fun en Doenkado (Marius: 'ik heb er de kracht niet voor'). Het zijn gewone producten van de site: prijs en voorraad volgen
@@ -7990,14 +8448,14 @@
         { kop: "Voor haar hobby", tekst: "Haken, schilderen of plannen: iets voor haar vrije uurtjes.", ids: ["dvzn-915298", "cl-hema-agenda", "cl-sp-jaarplanner", "dvzn-494959"] }
       ],
       slot: "Meer ideeën vind je bij <a href=\"/gids/kerstcadeau-voor-haar\">Kerstcadeau voor haar</a> en <a href=\"/c/cadeaus/kerst\">alle kerstcadeaus</a>. Voor hem: <a href=\"/gids/kerstcadeau-vriend\">Kerstcadeau voor je vriend</a>." },
-    { slug: "kerstcadeau-vriend", beeld: "bol-9300000167137761", vakken: ['cadeaus/kerst'],
+    { slug: "kerstcadeau-vriend", beeld: "bol-9300000167137756", vakken: ['cadeaus/kerst'],
       titel: "Kerstcadeau voor je vriend: 24 ideeën voor hem", kort: "Voor je vriend of man: om samen te doen, een goed glas, gadgets, gamen of iets voor zijn hobby.",
       intro: "Wat geef je je vriend met Kerst? Iets voor zijn hobby, of iets om samen te doen. Een spel voor twee, een goed glas, een speaker, een game of een geurtje: kies iets dat bij hem past. Hieronder staan 24 ideeën in zes soorten, van een grappige gadget tot een escape room om samen te doen.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kijk naar zijn hobby: gamen, darten, buiten zijn of een biertje. Daar zit het beste cadeau.", "Iets om samen te doen geeft jullie een extra avond samen.", "Een geurtje? Kies er een die hij nog niet heeft, of geef een verzorgingsset.", "Een game? Vraag eerst welke spelcomputer hij heeft, als je het niet zeker weet."] },
         { kop: "Samen doen", tekst: "Een spel voor twee of een uitje: een avond samen als cadeau.", ids: ["bol-9300000227831932", "bgs-9e0ca975e5", "dk-15d8cc0fbd", "bol-9300000242642159"] },
         { kop: "Voor bij een goed glas", tekst: "Bierglazen met jullie foto, een cocktailshaker of een whiskyset.", ids: ["smartp-1ed3987d88", "cadeau-aa0550d68e", "cl-shaker-recepten", "dvzn-208667"] },
-        { kop: "Gadgets en muziek", tekst: "Een speaker of een grappige gadget voor op zijn bureau.", ids: ["cg-useless-box", "cg-pratende-flessenopener", "cg-rock-on-koptelefoonhouder", "bol-9300000167137761"] },
+        { kop: "Gadgets en muziek", tekst: "Een speaker of een grappige gadget voor op zijn bureau.", ids: ["cg-useless-box", "cg-pratende-flessenopener", "cg-rock-on-koptelefoonhouder", "bol-9300000167137756"] },
         { kop: "Gamen", tekst: "Een game of controller. Weet je niet welke spelcomputer hij heeft? Vraag het eerst even.", ids: ["cl-dualsense", "cl-spiderman2", "cl-gt7", "cl-joycon-laad"] },
         { kop: "Verzorging", tekst: "Een geurtje of verzorgingsset van een bekend merk.", ids: ["cl-kingc-starter", "cl-le-male", "cl-ysl-y", "eufr-33f397f05d"] },
         { kop: "Voor zijn hobby", tekst: "Darten, kamperen of buiten zijn: iets voor zijn vrije uurtjes.", ids: ["bol-9300000177612715", "dvzn-549082", "dvzn-456925", "grotek-57e49bc6a4"] }
@@ -8159,7 +8617,7 @@
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Geef samen: met het hele team kun je iets mooiers kiezen, en een invulboek of fotoboek laat zien wat ze voor jullie betekende.", "Een knipoog mag: een mok of tegeltje over het afscheid wordt vaak het cadeau dat ze bewaart.", "Weet je waar ze naartoe gaat? Iets voor de nieuwe baan of het nieuwe bureau is een leuk gebaar.", "Gaat ze met pensioen? Kies iets voor de vrije tijd die eraan komt: de tuin, reizen of een puzzel."] },
         { kop: "Met een knipoog", tekst: "Mokken en tegeltjes over het afscheid, om te lachen en te bewaren.", ids: ["cadeau-1fb7b37cfb", "hobbym-4bfbcff9e0", "amz-b0g3hmpmjf", "bol-9300000242745735"] },
         { kop: "Van het hele team", tekst: "Iedereen schrijft iets, plakt een foto of deelt een recept.", ids: ["amz-9465708399", "bol-9300000095312857", "bol-9300000132871111", "cl-sp-fb-large"] },
-        { kop: "Iets lekkers", tekst: "Iets lekkers om samen van te genieten op de laatste dag.", ids: ["bp-l303", "butchery-80f271721c", "dk-00043581", "cl-dk-cacao"] },
+        { kop: "Iets lekkers", tekst: "Iets lekkers om samen van te genieten op de laatste dag.", ids: ["bp-l303", "bol-9300000245107849", "dk-00043581", "cl-dk-cacao"] },
         { kop: "Iets blijvends", tekst: "Voor op het nieuwe bureau of thuis.", ids: ["bol-9300000131876375", "smartp-48b3d1162c", "cg-ledwordclock", "parfum-6aae891b32"] },
         { kop: "Een klein bedankje", tekst: "Voor als je alleen iets kleins wilt geven.", ids: ["cl-merci-bedankt", "hema-8eff9a5ada", "bp-l001", "coolgi-098cedb937"] },
         { kop: "Met pensioen", tekst: "Voor de collega die na al die jaren stopt met werken.", ids: ["coolgi-7ce683a16c", "cadeau-09b838b56a", "bp-bloomparty-pensioen", "bol-9300000317113944"] }
@@ -8196,7 +8654,7 @@
       intro: "Een cadeau voor je schoonvader of schoonmoeder kiezen is vaak lastig: je wilt het goed doen, maar je kent hun smaak nog niet altijd. Veilig en toch persoonlijk zijn een whiskyset, een mooie theeset, iets voor de tuin, iets lekkers voor bij de borrel of een puzzel. Hieronder staan 24 ideeën in zes soorten, van een handcrème van 9 euro tot een luxe kaas- en borrelpakket.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Vraag je partner wat ze graag doen: tuinieren, koken, puzzelen of een glas wijn.", "Kies liever iets moois dat opgaat dan iets voor in huis: smaak in huis is persoonlijk.", "Geef samen met je partner, dan voelt het minder spannend.", "Iets met een foto van de kleinkinderen doet het bij opa en oma altijd goed."] },
-        { kop: "Voor bij de borrel", tekst: "Kaas, borrelhapjes of een whiskyset met glazen.", ids: ["butchery-80f271721c", "bol-9300000245107849", "hobbym-cc513083ec", "bp-l229"] },
+        { kop: "Voor bij de borrel", tekst: "Kaas, borrelhapjes of een whiskyset met glazen.", ids: ["butchery-f445ca8b89", "bol-9300000245107849", "hobbym-cc513083ec", "bp-l229"] },
         { kop: "Thee en koffie", tekst: "Mooi servies voor het kopje thee van elke dag.", ids: ["cl-12413", "cl-27618", "dk-00022235", "cl-26422"] },
         { kop: "Voor de tuin", tekst: "Voor wie graag buiten is en vogels kijkt.", ids: ["dk-00041649", "dk-00041643", "cl-windgong", "dvzn-641720"] },
         { kop: "Lekker aan tafel", tekst: "Iets lekkers om samen van te genieten.", ids: ["cl-dlh-kaaspakket", "dc-2163335415", "dk-00042761", "cl-dk-cacao"] },
@@ -8240,7 +8698,7 @@
         { kop: "Darten en voetbal", tekst: "Voor de sportieve broer, ook als hij alleen op de bank meekijkt.", ids: ["cl-winmau-neutron", "grotek-57e49bc6a4", "dvzn-4863c18136", "cg-toilet-football"] },
         { kop: "Voor bij een biertje", tekst: "Een vilten tas voor zes flesjes, glazen met jullie foto of een flesopener die zijn biertjes telt.", ids: ["dvzn-5718c70e17", "smartp-1ed3987d88", "cg-pratende-flessenopener", "fiftie-b848fd6c6e"] },
         { kop: "Om te lachen", tekst: "Gekke cadeaus waar hij nog lang over praat.", ids: ["cg-useless-box", "dvzn-dcf2cec7a7", "dvzn-a003b63b40", "t2-cadeau-nl-31dfd27d21"] },
-        { kop: "Muziek en handig", tekst: "Goede oordopjes, een speaker of een oplaadbare zaklamp.", ids: ["coolbl-718443b45b", "cl-airpods5", "bol-9300000167137761", "bol-9300000234717251"] }
+        { kop: "Muziek en handig", tekst: "Goede oordopjes, een speaker of een oplaadbare zaklamp.", ids: ["coolbl-718443b45b", "cl-airpods5", "bol-9300000167137756", "bol-9300000234717251"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/voor/hem\">Cadeaus voor hem</a> en <a href=\"/voor/tieners\">Cadeaus voor tieners</a>. Zoek je iets voor je zus? Kijk bij <a href=\"/gids/cadeau-voor-zus\">Cadeau voor je zus</a>." },
     { slug: "cadeau-50-jaar", beeld: "massa-8de12f27af", vakken: ["cadeaus/voor-hem", "cadeaus/voor-haar"],
@@ -8265,7 +8723,7 @@
         { kop: "Oordopjes en koptelefoons", tekst: "Elektronica gaat rond Black Friday vaak in de aanbieding.", ids: ["cl-airpods5", "bol-9300000239314960", "bol-9300000153582751", "bol-9300000229857582"] },
         { kop: "Gamen", tekst: "Een spelcomputer, een game of een extra controller.", ids: ["bol-9300000223645302", "cl-mkw", "cl-dualsense", "cl-minecraft"] },
         { kop: "LEGO", tekst: "Voor kinderen en voor volwassenen.", ids: ["cl-lego-f1", "bol-9300000237345401", "bol-9300000131876375", "lego-72046"] },
-        { kop: "Muziek en foto", tekst: "Een speaker of een camera die meteen afdrukt.", ids: ["bol-9300000303263562", "bol-9300000167137761", "bol-9300000193746659", "bol-9300000113711298"] },
+        { kop: "Muziek en foto", tekst: "Een speaker of een camera die meteen afdrukt.", ids: ["bol-9300000303263562", "bol-9300000167137756", "bol-9300000193746659", "bol-9300000113711298"] },
         { kop: "Geur en verzorging", tekst: "Mooie sets om cadeau te geven.", ids: ["bol-9300000094076886", "cl-laneige-glaze", "parfum-6aae891b32", "parfum-80840d7cc9"] },
         { kop: "Voor in huis", tekst: "Voor wie van ijs, sfeerlicht of een gezellige avond houdt.", ids: ["bol-9300000193639901", "tt-dvzn-54591406f8", "dvzn-746890", "hema-efaa95f521"] }
       ],
@@ -8277,7 +8735,7 @@
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Haalt de jarige zijn of haar rijbewijs? Dan is iets voor de eerste auto een leuk cadeau.", "Gaat de jarige op kamers? Kies iets handigs of gezelligs voor de eigen kamer.", "Muziek en foto’s zijn bij deze leeftijd bijna altijd raak.", "Geef je met de hele familie? Dan kun je samen iets groters kiezen, zoals AirPods of een Instax."] },
         { kop: "Om de dag te vieren", tekst: "Een kaars, een kaart die blijft zingen of een poster van de dag.", ids: ["massa-9195e5bedc", "cg-57a56fb762", "ptm-9", "dvzn-6e4b6990db"] },
         { kop: "Voor het rijbewijs en de eerste auto", tekst: "Voor wie net mag rijden.", ids: ["bol-9300000256481937", "dvzn-86c555b6d6", "bol-9300000124265945", "lgt-a800e3c953"] },
-        { kop: "Muziek en foto", tekst: "Oordopjes, een speaker of een camera voor alle mooie momenten.", ids: ["bol-9300000303263562", "bol-9300000167137761", "cl-airpods5"] },
+        { kop: "Muziek en foto", tekst: "Oordopjes, een speaker of een camera voor alle mooie momenten.", ids: ["bol-9300000303263562", "bol-9300000167137756", "cl-airpods5"] },
         { kop: "Voor op kamers", tekst: "Licht, een deken met mouwen en een grote kruik voor koude avonden op kamers.", ids: ["coolgi-29be901732", "dvzn-b584c30354", "cl-diy-neon", "cg-xxl-warmwaterkruik"] },
         { kop: "Samen lachen", tekst: "Spellen voor op een feestje of met vrienden.", ids: ["cl-hitster", "cl-exploding", "cl-beanboozled", "dvzn-814850"] },
         { kop: "Om te verwennen", tekst: "Verzorging en iets warms voor thuis.", ids: ["bol-9300000060629305", "cl-laneige-glaze", "hema-efaa95f521", "dvzn-dcd93d79e7"] }
@@ -8313,7 +8771,7 @@
       intro: "Met 14 is een kind echt een tiener. Muziek, vrienden, de eigen kamer en hoe je eruitziet worden belangrijk. Een cadeau van een bekend merk telt dan zwaar. Hieronder staan 24 ideeën in zes soorten, voor jongens en meisjes, van een minimicrofoon van 13 euro tot een Instax-camera.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Merken tellen op deze leeftijd: kies liever één goed ding dan drie kleine.", "Muziek en foto’s zijn bijna altijd raak: oordopjes, een speaker of een Instax.", "Verzorging? Kies iets dat tieners zelf gebruiken, zoals Sol de Janeiro of Laneige.", "Twijfel je? Vraag stiekem aan een vriend of vriendin wat er leeft."] },
-        { kop: "Muziek en foto", tekst: "Voor alle mooie momenten en de muziek erbij.", ids: ["bol-9300000303263562", "bol-9300000167137761", "bol-9300000173400085", "hema-1976c559e6"] },
+        { kop: "Muziek en foto", tekst: "Voor alle mooie momenten en de muziek erbij.", ids: ["bol-9300000303263562", "bol-9300000167137756", "bol-9300000173400085", "hema-1976c559e6"] },
         { kop: "Gamen", tekst: "Een controller, een game of iets voor bij de console.", ids: ["cl-dualsense", "cl-legends-za", "dvzn-a4ed4f69b9", "amz-b0cp1927qy"] },
         { kop: "Verzorging en geur", tekst: "Wat tieners zelf gebruiken en op hun verlanglijstje zetten.", ids: ["bol-9300000060629305", "cl-laneige-glaze", "cl-cosrx-snail", "parfum-80840d7cc9"] },
         { kop: "Voor de eigen kamer", tekst: "Licht en sfeer voor de kamer.", ids: ["presta-659366693b", "amz-b0fcsxm3vp", "dvzn-5dbf032a22", "dvzn-f5059f5782"] },
@@ -8385,14 +8843,14 @@
         { kop: "Met de (klein)kinderen", tekst: "Een cadeau met jullie foto of namen erop.", ids: ["mmf-63b16f5c97", "cg-37e1269b65", "cl-pf-hardcover", "bol-9300000123980541"] }
       ],
       slot: "Meer ideeën staan bij <a href=\"/gids/kerstcadeau-moeder\">Kerstcadeau voor je moeder</a>, <a href=\"/gids/kerstcadeau-vader\">Kerstcadeau voor je vader</a>, <a href=\"/gids/cadeau-voor-schoonouders\">Cadeau voor je schoonouders</a> en <a href=\"/c/cadeaus/kerst\">alle kerstcadeaus</a>." },
-    { slug: "kerstpakket-ideeen", beeld: "butchery-80f271721c", vakken: ['cadeaus/kerst', 'eten-drinken'], drank: true,
+    { slug: "kerstpakket-ideeen", beeld: "bol-9300000245107849", vakken: ['cadeaus/kerst', 'eten-drinken'], drank: true,
       titel: "Kerstpakket ideeën: 30 pakketten en cadeausets om te geven", kort: "Voor familie, vrienden, collega's of je personeel: zoet, een borrel, een echt kerstpakket, verwennen of samen een film.",
       intro: "Wat stop je in een kerstpakket? Iets waar de ontvanger samen met anderen van kan genieten. In plaats van zelf een pakket samen te stellen, kun je ook een kant-en-klaar pakket of een cadeauset geven: chocolade, een borrelpakket, iets voor bij de thee, een goede fles of een filmavond. Hieronder staan 28 ideeën in zeven soorten, van een blik stroopwafels tot een luxe cadeauset, met ook een rij voor je personeel of klanten.",
       delen: [
         { kop: "Zo kies je het goede kerstpakket", tekst: "Vier dingen die helpen:", lijst: ["Een pakket voor collega's? Kies iets dat iedereen kan gebruiken; niet iedereen drinkt alcohol.", "Iets om samen te doen, zoals een filmavond of een borrel, maakt er een gezellige avond van.", "Een brievenbuspakket hoeft niet thuis afgehaald te worden: het past door de brievenbus.", "Bestel op tijd: rond Kerst is het druk bij de bezorgers."] },
         { kop: "Verwenpakketten", tekst: "Een cadeauset met zeep, douchegel en lotion: om van te genieten.", ids: ["gestr-fe3d14ff38", "bol-9300000241034185", "parfum-7e28f46e8a", "parfum-45d8b68540"] },
         { kop: "Zoet en lekker", tekst: "Chocolade en karamel om te delen.", ids: ["bol-9300000251768734", "bol-9200000117297651", "bol-9300000158510566", "bol-9300000000837154"] },
-        { kop: "Borrelpakketten", tekst: "Voor bij de borrel, de barbecue of een pastadiner: hapjes, sauzen en truffel.", ids: ["butchery-80f271721c", "bp-l229", "cl-jackdaniels-bbq", "bol-9300000250399375"] },
+        { kop: "Borrelpakketten", tekst: "Voor bij de borrel, de barbecue of een pastadiner: hapjes, sauzen en truffel.", ids: ["bol-9300000245107849", "bp-l229", "cl-jackdaniels-bbq", "bol-9300000250399375"] },
         { kop: "Echte kerstpakketten", tekst: "Kant-en-klaar in een mooie doos: voor collega's, familie of vrienden.", ids: ["bol-9300000444859249", "bol-9300000245107849", "bol-9300000057001441", "bol-9300000442610569"] },
         { kop: "Voor je personeel of klanten", tekst: "Iets wat iedereen lust, zonder alcohol en onder de 25 euro, zodat je er makkelijk tien of twintig van bestelt. De brievenbuspakketten worden thuis bezorgd, ook bij wie thuiswerkt. Bestel ruim op tijd: bij grote aantallen kijk je bij de winkel of er genoeg op voorraad is.", ids: ["bol-9300000183768479", "bol-9300000240085621", "bol-9300000257112864", "bp-l303"] },
         { kop: "Voor de bierliefhebber", tekst: "Een bierbon van Biercheque: de ontvanger kiest zelf speciaalbier, een bierpakket of een proeverij. Je kiest zelf het bedrag, van 10 tot 150 euro. De kerstbon verstuur je meteen per mail, ook zakelijk voor je personeel. Alleen voor wie 18 jaar of ouder is.", ids: ["bierch-39dea6c2d9", "bierch-64e888b69d"] },
@@ -8417,7 +8875,7 @@
       intro: "Wat geef je een kind van 2? Iets om mee te bouwen, te rijden of te doen alsof. Een kind van 2 rent, klimt, praat in korte zinnetjes en speelt graag na wat het ziet: koken, de pop verzorgen, met een auto rijden. Grote bouwblokken zoals DUPLO, een loopfiets, een babypop of een stevig boekje passen goed. Hieronder staan 19 ideeën in vijf soorten.",
       delen: [
         { kop: "Zo kies je het goede cadeau", tekst: "Vier dingen die helpen:", lijst: ["Kies grote onderdelen: DUPLO in plaats van gewone LEGO.", "Een loopfiets is een cadeau waar een kind jaren plezier van heeft, en het leert er later makkelijker door fietsen.", "Doen alsof is op deze leeftijd het leukste spel: een babypop, een keukentje of een gereedschapsset.", "Geef je een boekje? Kies er een met grote plaatjes en weinig tekst."] },
-        { kop: "Bouwen met grote blokken", tekst: "DUPLO en houten blokken: groot genoeg voor kleine handjes.", ids: ["cl-duplo-10479", "dk-00040686", "bol-9300000031390213", "bol-9300000266727635"] },
+        { kop: "Bouwen met grote blokken", tekst: "DUPLO en houten blokken: groot genoeg voor kleine handjes.", ids: ["cl-duplo-10479", "dk-00040686", "bol-9300000031390213", "lego-10473"] },
         { kop: "Duwen, rijden en lopen", tekst: "Een loopfiets of loopwagen: een cadeau waar ze jaren mee spelen.", ids: ["cl-vtech-sorteerwagen", "cl-bol-janod-ezel", "cl-puky-lino", "bol-9300000154284828"] },
         { kop: "Poppen en knuffels", tekst: "Een pop om te verzorgen of een knuffel om mee te slapen.", ids: ["hema-d2cd56c14b", "cl-steiff-trex", "cl-hema-knuffel", "cl-nijntje-ld"] },
         { kop: "Boekjes", tekst: "Voorlezen is op deze leeftijd een van de leukste dingen. Stevige boekjes met grote plaatjes.", ids: ["cl-nijntje", "cl-rupsje-nooitgenoeg", "cl-dikkie-dik-bad"] },
@@ -8686,7 +9144,7 @@
         { kop: 'Lekkers van de Sint', tekst: 'Kruidnoten en chocolade, maar dan net even anders dan uit de supermarkt.',
           ids: ['bol-1004004005951228', 'bol-9200000117297651', 'dw-4000161470748'] },
         { kop: 'Iets groters (€20 tot €40)', tekst: 'Als je iets meer mag uitgeven: cadeaus die lang meegaan.',
-          ids: ['bol-9200000091821418', 'coolgi-29be901732', 'butchery-80f271721c', 'cg-magnetron-sloffen'] }
+          ids: ['bol-9200000091821418', 'coolgi-29be901732', 'bol-9300000245107849', 'cg-magnetron-sloffen'] }
       ],
       slot: 'Alle sinterklaascadeaus vind je bij <a href="/c/cadeaus/sinterklaas">Sinterklaas</a>. Zoek je iets voor een kind? Kijk dan bij <a href="/gids/sinterklaas-onder-10">Sinterklaascadeaus onder de €10</a>.' },
     { slug: 'kerstcadeau-onder-25', beeld: 'hema-10bdca1c6e', vakken: ['cadeaus/kerst', 'cadeaus/onder-15', 'eten-drinken', 'wonen/kerst'], titel: 'Kerstcadeaus onder de €25', kort: 'Mooie cadeaus voor onder de boom die niet veel kosten. Van €10 tot €24.',
@@ -8804,7 +9262,7 @@
         { kop: 'De apparaten die iedereen wil', tekst: 'Zelf slush maken, oordopjes die iedereen draagt en foto’s die je meteen in handen hebt.',
           ids: ['tt-dvzn-54591406f8', 'cl-airpods5', 'bol-9300000303263562', 'bol-9300000113711298'] },
         { kop: 'Muziek mee, overal', tekst: 'Kleine speakers met groot geluid en oordopjes die het lawaai om je heen wegfilteren.',
-          ids: ['bol-9300000167137761', 'bol-9300000193746659', 'bol-9300000279417145', 'bol-9300000239314960'] },
+          ids: ['bol-9300000167137756', 'bol-9300000193746659', 'bol-9300000279417145', 'bol-9300000239314960'] },
         { kop: 'Bloemen die nooit verwelken', tekst: 'LEGO-bloemen zijn een hit bij volwassenen: rustig bouwen en daarna een mooi stuk decoratie.',
           ids: ['bol-9300000237345401', 'bol-9300000243481710', 'bol-9300000187249569', 'bol-9300000131876375'] },
         { kop: 'Beauty-hits van je tijdlijn', tekst: 'De lippenbalsem, lipolie en crèmes die je op TikTok steeds weer ziet. Een fijn verwencadeau.',
@@ -8816,7 +9274,7 @@
       intro: 'Parfum is een van de populairste cadeaus, en er gebeurt veel. Ontdekkingssets met kleine flesjes zijn in, net als "layeren": twee geuren over elkaar dragen voor je eigen mix. Daarnaast blijven de grote klassiekers het altijd goed doen. Hier staan de mooiste, voor haar en voor hem, van klein tot luxe.',
       delen: [
         { kop: 'Ontdekkingssets: eerst proeven', tekst: 'Kleine flesjes van verschillende geuren. Ideaal als je niet weet welke geur iemand mooi vindt.',
-          ids: ['eufr-43860261e5', 'bol-9300000183855220', 'bol-9300000183494175', 'bol-9300000291533838'] },
+          ids: ['eufr-43860261e5', 'bol-9300000183855220', 'bol-9300000304238214', 'bol-9300000291533838'] },
         { kop: 'Layeren en parfumbalsems', tekst: 'Een parfumolie of balsem draag je los of over je eigen parfum. Vaak ook nog voordelig.',
           ids: ['bol-9300000003438540', 'bol-9300000240443530', 'bol-9300000318870515'] },
         { kop: 'Klassiekers voor haar', tekst: 'Deze flesjes herkent iedereen. Een cadeau waar je nooit mee misgaat.',
@@ -8880,7 +9338,7 @@
         { kop: 'Voor op de nieuwe werkplek (€10 tot €30)', tekst: 'Iets handigs voor de nieuwe baan, zodat ze bij elke kop koffie even aan jullie denken.',
           ids: ['dvzn-339379', 'bol-9300000023740845', 'gt-lexon-usb-lamp', 'mega-492fdf1f4c'] },
         { kop: 'Met het hele team (€20 en meer)', tekst: 'Als iedereen een paar euro geeft, kun je samen voor iets moois gaan.',
-          ids: ['gestr-fe3d14ff38', 'bol-9300000244686329', 'butchery-80f271721c', 'bol-9300000141326647'] },
+          ids: ['gestr-fe3d14ff38', 'bol-9300000244686329', 'bol-9300000245107849', 'bol-9300000141326647'] },
         { kop: 'Zo regel je het samen in 4 stappen', tekst: 'Met een paar afspraken is het zo geregeld.',
           stappen: [
             'Spreek af wie het regelt en hoeveel iedereen ongeveer geeft. Een vast bedrag van 5 of 10 euro per persoon voorkomt gedoe.',
@@ -9056,13 +9514,71 @@
         { kop: 'Licht en sfeer', tekst: 'Van een weckpot die overdag oplaadt in de vensterbank tot een lichtsnoer voor de tuin.',
           ids: ['dvzn-530181', 'cl-led-glas', 'bol-9300000159425017', 'cl-bijen-solar'] },
         { kop: 'Voor aan tafel', tekst: 'Een borrelplank met hun nieuwe stad, een flinke serveerplank en een borrelpakket: zo is de eerste borrel meteen geregeld.',
-          ids: ['bol-9300000221559933', 'tt-country-acc-40291bdfe5', 'dille-58dac9bd47', 'butchery-80f271721c'] },
+          ids: ['bol-9300000221559933', 'tt-country-acc-40291bdfe5', 'dille-58dac9bd47', 'bol-9300000245107849'] },
         { kop: 'Vrolijke details', tekst: 'Een wiebelend geluksmannetje, een knipogende kattenklok of een vaas met kleur: kleine dingen die een huis eigen maken.',
           ids: ['westwing-0f62b95423', 'dvzn-614881', 't2-hema-52e407e77f'] },
         { kop: 'Om te proosten op het nieuwe huis', tekst: 'Mooie glazen, een karaf of een cocktailset: het eerste feestje in het nieuwe huis kan beginnen.',
           ids: ['dc-2163335415', 'bol-9300000225911874', 'bol-9300000123232813'] }
       ],
       slot: 'Meer ideeën staan bij <a href="/gelegenheid/housewarming">Housewarming</a> en <a href="/c/wonen">Wonen</a>.' },
+    { slug: 'dry-january', drank: true, beeld: 'cl-al-mercado', vakken: ['eten-drinken/alcoholvrij', 'eten-drinken/siropen-mocktails'],
+      titel: 'Dry January: alcoholvrije cadeaus en mocktails voor een maand zonder drank', kort: 'Alcoholvrije bubbels, 0.0 gin en bier, mocktails maken en cadeaus voor goede voornemens.',
+      intro: 'Dry January betekent: de hele maand januari geen alcohol. Steeds meer mensen doen mee, om fitter te starten, beter te slapen of gewoon om te kijken hoe het voelt. Ken je iemand die meedoet? Dan maak je diegene blij met iets lekkers zónder alcohol. Er zijn tegenwoordig alcoholvrije bubbels, gin en speciaalbier die echt goed smaken, en met een shaker en een paar siropen maak je zelf mocktails die er net zo feestelijk uitzien als een cocktail. Hieronder vind je onze tips en cadeaus, van een fles van 8 euro tot een workshop mocktails maken.',
+      delen: [
+        { kop: 'Zo help je iemand met Dry January', tekst: 'Vier dingen die echt helpen:',
+          lijst: [
+            'Zet op een feestje of etentje altijd iets lekkers zonder alcohol klaar, niet alleen water en cola.',
+            'Vraag niet steeds waarom iemand niet drinkt. Gewoon een glas aanbieden is genoeg.',
+            'Maak er iets feestelijks van: een mooi glas, ijs en een schijfje citroen maken elk drankje specialer.',
+            'Doe zelf een week mee. Samen is het veel makkelijker.'
+          ] },
+        { kop: 'Alcoholvrije bubbels voor de toost', tekst: 'Om toch te proosten: van een fles van 8 euro tot de luxe French Bloom.',
+          ids: ['cl-al-mercado', 'cl-freixenet-0', 'wny-16507', 'dkam-f866992534', 'decantalo-80197e19e0'] },
+        { kop: 'Alcoholvrije gin en aperitief', tekst: 'Voor wie van een gin-tonic of spritz houdt. Gewoon tonic erbij en het lijkt er niets op dat er iets ontbreekt.',
+          ids: ['cl-tanqueray-0', 'kw-4us037543', 'topdri-5e25f1f7b2', 'topdri-a70978cfaa', 'topdri-1b06ce40ef'] },
+        { kop: 'Alcoholvrij speciaalbier', tekst: 'Een pakket om te proeven, of één flesje van een bekend Belgisch merk.',
+          ids: ['bol-9300000432075913', 'bol-9300000244671262', 'yoursu-0df62ee362', 'hellob-f777064f52'] },
+        { kop: 'Zes mocktails die je zo maakt', tekst: 'Met gewone ingrediënten uit de supermarkt. Elk recept is voor één glas, met veel ijs.',
+          lijst: [
+            'Appel-citrusspritz (wijnglas): 100 ml appelsap, 2 eetlepels citroensap en 1 theelepel honing. Roeren, ijs erbij en aanvullen met 100 ml bruiswater. Een schijfje appel erop.',
+            'Virgin mojito (hoog glas): 8 muntblaadjes, een halve limoen in partjes en 2 theelepels suiker. Stamp het samen, doe het glas vol ijs en vul aan met 200 ml bruiswater.',
+            'Gember-limoen (koperen beker of hoog glas): 150 ml gemberbier zonder alcohol en het sap van een halve limoen op veel ijs. Een takje munt erbij.',
+            'Cranberry-sinaasappelfizz (hoog glas): 75 ml cranberrysap en 75 ml sinaasappelsap op ijs, aanvullen met bruiswater.',
+            'Lavendel-citroenlimonade (hoog glas): 2 eetlepels lavendelsiroop en 2 eetlepels citroensap, ijs erbij en aanvullen met 200 ml bruiswater.',
+            'Warme winterpunch (voor 2 à 3 mokken): 250 ml appelsap, 250 ml rode druivensap, een kaneelstokje, 2 kruidnagels en een reep sinaasappelschil. Langzaam warm maken, niet laten koken.'
+          ] },
+        { kop: 'Boeken vol mocktails', tekst: 'Meer recepten nodig? Deze boeken staan vol drankjes zonder alcohol.',
+          ids: ['boeken-c5513a7f1c', 'bol-47823a6de7', 'bol-7a75144802', 'wijnvo-1ce7e519b8'] },
+        { kop: 'Zelf mocktails maken', tekst: 'Een shaker, een paar lekkere siropen en bruiswater: meer heb je niet nodig. Of ga samen naar een workshop.',
+          ids: ['cg-cocktail-shaker-set', 'hema-ec9de30c00', 'dkam-dd8c5c2b50', 'cl-monin-lavendel', 'dk-05e1ee153d'] },
+        { kop: 'Voor de goede voornemens', tekst: 'Wie in januari stopt met drinken, wil vaak ook beter slapen, meer bewegen of wat vaker stilstaan bij wat goed gaat.',
+          ids: ['bol-30007dffbc', 'bol-9200000126688201', 'bol-9300000238015446', 'invul-a54542bcbe', 'bol-9300000031255005', 'hema-69263f530a'] }
+      ],
+      slot: 'Meer alcoholvrije dranken staan bij <a href="/c/eten-drinken/alcoholvrij">Alcoholvrij</a>. Zelf een feestje geven? Maak meteen een <a href="/buren-briefje/">briefje voor de buren</a>.' },
+    { slug: 'vrijgezellenfeest', drank: true, beeld: 'dk-00a888b1c8', vakken: ['belevenissen', 'spellen-puzzels/partyspellen'],
+      titel: 'Vrijgezellenfeest: ideeën, opdrachten en spullen voor mannen en vrouwen', kort: 'Uitjes, spelletjes, opdrachten en leuke spullen voor een vrijgezellenfeest dat iedereen onthoudt.',
+      intro: 'Een vrijgezellenfeest organiseren is leuk, maar het is ook best veel: wat ga je doen, wie betaalt wat, en hoe maak je het grappig zonder dat de bruid of bruidegom zich schaamt? Hieronder vind je ideeën voor een uitje, spelletjes, gratis opdrachten en spullen om de dag compleet te maken. Voor vrouwen én mannen, van een rustige dag met een workshop tot een avond vol spelletjes.',
+      delen: [
+        { kop: 'Zo organiseer je een vrijgezellenfeest', tekst: 'De vijf stappen die iedereen vergeet:',
+          lijst: [
+            'Vraag de partner wat de bruid of bruidegom wel en echt niet leuk vindt. Een feest moet om hem of haar draaien, niet om de groep.',
+            'Prik de datum 2 tot 3 maanden van tevoren en kies een dag die niet vlak voor de bruiloft valt.',
+            'Spreek vooraf af wat het per persoon kost, en betaal samen het deel van de bruid of bruidegom.',
+            'Kies één activiteit overdag en één ding voor de avond. Meer is vaak te druk.',
+            'Maak opdrachten grappig, niet gemeen. Gratis opdrachten en een bingokaart om te printen vind je via de link onderaan deze gids.'
+          ] },
+        { kop: 'Uitjes voor de groep', tekst: 'Een escape room, bijlwerpen of samen racen: allemaal te boeken als cadeaubon, met plaatsen in het hele land.',
+          ids: ['dk-00a888b1c8', 'dk-f69947b4d7', 'dk-2cf3416932', 'dk-9393c6d57b', 'dk-37c999652e'] },
+        { kop: 'Een rustige dag', tekst: 'Niet iedereen houdt van een wild feest. Een workshop of een rondvaart met diner is net zo gezellig.',
+          ids: ['dk-89b4f23d65', 'dk-5432842570', 'goodfu-b1ad8e7f99', 'dk-1d0dec2fb3'] },
+        { kop: 'Spelletjes voor de avond', tekst: 'Party- en drankspellen om het ijs te breken. De drankspellen zijn alleen voor 18 jaar en ouder.',
+          ids: ['cl-hitster', 'hema-89385b18cf', 'cg-jenga-drinkspel', 'cg-drinkopoly', 'dvzn-318b8bdf4d'] },
+        { kop: 'Sjerpen, petjes en props', tekst: 'Zo ziet iedereen bij wie jullie horen. Voor de vrouwen en voor de mannen.',
+          ids: ['beauti-4a9389b7f6', 'primod-00872c99f9', 'trendm-274bda2f7a', 'bol-0a195a09ed', 'primod-cf367c4bd2', 'trendm-ac0960e80b'] },
+        { kop: 'Herinneringen vastleggen', tekst: 'Een wegwerpcamera die rondgaat, een boekje vol wensen of een instant camera voor foto’s die je meteen in een boekje plakt.',
+          ids: ['hema-wegwerp-flits', 'invul-4d71b57459', 'beauti-0c66c55189', 'bol-9300000303263562', 'bol-9300000226738205'] }
+      ],
+      slot: 'Meer uitjes staan bij <a href="/c/belevenissen">Belevenissen</a> en meer spellen bij <a href="/c/spellen-puzzels/partyspellen">Partyspellen</a>. Gratis opdrachten: <a href="/vrijgezellenfeest-opdrachten/">opdrachten en bingokaart</a>.' },
     { slug: 'cadeau-wijnliefhebber', drank: true, beeld: 'bol-9300000225911874', vakken: ['eten-drinken/wijn', 'eten-drinken/bubbels', 'eten-drinken/drankaccessoires'],
       titel: 'Cadeau voor een wijnliefhebber: van mooie fles tot Riedel-glazen', kort: 'Wijn geven zonder zelf kenner te zijn: veilige flessen, mooie glazen en luxe om uit te pakken.',
       intro: 'Een fles wijn geven aan iemand die er verstand van heeft: veel mensen vinden dat spannend. Niet nodig. Er zijn flessen waar vrijwel elke wijnliefhebber blij van wordt, en je hoeft er zelf geen kenner voor te zijn. De veiligste keuze is een Rioja Reserva uit Spanje: een klassieker die bij bijna iedereen goed valt. En wil je iets geven dat níét op gaat, kies dan mooie glazen of een karaf. Daar denkt iemand bij elk glas weer even aan je. Alle wijnen hieronder komen van een echte wijnwinkel, niet uit het supermarktschap.',
@@ -9184,7 +9700,7 @@
         { kop: 'Samen iets doen', tekst: 'Vragen die jullie nog nooit aan elkaar stelden, een puzzel voor een rustige avond of warme chocolade om fruit in te dippen.',
           ids: ['bol-9300000226609761', 'bol-9300000161370142', 'dvzn-801397', '999g-sch58877', 'bol-9300000227831932'] },
         { kop: 'Een klein gebaar', tekst: 'Een rood neonhart of een fonduepannetje voor twee. Klein, maar het zegt genoeg.',
-          ids: ['bol-9300000084984419', 'bol-9300000164551900'] },
+          ids: ['bol-9300000084984419', 'grotek-2221469292'] },
         { kop: 'Tip: maak er een dag van', tekst: 'Ga terug naar de plek waar jullie elkaar voor het eerst zagen, of doe nog eens wat jullie op jullie eerste date deden. Het cadeau maakt de dag compleet.' }
       ],
       slot: 'Meer ideeën staan bij <a href="/c/valentijn/samen">Samen & jubileum</a> en <a href="/c/valentijn/romantische-avond">Romantische avond</a>. Zijn jullie al langer getrouwd? Lees dan <a href="/gids/cadeau-trouwdag-jubileum">Cadeau voor je trouwdag of huwelijksjubileum</a>.' },
@@ -9326,7 +9842,7 @@
     "kerstcadeau-moeder": { top: [["Onze topkeuze", "cg-magnetron-sloffen"], ["Onder de 10 euro", "dk-00030960"], ["Persoonlijk", "cg-pers-namesinwordmug-mug"]], faq: [["Wat geef je je moeder met Kerst?", "Iets om te verwennen of tot rust te komen: een verzorgingsset, een geurkaars of geurstokjes, een warme plaid of iets lekkers. Wil je het persoonlijk maken, kies dan een mok of kaars met de namen van de kinderen."], ["Wat geef je een moeder die alles al heeft?", "Iets dat op gaat, zoals een verzorgingsset, pralines of marsepein. Of iets persoonlijks, zoals kraskaarten met redenen waarom zij de beste moeder is."], ["Hoeveel geef je uit aan een kerstcadeau voor je moeder?", "Dat bepaal je zelf. In deze gids staat van alles iets, van pralines onder de 10 euro tot een geurset van rond de 75 euro."]] },
     "kerstcadeau-vader": { top: [["Onze topkeuze", "dvzn-648493"], ["Iets lekkers", "cl-lindt-pralines"], ["Persoonlijk", "cl-pap-vertel-eens"]], faq: [["Wat is een leuk kerstcadeau voor papa?", "Iets wat hij elke week gebruikt maar zelf niet snel koopt: mooie whiskyglazen, iets voor de barbecue, warme sloffen of een spel om met de kerstdagen samen te spelen. Wil je het persoonlijk maken, dan is Pap, vertel eens een mooi cadeau."], ["Wanneer moet ik bestellen voor Kerst?", "Kijk bij de winkel hoe lang de bezorging duurt. In december is het overal druk, dus bestel liefst vóór half december, dan ligt het cadeau op tijd onder de boom."], ["Wat geef je je vader met Kerst?", "Iets voor zijn vaste gewoontes: mooie whiskyglazen, iets voor de barbecue, een zakmes, warme sloffen of een spannend boek. Persoonlijk wordt het met het invulboek \"Pap, vertel eens\" of een plankje met zijn naam."], ["Wat geef je een vader die alles al heeft?", "Iets dat op gaat, zoals iets lekkers, of iets om samen te doen. \"Pap, vertel eens\" is een invulboek waarin hij over zijn leven vertelt; dat heeft hij vast nog niet."], ["Hoeveel geef je uit aan een kerstcadeau voor je vader?", "Dat bepaal je zelf. In deze gids staat van alles iets, van een poster van 8 euro tot een proefpakket van rond de 50 euro."]] },
     "kerstcadeau-vriendin": { top: [["Onze topkeuze", "dvzn-779391"], ["Onder de 10 euro", "t2-hema-2a7e38607b"], ["Samen doen", "bgs-f04e05c013"]], faq: [["Wat geef je je vriendin met Kerst?", "Iets om haar te verwennen, zoals een verzorgingsset of geurkaars, iets knus voor op de bank, een spel voor twee of een uitje samen. Iets lekkers zoals pralines of marsepein kan er altijd bij."], ["Wat geef je je vriendin als jullie nog niet lang samen zijn?", "Iets kleins en leuks, zoals een geurkaars, pralines of een spel voor twee. Iets heel duurs of heel persoonlijks kan dan te veel voelen."], ["Hoeveel geef je uit aan een kerstcadeau voor je vriendin?", "Dat bepaal je zelf. In deze gids staat van alles iets, van pralines onder de 10 euro tot een wijnproeverij van rond de 65 euro."]] },
-    "kerstcadeau-vriend": { top: [["Onze topkeuze", "bol-9300000167137761"], ["Klein cadeau", "cg-pratende-flessenopener"], ["Samen doen", "bol-9300000227831932"]], faq: [["Wat geef je je vriend met Kerst?", "Iets voor zijn hobby of iets om samen te doen: een spel voor twee, een escape room, een speaker, een game, een geurtje of iets voor bij een biertje."], ["Wat geef je je vriend als jullie nog niet lang samen zijn?", "Iets kleins en leuks, zoals een spel voor twee, een grappige gadget of een cocktailshaker. Iets heel duurs of heel persoonlijks kan dan te veel voelen."], ["Hoeveel geef je uit aan een kerstcadeau voor je vriend?", "Dat bepaal je zelf. In deze gids staat van alles iets, van een dartset van rond de 14 euro tot een escape room of een controller van rond de 70 euro."]] },
+    "kerstcadeau-vriend": { top: [["Onze topkeuze", "bol-9300000167137756"], ["Klein cadeau", "cg-pratende-flessenopener"], ["Samen doen", "bol-9300000227831932"]], faq: [["Wat geef je je vriend met Kerst?", "Iets voor zijn hobby of iets om samen te doen: een spel voor twee, een escape room, een speaker, een game, een geurtje of iets voor bij een biertje."], ["Wat geef je je vriend als jullie nog niet lang samen zijn?", "Iets kleins en leuks, zoals een spel voor twee, een grappige gadget of een cocktailshaker. Iets heel duurs of heel persoonlijks kan dan te veel voelen."], ["Hoeveel geef je uit aan een kerstcadeau voor je vriend?", "Dat bepaal je zelf. In deze gids staat van alles iets, van een dartset van rond de 14 euro tot een escape room of een controller van rond de 70 euro."]] },
     "cadeau-10-euro": { top: [["Onze topkeuze", "cl-lego-60481"], ["Om te lachen", "dvzn-655af9bd06"], ["Iets lekkers", "t2-hema-2a7e38607b"]], faq: [["Wat is een leuk cadeau van 10 euro?", "Iets dat je meteen snapt als je het uitpakt: een grappige pen in de vorm van een gillende kip, een LEGO-politiewagen, een doos pralines, een kaartspel of een handcrème. In deze gids staan 24 ideeën tot 10 euro."], ["Wat geef je bij lootjes van 10 euro?", "Kijk eerst op het verlanglijstje. Is er geen lijstje, kies dan iets grappigs of iets lekkers: dat valt bijna altijd goed."], ["Wat geef je een collega voor 10 euro?", "Een mok, een massageroller voor de nek, een spel voor de pauze of iets lekkers voor bij de koffie."]] },
     "cadeau-15-euro": { top: [["Onze topkeuze", "superz-f16bbf44cc"], ["Voor in huis", "lego-40460"], ["Voor het hele gezin", "bol-9200000073803176"]], faq: [["Wat is een leuk cadeau van 15 euro?", "Een kaartspel voor de hele familie, een LEGO-set, een grappige mok, warme sloffen of iets lekkers. In deze gids staan 24 ideeën tot 15 euro."], ["Wat geef je bij lootjes van 15 euro?", "Kijk eerst op het verlanglijstje. Is er geen lijstje, dan doet een spel of iets grappigs het vaak goed, zoals een Game Boy-mok of een basketbalnetje voor de wc."], ["Wat geef je een kind voor 15 euro?", "Iets om mee te spelen of om te lachen: een dinosaurusmasker, een Super Mario-lampje, een Squishmallow of een snoepautomaatje."]] },
     "cadeau-voor-opa": { top: [["Onze topkeuze", "dg-311a752fd8"], ["Onder de 10 euro", "amz-b0hsm1d278"], ["Met de kleinkinderen", "mmf-63b16f5c97"]], faq: [["Wat geef je een opa die alles heeft?", "Iets met de kleinkinderen, zoals een tegeltje met een foto of een familieposter met hun namen. Of iets om te doen: een 3D-puzzel, Rummikub of een voederhuisje om de vogels te bekijken."], ["Wat is een leuk cadeau voor opa onder de 20 euro?", "Een voederhuisje voor vogelpindakaas, een tegeltje met een foto, schommelende whiskyglazen, een kaartspel met tuintips of het Handboek voor opa’s en oma’s."], ["Wat geef je opa met Kerst?", "Iets warms, zoals sloffen die je in de magnetron opwarmt of een elektrische deken, of iets voor de kerstdagen: een puzzel, een spel of bonbons."]] },
@@ -9356,9 +9872,9 @@
     "kerstcadeau-ouders": { top: [["Onze topkeuze", "mmf-63b16f5c97"], ["Samen genieten", "dvzn-801397"], ["Warm en knus", "cg-magnetron-sloffen"]], faq: [["Wat geef je je ouders met Kerst?", "Iets om samen te doen, zoals een fondueset of een kerstpuzzel, iets lekkers, iets warms zoals sloffen voor de magnetron, of iets met een foto van de (klein)kinderen."], ["Wat geef je je schoonouders met Kerst?", "Iets wat altijd goed valt en opgaat: een marsepeintaart of bonbons, geurstokjes, een kerstpuzzel of een fondueset voor de kerstavond."], ["Wat geef je ouders die alles al hebben?", "Een moment in plaats van spullen: een spel om samen te spelen, een fotoboek van het afgelopen jaar of een digitale fotolijst die de hele familie kan vullen."], ["Hoeveel geef je uit aan een kerstcadeau voor je ouders?", "Dat bepaal je zelf. Geef je samen met je broers of zussen, dan kan het iets groters zijn. In deze gids staan ideeën voor elk budget."]] },
     "klein-cadeau-man": { top: [["Onze topkeuze", "dvzn-c15dcffb40"], ["Onder de 10 euro", "dvzn-1a61ae70d9"], ["Voor de gamer", "superz-f16bbf44cc"]], faq: [["Wat is een leuk klein cadeau voor een man?", "Iets dat bij zijn hobby past: een Game Boy-mok voor de gamer, een LEGO F1-coureur, een tegeltje met een knipoog over bier of een grappige pizzasnijder in de vorm van een bijl."], ["Wat geef je een man voor 10 euro?", "Een pizzasnijder in de vorm van een bijl, een baardkam met flesopener, een F1-poster, warme huissokken van HEMA of een kaartspel zoals UNO."], ["Wat geef je een collega die een man is?", "Iets voor op het bureau, zoals een tafeltennisset, iets lekkers voor bij de koffie of een grappig cadeau zoals de stressbal die je scherm schoonmaakt."], ["Wat is een leuk lootjescadeau voor een man?", "Iets grappigs of iets lekkers werkt bijna altijd. In deze gids staan 24 ideeën tot 15 euro, van spelletjes tot iets voor bij een biertje."]] },
     "klein-cadeautje-vrouw": { top: [["Onze topkeuze", "hema-efaa95f521"], ["Onder de 10 euro", "parfum-5519078921"], ["Met een knipoog", "dvzn-401757"]], faq: [["Wat is een leuk klein cadeautje voor een vrouw?", "Iets om even te verwennen of het thuis gezellig te maken: een handcrème, een hoodie-deken van HEMA, een leeslampje of een koekjesmok met ogen."], ["Wat geef je een vrouw voor 10 euro?", "Een handcrème, een bodyscrub van Dille & Kamille, huissokken, een leeslampje in de vorm van een tulp of een koekjesmok met ogen."], ["Wat geef je een collega die een vrouw is?", "Iets kleins en fijns: een handcrème, iets lekkers voor bij de thee, een thee-ei in de vorm van een vos of een slaapmasker met een grappige tekst."], ["Wat is een leuk lootjescadeau voor een vrouw?", "Iets om te verwennen of iets warms doet het bijna altijd goed. In deze gids staan 24 ideeën tot 15 euro."]] },
-    "kerstpakket-ideeen": { top: [["Onze topkeuze", "butchery-80f271721c"], ["Om te verwennen", "parfum-7e28f46e8a"], ["Samen thuis", "cl-filmpakket"]], faq: [["Wat stop je in een kerstpakket?", "Iets om van te genieten, het liefst samen: chocolade, hapjes voor de borrel, thee en koekjes of een filmavond met popcorn. Je kunt ook een kant-en-klaar pakket of een cadeauset geven."], ["Wat is een goed kerstpakket voor collega's?", "Iets dat iedereen kan gebruiken, zoals chocolade, iets voor bij de thee of een borrelpakket. Niet iedereen drinkt alcohol, dus kies daar voorzichtig mee."], ["Kan een kerstpakket door de brievenbus?", "Ja, er zijn brievenbuspakketten, zoals het borrelpakketje van Bloompost. Dan hoeft de ontvanger niet thuis te zijn."]] },
+    "kerstpakket-ideeen": { top: [["Onze topkeuze", "bol-9300000245107849"], ["Om te verwennen", "parfum-7e28f46e8a"], ["Samen thuis", "cl-filmpakket"]], faq: [["Wat stop je in een kerstpakket?", "Iets om van te genieten, het liefst samen: chocolade, hapjes voor de borrel, thee en koekjes of een filmavond met popcorn. Je kunt ook een kant-en-klaar pakket of een cadeauset geven."], ["Wat is een goed kerstpakket voor collega's?", "Iets dat iedereen kan gebruiken, zoals chocolade, iets voor bij de thee of een borrelpakket. Niet iedereen drinkt alcohol, dus kies daar voorzichtig mee."], ["Kan een kerstpakket door de brievenbus?", "Ja, er zijn brievenbuspakketten, zoals het borrelpakketje van Bloompost. Dan hoeft de ontvanger niet thuis te zijn."]] },
     "cadeau-kind-1-jaar": { top: [["Onze topkeuze", "cl-vtech-speeltafel"], ["Onder de 10 euro", "cl-fp-ringpiramide"], ["Iets groters", "cl-bol-janod-ezel"]], faq: [["Wat geef je een kind van 1 jaar?", "Iets om mee te ontdekken: stapelbekers, een ringpiramide, een loopwagen of een stevig eerste boekje zoals Nijntje. Kies speelgoed zonder kleine onderdelen."], ["Wat kan een kind van 1 al?", "Veel kinderen gaan rond hun eerste verjaardag staan of lopen, ze stapelen en sorteren en kijken graag naar plaatjes. Elk kind gaat in zijn eigen tempo."], ["Waar let ik op bij speelgoed voor een kind van 1?", "Op kleine onderdelen: alles gaat in de mond. Kijk op de doos vanaf welke leeftijd het is, en kies stevig speelgoed van hout of zacht materiaal."]] },
-    "cadeau-kind-2-jaar": { top: [["Onze topkeuze", "cl-duplo-10479"], ["Onder de 10 euro", "cl-nijntje"], ["Iets groters", "bol-9300000266727635"]], faq: [["Wat geef je een kind van 2 jaar?", "DUPLO, een loopfiets, een babypop of knuffel, of muziekspeelgoed zoals een xylofoon. Op deze leeftijd spelen kinderen graag na wat grote mensen doen."], ["Wat is een leuk cadeau voor een jongen van 2?", "Iets om mee te rijden of te bouwen: een loopfiets, DUPLO of een loopwagen. Maar ook jongens van 2 spelen graag met een pop of een keukentje. Kijk vooral naar wat hij nu leuk vindt."], ["Wat is een leuk cadeau voor een meisje van 2?", "Een babypop, DUPLO, een loopfiets of een xylofoon. Ook hier geldt: kijk naar wat ze nu graag doet."], ["Hoeveel geef je uit aan een cadeau voor een kind van 2?", "Dat bepaal je zelf. In deze gids staat van alles iets, van een boekje van een paar euro tot een loopfiets."]] },
+    "cadeau-kind-2-jaar": { top: [["Onze topkeuze", "cl-duplo-10479"], ["Onder de 10 euro", "cl-nijntje"], ["Iets groters", "lego-10473"]], faq: [["Wat geef je een kind van 2 jaar?", "DUPLO, een loopfiets, een babypop of knuffel, of muziekspeelgoed zoals een xylofoon. Op deze leeftijd spelen kinderen graag na wat grote mensen doen."], ["Wat is een leuk cadeau voor een jongen van 2?", "Iets om mee te rijden of te bouwen: een loopfiets, DUPLO of een loopwagen. Maar ook jongens van 2 spelen graag met een pop of een keukentje. Kijk vooral naar wat hij nu leuk vindt."], ["Wat is een leuk cadeau voor een meisje van 2?", "Een babypop, DUPLO, een loopfiets of een xylofoon. Ook hier geldt: kijk naar wat ze nu graag doet."], ["Hoeveel geef je uit aan een cadeau voor een kind van 2?", "Dat bepaal je zelf. In deze gids staat van alles iets, van een boekje van een paar euro tot een loopfiets."]] },
     "cadeau-kind-3-jaar": { top: [["Onze topkeuze", "cl-k-miele"], ["Onder de 10 euro", "bol-9300000263559033"], ["Iets groters", "cl-gl-goup"]], faq: [["Wat geef je een kind van 3 jaar?", "Iets om te doen alsof, zoals een speelkeuken of dierenartsset, een treinbaan of DUPLO, dieren van Schleich, of een eerste step. Ook kleuren en kleien vinden kinderen van 3 leuk."], ["Wat is een leuk cadeau voor een jongen van 3?", "Een treinbaan, DUPLO, dino's, een step of een gereedschapsset. Kijk vooral naar waar hij nu gek op is."], ["Wat is een leuk cadeau voor een meisje van 3?", "Een speelkeuken, een pop, paarden van Schleich, een step of iets om mee te kleuren. Ook hier: haar favoriete spel zegt meer dan of het een meisje is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 3?", "Dat bepaal je zelf. In deze gids staat van alles iets, van een Schleich-dier van een paar euro tot een houten speelkeuken."]] },
     "cadeau-kind-4-jaar": { top: [["Onze topkeuze", "dg-73874cdb55"], ["Onder de 10 euro", "cl-skippy"], ["Voor het hele gezin", "bol-9300000280626381"]], faq: [["Wat geef je een kind van 4 jaar?", "Iets voor de fantasie: Playmobil of Schleich, een verkleedpak, een eerste spelletje, klei of een step. Op deze leeftijd spelen kinderen hele verhalen na."], ["Wat is een leuk cadeau voor een jongen van 4?", "Een brandweer- of politiepak, Playmobil, een PAW Patrol-figuur, een step of een eerste spelletje. Kijk vooral naar zijn favoriete serie of speelgoed."], ["Wat is een leuk cadeau voor een meisje van 4?", "Een verkleedjurk, paarden van Schleich, een speelkeuken, klei of een eerste spelletje. Ook hier: kijk waar ze nu fan van is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 4?", "Dat bepaal je zelf. Voor een vriendje uit de klas kiezen veel mensen iets kleins, voor familie vaak meer. In deze gids staat van elk bedrag iets."]] },
     "cadeau-kind-5-jaar": { top: [["Onze topkeuze", "cl-lego-60481"], ["Onder de 10 euro", "cl-skippy"], ["Voor het hele gezin", "bol-9300000280626381"]], faq: [["Wat geef je een kind van 5 jaar?", "Een kleine LEGO City- of Friends-set, Playmobil, een verkleedpak, een spelletje of iets om te knutselen. Een kind van 5 wil dingen graag zelf doen."], ["Wat is een leuk cadeau voor een jongen van 5?", "Een LEGO City-auto, Playmobil, een verkleedpak, een step of een grappig spel. Kijk vooral naar zijn hobby."], ["Wat is een leuk cadeau voor een meisje van 5?", "Een LEGO Friends-set, een verkleedjurk, Schleich-dieren, klei of een spelletje. Ook hier: kijk naar waar ze nu gek op is."], ["Hoeveel geef je uit aan een cadeau voor een kind van 5?", "Dat bepaal je zelf. Voor een klasgenootje kiezen veel mensen iets kleins, zoals een LEGO-setje van 10 euro. In deze gids staat van elk bedrag iets."]] },
@@ -9418,7 +9934,7 @@
       ['Wat zijn de populairste TikTok-cadeaus van 2026?', 'Onder andere de slushmachine, de Stanley-beker, LEGO-bloemen, de lipolie van Clarins en de Bum Bum Cream van Sol de Janeiro. Ze staan allemaal in deze gids.'],
       ['Is een viraal product ook echt goed?', 'Niet altijd, maar deze komen van bekende merken. Twijfel je? Lees dan de reviews bij de winkel.'],
       ['Waarom zijn LEGO-bloemen zo populair?', 'Ze zijn rustgevend om te bouwen en daarna een mooi stuk decoratie dat nooit verwelkt. Daarom zijn ze ook een hit bij volwassenen.']] },
-    'geuren-trends-2026': { top: [['Onze topkeuze', 'bol-9300000183494175'], ['Beste koop', 'bol-9300000318870515'], ['Klassieker', 'bol-9300000170836066']], faq: [
+    'geuren-trends-2026': { top: [['Onze topkeuze', 'bol-9300000304238214'], ['Beste koop', 'bol-9300000318870515'], ['Klassieker', 'bol-9300000170836066']], faq: [
       ['Wat is layeren?', 'Twee geuren over elkaar dragen, zodat je je eigen mix maakt. Bijvoorbeeld een parfumolie of balsem onder je gewone parfum.'],
       ['Welke parfum geef je als je niet weet wat ze mooi vindt?', 'Een ontdekkingsset met kleine flesjes. Dan kan ze zelf uitproberen welke geur ze het mooist vindt.'],
       ['Wat is het verschil tussen eau de parfum en eau de toilette?', 'Eau de parfum bevat meer geurstof en blijft daardoor langer ruiken. Eau de toilette is lichter en meestal wat goedkoper.']] },
@@ -9438,7 +9954,7 @@
       ['Hoe lang moet een lavalamp opwarmen?', 'Meestal een tot twee uur voordat de lava mooi gaat bewegen. Kijk in de handleiding hoe lang hij achter elkaar aan mag staan.'],
       ['Is een sterrenprojector geschikt voor kinderen?', 'Ja, veel kinderen vallen er rustig bij in slaap. Handig is er een met een timer, dan gaat hij vanzelf uit.'],
       ['Welke lamp geeft het meeste sfeer?', 'Warm, gedimd licht laag in de kamer. Een lavalamp of maanlamp naast de bank geeft meer sfeer dan een fel plafondlicht.']] },
-    'afscheidscadeau-collega': { top: [['Onze topkeuze', 'amz-9465708399'], ['Met een knipoog', 'bol-9300000242745735'], ['Met het hele team', 'butchery-80f271721c']], faq: [
+    'afscheidscadeau-collega': { top: [['Onze topkeuze', 'amz-9465708399'], ['Met een knipoog', 'bol-9300000242745735'], ['Met het hele team', 'bol-9300000245107849']], faq: [
       ['Hoeveel geef je per persoon voor een afscheidscadeau?', 'Meestal 5 tot 10 euro per persoon. Met een team van tien heb je dan al 50 tot 100 euro voor één mooi cadeau.'],
       ['Wat schrijf je in een afscheidskaart voor een collega?', 'Iets persoonlijks: een herinnering, iets waar jullie om moesten lachen of wat je gaat missen. Sluit af met een wens voor de nieuwe baan.'],
       ['Wanneer geef je het afscheidscadeau?', 'Op de laatste werkdag, met een kort praatje. Een paar zinnen is genoeg.'],
@@ -9610,7 +10126,7 @@
       { id: 'kind', naam: 'Per leeftijd', zin: 'Van 1 jaar tot 60: voor jongens en meisjes, tieners en volwassenen.', re: /cadeau-kind-|cadeau-\d+-jaar$/ },
       { id: 'persoon', naam: 'Per persoon', zin: 'Voor je moeder, vader, vriend, zus, opa of collega.', re: /cadeau-voor-|zwangere|schoonouders/ },
       { id: 'bedrag', naam: 'Per bedrag', zin: 'Kleine cadeaus en lootjes van 10, 15, 25 of 50 euro.', re: /euro|klein-cadeau/ },
-      { id: 'moment', naam: 'Gelegenheden', zin: 'Afscheid, pensioen, kraam, nieuw huis, Valentijn en jubileum.', re: /afscheid|pensioen|kraam|babyshower|housewarming|valentijn|samen|trouwdag|belevenis/ },
+      { id: 'moment', naam: 'Gelegenheden', zin: 'Afscheid, pensioen, kraam, nieuw huis, vrijgezellenfeest, Dry January, Valentijn en jubileum.', re: /afscheid|pensioen|kraam|babyshower|housewarming|valentijn|samen|trouwdag|belevenis|vrijgezel|dry-january/ },
       { id: 'hobby', naam: 'Hobby en handig', zin: 'Voor de voetballer, de wijnliefhebber, de hond en meer.', re: /./ }
     ];
     if (!sintEerst) G.push(G.shift());
@@ -9659,7 +10175,7 @@
       [/sinterklaas|schoencadeau|surprise/, 'sinterklaas'], [/kerst|advent|secret-santa/, 'kerst'], [/kraam|babyshower|zwanger/, 'baby'],
       [/belevenis|weekendje/, 'beleven'], [/black-friday/, 'blackfriday'], [/hypes|virale|cadeau-1[3-8]-jaar/, 'tiener'],
       [/cadeau-kind-|speelgoed-van-het-jaar|kinderbijbel/, 'kind'], [/euro|klein-cadeau|collega/, 'bedrag'],
-      [/cadeau-[3-6]0-jaar|afscheid|pensioen|housewarming|valentijn|samen|trouwdag|schoonouders|verlanglijstje/, 'moment'],
+      [/cadeau-[3-6]0-jaar|afscheid|pensioen|housewarming|valentijn|samen|trouwdag|schoonouders|verlanglijstje|vrijgezel|dry-january/, 'moment'],
       [/voetballer|wijn|hond|noodpakket/, 'hobby'], [/vrouw|moeder|vriendin|zus|oma|geuren|sfeerlicht/, 'haar'], [/man|vader|vriend|broer|opa/, 'hem']
     ];
     for (var i = 0; i < T.length; i++) if (T[i][0].test(slug)) return T[i][1];
@@ -9875,7 +10391,7 @@
       '<div class="lade-label">Acties</div><div class="lade-links">' + collectiesVan('acties').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       '<div class="lade-label">Cadeau-ideeën</div><div class="lade-links">' + collectiesVan('ideeen').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       (ULT ? filmLade : '') +
-      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'Keuzehulp') + link('/gids', 'Cadeaugidsen') + link('/etalage/', 'De etalage') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + link('/kerstwensen/', 'Kerstwensen') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
+      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'Keuzehulp') + link('/gids', 'Cadeaugidsen') + link('/etalage/', 'De etalage') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + link('/kerstwensen/', 'Kerstwensen') + link('/verjaardagswensen/', 'Verjaardagswensen') + link('/buren-briefje/', 'Briefje voor de buren') + link('/vrijgezellenfeest-opdrachten/', 'Vrijgezellenfeest-opdrachten') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
   }
   /* Collecties in twee groepen: acties (kortingen) en cadeau-ideeën. Verborgen collecties blijven bereikbaar via hun adres. */
   var COLLECTIE_ACTIES = ['black-friday', 'aanbiedingen', 'kortingscodes'];
@@ -10150,6 +10666,9 @@
     else if (d[0] === 'dobbelspel' && window.LK_DOBBELSPEL !== false) html = dobbelPagina();
     else if (d[0] === 'kleurplaten' && window.LK_KLEURPLATEN !== false) html = kleurplatenPagina(d[1]);
     else if (d[0] === 'kerstwensen' && window.LK_KERSTWENSEN !== false) html = kerstwensenPagina();
+    else if (d[0] === 'verjaardagswensen' && window.LK_VERJAARDAGSWENSEN !== false) html = verjaardagswensenPagina();
+    else if (d[0] === 'buren-briefje' && window.LK_BURENBRIEFJE !== false) html = burenBriefjePagina();
+    else if (d[0] === 'vrijgezellenfeest-opdrachten' && window.LK_VO !== false) html = vrijgezelOpdrachtenPagina();
     else if (d[0] === 'nachtje-weg' && window.LK_NACHTJE_WEG !== false) html = nachtjeWegPagina();
     else if (d[0] === 'etalage' && window.LK_ETALAGES_UIT !== true) html = etalagePagina();
     else if (d[0] === 'favorieten') html = favorieten();

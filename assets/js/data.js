@@ -1478,6 +1478,14 @@ window.LK_ZG_NAMEN = {"001_beauty-en-verzorging": "Beauty & verzorging", "002_bo
   s.vakjes.push({ slug: 'spaarpotten', naam: 'Spaarpotten & kluisjes', tekst: 'Een spaarpot is een cadeau dat elke dag blijft staan. Hier vind je grappige spaarpotten (schedels, biervaatjes, een klomp), spaarpotten van games en films, spaarvarkens voor kinderen en echte kluisjes met een code.' });
 })();
 /* ===== einde spaarpotten ===== */
+/* ===== 23-12-2026 (ERBIJ-lijst januari, keuze Marius): eigen vakje "Feestversiering" bij Woondecoratie, voor verjaardagen, Abraham en Sarah en vrijgezellenfeesten. ===== */
+(function () {
+  var c = (window.LK_CATEGORIEEN || []).filter(function (x) { return x.slug === 'wonen' && !x.verborgen; })[0];
+  var s = c && (c.subs || []).filter(function (x) { return x.slug === 'woondecoratie' && x.vakjes && !x.verborgen; })[0];
+  if (!s || s.vakjes.some(function (v) { return v.slug === 'feestversiering'; })) return;
+  s.vakjes.push({ slug: 'feestversiering', naam: 'Feestversiering', tekst: 'Alles om een feest te versieren: slingers en ballonnen voor een verjaardag, Abraham en Sarah, en sjerpen, petjes en fotoprops voor een vrijgezellenfeest.' });
+})();
+/* ===== einde feestversiering ===== */
 /* ===== 23-11-2026 (Marius: 'orden het op de site, ps5 bij ps5, nintendo bij nintendo, het is een rommeltje als alles door elkaar staat'): games per spelcomputer.
    Twee nieuwe vakjes (PlayStation-games, Nintendo Switch-games); het oude vakje Games (zelfde adres) heet nu 'Xbox en voor elke console'. ===== */
 (function () {
