@@ -94,7 +94,7 @@ function plaats(p) {
   if (p.cat === 'geuren-verzorging' && p.afd && p.afd !== 'beauty-verzorging') { p.cat = p.afd; p.sub = p.groep; } /* 10-11-2026: een oud vakje Geuren & verzorging mag geen koekjes, servies of speelgoed op de parfumpagina's zetten */
   /* Budgetbelofte (8-11-2026, Fable-opdracht P0): een vak dat 'onder €X' belooft mag geen duurder product laten zien.
      Het product blijft gewoon op de site in zijn eigen vakje; alleen het budgetvakje valt weg. Uitdeelverpakkingen (per stuk goedkoop) mogen blijven. */
-  if (PERS_RE && (p.ookIn || []).some((x) => MET_NAAM[x]) && !PERS_RE.test(p.titel || '') && !PERS_WINKEL.has(p.shop)) p.ookIn = p.ookIn.filter((x) => !MET_NAAM[x]);
+  if (PERS_RE && (p.ookIn || []).some((x) => MET_NAAM[x]) && !PERS_RE.test(p.titel || '') && !/\bjullie\b/i.test(p.titel || '') /* 23-12-2026: 'mok met jullie foto' is ook persoonlijk */ && !PERS_WINKEL.has(p.shop)) p.ookIn = p.ookIn.filter((x) => !MET_NAAM[x]);
   const BUDGET = { 'cadeaus/onder-15': 15, 'cadeaus/sint-onder-15': 15, 'cadeaus/onder-10': 10, 'cadeaus/sint-onder-10': 10, 'christelijk/onder-25': 25 };
   if (typeof p.prijs === 'number' && !(p.tags || []).includes('uitdelen')) {
     /* 20-11-2026 (Nova): 'onder €15' betekent onder, dus een product van precies €15,00 valt er ook uit. */

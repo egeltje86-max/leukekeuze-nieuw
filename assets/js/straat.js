@@ -862,7 +862,8 @@
     'housewarming-cadeau':['Housewarming cadeau','dvzn-530181'],
     'cadeau-hondenliefhebber':['Cadeau voor een hondenliefhebber','dvzn-358202'],
     'valentijnscadeau-voor-haar':['Valentijnscadeau voor haar','bp-l087'],
-    'valentijnscadeau-voor-hem':['Valentijnscadeau voor hem','shelby-237b7f7f23'],
+    'valentijnscadeau-voor-hem':['Valentijnscadeau voor hem','smartp-11ee960dc1'],
+    'valentijn-samen-doen':['Wat te doen met Valentijn','dvzn-39715618c8'],
     'cadeau-1-jaar-samen':['Cadeau voor 1 jaar samen','ww-kaj73364965349'],
     'cadeau-trouwdag-jubileum':['Cadeau voor je trouwdag of huwelijksjubileum','lego-31214'],
     'kinderbijbel-kiezen':['Kinderbijbel kiezen','bol-9300000235874233'],
@@ -879,9 +880,9 @@
       { naam: 'Kinderen per leeftijd', ic: 'voor-kinderen', gidsen: ['cadeau-kind-1-jaar', 'cadeau-kind-2-jaar', 'cadeau-kind-3-jaar', 'cadeau-kind-4-jaar', 'cadeau-kind-5-jaar', 'cadeau-kind-6-jaar', 'cadeau-kind-7-jaar', 'cadeau-kind-8-jaar', 'cadeau-kind-9-jaar', 'cadeau-kind-10-jaar', 'cadeau-kind-11-jaar', 'cadeau-kind-12-jaar'] },
       { naam: 'Tieners & volwassenen', ic: 'voor-tieners', gidsen: ['cadeau-13-jaar', 'cadeau-14-jaar', 'cadeau-16-jaar', 'cadeau-18-jaar', 'cadeau-30-jaar', 'cadeau-40-jaar', 'cadeau-50-jaar', 'cadeau-60-jaar'] },
       { naam: 'Per bedrag', ic: 'cad-onder-15', gidsen: ['cadeau-10-euro', 'cadeau-15-euro', 'cadeau-25-euro', 'cadeau-50-euro'] },
-      { naam: 'Voor elk moment', ic: 'gel-verjaardag', gidsen: ['kraamcadeau', 'babyshower-cadeau', 'housewarming-cadeau', 'afscheidscadeau-collega', 'cadeau-voor-pensioen', 'cadeau-trouwdag-jubileum', 'cadeau-1-jaar-samen', 'belevenis-cadeau', 'valentijnscadeau-voor-haar', 'valentijnscadeau-voor-hem', 'kinderbijbel-kiezen', 'verlanglijstje-maken', 'noodpakket-checklist'] }
+      { naam: 'Voor elk moment', ic: 'gel-verjaardag', gidsen: ['kraamcadeau', 'babyshower-cadeau', 'housewarming-cadeau', 'afscheidscadeau-collega', 'cadeau-voor-pensioen', 'cadeau-trouwdag-jubileum', 'cadeau-1-jaar-samen', 'belevenis-cadeau', 'valentijnscadeau-voor-haar', 'valentijnscadeau-voor-hem', 'valentijn-samen-doen', 'kinderbijbel-kiezen', 'verlanglijstje-maken', 'noodpakket-checklist'] }
     ] };
-  var GIDS_SEIZOEN = { 'black-friday-2026': ['11-01', '12-01'], 'valentijnscadeau-voor-haar': ['01-15', '02-14'], 'valentijnscadeau-voor-hem': ['01-15', '02-14'], 'adventskalender-kiezen': ['10-15', '12-24'] };
+  var GIDS_SEIZOEN = { 'black-friday-2026': ['11-01', '12-01'], 'valentijnscadeau-voor-haar': ['01-15', '02-14'], 'valentijnscadeau-voor-hem': ['01-15', '02-14'], 'valentijn-samen-doen': ['01-15', '02-14'], 'adventskalender-kiezen': ['10-15', '12-24'] };
   /* Welke gidsen bij een persoon horen (op het adres van de gids) */
   var GIDS_WIE = { haar: /vrouw|moeder|vriendin|zus|oma|zwangere|voor-haar|ouders|^cadeau-(30|40|50|60)-jaar/, hem: /(^|-)man$|vader|vriend$|broer|opa|voetballer|voor-hem|ouders|^cadeau-(30|40|50|60)-jaar/,
     kind: /kind-|schoencadeautjes|sinterklaas-onder-10|speelgoed-van-het-jaar|kinderbijbel|adventskalender|kerstcadeau-kind/, tiener: /1[3468]-jaar|tiener|hypes|virale|sfeerlicht/,
