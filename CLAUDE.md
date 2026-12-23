@@ -1608,4 +1608,5 @@ Marius stuurde een klanttest ('LeukeKeuze Verbeteronderzoek', van een ander hulp
 - De naam en de wens zitten in de link achter het `#`; er wordt niets bewaard of verstuurd naar een server.
 - **Na kerst gaat vanzelf**: links en menu t/m 26-12 (`wensShow` in app.js), sitemap en llms t/m 26-12, vanaf 28-12 stuurt de kerstpagina gewone bezoekers naar `/kerstwensen/`. Een verstuurde wens blijft te openen; haal de map dus niet meteen weg. Nieuwjaar: links t/m 10-1.
 - Telling (GoatCounter): `wensshow/<kerst|nieuwjaar>/bekijk|whatsapp|link|ontvangen|zelf-maken`. Uit: `window.LK_WENSSHOW = false`.
+- **Scherp en muziek** (23-12-2026, Marius: 'de letters zijn te wazig', 'kan het geluid mooier en een kerstmuziekje erbij'): zodra de lichtjes staan komt er een volle scherpe letter onder (`strak`). De kerstshow speelt 'We wish you a merry Christmas' (traditioneel, vrij van rechten) als speeldoos (`speelLied`, `WIJS`, `AKK`); geen geluidsbestanden, alles met WebAudio.
 - Idee voor later: dezelfde show voor verjaardag en Valentijn.

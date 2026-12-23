@@ -31,10 +31,23 @@ const strak=(soort,s,q)=>{const d=cv.width/W,o=document.createElement('canvas');
 const legStrak=(g,a)=>{c.globalAlpha=a;c.drawImage(g.o,g.x,g.y,g.w,g.h);c.globalAlpha=1};
 
 // --- geluid, zonder bestanden
-let ac=null,mas=null,ruis=null,aan=true;
-const geluid=()=>{if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();mas=ac.createGain();mas.gain.value=aan?.5:0;mas.connect(ac.destination);ruis=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=ruis.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){ac=null}};
-const knal=(v=.5,f=420,l=.7)=>{if(!ac||!vol||!aan)return;if(KERST){if(v>.3)[1047,1319,1568,2093].forEach((q,i)=>setTimeout(()=>klok(q,.05),i*70));return}const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;s.buffer=ruis;q.type='lowpass';q.frequency.setValueAtTime(f*3,t);q.frequency.exponentialRampToValueAtTime(80,t+l);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);s.connect(q).connect(g).connect(mas);s.start(t);s.stop(t+l)};
-const klok=(f,v=.25)=>{if(!ac||!vol||!aan)return;for(const[m,a]of[[1,1],[2.4,.4],[3.9,.2]]){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f*m;g.gain.setValueAtTime(v*a,t);g.gain.exponentialRampToValueAtTime(.001,t+2/m+.4);o.connect(g).connect(mas);o.start(t);o.stop(t+2.6)}};
+let ac=null,mas=null,ruis=null,aan=true,zaal=null,lied=null;
+const geluid=()=>{if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();mas=ac.createGain();mas.gain.value=aan?.5:0;const pers=ac.createDynamicsCompressor();pers.threshold.value=-14;pers.ratio.value=5;mas.connect(pers).connect(ac.destination);ruis=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=ruis.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=ac.sampleRate*2.4|0,b=ac.createBuffer(2,n,ac.sampleRate);for(let k=0;k<2;k++){const e=b.getChannelData(k);let v=0;for(let i=0;i<n;i++){v+=((Math.random()*2-1)-v)*.35;e[i]=v*Math.pow(1-i/n,3)}}const galm=ac.createConvolver();galm.buffer=b;zaal=ac.createGain();zaal.gain.value=.55;zaal.connect(galm).connect(mas)}catch(e){ac=null}};
+const knal=(v=.5,f=420,l=.7)=>{if(!ac||!vol||!aan)return;if(KERST){if(v>.3)[1568,1976,2349,3136].forEach((q,i)=>setTimeout(()=>klok(q,.035),i*80));return}const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;s.buffer=ruis;q.type='lowpass';q.frequency.setValueAtTime(f*3,t);q.frequency.exponentialRampToValueAtTime(80,t+l);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);s.connect(q).connect(g).connect(mas);s.start(t);s.stop(t+l)};
+const tik=(f,v,t,uit,lang)=>{for(const[m,a,l]of[[1,1,1],[2,.28,.6],[3,.12,.35],[6.2,.05,.1]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+lang*l);o.connect(g).connect(uit);o.start(t);o.stop(t+lang*l+.02)}};
+const klok=(f,v=.25)=>{if(!ac||!vol||!aan)return;const g=ac.createGain();g.connect(mas);g.connect(zaal);tik(f,v*.8,ac.currentTime+.01,g,2.2)};
+// KERSTLIED (23-12-2026, Marius: 'kan het geluid mooier en een kerstmuziekje erbij'): 'We wish you a merry Christmas' (traditioneel, vrij van rechten) als speeldoos, in G, 3/4 maat.
+// Melodie: [toon (midi), tellen]; akkoord per maat (laagste toon + soort). Het lied begint met een opmaat van een tel.
+const WIJS=[[74,1],[79,1],[79,.5],[81,.5],[79,.5],[78,.5],[76,1],[76,1],[76,1],[81,1],[81,.5],[83,.5],[81,.5],[79,.5],[78,1],[74,1],[74,1],[83,1],[83,.5],[84,.5],[83,.5],[81,.5],[79,1],[76,1],[74,.5],[74,.5],[76,1],[81,1],[78,1],[79,2],
+ [74,1],[79,1],[79,1],[79,1],[78,2],[78,1],[79,1],[78,1],[76,1],[74,2],[81,1],[83,1],[81,1],[79,1],[86,1],[74,1],[74,.5],[74,.5],[76,1],[81,1],[78,1],[79,2]];
+const AKK=[[55,59,62],[48,55,64],[57,61,64],[50,57,66],[47,54,63],[52,55,59],[48,52,57,50],[55,59,62],[55,59,62],[50,57,66],[57,61,64],[50,57,66],[55,59,62],[55,59,62],[48,52,57,50],[55,59,62]];
+const stopLied=()=>{if(!lied)return;const g=lied,t=ac.currentTime;lied=null;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.25);setTimeout(()=>g.disconnect(),400)};
+const speelLied=()=>{if(!ac||!KERST)return;stopLied();const uit=lied=ac.createGain(),droog=ac.createGain(),hz=m=>440*Math.pow(2,(m-69)/12),tel=.44;uit.gain.value=2;droog.gain.value=.85;uit.connect(droog).connect(mas);uit.connect(zaal);
+ const pad=(m,t,l,v)=>{const o=ac.createOscillator(),g=ac.createGain(),q=ac.createBiquadFilter();o.type='triangle';o.frequency.value=hz(m);q.type='lowpass';q.frequency.value=900;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.12);g.gain.linearRampToValueAtTime(0,t+l+.25);o.connect(q).connect(g).connect(uit);o.start(t);o.stop(t+l+.3)};
+ const rinkel=(t,v)=>{const b=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();b.buffer=ruis;q.type='bandpass';q.frequency.value=7200;q.Q.value=1.6;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.13);b.connect(q).connect(g).connect(uit);b.start(t,Math.random()*.5,.15)};
+ let t=ac.currentTime+.25;for(let ronde=0;ronde<2;ronde++){let b=t;WIJS.forEach(([m,l],i)=>{const slot=ronde&&i>WIJS.length-5?1.25:1;tik(hz(m),.2,b,uit,1.7);if(ronde)tik(hz(m+12),.05,b,uit,1);b+=l*tel*slot});
+  AKK.forEach((a,i)=>{const m=t+tel*(1+i*3);if(ronde&&i===15)return;pad(a[0]-(a[0]>52?12:0),m,a[3]?tel:tel*3,.09);if(a[3])pad(a[3],m+tel,tel*2,.09);for(const n of a.slice(1,3))pad(n,m,tel*3,.035);for(const k of[1,2])tik(hz((a[3]&&k===2?[57,62]:a.slice(1,3))[k-1]+12),.045,m+tel*k,uit,.9);if(ronde)for(let k=0;k<6;k++)rinkel(m+k*tel/2,k%2?.05:.1)});
+  if(ronde)[55,67,71,74,79,83,91].forEach((m,i)=>tik(hz(m),.1,b-tel*2.5+i*.07,uit,3.4));t+=tel*48}};
 
 // --- vuurwerk
 const kies=a=>a[Math.random()*a.length|0], kleur=()=>kies(KL[nu.k]);
@@ -48,7 +61,7 @@ const start=(klein)=>{plan=[];pijl=[];vonk=[];naamP=null;t0=0;const p=(t,f)=>pla
   p(t,()=>{for(let i=0;i<5;i++)schiet(W*(.12+.19*i),H*(.12+Math.random()*.2),1);klok(784,.4)});p(t+.8,()=>beeld('tekst',KERST?'Fijne kerst':'2027',KERST?2.1:1.5,1));t+=KERST?3.9:3.3}
  const n=nu.n||'Jij';p(t,()=>schiet(W/2,H*.3,.5));p(t+.55,()=>beeld('tekst',n,klein?3.4:3.6,1));for(let i=1;i<6;i++)p(t+.7+i*.55,()=>zij(.6));t+=klein?5:5.2;
  p(t,()=>beeld('' +nu.f,'',2,1));p(t+.6,()=>zij(.6));p(t+1.3,()=>zij(.6));t+=3.1;
- if(klein){p(t+.4,()=>start(true))}else{p(t,()=>{$('wens').hidden=false;[523,659,784].forEach((f,i)=>setTimeout(()=>klok(f,.16),i*170))});for(let i=0;i<14;i++)p(t+.4+i*.8,()=>zij(.75))}
+ if(klein){p(t+.4,()=>start(true))}else{p(t,()=>{$('wens').hidden=false;(KERST?[784,988,1175]:[523,659,784]).forEach((f,i)=>setTimeout(()=>klok(f,.14),i*170))});for(let i=0;i<14;i++)p(t+.4+i*.8,()=>zij(.75))}
  plan.sort((a,b)=>a[0]-b[0])};
 const stip=(k,x,y,r,a)=>{c.globalAlpha=a;c.drawImage(gloed(k),x-r,y-r,r*2,r*2)};
 const stil=()=>{if(!W)return;const q=punten('tekst',nu.n||'Jij');c.clearRect(0,0,W,H);legStrak(strak('tekst',nu.n||'Jij',q),1)};
@@ -73,8 +86,8 @@ const uitpak=s=>{const[n,t,v,k,f,s2]=JSON.parse(new TextDecoder().decode(Uint8Ar
 const live=/(^|\.)leukekeuze\.nl$/.test(location.hostname), adres=()=>'https://leukekeuze.nl/kerstwens-versturen/#w-'+code(nu);
 const toon=()=>{$('wt').textContent=nu.t||(KERST?'Fijne kerstdagen!':'Een heel gelukkig nieuwjaar!');$('wv').textContent=nu.v;$('wv').hidden=!nu.v;$('wens').hidden=true};
 const groot=()=>{vol=true;document.body.classList.add('vol');$('hoek').hidden=false;maat();toon()};
-const speel=()=>{geluid();if(ac&&ac.state==='suspended')ac.resume();$('begin').hidden=true;$('wens').hidden=true;if(rust){stil();$('wens').hidden=false}else start(false)};
-const klein=()=>{vol=false;document.body.classList.remove('vol');for(const i of['hoek','wens','begin'])$(i).hidden=true;$('toneel').classList.remove('donker');maat();lees();rust?stil():start(true)};
+const speel=()=>{geluid();if(ac&&ac.state==='suspended')ac.resume();$('begin').hidden=true;$('wens').hidden=true;speelLied();if(rust){stil();$('wens').hidden=false}else start(false)};
+const klein=()=>{vol=false;stopLied();document.body.classList.remove('vol');for(const i of['hoek','wens','begin'])$(i).hidden=true;$('toneel').classList.remove('donker');maat();lees();rust?stil():start(true)};
 $('vorm').addEventListener('submit',e=>{e.preventDefault();lees();if(!nu.n){meld('Vul eerst een naam in');$('naam').focus();return}groot();speel();tel('bekijk/'+nu.s)});
 let wt,eigen=false;document.addEventListener('input',e=>{if(!e.target.closest('#vorm,.kiesst'))return;if(e.target.name==='kleur')eigen=true;if(e.target.name==='stijl'&&!eigen)$('kleur-'+e.target.dataset.kleur).checked=true;lees();clearTimeout(wt);wt=setTimeout(()=>rust?stil():start(true),350)});
 const mag=()=>{lees();if(!nu.n){meld('Vul eerst een naam in');$('naam').focus();return false}if(!live){meld('Versturen werkt zodra de pagina op leukekeuze.nl staat');return false}return true};
@@ -84,6 +97,7 @@ $('link').addEventListener('click',()=>{if(mag()){tel('link/'+nu.s);kopie(adres(
 $('open').addEventListener('click',()=>{speel();tel('ontvangen')});$('weer').addEventListener('click',speel);$('dicht').addEventListener('click',klein);
 $('zelf').addEventListener('click',()=>{tel('zelf-maken');if(location.hash.startsWith('#w-')){history.replaceState(null,'',location.pathname);vul({n:'',t:$('tekst').defaultValue,v:'',k:'goud',f:KERST?'boom':'hart'})}klein();$('vorm').scrollIntoView({block:'center'});$('naam').focus({preventScroll:true})});
 $('geluid').addEventListener('click',()=>{aan=!aan;if(mas)mas.gain.value=aan?.5:0;$('geluid').textContent=aan?'Geluid uit':'Geluid aan'});$('geluid').removeAttribute('aria-pressed');
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():vol&&ac.resume()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&vol)klein()});
 document.addEventListener('click',e=>{const b=e.target.closest('.inz,.kop');if(!b)return;const t=b.closest('li').dataset.t;if(b.matches('.kop'))return kopie(t,'Gekopieerd, plakken maar');$('tekst').value=t;lees();$('vorm').scrollIntoView({block:'center'});meld('Je wens staat in de show')});
 const n=new Date(),d=Math.round(((KERST?new Date(2026,11,25):new Date(2027,0,1))-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);if(d>0)$('tel').innerHTML='<b>'+d+'</b> '+(d===1?'dag':'dagen')+(KERST?' tot kerst':' tot 2027');
