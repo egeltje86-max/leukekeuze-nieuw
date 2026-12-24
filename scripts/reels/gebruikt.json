@@ -2,6 +2,33 @@
  "uitleg": "Elk product dat ooit in een fotoreel stond. Kies voor een nieuwe reel nooit een id uit deze lijst (Marius 23-11-2026: geen herhalingen, geen eentonige reels; kies ook niet steeds hetzelfde thema of hetzelfde soort product). Na elke reel: een regel bovenaan erbij (datum, kop, thema, ids). Reels van eind oktober tot 11 november staan hier niet in; kies bij twijfel producten met sinds vanaf 2026-11-16. Nakijken: node scripts/reels/gebruikt.js <id> ...",
  "reels": [
   {
+   "datum": "2026-12-24",
+   "kop": "Wat doet dít nou? 6 cadeaus onder € 20",
+   "thema": "gekke gadgets, wat doet dit nou",
+   "ids": [
+    "cg-c472f3ec05",
+    "cg-ketting-wijnfleshouder",
+    "t2-cadeau-nl-31dfd27d21",
+    "dvzn-279882",
+    "dvzn-221671",
+    "dvzn-0b435dbafd"
+   ]
+  },
+  {
+   "datum": "2026-12-23",
+   "kop": "Nog geen kerstcadeau? 7 cadeaus waar iedereen om lacht",
+   "thema": "grappig, lachers",
+   "ids": [
+    "dgsw-c704b700de",
+    "cadeau-e18451a7c4",
+    "cadeau-00aec2f255",
+    "dvzn-db3798f588",
+    "cg-hondensnack-launcher",
+    "cg-haai-kattenmand-deluxe",
+    "cg-ijsblok-bierkoeler"
+   ]
+  },
+  {
    "datum": "2026-12-23",
    "kop": "Klaar met de kerststress? Gewoon mooie spullen voor hem",
    "thema": "mannen, mooie spullen, na kerst",
