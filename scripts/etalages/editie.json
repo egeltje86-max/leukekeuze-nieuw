@@ -1,11 +1,11 @@
 {
  "_uitleg": "Etalage-editie. Nova kiest, de maker (node scripts/etalages/maak.js) keurt en zet hem in assets/js/etalages.js. Uitleg: scripts/etalages/LEES-MIJ.md. Alleen goedgekeurde producten van de site; per etalage een korte, echte reden (geen populariteit, reviews of kortingen).",
- "editie": "2026-week-49",
- "van": "2026-12-03",
- "tot": "2026-12-10",
+ "editie": "2026-week-52",
+ "van": "2026-12-24",
+ "tot": "2027-01-01",
  "samengesteld": "Eerste editie, samengesteld door Claude als voorbeeld; Nova vervangt hem met haar eigen keuze.",
  "home": [
-  "dvzn-995816",
+  "dvzn-746890",
   "cg-pratende-flessenopener",
   "dgsw-73875b4eb0",
   "dvzn-530181",
@@ -19,8 +19,8 @@
    "zin": "Cadeaus die we zelf graag zouden krijgen. Bij elk staat waarom.",
    "items": [
     [
-     "dvzn-995816",
-     "De Gouden Snaai uit Harry Potter als lamp: elke fan herkent hem meteen, ook als hij uit staat."
+     "dvzn-746890",
+     "De uil van Harry Potter als lamp: Hedwig staat ook overdag leuk op een plank."
     ],
     [
      "hema-efaa95f521",
@@ -47,12 +47,12 @@
      "Een camera die het fotootje meteen uitprint. Het kiekje kan direct op de koelkast."
     ],
     [
-     "grotek-2aae603559",
-     "Een klein apothekerswinkeltje met lampje dat je zelf bouwt en tussen je boeken zet."
+     "cl-pm-coffee",
+     "Een klein koffiehuis met lampje dat je zelf bouwt en tussen je boeken zet."
     ],
     [
-     "bol-9300000250399375",
-     "Drie potjes truffelsaus in een cadeaudoos, voor wie graag lekker kookt."
+     "bol-9300000131369302",
+     "Een doosje Belgische bonbons met een lint erom: klaar om te geven."
     ],
     [
      "mmf-63b16f5c97",
@@ -136,7 +136,7 @@
   {
    "slug": "klein",
    "naam": "Kleine cadeaus, groot plezier",
-   "zin": "Leuke cadeautjes tot en met 10 euro. Ook voor in de schoen of als lootje.",
+   "zin": "Leuke cadeautjes tot en met 10 euro. Ook leuk om er iets bij te geven.",
    "max": 10,
    "items": [
     [

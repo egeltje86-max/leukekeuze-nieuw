@@ -6973,7 +6973,7 @@
     window.LK_SEO = 'Rondkijken zonder te zoeken: vijf etalages met onze favorieten, bijzondere ontdekkingen, nieuwe cadeaus, kleine cadeautjes tot 10 euro en cadeaus buiten de gebaande paden. Bij elk cadeau staat waarom.';
     return '<div class="etl binnen">' +
       '<nav class="kruimel" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">›</span> <span>Etalage</span></nav>' +
-      '<header class="etl-hoofd"><span class="etl-oog">Editie van ' + esc(etlDatum(d.van)) + ' tot ' + esc(etlDatum(d.tot)) + '</span><h1>De etalage</h1>' +
+      '<header class="etl-hoofd">' + (d.tot >= new Date().toISOString().slice(0, 10) ? '<span class="etl-oog">Editie van ' + esc(etlDatum(d.van)) + ' tot ' + esc(etlDatum(d.tot)) + '</span>' : '') + '<h1>De etalage</h1>' +
         '<p>Rondkijken zonder te zoeken, zoals in een echte cadeauwinkel. Vijf etalages met cadeaus die we zelf uitkozen, en bij elk cadeau waarom. Wat je mooi vindt bewaar je met het hartje; je vindt het terug bij <a href="/favorieten">Mijn lijstje</a>.</p></header>' +
       '<nav class="etl-naar" aria-label="Naar een etalage">' + secties.map(function (x) { return '<button type="button" class="etl-naar-knop" data-etl-naar="' + esc(x.et.slug) + '">' + esc(x.et.naam) + '</button>'; }).join('') + '</nav>' +
       '<div class="etl-balk"><div class="etl-filter" role="group" aria-label="Kies een soort cadeau"><button type="button" class="chip" data-etl-wereld="" aria-pressed="true">Alles <span>' + n + '</span></button>' +
@@ -6986,7 +6986,7 @@
           '<div class="prodgrid etl-grid">' + x.lijst.map(function (r) { return etlKaart(r[0], r[1], x.et.slug); }).join('') + '</div>' +
           '<p class="etl-leeg" hidden>Geen cadeaus van deze soort in deze etalage.</p></section>';
       }).join('') +
-      '<p class="etl-voet">Elke week een nieuwe etalage. Prijzen zoals de winkel ze vandaag noemt; je koopt bij de winkel zelf. <a href="/vonk/">Liever geholpen met kiezen? Probeer de Keuzehulp</a>.</p>' +
+      '<p class="etl-voet">Regelmatig een nieuwe etalage. Prijzen zoals de winkel ze vandaag noemt; je koopt bij de winkel zelf. <a href="/vonk/">Liever geholpen met kiezen? Probeer de Keuzehulp</a>.</p>' +
       '</div>';
   }
   function etalageHomeBlok() {
