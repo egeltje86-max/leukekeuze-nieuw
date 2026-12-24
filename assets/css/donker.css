@@ -1500,6 +1500,17 @@ html.donker .kwn-sier{stroke:var(--g)}
 html.donker .kwn-kaart.kw-wens p{color:var(--t)}
 html.donker .kwn-knoppen > *{border:1.5px solid var(--g);color:var(--t)}
 html.donker .kwn-knoppen .kwn-wa{background:var(--t);border-color:var(--t);color:var(--b)}
+html.donker .vjk-veld{color:#eee7da}
+html.donker .vjk-veld small{color:#a3aaba}
+html.donker .vjk-veld input,html.donker .vjk-veld select{border:1.5px solid rgba(217,168,72,0.3);background:#1c263c;color:#eee7da}
+html.donker .vjk-rij li{border:1px solid rgba(217,168,72,0.3);background:#1c263c}
+html.donker .vjk-weg{color:#e7c893}
+html.donker .vjk-noot{color:#a3aaba}
+html.donker .vjk-kal{border:1px solid rgba(217,168,72,0.3);background:#1c263c}
+html.donker .vjk-m{border:1px solid rgba(217,168,72,0.3)}
+html.donker .vjk-m h3{color:#e7c893}
+html.donker .vjk-m li{border-bottom:1px dotted rgba(217,168,72,0.3)}
+html.donker .vjk-j{color:#a3aaba}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}

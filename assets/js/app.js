@@ -4910,6 +4910,8 @@
       if (md >= 1225 && md <= 1226) return [kShow, nShow];
       if (md >= 1227 || md <= 106) return [nShow, ['/collectie/last-minute-kerstcadeau/', 'Nog een cadeau nodig? Geef het per mail', 'permail', 'Cadeau per mail']];
     }
+    /* 24-12-2026 (plan januari): buiten de feestdagen staan de verjaardagswensen voorop. */
+    if (md >= 107 && md <= 1014 && window.LK_VERJAARDAGSWENSEN !== false) return [['/verjaardagswensen/', 'Iemand jarig? Verjaardagswensen om te kopiëren of te delen', 'verjaardagswensen', 'Verjaardagswensen'], ['/verjaardagskalender/', 'Maak gratis een verjaardagskalender om te printen', 'verjaardagskalender', 'Verjaardagskalender']];
     if (md >= 1206 && md <= 1221) return [['/collectie/op-tijd-voor-kerst/', 'Nog op tijd voor kerst? Cadeaus die snel in huis zijn', 'optijdkerst', 'Nog op tijd voor kerst'], wens];
     if (md >= 1222 && md <= 1224) return [['/collectie/last-minute-kerstcadeau/', 'Te laat om te bestellen? Geef een cadeau per mail', 'permail', 'Cadeau per mail'], wens];
     if (md >= 1225 && md <= 1231) return [['/kerstwensen/#nieuwjaar', 'Wensen voor kerst en nieuwjaar: kopieer of deel via WhatsApp', 'kerstwensen', 'Kerst- en nieuwjaarswensen'], ['/collectie/last-minute-kerstcadeau/', 'Nog een cadeau nodig? Geef het per mail', 'permail', 'Cadeau per mail']];
@@ -6725,6 +6727,96 @@
       voTel('nieuwe-kaart');
     } else { voPrint(); voTel('print'); }
   });
+  /* ================== VERJAARDAGSKALENDER (24-12-2026, GO Marius, plan januari): /verjaardagskalender/ ==================
+     Namen met dag en maand invullen, dan een kalender om te printen (A4, 12 maanden op 3 bladen of alles op 1 blad). Zonder jaartal: elk jaar te gebruiken.
+     Bewaard alleen in de browser van de bezoeker (localStorage 'lk-vjk'), met een knop om alles te wissen. Er gaat niets naar ons toe. */
+  var VJK_MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+  function vjkTel(w) { try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'verjaardagskalender/' + w, title: 'Verjaardagskalender', event: true }); } catch (e) {} }
+  function vjkLaad() { try { var a = JSON.parse(localStorage.getItem('lk-vjk') || '[]'); return Array.isArray(a) ? a.filter(function (x) { return x && x.n && x.d >= 1 && x.d <= 31 && x.m >= 1 && x.m <= 12; }) : []; } catch (e) { return []; } }
+  function vjkBewaar(a) { try { localStorage.setItem('lk-vjk', JSON.stringify(a)); } catch (e) {} }
+  function vjkKalender(lijst, titel) {
+    var per = VJK_MND.map(function () { return []; });
+    lijst.slice().sort(function (a, b) { return a.m - b.m || a.d - b.d || a.n.localeCompare(b.n); }).forEach(function (x) { per[x.m - 1].push(x); });
+    return '<div class="vjk-kal"><h2 class="vjk-titel">' + esc(titel || 'Verjaardagskalender') + '</h2><div class="vjk-mnd">' + VJK_MND.map(function (m, i) {
+      return '<section class="vjk-m"><h3>' + m.charAt(0).toUpperCase() + m.slice(1) + '</h3><ul>' +
+        (per[i].length ? per[i].map(function (x) { return '<li><b>' + x.d + '</b> ' + esc(x.n) + (x.j ? ' <span class="vjk-j">(' + esc(String(x.j)) + ')</span>' : '') + '</li>'; }).join('') : '<li class="vjk-leeg">&nbsp;</li><li class="vjk-leeg">&nbsp;</li>') +
+        '</ul></section>';
+    }).join('') + '</div></div>';
+  }
+  function vjkLijst(lijst) {
+    if (!lijst.length) return '<p class="vjk-noot">Nog niemand toegevoegd. Lege kalender? Druk gewoon op Printen en schrijf de namen er zelf in.</p>';
+    return '<ul class="vjk-rij">' + lijst.map(function (x, i) { return '<li><span>' + x.d + ' ' + VJK_MND[x.m - 1] + ': <b>' + esc(x.n) + '</b>' + (x.j ? ' (' + esc(String(x.j)) + ')' : '') + '</span><button type="button" class="vjk-weg" data-vjk-weg="' + i + '" aria-label="' + esc(x.n) + ' weghalen">×</button></li>'; }).join('') + '</ul>';
+  }
+  function verjaardagskalenderPagina() {
+    zetTitel('Verjaardagskalender maken en printen (gratis, zonder jaartal)');
+    var intro = 'Maak gratis je eigen verjaardagskalender. Vul de namen en verjaardagen in en print hem op A4, voor op de wc, in de keuken of als cadeau voor opa en oma. Zonder jaartal, dus je gebruikt hem elk jaar. Je gegevens blijven op je eigen apparaat.';
+    window.LK_SEO = intro;
+    var L = vjkLaad(), dagen = ''; for (var d = 1; d <= 31; d++) dagen += '<option>' + d + '</option>';
+    var faq = [
+      ['Hoe maak ik een verjaardagskalender?', 'Vul hierboven per persoon de naam, dag en maand in en druk op Toevoegen. Met Printen krijg je een kalender met alle maanden. Wil je hem zelf invullen, print hem dan leeg.'],
+      ['Waar bewaar ik de gegevens?', 'Alleen in de browser van dit apparaat. Wij krijgen niets binnen. Met Alles wissen haal je alles weg.'],
+      ['Waarom staat er geen jaartal op?', 'Een verjaardagskalender heeft geen jaar nodig: verjaardagen vallen elk jaar op dezelfde dag. Wil je het geboortejaar erbij, vul het dan in; het komt tussen haakjes achter de naam.'],
+      ['Kan ik een verjaardagskalender kopen?', 'Ja. Hieronder staan kalenders zonder jaartal, ook met eigen foto\u2019s, als cadeau voor opa en oma of het hele gezin.']
+    ];
+    var ids = ['invul-6b33604136', 'yoursu-5755a16d13', 'invul-3a5c9ad4bf', 'dkam-c99efae405', 'bol-9300000168427378', 'invul-c50a768b59', 'hema-4fd24defa3', 'primod-7ca8fa8723'];
+    var cadeaus = kpProducten(ids, 8);
+    return paginakop({ titel: 'Verjaardagskalender maken', tekst: intro, kruimel: [{ tekst: 'Verjaardag', naar: '/gelegenheid/verjaardag' }, { tekst: 'Verjaardagskalender' }] }) +
+      '<div class="binnen vjk">' +
+        '<section class="sectie"><h2>1. Vul de verjaardagen in</h2><form class="vjk-form" data-vjk-form novalidate>' +
+          '<label class="vjk-veld vjk-naam">Naam<input name="n" type="text" maxlength="40" autocomplete="off" placeholder="Bijvoorbeeld Oma Truus"></label>' +
+          '<label class="vjk-veld">Dag<select name="d">' + dagen + '</select></label>' +
+          '<label class="vjk-veld">Maand<select name="m">' + VJK_MND.map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + '</option>'; }).join('') + '</select></label>' +
+          '<label class="vjk-veld">Geboortejaar <small>(mag leeg)</small><input name="j" type="number" inputmode="numeric" min="1900" max="2030" placeholder="1950"></label>' +
+          '<button type="submit" class="knop knop-goud">Toevoegen</button></form>' +
+          '<div data-vjk-lijst>' + vjkLijst(L) + '</div>' +
+          '<label class="vjk-veld vjk-titelveld">Titel boven de kalender<input data-vjk-titel type="text" maxlength="40" value="Verjaardagskalender"></label>' +
+          '<div class="bb-knoppen"><button type="button" class="knop knop-goud" data-vjk-print>Kalender printen</button><button type="button" class="knop knop-rand" data-vjk-wis>Alles wissen</button></div>' +
+          '<p class="bb-noot">De namen blijven alleen op dit apparaat bewaard. Wij zien ze niet.</p>' +
+        '</section>' +
+        '<section class="sectie"><h2>2. Zo ziet je kalender eruit</h2><div data-vjk-voorbeeld>' + vjkKalender(L, 'Verjaardagskalender') + '</div></section>' +
+        (cadeaus ? '<section class="sectie kw-cadeaus"><h2>Liever een mooie kalender of een cadeau?</h2><div class="prodgrid">' + cadeaus + '</div><p class="wzk-verder"><a href="/verjaardagswensen/">Verjaardagswensen</a> · <a href="/gelegenheid/verjaardag/">Verjaardagscadeaus</a> · <a href="/c/wonen/woondecoratie/feestversiering">Feestversiering</a> · <a href="/buren-briefje/">Briefje voor de buren</a></p></section>' : '') +
+        '<section class="sectie wzk-vragen"><h2>Vragen over de verjaardagskalender</h2>' + faq.map(kpVraag).join('') + kpLd(faq) + '</section>' +
+      '</div>';
+  }
+  function vjkTeken() {
+    var L = vjkLaad(), t = document.querySelector('[data-vjk-titel]');
+    var l = document.querySelector('[data-vjk-lijst]'); if (l) l.innerHTML = vjkLijst(L);
+    var v = document.querySelector('[data-vjk-voorbeeld]'); if (v) v.innerHTML = vjkKalender(L, t ? t.value : '');
+  }
+  function vjkPrint() {
+    var v = document.querySelector('[data-vjk-voorbeeld]'); if (!v) return;
+    var vak = document.getElementById('wzk-printvak');
+    if (!vak) { vak = document.createElement('div'); vak.id = 'wzk-printvak'; document.body.appendChild(vak); }
+    if (!document.getElementById('vjk-printstijl')) {
+      var st = document.createElement('style'); st.id = 'vjk-printstijl';
+      st.textContent = '#wzk-printvak{display:none}@media print{@page{size:A4;margin:12mm}html.wzk-print body>*:not(#wzk-printvak){display:none!important}html.wzk-print,html.wzk-print body{background:#fff!important}' +
+        'html.wzk-print #wzk-printvak{display:block!important;color:#000!important;font-family:Manrope,Arial,sans-serif}.vjkp .vjk-titel{font-family:Georgia,serif;font-size:24pt;text-align:center;margin:0 0 6mm}' +
+        '.vjkp .vjk-mnd{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.vjkp .vjk-m{border:1px solid #999;border-radius:3mm;padding:2.5mm 3mm;min-height:58mm;break-inside:avoid}' +
+        '.vjkp h3{font-size:12pt;margin:0 0 2mm;border-bottom:1px solid #999;padding-bottom:1mm}.vjkp ul{list-style:none;margin:0;padding:0;font-size:9.5pt;line-height:1.5}.vjkp li{border-bottom:1px dotted #bbb;min-height:5mm}.vjkp .vjk-j{color:#555}.bbp-voet{margin-top:4mm;font-size:8pt;color:#666!important;text-align:center}}';
+      document.head.appendChild(st);
+    }
+    vak.innerHTML = '<div class="vjkp">' + v.innerHTML + '</div><p class="bbp-voet">Gratis verjaardagskalender van leukekeuze.nl/verjaardagskalender</p>';
+    document.documentElement.classList.add('wzk-print');
+    var weg = function () { document.documentElement.classList.remove('wzk-print'); window.removeEventListener('afterprint', weg); };
+    window.addEventListener('afterprint', weg);
+    try { window.print(); } catch (e) {}
+    setTimeout(weg, 60000);
+  }
+  document.addEventListener('submit', function (e) {
+    var f = e.target.closest && e.target.closest('[data-vjk-form]'); if (!f) return;
+    e.preventDefault();
+    var n = (f.n.value || '').trim().slice(0, 40), d = +f.d.value, m = +f.m.value, j = +f.j.value;
+    if (!n) { f.n.focus(); return; }
+    var L = vjkLaad(); L.push({ n: n, d: d, m: m, j: (j >= 1900 && j <= 2030) ? j : 0 }); vjkBewaar(L);
+    f.n.value = ''; f.j.value = ''; f.n.focus(); vjkTeken(); vjkTel('toegevoegd');
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-vjk-weg],[data-vjk-print],[data-vjk-wis]'); if (!t || !t.closest('.vjk')) return;
+    if (t.hasAttribute('data-vjk-weg')) { var L = vjkLaad(); L.splice(+t.getAttribute('data-vjk-weg'), 1); vjkBewaar(L); vjkTeken(); }
+    else if (t.hasAttribute('data-vjk-wis')) { if (vjkLaad().length) { vjkBewaar([]); vjkTeken(); vjkTel('gewist'); } }
+    else { vjkPrint(); vjkTel('print/' + vjkLaad().length); }
+  });
+  document.addEventListener('input', function (e) { if (e.target.closest && e.target.closest('[data-vjk-titel]')) vjkTeken(); });
   /* ================== BRIEFJE VOOR DE BUREN (23-12-2026, Marius: 'speel in op verjaardagen'): /buren-briefje/ ==================
      Zoekwoorden (OpenSEO 23-12): briefje buren feestje 5.400, brief buren feest 5.400, brief voor buren ivm feestje 1.600. Je vult in wat, wanneer en hoe laat;
      de site maakt meteen een nette brief (netjes met u, gezellig of grappig), om te printen, te kopiëren of in de buurtapp te zetten. Niets wordt bewaard of verstuurd.
@@ -9647,6 +9739,30 @@
           ids: ['hema-wegwerp-flits', 'invul-4d71b57459', 'beauti-0c66c55189', 'bol-9300000303263562', 'bol-9300000226738205'] }
       ],
       slot: 'Meer uitjes staan bij <a href="/c/belevenissen">Belevenissen</a> en meer spellen bij <a href="/c/spellen-puzzels/partyspellen">Partyspellen</a>. Gratis opdrachten: <a href="/vrijgezellenfeest-opdrachten/">opdrachten en bingokaart</a>.' },
+    { slug: 'goede-voornemens', beeld: 'bol-30007dffbc', vakken: ['hobby/papier-planners', 'sport-outdoor/fitness-yoga', 'hobby'],
+      titel: 'Goede voornemens: cadeaus die helpen met een goed begin van het jaar', kort: 'Meer bewegen, meer lezen, rust, creatief bezig zijn en slim plannen: kleine cadeaus die helpen.',
+      intro: 'De meeste goede voornemens houden het een paar weken vol. Wat helpt: klein beginnen en iets hebben dat je eraan herinnert. Hier vind je per voornemen een paar cadeaus die dat makkelijker maken, voor iemand anders of gewoon voor jezelf. Je hoeft niet jarig te zijn om jezelf iets leuks te geven.',
+      delen: [
+        { kop: 'Vijf tips die echt helpen', tekst: 'Zonder iets te kopen:',
+          lijst: [
+            'Begin klein: tien minuten per dag houd je langer vol dan een uur.',
+            'Koppel het aan iets wat je al doet, bijvoorbeeld lezen na het tandenpoetsen.',
+            'Schrijf het op en vink het af. Een volle rij vinkjes motiveert.',
+            'Doe het samen met iemand: een wandelmaatje of een leesclub.',
+            'Een dag overgeslagen? Gewoon morgen verder. Eén keer missen is geen mislukking.'
+          ] },
+        { kop: 'Meer bewegen', tekst: 'Om thuis of buiten in beweging te komen.',
+          ids: ['bol-9300000031255005', 'cl-nalgene', 'cl-springtouw', 'cb-fr165'] },
+        { kop: 'Meer lezen', tekst: 'Een fijn lampje en een e-reader maken lezen in bed makkelijker.',
+          ids: ['dvzn-582187', 'cl-clipon', 'cl-clara-colour', 'dvzn-8e1b865150'] },
+        { kop: 'Meer rust', tekst: 'Even helemaal niets: warm, zacht en ontspannen.',
+          ids: ['bol-9200000075452260', 'dk-00043546', 'dk-00045266', 'dvzn-145895'] },
+        { kop: 'Iets nieuws leren', tekst: 'Een hobby waar je met een setje meteen mee begint.',
+          ids: ['bol-9300000374064659', 'bol-9300000087608265', 'bol-9300000244262523', '999g-sch58877'] },
+        { kop: 'Slim plannen en sparen', tekst: 'Een dagboek of planner om bij te houden wat je wilt, en een spaarpot voor iets leuks.',
+          ids: ['bol-30007dffbc', 'invul-a54542bcbe', 'bol-9300000284330860', 't2-cadeau-nl-08b5ee7c2b'] }
+      ],
+      slot: 'Doe je Dry January? Kijk dan bij de <a href="/gids/dry-january/">Dry January-gids</a> met mocktailrecepten. Meer hobby\'s staan bij <a href="/c/hobby">Hobby</a>.' },
     { slug: 'cadeau-wijnliefhebber', drank: true, beeld: 'bol-9300000225911874', vakken: ['eten-drinken/wijn', 'eten-drinken/bubbels', 'eten-drinken/drankaccessoires'],
       titel: 'Cadeau voor een wijnliefhebber: van mooie fles tot Riedel-glazen', kort: 'Wijn geven zonder zelf kenner te zijn: veilige flessen, mooie glazen en luxe om uit te pakken.',
       intro: 'Een fles wijn geven aan iemand die er verstand van heeft: veel mensen vinden dat spannend. Niet nodig. Er zijn flessen waar vrijwel elke wijnliefhebber blij van wordt, en je hoeft er zelf geen kenner voor te zijn. De veiligste keuze is een Rioja Reserva uit Spanje: een klassieker die bij bijna iedereen goed valt. En wil je iets geven dat níét op gaat, kies dan mooie glazen of een karaf. Daar denkt iemand bij elk glas weer even aan je. Alle wijnen hieronder komen van een echte wijnwinkel, niet uit het supermarktschap.',
@@ -10219,7 +10335,7 @@
       { id: 'kind', naam: 'Per leeftijd', zin: 'Van 1 jaar tot 60: voor jongens en meisjes, tieners en volwassenen.', re: /cadeau-kind-|cadeau-\d+-jaar$/ },
       { id: 'persoon', naam: 'Per persoon', zin: 'Voor je moeder, vader, vriend, zus, opa of collega.', re: /cadeau-voor-|zwangere|schoonouders/ },
       { id: 'bedrag', naam: 'Per bedrag', zin: 'Kleine cadeaus en lootjes van 10, 15, 25 of 50 euro.', re: /euro|klein-cadeau/ },
-      { id: 'moment', naam: 'Gelegenheden', zin: 'Afscheid, pensioen, kraam, nieuw huis, vrijgezellenfeest, Dry January, Valentijn en jubileum.', re: /afscheid|pensioen|kraam|babyshower|housewarming|valentijn|samen|trouwdag|belevenis|vrijgezel|dry-january/ },
+      { id: 'moment', naam: 'Gelegenheden', zin: 'Afscheid, pensioen, kraam, nieuw huis, vrijgezellenfeest, Dry January, goede voornemens, Valentijn en jubileum.', re: /afscheid|pensioen|kraam|babyshower|housewarming|valentijn|samen|trouwdag|belevenis|vrijgezel|dry-january|goede-voornemens/ },
       { id: 'hobby', naam: 'Hobby en handig', zin: 'Voor de voetballer, de wijnliefhebber, de hond en meer.', re: /./ }
     ];
     if (!sintEerst) G.push(G.shift());
@@ -10268,7 +10384,7 @@
       [/sinterklaas|schoencadeau|surprise/, 'sinterklaas'], [/kerst|advent|secret-santa/, 'kerst'], [/kraam|babyshower|zwanger/, 'baby'],
       [/belevenis|weekendje/, 'beleven'], [/black-friday/, 'blackfriday'], [/hypes|virale|cadeau-1[3-8]-jaar/, 'tiener'],
       [/cadeau-kind-|speelgoed-van-het-jaar|kinderbijbel/, 'kind'], [/euro|klein-cadeau|collega/, 'bedrag'],
-      [/cadeau-[3-6]0-jaar|afscheid|pensioen|housewarming|valentijn|samen|trouwdag|schoonouders|verlanglijstje|vrijgezel|dry-january/, 'moment'],
+      [/cadeau-[3-6]0-jaar|afscheid|pensioen|housewarming|valentijn|samen|trouwdag|schoonouders|verlanglijstje|vrijgezel|dry-january|goede-voornemens/, 'moment'],
       [/voetballer|wijn|hond|noodpakket/, 'hobby'], [/vrouw|moeder|vriendin|zus|oma|geuren|sfeerlicht/, 'haar'], [/man|vader|vriend|broer|opa/, 'hem']
     ];
     for (var i = 0; i < T.length; i++) if (T[i][0].test(slug)) return T[i][1];
@@ -10484,7 +10600,7 @@
       '<div class="lade-label">Acties</div><div class="lade-links">' + collectiesVan('acties').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       '<div class="lade-label">Cadeau-ideeën</div><div class="lade-links">' + collectiesVan('ideeen').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       (ULT ? filmLade : '') +
-      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'Keuzehulp') + link('/gids', 'Cadeaugidsen') + link('/etalage/', 'De etalage') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + (wensShow('kerst') ? link('/kerstwens-versturen/', 'Kerstwens met lichtjes') : '') + (wensShow('nieuwjaar') ? link('/nieuwjaarswensen/', 'Nieuwjaarswens met vuurwerk') : '') + link('/kerstwensen/', 'Kerstwensen') + link('/verjaardagswensen/', 'Verjaardagswensen') + link('/buren-briefje/', 'Briefje voor de buren') + link('/vrijgezellenfeest-opdrachten/', 'Vrijgezellenfeest-opdrachten') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
+      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'Keuzehulp') + link('/gids', 'Cadeaugidsen') + link('/etalage/', 'De etalage') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + (wensShow('kerst') ? link('/kerstwens-versturen/', 'Kerstwens met lichtjes') : '') + (wensShow('nieuwjaar') ? link('/nieuwjaarswensen/', 'Nieuwjaarswens met vuurwerk') : '') + link('/kerstwensen/', 'Kerstwensen') + link('/verjaardagswensen/', 'Verjaardagswensen') + link('/buren-briefje/', 'Briefje voor de buren') + link('/vrijgezellenfeest-opdrachten/', 'Vrijgezellenfeest-opdrachten') + link('/verjaardagskalender/', 'Verjaardagskalender maken') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
   }
   /* Collecties in twee groepen: acties (kortingen) en cadeau-ideeën. Verborgen collecties blijven bereikbaar via hun adres. */
   var COLLECTIE_ACTIES = ['black-friday', 'aanbiedingen', 'kortingscodes'];
@@ -10762,6 +10878,7 @@
     else if (d[0] === 'verjaardagswensen' && window.LK_VERJAARDAGSWENSEN !== false) html = verjaardagswensenPagina();
     else if (d[0] === 'buren-briefje' && window.LK_BURENBRIEFJE !== false) html = burenBriefjePagina();
     else if (d[0] === 'vrijgezellenfeest-opdrachten' && window.LK_VO !== false) html = vrijgezelOpdrachtenPagina();
+    else if (d[0] === 'verjaardagskalender' && window.LK_VJK !== false) html = verjaardagskalenderPagina();
     else if (d[0] === 'nachtje-weg' && window.LK_NACHTJE_WEG !== false) html = nachtjeWegPagina();
     else if (d[0] === 'etalage' && window.LK_ETALAGES_UIT !== true) html = etalagePagina();
     else if (d[0] === 'favorieten') html = favorieten();

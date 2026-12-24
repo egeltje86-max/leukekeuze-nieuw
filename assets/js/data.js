@@ -77,6 +77,12 @@ window.LK_INSTELLINGEN = {
       kerstHaar: { kicker: 'Kerst', titel: 'Kerstcadeau voor haar', tekst: 'Van klein verwenmoment tot luxe.', knop: 'Bekijk', naar: '/gids/kerstcadeau-voor-haar', beeld: 'images/sub/sub-cadeaus-voor-haar-2026b.webp' },
       kerstHem: { kicker: 'Kerst', titel: 'Kerstcadeau voor hem', tekst: 'Voor je vriend, vader of broer.', knop: 'Bekijk', naar: '/gids/kerstcadeau-voor-hem', beeld: 'images/sub/sub-cadeaus-voor-hem-2026b.webp' },
       aanbiedingen: { kicker: 'Elke dag nieuwe deals', titel: 'Aanbiedingen', tekst: 'De grootste kortingen van al onze winkels.', knop: 'Bekijk de aanbiedingen', naar: '/collectie/aanbiedingen', beeld: 'images/collecties/aanbiedingen.webp', beeldMobiel: 'images/collecties/aanbiedingen-mobiel.webp' },
+      /* 24-12-2026 (GO Marius, plan januari): kaarten voor na kerst. Ze wisselen vanzelf op datum (periodes hieronder). */
+      dryjan: { kicker: 'Januari zonder alcohol', titel: 'Dry January', tekst: 'Mocktailrecepten, alcoholvrije bubbels en cadeaus voor wie meedoet.', knop: 'Bekijk de gids', naar: '/gids/dry-january', beeld: 'images/sub/sub-dranken-alcoholvrij.webp' },
+      voornemens: { kicker: 'Nieuw jaar, nieuwe plannen', titel: 'Goede voornemens', tekst: 'Meer bewegen, lezen, rust of iets nieuws leren: cadeaus die helpen.', knop: 'Bekijk de gids', naar: '/gids/goede-voornemens', beeld: 'images/sub/sub-hobby-tekenen-schilderen.webp' },
+      verjaardag: { kicker: 'Iemand jarig?', titel: 'Verjaardagscadeaus', tekst: 'Cadeaus, wensen voor op de kaart en versiering.', knop: 'Bekijk verjaardag', naar: '/gelegenheid/verjaardag', beeld: 'images/producten/hema-4fd24defa3.webp' },
+      vrijgezel: { kicker: 'Feest plannen', titel: 'Vrijgezellenfeest', tekst: 'Uitjes, spelletjes, opdrachten en een bingokaart.', knop: 'Bekijk de gids', naar: '/gids/vrijgezellenfeest', beeld: 'images/producten/beauti-4a9389b7f6.webp' },
+      carnaval: { kicker: 'Alaaf!', titel: 'Carnaval', tekst: 'Verkleedpakken, onesies en schmink voor de kinderen.', knop: 'Bekijk carnaval', naar: '/collectie/carnaval', beeld: 'images/producten/bol-9300000227577026.webp' },
       valentijn: { kicker: '14 februari', titel: 'Liefde & Valentijn', tekst: 'Romantische cadeaus voor haar en hem.', knop: 'Bekijk', naar: '/c/valentijn', beeld: 'images/sub/sub-valentijn-voor-haar.webp' }
     },
     periodes: [
@@ -85,9 +91,10 @@ window.LK_INSTELLINGEN = {
       { vanaf: '11-28', tot: '11-30', kaarten: ['sint', 'kerst', 'bf'] },
       { vanaf: '12-01', tot: '12-05', kaarten: ['sint', 'kerst', 'aanbiedingen'] },
       { vanaf: '12-06', tot: '12-25', kaarten: ['kerst', 'kerstHaar', 'kerstHem'] },
-      { vanaf: '12-26', tot: '01-14', kaarten: ['aanbiedingen'] },
-      { vanaf: '01-15', tot: '02-14', kaarten: ['valentijn', 'aanbiedingen'] },
-      { vanaf: '02-15', tot: '09-30', kaarten: ['aanbiedingen'] }
+      { vanaf: '12-26', tot: '01-14', kaarten: ['dryjan', 'voornemens', 'verjaardag'] },
+      { vanaf: '01-15', tot: '02-09', kaarten: ['valentijn', 'carnaval', 'verjaardag'] },
+      { vanaf: '02-10', tot: '02-14', kaarten: ['valentijn', 'verjaardag', 'vrijgezel'] },
+      { vanaf: '02-15', tot: '09-30', kaarten: ['verjaardag', 'vrijgezel', 'aanbiedingen'] }
     ]
   },
   /* Stap 2 indeling: het blok 'Persoonlijk maakt bijzonder' (4 producten uit de collectie Persoonlijke cadeaus; ids mogen hier vast gezet worden). */
@@ -1078,6 +1085,17 @@ window.LK_COLLECTIES = [
   /* 13-12-2026 (Marius: 'ik wil verkopen'; 'Ja' op belevenissen en bonnen per mail als last-minute kerstcadeau). Alleen winkels die zelf zeggen dat het per mail komt
      (nagekeken 13 december op hun eigen site): Doenkado ('direct per e-mail, digitaal geven of uitprinten'), Good4fun ('direct in mailbox of per post'),
      Biercheque ('direct in je mailbox'; niet de cadeaukaart, die komt per post). */
+  /* 24-12-2026 (GO Marius, plan januari): carnaval in Brabant en Limburg is in 2027 van zaterdag 6 tot en met dinsdag 9 februari. Vooral voor kinderen: verkleedpakken, onesies en schmink.
+     Alleen in de menu's van 10 januari tot en met 9 februari. Pakken voor volwassenen (maten) staan bewust niet op de site. */
+  { slug: 'carnaval', naam: 'Carnaval', kicker: 'Alaaf!', beeld: 'images/producten/bol-9300000227577026.webp', seoTitel: 'Carnaval: verkleedpakken, onesies en schmink voor kinderen',
+    tekst: 'Carnaval is in 2027 van zaterdag 6 tot en met dinsdag 9 februari. Hier vind je verkleedpakken, onesies, maskers en schmink om je kind in te verkleden. Bestel op tijd, want vlak voor carnaval zijn de populaire pakken vaak op.',
+    zoek: 'carnaval verkleden verkleedpak verkleedkleding kostuum onesie schmink masker carnavalspak',
+    vakken: ['speelgoed/rollenspel-verkleden/verkleedkleding', 'mode-sieraden/kleding/pyjama-s-badjassen', 'speelgoed/knutselen'],
+    moet: /verklee|kostuum|onesie|schmink|masker|\bcape\b|toverstaf|lichtzwaard|helm|houweel|ridderset|prinsessenjurk/i, seizoen: ['01-10', '02-09'], lijstKop: 'Alles voor carnaval',
+    uit: /beauty|make-?up|kerst|grinch|sinterklaas|\bpiet\b/i,
+    faq: [['Wanneer is carnaval in 2027?', 'In Brabant en Limburg van zaterdag 6 tot en met dinsdag 9 februari 2027. Plaatselijk kan het programma anders zijn.'],
+      ['Welke maat verkleedpak moet ik kiezen?', 'Kijk bij de winkel naar de maattabel. Neem bij twijfel een maat groter, dan past er een warme trui onder.'],
+      ['Is schmink veilig voor kinderen?', 'Kies schmink die voor kinderen bedoeld is, zoals Snazaroo, en volg de leeftijd en het advies op de verpakking. Test het eerst op een klein stukje huid.']] },
   { slug: 'last-minute-kerstcadeau', naam: 'Cadeaus per e-mail', kicker: 'Last minute', beeld: 'images/sub/sub-belevenissen-avontuur-snelheid.webp', seoTitel: 'Last minute kerstcadeau: belevenis of cadeaubon per mail',
     tekst: 'Doenkado stuurt je bon per e-mail. Bij Good4fun kun je kiezen tussen e-mail en post. Controleer de verzendwijze voordat je bestelt.',
     zoek: 'last minute kerstcadeau cadeaubon per mail belevenis per mail digitaal cadeau e-voucher te laat cadeau kerst',
