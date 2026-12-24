@@ -888,6 +888,7 @@
 /collectie/cadeaupakketten/opa-oma/
 /collectie/cadeaupakketten/tieners/
 /collectie/carnaval/
+/collectie/carnaval/haar/
 /collectie/carnaval/hem/
 /collectie/carnaval/kinderen/
 /collectie/carnaval/tieners/
