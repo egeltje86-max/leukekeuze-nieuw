@@ -3893,7 +3893,7 @@
   /* Zoekbalk slimmer (5-11-2026, GO Marius): Engelse woorden en woorden die erop lijken ('teapot' vindt theepotten,
      'kokmes' vindt koksmessen). Een woord met '|' betekent: een van deze woorden is goed. */
   var ZINALT = { 'oorbellen maken': 'sieraden-maken', 'sieraden maken': 'sieraden-maken', 'kettingen maken': 'sieraden-maken', 'armbandjes maken': 'sieraden-maken' };
-  var ALT = { /* 20-12-2026 (ronde 2 Muse, GO Marius) */ whiskey: 'whisky|whiskey', dumbel: 'dumbbell|halter', dumbels: 'dumbbell|halter', dumbbells: 'dumbbell|halter', electrische: 'elektrische', football: 'voetbal', starwars: 'star wars', theeset: 'theeset|thee', kosmos: 'sterren|heelal|kosmos', ritual: 'rituals', retroconsole: 'spelcomputer|retro', opener: 'flesopener|opener', pan: 'pan|koekenpan|braadpan', pannen: 'pan|koekenpan|braadpan', schoonmaakset: 'schoonmaak',
+  var ALT = { scheet: 'scheet|scheten|scheetkussen', /* 24-12-2026: 'scheet' vond de scheten-soundbox niet */ /* 20-12-2026 (ronde 2 Muse, GO Marius) */ whiskey: 'whisky|whiskey', dumbel: 'dumbbell|halter', dumbels: 'dumbbell|halter', dumbbells: 'dumbbell|halter', electrische: 'elektrische', football: 'voetbal', starwars: 'star wars', theeset: 'theeset|thee', kosmos: 'sterren|heelal|kosmos', ritual: 'rituals', retroconsole: 'spelcomputer|retro', opener: 'flesopener|opener', pan: 'pan|koekenpan|braadpan', pannen: 'pan|koekenpan|braadpan', schoonmaakset: 'schoonmaak',
     vodka: 'vodka|wodka', wodka: 'wodka|vodka', teapot: 'theepot|teapot', tea: 'thee', mug: 'mok|beker', cup: 'mok|beker|kop', kokme: 'koksmes|keukenmes|messenset|koksme', kokmes: 'koksmes|keukenmes|messenset', koksme: 'koksmes|keukenmes|messenset', keukenme: 'keukenmes|koksmes|messenset',
     knife: 'mes|messen', zakme: 'zakmes|multitool', zakmes: 'zakmes|multitool', scarf: 'sjaal', candle: 'kaars', watch: 'horloge', earring: 'oorbel', necklace: 'ketting', bracelet: 'armband', ring: 'ring',
     bag: 'tas', backpack: 'rugzak', wallet: 'portemonnee', headphone: 'koptelefoon', earbud: 'oordop|oordopjes', perfume: 'parfum', puzzle: 'puzzel', toy: 'speelgoed', book: 'boek', sock: 'sokken|sok',
@@ -11404,6 +11404,7 @@
      3. VONK alleen bij een echte vraag: een bedrag, een leeftijd, of een persoon/moment samen met iets anders ('oma max 25', 'lego 8 jaar').
      Test: scratchpad zoek2/route.js (typ, Enter, waar kom je uit). Uit: window.LK_ZOEK2 = false. */
   var ZOEK_DIRECT = [
+    ['/zoek?q=scheet', 'scheten|scketen|cketen|schetten|scheten soundbox|fart'], /* 24-12-2026: 'scheten' ging door een tikfout-match naar het lege vakje Scheerapparaten; 'cketen' en 'scketen' werden gezocht na de reel met de scheten-soundbox */
     ['/c/wonen/kaarsen-geur', 'kaars|kaarsen|geurkaars|geurkaarsen'], /* 20-12-2026 ronde 2 */
     ['/c/christelijk/bijbels-boeken/christelijke-boeken', 'christelijk boek|christelijke boeken|bijbels boek'],
     ['/c/elektronica/gaming', 'gamen|gaming|game cadeau'],
