@@ -1087,12 +1087,12 @@ window.LK_COLLECTIES = [
      Biercheque ('direct in je mailbox'; niet de cadeaukaart, die komt per post). */
   /* 24-12-2026 (GO Marius, plan januari): carnaval in Brabant en Limburg is in 2027 van zaterdag 6 tot en met dinsdag 9 februari. Vooral voor kinderen: verkleedpakken, onesies en schmink.
      Alleen in de menu's van 10 januari tot en met 9 februari. Pakken voor volwassenen (maten) staan bewust niet op de site. */
-  { slug: 'carnaval', naam: 'Carnaval', kicker: 'Alaaf!', beeld: 'images/producten/bol-9300000227577026.webp', seoTitel: 'Carnaval: verkleedpakken, onesies en schmink voor kinderen',
-    tekst: 'Carnaval is in 2027 van zaterdag 6 tot en met dinsdag 9 februari. Hier vind je verkleedpakken, onesies, maskers en schmink om je kind in te verkleden. Bestel op tijd, want vlak voor carnaval zijn de populaire pakken vaak op.',
-    zoek: 'carnaval verkleden verkleedpak verkleedkleding kostuum onesie schmink masker carnavalspak',
-    vakken: ['speelgoed/rollenspel-verkleden/verkleedkleding', 'mode-sieraden/kleding/pyjama-s-badjassen', 'speelgoed/knutselen'],
-    moet: /verklee|kostuum|onesie|schmink|masker|\bcape\b|toverstaf|lichtzwaard|helm|houweel|ridderset|prinsessenjurk/i, seizoen: ['01-10', '02-09'], lijstKop: 'Alles voor carnaval',
-    uit: /beauty|make-?up|kerst|grinch|sinterklaas|\bpiet\b/i,
+  { slug: 'carnaval', naam: 'Carnaval', kicker: 'Alaaf!', beeld: 'images/producten/bol-9300000227577026.webp', seoTitel: 'Carnaval: verkleedpakken, pruiken, hoeden en schmink',
+    tekst: 'Carnaval is in 2027 van zaterdag 6 tot en met dinsdag 9 februari. Hier vind je verkleedpakken, onesies en maskers voor kinderen, en voor volwassenen pruiken, hoeden, feestbrillen, boa\'s, snorren, schmink en confettikanonnen. Bestel op tijd, want vlak voor carnaval zijn de populaire pakken vaak op.',
+    zoek: 'carnaval verkleden verkleedpak verkleedkleding kostuum onesie schmink masker carnavalspak pruik hoed feestbril boa snor alaaf oeteldonk confetti',
+    vakken: ['speelgoed/rollenspel-verkleden/verkleedkleding', 'mode-sieraden/kleding/pyjama-s-badjassen', 'speelgoed/knutselen', 'wonen/woondecoratie/feestversiering'],
+    moet: /verklee|kostuum|onesie|schmink|masker|\bcape\b|toverstaf|lichtzwaard|helm|houweel|ridderset|prinsessenjurk|pruik|hoed|sombrero|snor|\bboa\b|verenboa|bril|bretels|strikje|hawaii|glitter|confetti|alaaf|oeteldonk|prinsenmuts/i, seizoen: ['01-10', '02-09'], lijstKop: 'Alles voor carnaval',
+    uit: /beauty|kerst|grinch|sinterklaas|\bpiet\b|bride|vrijgezel|kraam|baby ?shower|stift|slijm|zeep/i,
     faq: [['Wanneer is carnaval in 2027?', 'In Brabant en Limburg van zaterdag 6 tot en met dinsdag 9 februari 2027. Plaatselijk kan het programma anders zijn.'],
       ['Welke maat verkleedpak moet ik kiezen?', 'Kijk bij de winkel naar de maattabel. Neem bij twijfel een maat groter, dan past er een warme trui onder.'],
       ['Is schmink veilig voor kinderen?', 'Kies schmink die voor kinderen bedoeld is, zoals Snazaroo, en volg de leeftijd en het advies op de verpakking. Test het eerst op een klein stukje huid.']] },
