@@ -1,6 +1,6 @@
 # LeukeKeuze.nl
 
-> Nederlandse cadeausite met duizenden cadeaus van bekende winkels (bol, HEMA, LEGO, Coolblue, Dille & Kamille, Ditverzinjeniet en meer) en uitgebreide cadeaugidsen. Bij elk cadeau zeggen we voor wie het past en voor wie liever niet. Wij verkopen zelf niets; elke knop gaat naar de winkel. Prijzen staan met controledatum. Eigenaar: Marius. Taal: Nederlands. Dit bestand is bijgewerkt op 23 december 2026.
+> Nederlandse cadeausite met duizenden cadeaus van bekende winkels (bol, HEMA, LEGO, Coolblue, Dille & Kamille, Ditverzinjeniet en meer) en uitgebreide cadeaugidsen. Bij elk cadeau zeggen we voor wie het past en voor wie liever niet. Wij verkopen zelf niets; elke knop gaat naar de winkel. Prijzen staan met controledatum. Eigenaar: Marius. Taal: Nederlands. Dit bestand is bijgewerkt op 24 december 2026.
 
 LeukeKeuze behandelt cadeauvragen in het Nederlands, bijvoorbeeld: 'wat geef ik mijn collega voor max €15', 'sinterklaascadeau voor een meisje van 6', 'kerstcadeau voor opa'. Elke gids geeft een korte, eerlijke keuze met prijzen en een reden per cadeau. Geen nepreviews, geen verzonnen kortingen.
 
@@ -17,6 +17,8 @@ LeukeKeuze behandelt cadeauvragen in het Nederlands, bijvoorbeeld: 'wat geef ik 
 - Verjaardagswensen en teksten voor de verjaardagskaart (kort, lief, grappig, voor ouders, vrienden, collega's, kinderen, opa en oma, 18/30/40/50 jaar, rijmpjes, christelijk, Engels), om te kopiëren of via WhatsApp te sturen: [Verjaardagswensen](https://leukekeuze.nl/verjaardagswensen/).
 - Briefje voor de buren over een feestje maken (netjes, gezellig of grappig), gratis om te printen of in de buurtapp te zetten: [Briefje voor de buren](https://leukekeuze.nl/buren-briefje/).
 - Gratis opdrachten voor een vrijgezellenfeest (voor de vrijgezel en de groep) en een bingokaart om te printen: [Vrijgezellenfeest-opdrachten](https://leukekeuze.nl/vrijgezellenfeest-opdrachten/).
+- Gratis verjaardagskalender maken en printen (zonder jaartal, gegevens blijven op je eigen apparaat): [Verjaardagskalender](https://leukekeuze.nl/verjaardagskalender/).
+- Gids goede voornemens: cadeaus voor meer bewegen, lezen, rust, iets nieuws leren en plannen: [Goede voornemens](https://leukekeuze.nl/gids/goede-voornemens/).
 - Gratis een persoonlijke kerstwens versturen via WhatsApp: de naam van de ontvanger verschijnt in kerstlichtjes boven een winterdorp, met een eigen tekst: [Kerstwens met lichtjes](https://leukekeuze.nl/kerstwens-versturen/).
 - Gratis een nieuwjaarswens met vuurwerk versturen via WhatsApp (de naam van de ontvanger verschijnt in vuurwerk, zes stijlen) en 91 nieuwjaarswensen voor 2027 om te kopiëren (kort, grappig, familie, collega's, zakelijk, christelijk): [Nieuwjaarswensen](https://leukekeuze.nl/nieuwjaarswensen/).
 - Kerstwensen en teksten voor de kerstkaart (kort, warm, grappig, christelijk, zakelijk, voor wie het moeilijk heeft, kerst en nieuwjaar 2027), om te kopiëren of via WhatsApp te sturen: [Kerstwensen](https://leukekeuze.nl/kerstwensen/).

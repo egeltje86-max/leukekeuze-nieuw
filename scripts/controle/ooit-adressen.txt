@@ -887,6 +887,10 @@
 /collectie/cadeaupakketten/kinderen/
 /collectie/cadeaupakketten/opa-oma/
 /collectie/cadeaupakketten/tieners/
+/collectie/carnaval/
+/collectie/carnaval/hem/
+/collectie/carnaval/kinderen/
+/collectie/carnaval/tieners/
 /collectie/grappige-cadeaus/
 /collectie/grappige-cadeaus/collega/
 /collectie/grappige-cadeaus/haar/
@@ -1053,6 +1057,7 @@
 /gids/cadeau-zwangere-vrouw/
 /gids/dry-january/
 /gids/geuren-trends-2026/
+/gids/goede-voornemens/
 /gids/housewarming-cadeau/
 /gids/hypes-2026/
 /gids/kerstcadeau-collega/
@@ -21624,6 +21629,7 @@
 /p/zv-owsc01549022uni/
 /sint-rijmmachine/
 /tiktok/
+/verjaardagskalender/
 /verjaardagswensen/
 /vonk/
 /voor/
