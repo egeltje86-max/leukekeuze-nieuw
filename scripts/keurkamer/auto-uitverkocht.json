@@ -1,6 +1,6 @@
 {
  "uitleg": "Producten die de dagelijkse controle zelf op uitverkocht zette (bol had geen aanbod meer, of de feed zei niet op voorraad). Staan ze weer leverbaar in een feed, dan zet de controle ze vanzelf terug op de site. Wat met de hand op uitverkocht of afgekeurd staat, komt hier nooit in.",
- "bijgewerkt": "2026-12-24",
+ "bijgewerkt": "2026-12-25",
  "producten": {
   "bol-9200000101182379": {
    "datum": "2026-11-21",
@@ -15187,6 +15187,42 @@
    "url": "https://www.solarlampkoning.nl/solar/?tt=26929_1276853_516846_&r=https%3A%2F%2Fwww.solarlampkoning.nl%2Ftuinverlichting-zonne-energie-decoratief%2Falle-decoratieve-lampen%2Fsolar-kerstster-op-zonne-energie-lichtsnoer-met-3-sterren-en-warm-wit-licht-set-van-3",
    "winkelUrl": "https://www.solarlampkoning.nl/tuinverlichting-zonne-energie-decoratief/alle-decoratieve-lampen/solar-kerstster-op-zonne-energie-lichtsnoer-met-3-sterren-en-warm-wit-licht-set-van-3",
    "titel": "Solar kerststerren met warm wit licht (set van 3)"
+  },
+  "dgsw-2befde714d": {
+   "datum": "2026-12-25",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: niet op voorraad",
+   "shop": "De Grote Speelgoedwinkel",
+   "url": "https://www.degrotespeelgoedwinkel.nl/tradetracker/?tt=3055_2434431_516846_&r=https%3A%2F%2Fwww.degrotespeelgoedwinkel.nl%2Fknutselen%2Fknutselpakketten%2Fbluey-kleuren-stempel-kofferset%2F%3Futm_source%3Dtradetracker%26utm_medium%3Daffiliate%26utm_campaign%3Dtradetracker",
+   "winkelUrl": "https://www.degrotespeelgoedwinkel.nl/knutselen/knutselpakketten/bluey-kleuren-stempel-kofferset/",
+   "titel": "Bluey kleur- en stempelkoffer"
+  },
+  "sissyb-5747d02176": {
+   "datum": "2026-12-25",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: pagina bestaat niet meer (404)",
+   "shop": "Sissy-Boy",
+   "url": "https://rkn3.net/c/?si=14446&li=1623085&wi=433339&pid=f0788054be89942b3f2b57c9a478675c&dl=rode-pudding-kaars-00064202-116.html&ws=",
+   "winkelUrl": "https://www.sissy-boy.com/rode-pudding-kaars-00064202-116.html",
+   "titel": "Kaars in de vorm van een rode pudding"
+  },
+  "dvzn-01c117300b": {
+   "datum": "2026-12-25",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Ditverzinjeniet",
+   "url": "https://www.ditverzinjeniet.nl/tradetracker/?tt=2219_1736161_516846_&r=https%3A%2F%2Fwww.ditverzinjeniet.nl%2Fminecraft-creeper-muurlamp%3Futm_campaign%3Dtt_feed_all",
+   "winkelUrl": "https://www.ditverzinjeniet.nl/minecraft-creeper-muurlamp",
+   "titel": "Minecraft Creeper muurlamp"
+  },
+  "topdri-81e195713d": {
+   "datum": "2026-12-25",
+   "bron": "winkelpagina",
+   "reden": "niet op voorraad volgens winkelpagina: winkel zegt: OutOfStock",
+   "shop": "Topdrinks",
+   "url": "https://www.topdrinks.nl/drinks/?tt=35131_1979469_516846_&r=https%3A%2F%2Fwww.topdrinks.nl%2Flanson-le-black-label-gb-0-75-liter-l8005500%3Fchannable%3D0327f269640031323938305c",
+   "winkelUrl": "https://www.topdrinks.nl/lanson-le-black-label-gb-0-75-liter-l8005500?channable=0327f269640031323938305c",
+   "titel": "Lanson Le Black Label champagne in geschenkdoos"
   }
  }
 }
