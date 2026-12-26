@@ -1,22 +1,23 @@
 {
- "datum": "2026-12-24",
- "nagekeken": 657,
- "klopt": 401,
- "prijs": 18,
- "weg": 2,
- "onbekend": 228,
- "zonderAdres": 187,
+ "datum": "2026-12-26",
+ "nagekeken": 674,
+ "klopt": 398,
+ "prijs": 1,
+ "weg": 1,
+ "onbekend": 265,
+ "zonderAdres": 184,
  "twijfelWinkels": [
   "Favoshop"
  ],
  "grotePrijssprong": [
+  "dk-00043822: Kersthanger panda van vilt (WWF) van 5.95 naar 2.97",
   "bax-7a557c41f4: BumbleBee Hive Dark Blue sopraan ukelele van 16.95 naar 39.00"
  ],
  "nietLeesbaar": [
-  "Decantalo: 83",
-  "Joybuy: 29",
-  "Megagadgets: 20",
-  "Nedgame: 13",
-  "Kaartje2go: 10"
+  "Decantalo: 84",
+  "Kaartje2go: 43",
+  "Joybuy: 28",
+  "Megagadgets: 23",
+  "Nedgame: 13"
  ]
 }
