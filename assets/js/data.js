@@ -1087,6 +1087,14 @@ window.LK_COLLECTIES = [
      Biercheque ('direct in je mailbox'; niet de cadeaukaart, die komt per post). */
   /* 24-12-2026 (GO Marius, plan januari): carnaval in Brabant en Limburg is in 2027 van zaterdag 6 tot en met dinsdag 9 februari. Vooral voor kinderen: verkleedpakken, onesies en schmink.
      Alleen in de menu's van 10 januari tot en met 9 februari. Pakken voor volwassenen (maten) staan bewust niet op de site. */
+  { slug: 'oud-en-nieuw', naam: 'Oud en nieuw', kicker: 'Knallend het nieuwe jaar in', beeld: 'images/producten/massa-b22bb8e255.webp', seoTitel: 'Oud en nieuw: confettikanonnen, sterretjes en knalerwten',
+    tekst: 'Vanaf de jaarwisseling 2026-2027 mag je als consument geen gewoon vuurwerk meer kopen of afsteken. Klein vuurwerk (categorie F1), zoals sterretjes en knalerwten, mag wel, vanaf 12 jaar. Hier vind je sterretjes, knalerwten, confettikanonnen en party poppers voor om middernacht.',
+    zoek: 'oud en nieuw oudejaarsavond nieuwjaar jaarwisseling vuurwerk sterretjes knalerwten confetti confettikanon party popper',
+    vakken: ['wonen/woondecoratie/feestversiering'],
+    moet: /confetti ?kanon|confettikanon|party ?popper|sterretjes 16|knalerwt/i, seizoen: ['12-20', '01-01'], lijstKop: 'Alles voor oud en nieuw',
+    faq: [['Mag ik dit jaar vuurwerk afsteken?', 'Sinds 1 augustus 2026 geldt een landelijk vuurwerkverbod voor consumenten. Klein vuurwerk (categorie F1), zoals sterretjes, knalerwten en trektouwtjes, mag wel het hele jaar, vanaf 12 jaar.'],
+      ['Is een confettikanon vuurwerk?', 'Nee, een confettikanon werkt met perslucht of een veer en schiet alleen papiersnippers. Er zit geen kruit in.'],
+      ['Komt het nog op tijd voor oudejaarsavond?', 'Kijk bij de winkel naar de levertijd. Massamarkt zegt: vandaag besteld, binnen 1 tot 3 werkdagen in huis.']] },
   { slug: 'carnaval', naam: 'Carnaval', kicker: 'Alaaf!', beeld: 'images/producten/bol-9300000227577026.webp', seoTitel: 'Carnaval: verkleedpakken, pruiken, hoeden en schmink',
     tekst: 'Carnaval is in 2027 van zaterdag 6 tot en met dinsdag 9 februari. Hier vind je verkleedpakken, onesies en maskers voor kinderen, en voor volwassenen pruiken, hoeden, feestbrillen, boa\'s, snorren, schmink en confettikanonnen. Bestel op tijd, want vlak voor carnaval zijn de populaire pakken vaak op.',
     zoek: 'carnaval verkleden verkleedpak verkleedkleding kostuum onesie schmink masker carnavalspak pruik hoed feestbril boa snor alaaf oeteldonk confetti',

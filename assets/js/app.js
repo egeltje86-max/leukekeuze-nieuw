@@ -4908,6 +4908,7 @@
     if (window.LK_WENSSHOW !== false) {
       if (md >= 1222 && md <= 1224) return [['/collectie/last-minute-kerstcadeau/', 'Te laat om te bestellen? Geef een cadeau per mail', 'permail', 'Cadeau per mail'], kShow];
       if (md >= 1225 && md <= 1226) return [kShow, nShow];
+      if (md >= 1227 && md <= 1231) return [nShow, ['/collectie/oud-en-nieuw/', 'Sterretjes, knalerwten en confettikanonnen voor om middernacht', 'oudnieuw', 'Oud en nieuw']];
       if (md >= 1227 || md <= 106) return [nShow, ['/collectie/last-minute-kerstcadeau/', 'Nog een cadeau nodig? Geef het per mail', 'permail', 'Cadeau per mail']];
     }
     /* 24-12-2026 (plan januari): buiten de feestdagen staan de verjaardagswensen voorop. */
