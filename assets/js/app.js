@@ -1992,6 +1992,13 @@
     if (RUST) return rustHome();
     /* CADEAUSTRAAT (21-11-2026, GO Marius): voor bezoekers is de homepage de winkelstraat (assets/js/straat.js). Zoekmachines en de bouw (WIJZER 'a')
        krijgen de homepage zoals hij was, met dezelfde titel en links. Uit: window.LK_STRAAT_AAN = false of ?proef=straat-uit (weer aan: ?proef=straat). */
+    /* LUXE HOME (27-12-2026, GO Marius): de nieuwe homepage in de richting van 19 oktober (assets/js/luxe.js). Alleen voor bezoekers.
+       Uit: window.LK_LUXE = false of ?proef=luxe-uit (onthouden, localStorage lkluxe; weer aan: ?proef=luxe). Dan weer de Cadeaustraat. */
+    if (WIJZER === 'b' && window.LK_LUXE_HOME && window.LK_LUXE !== false) {
+      var luxUit = false;
+      try { if (/[?&]proef=luxe-uit\b/.test(location.search)) localStorage.setItem('lkluxe', '0'); else if (/[?&]proef=luxe\b(?!-)/.test(location.search)) localStorage.removeItem('lkluxe'); luxUit = localStorage.getItem('lkluxe') === '0'; } catch (x) {}
+      if (!luxUit) { zetTitel(''); return window.LK_LUXE_HOME.html(); }
+    }
     if (WIJZER === 'b' && window.LK_STRAAT_HOME) { var straatHtml = window.LK_STRAAT_HOME.html(); if (straatHtml) return straatHtml; }
     var CATS_VOOR = ['wonen', 'mode-sieraden', 'beauty-verzorging', 'elektronica', 'eten-drinken', 'speelgoed'];
     var CATS_REST = ['spellen-puzzels', 'koken-tafelen', 'hobby', 'sport-outdoor', 'tuin-klussen', 'boeken-media', 'dieren'].filter(function (s) { var c = window.LK_CAT(s); return c && !c.verborgen; }); /* 4.0: Spellen & puzzels en Koken & tafelen erbij (alleen als ze bestaan) */

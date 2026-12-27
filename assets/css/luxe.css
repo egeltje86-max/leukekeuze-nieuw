@@ -1,0 +1,75 @@
+/* LUXE HOME (27-12-2026, GO Marius: richting van 19-10, donker marine en goud). Alleen de inhoud van de homepage, onder .lux. Uit: window.LK_LUXE = false of ?proef=luxe-uit */
+.lux{--marine:#0A1020;--kaart:#121A2E;--goud:#E3B35A;--goud2:#F2CB74;--ivoor:#FFFCF7;--tekst:#E9E2D4;--zacht:#A9B0C2;--rand:rgba(242,203,116,.22);background:var(--marine);color:var(--tekst);width:100vw;margin-left:calc(50% - 50vw);padding-bottom:40px;font-family:Manrope,system-ui,sans-serif}
+.lux a{color:inherit;text-decoration:none}.lux img{max-width:100%;display:block}.lux *{box-sizing:border-box}
+.lux .w{max-width:1200px;margin:0 auto;padding:0 16px}
+.lux .hero{position:relative;min-height:470px;display:flex;align-items:center;background:#0B1328 url(/images/banners/banner-cat-wonen-gw.webp) right center/cover no-repeat}
+.lux .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,16,32,.96) 0%,rgba(10,16,32,.82) 40%,rgba(10,16,32,.1) 75%)}
+.lux .hero .w{position:relative;width:100%}
+.lux .hero-in{max-width:560px;padding:44px 0}
+.lux .label{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--goud2);margin:0 0 12px}
+.lux h1{font:600 clamp(36px,5.4vw,58px)/1.06 'Playfair Display',serif;color:var(--ivoor);margin:0 0 14px}
+.lux h1 em{font-style:normal;color:var(--goud2)}
+.lux .sub{font-size:17px;line-height:1.5;margin:0 0 22px;color:var(--tekst)}
+.lux .zoek{display:flex;background:var(--ivoor);border-radius:999px;padding:6px 6px 6px 20px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.lux .zoek input{flex:1;border:0;background:none;font:500 16px Manrope;color:#141A2A;min-width:0;outline:0}
+.lux .zoek button{width:46px;height:46px;border-radius:50%;border:0;background:var(--goud);display:grid;place-items:center;cursor:pointer}
+.lux .zoek svg{width:20px}
+.lux .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.lux .chips b{color:var(--goud2);font-size:14px;margin-right:2px}
+.lux .chip{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--rand);background:rgba(18,26,46,.7);font-size:14px;font-weight:700;color:var(--ivoor)}
+.lux .chip:hover,.lux .chip.aan{background:var(--goud);color:#141A2A;border-color:var(--goud)}
+.lux section{padding:34px 0 0}
+.lux h2{font:600 30px/1.15 'Playfair Display',serif;color:var(--ivoor);margin:0}
+.lux .kop{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.lux .kop a{color:var(--goud2);font-weight:700;font-size:14px;white-space:nowrap}
+.lux .budget{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lux .budget span{font-weight:700;color:var(--zacht);margin-right:4px}
+.lux .vonk{display:flex;align-items:center;gap:18px;padding:20px 22px;border:1px solid var(--rand);border-radius:18px;background:linear-gradient(120deg,#16203A,#0F1730)}
+.lux .vonk img{width:58px;height:58px;border-radius:50%}
+.lux .vonk h3{margin:0 0 4px;font:800 22px Manrope;color:var(--goud2)}
+.lux .vonk p{margin:0;color:var(--tekst);font-size:15px}
+.lux .knop{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--goud);color:#141A2A;font-weight:800;white-space:nowrap}
+.lux .vonk .knop{margin-left:auto}
+.lux .rond{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.lux .rond a{text-align:center;font-size:13px;font-weight:700;color:var(--ivoor)}
+.lux .rond img{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;border:2px solid var(--rand);background:var(--kaart);object-fit:cover}
+.lux .tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:2px}
+.lux .tabs .chip{white-space:nowrap;cursor:pointer;font-family:inherit}
+.lux .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.lux .kaart{background:var(--kaart);border:1px solid var(--rand);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.lux .kaart .fo{background:#fff;aspect-ratio:1;padding:6%}
+.lux .kaart .fo img{width:100%;height:100%;object-fit:contain}
+.lux .kaart .hart{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(10,16,32,.75);display:grid;place-items:center}
+.lux .kaart .hart svg{width:18px;color:#fff}
+.lux .kaart .in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.lux .shop{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--goud2)}
+.lux .tit{font-weight:700;font-size:15px;line-height:1.3;color:var(--ivoor);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lux .prijs{margin-top:auto;font-weight:800;font-size:18px;color:var(--ivoor)}
+.lux .koop{display:flex;justify-content:center;align-items:center;min-height:42px;border-radius:999px;background:var(--goud);color:#141A2A;font-weight:800;font-size:14px}
+.lux .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.lux .cat{border-radius:16px;overflow:hidden;border:1px solid var(--rand);background:var(--kaart)}
+.lux .cat img{aspect-ratio:1/.85;object-fit:cover;width:100%}
+.lux .cat div{padding:12px 14px}
+.lux .cat b{display:block;color:var(--ivoor);font-size:16px}
+.lux .cat small{color:var(--zacht);font-size:13px}
+.lux .hulp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lux .hulp a{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--rand);border-radius:16px;background:var(--kaart)}
+.lux .hulp img{width:52px;height:52px;border-radius:50%;flex:0 0 auto}
+.lux .hulp b{display:block;color:var(--ivoor)}
+.lux .hulp small{color:var(--zacht)}
+.lux .stap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lux .stap div{border:1px solid var(--rand);border-radius:16px;padding:18px;background:var(--kaart)}
+.lux .stap i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--goud);color:var(--goud2);font-style:normal;font-weight:800;margin-bottom:8px}
+.lux .stap b{display:block;color:var(--ivoor);margin-bottom:4px}
+.lux .stap p{margin:0;font-size:14px;line-height:1.5}
+@media (max-width:820px){.lux .hero{min-height:0;background-image:url(/images/banners/banner-cat-wonen-gw-mobiel.webp);background-position:center top;background-size:100% auto;padding-top:46vw}.lux .hero{padding-top:52vw}.lux .hero::before{background:linear-gradient(180deg,rgba(10,16,32,0) 0%,rgba(10,16,32,0) 34vw,var(--marine) 52vw)}.lux .hero-in{padding:6px 0 10px}.lux .rond{grid-template-columns:repeat(4,1fr);gap:12px 8px}.lux .rond img{width:68px;height:68px}.lux .grid{grid-template-columns:repeat(2,1fr);gap:10px}.lux .cats{grid-template-columns:repeat(2,1fr)}.lux .cats a:nth-child(5){display:none}.lux .hulp{grid-template-columns:1fr 1fr}.lux .hulp a{flex-direction:column;text-align:center}.lux .stap{grid-template-columns:1fr}.lux .vonk{flex-wrap:wrap;gap:12px;padding:18px}.lux .vonk img{width:48px;height:48px}.lux .vonk>div{flex:1;min-width:0}.lux .vonk .knop{margin-left:0;width:100%;justify-content:center}.lux h2{font-size:26px}}
+/* Regels van de site zelf die hier niet horen */
+.lux .hero::after{display:none!important}
+.lux .hero-in{position:relative;z-index:2}
+.lux button.chip{background:rgba(18,26,46,.7);color:var(--ivoor);border:1px solid var(--rand)}
+.lux button.chip.aan,.lux button.chip:hover{background:var(--goud);color:#141A2A;border-color:var(--goud)}
+
+.lux .tabs button.chip{background:rgba(18,26,46,.7)!important;color:var(--ivoor)!important;border:1px solid var(--rand)!important}
+.lux .tabs button.chip.aan{background:var(--goud)!important;color:#141A2A!important;border-color:var(--goud)!important}
+/* Op de homepage staat de zoekbalk al groot in de foto; de losse zoekbalk onder de kop daar niet dubbel */
+html:has(.lux) .zoekrij{display:none}

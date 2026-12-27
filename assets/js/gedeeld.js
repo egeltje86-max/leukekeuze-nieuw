@@ -788,7 +788,7 @@
 /* Feestdagen-versiering: lichtjessnoer + twinkelende sterren (25 okt t/m 6 jan; Sint t/m 5 dec, daarna kerst) */
 (function () {
   var nu = new Date(), m = nu.getMonth() + 1, d = nu.getDate();
-  var aan = (m >= 11) || (m === 10 && d >= 25) || (m === 1 && d <= 6);
+  var aan = (m === 11) || (m === 10 && d >= 25) || (m === 12 && d <= 26); /* 27-12-2026 (Marius: na kerst geen kerst meer): tot en met 26 december */
   if (!aan) return;
   var sint = (m === 10) || (m === 11) || (m === 12 && d <= 5);
   document.documentElement.classList.add('feest', sint ? 'feest-sint' : 'feest-kerst');

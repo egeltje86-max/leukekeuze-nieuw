@@ -50,11 +50,12 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-600-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-500-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="preload" as="script" href="assets/js/app.js?v=246066179695423" fetchpriority="high">
+  <link rel="preload" as="script" href="assets/js/app.js?v=28056062092699" fetchpriority="high">
   <link rel="preload" as="script" href="assets/js/data.js?v=229743180093901" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/stijl.css?v=182094462006151">
   <link rel="stylesheet" href="assets/css/licht.css?v=193520636351011">
   <link rel="stylesheet" href="assets/css/straat.css?v=72603343247983">
+  <link rel="stylesheet" href="assets/css/luxe.css?v=92372765135274">
   <!-- Snelheid (31-10-2026): de grote productlijst laadt los van de pagina (async, lage prioriteit): de tekst en foto's staan al in de HTML.
        app.js start pas als de lijst er is (seintje 'lk-producten' aan het eind van het bestand). -->
   <!-- Snelheid (12-11-2026, GO Marius): dit stukje staat nu in de kop. Onderaan de pagina begon de lijst pas te laden als data.js en teksten.js
@@ -313,7 +314,7 @@
   <script>window.LK_DETAILS_DEEL={"speelg-de3b2402de":{"url":"https://partner.speelgoedpostorder.nl/c?c=426&m=254035&a=516846&r=&u=https%3A%2F%2Fwww.speelgoedpostorder.nl%2Fproduct%2F10194452%2Fspeelgoed-foam-clay-klei-pakket-28-potjes-gekleurd-glitter-boetseerklei-zelfhardend.html","winkelUrl":"https://www.speelgoedpostorder.nl/product/10194452/speelgoed-foam-clay-klei-pakket-28-potjes-gekleurd-glitter-boetseerklei-zelfhardend.html","subVast":true,"gecontroleerd":"2026-11-17","herkomst":"superkeurkamer","uitverkochtSinds":"2026-11-05","waarom":"Achtentwintig potjes foam clay: zachte, lichte klei vol kleine bolletjes, ook met glitter. Hij droogt vanzelf hard, dus wat je maakt kun je bewaren."}};</script>
   <script src="assets/js/data.js?v=229743180093901"></script>
   <script src="assets/js/teksten.js?v=75701365470467"></script>
-  <script src="assets/js/gedeeld.js?v=121361129975847"></script>
+  <script src="assets/js/gedeeld.js?v=259928941812057"></script>
   <script src="assets/js/etalage.js?v=126828363079292"></script><!-- ETALAGEKEURMEESTER (29-11-2026): Nova's keuze per pagina, zie gedeeld.js -->
   <script>/* CADEAUZIEL (24-11-2026, Dark Nova): de openingen per pagina, alleen waar de winkelweergave of de straat staat (niet op productpagina's, gidsen en zoeken). */
     (function () { var s = "assets/js/cadeauziel.js?v=33219534090059"; if (!/^\/(p|gids|zoek|lootjes-trekken|sint-rijmmachine|woordzoeker|dobbelspel|vonk|favorieten|tiktok)\//.test(location.pathname)) document.write('<script src="' + s + '"><\/script>'); })();</script>
@@ -322,7 +323,8 @@
   <script>/* GIDSEN (20-12-2026): datum van de laatste echte verandering en het advies per cadeau, alleen op /gids/ */
     (function () { if (/^\/gids\//.test(location.pathname)) document.write('<script src="assets/js/gidsadvies.js?v=25498551433816"><\/script>'); })();</script>
   <script src="assets/js/straat.js?v=80769295266531"></script>
-  <script src="assets/js/app.js?v=246066179695423"></script>
+  <script>if (location.pathname === '/') document.write('<script src="assets/js/luxe.js?v=273138851781559"><\/script>');</script>
+  <script src="assets/js/app.js?v=28056062092699"></script>
   <script src="assets/js/goudmijn.js?v=137315781777399"></script>
   <!-- Bezoekersteller: GoatCounter (Nederlands, gratis, zonder cookies, bewaart geen persoonsgegevens).
        Telt de eerste pagina zelf; elke volgende pagina binnen de site telt app.js via 'lk-route'. -->
