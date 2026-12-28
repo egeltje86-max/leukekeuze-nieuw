@@ -1,11 +1,11 @@
 {
- "datum": "2026-12-27",
- "nagekeken": 684,
- "klopt": 402,
- "prijs": 2,
- "weg": 1,
- "onbekend": 270,
- "zonderAdres": 193,
+ "datum": "2026-12-28",
+ "nagekeken": 678,
+ "klopt": 395,
+ "prijs": 5,
+ "weg": 2,
+ "onbekend": 267,
+ "zonderAdres": 196,
  "twijfelWinkels": [
   "Favoshop"
  ],
@@ -14,7 +14,7 @@
   "bax-7a557c41f4: BumbleBee Hive Dark Blue sopraan ukelele van 16.95 naar 39.00"
  ],
  "nietLeesbaar": [
-  "Decantalo: 84",
+  "Decantalo: 83",
   "Kaartje2go: 43",
   "Joybuy: 28",
   "Megagadgets: 25",
