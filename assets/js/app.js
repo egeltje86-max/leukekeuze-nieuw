@@ -8010,6 +8010,9 @@
           if (p.favoriet) n += 2; if (p.populair) n += 1; if (p.sfeer) n += 1;
           if (isFinite(budMax) && budMax > 0 && p.prijs >= budMax * 0.35) n += 1;
           if (p.nieuw) n += 0.5;
+          /* 28-12-2026: bij een feest uit een gelegenheid (bedankje, beterschap) eerst wat op die pagina met de hand vooraan staat (eerste 24 van de vaste top). */
+          var gTop = (window.LK_TOPVAST || {})['/gelegenheid/' + q.moment];
+          if (gTop && gTop.slice(0, 24).indexOf(p.id) !== -1) n += 2;
           /* 3-12-2026 (klantproeven): bij een getypt woord eerst wat in een groep of soort met dat woord staat ('fiets' = Fietsaccessoires, 'roman' = Romans & thrillers),
              zodat een fietsbel voor een fietstocht-puzzel komt. */
           if (watW.length && eigenNaamPast(p)) n += 3;
