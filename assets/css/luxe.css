@@ -73,3 +73,6 @@
 .lux .tabs button.chip.aan{background:var(--goud)!important;color:#141A2A!important;border-color:var(--goud)!important}
 /* Op de homepage staat de zoekbalk al groot in de foto; de losse zoekbalk onder de kop daar niet dubbel */
 html:has(.lux) .zoekrij{display:none}
+
+/* 28-12-2026 (Marius: met één klik naar alle grappige cadeaus): grote knop onder de uitgelichte cadeaus, volgt het gekozen tabblad */
+.lux .lux-alle{display:block;max-width:440px;margin:20px auto 0;padding:16px 20px;border-radius:999px;text-align:center;background:linear-gradient(180deg,#F2CB74,#E3B35A);color:#141A2A!important;font:800 17px Manrope,system-ui,sans-serif;min-height:44px}

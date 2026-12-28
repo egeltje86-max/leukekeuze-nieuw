@@ -8,7 +8,7 @@
   function eur(n) { return '€ ' + Number(n).toFixed(2).replace('.', ','); }
   var HART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
   var ZOEK = '<svg viewBox="0 0 24 24" fill="none" stroke="#141A2A" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
-  var TABS = [['Toppers van nu', '/collectie/toppers-van-nu'], ['Grappig', '/collectie/grappige-cadeaus'], ['Onder €15', '/c/cadeaus/onder-15'], ['Voor haar', '/voor/haar'], ['Voor hem', '/voor/hem']];
+  var TABS = [['Toppers van nu', '/collectie/toppers-van-nu', 'Alle toppers van nu'], ['Grappig', '/collectie/grappige-cadeaus', 'Alle grappige cadeaus'], ['Onder €15', '/c/cadeaus/onder-15', 'Alle cadeaus onder €15'], ['Voor haar', '/voor/haar', 'Alle cadeaus voor haar'], ['Voor hem', '/voor/hem', 'Alle cadeaus voor hem']];
   var P = null;
   function producten() {
     if (P) return P; P = {};
@@ -54,7 +54,7 @@
       '<section><div class="budget"><span>Budget:</span><a class="chip" href="/c/cadeaus/onder-15">Tot €15</a><a class="chip" href="/collectie/kleine-cadeautjes">Tot €25</a><a class="chip" href="/zoek?prijs=r25-50">€25 tot €50</a><a class="chip" href="/zoek?prijs=r50-100">€50 tot €100</a><a class="chip" href="/zoek?prijs=r100-9999">€100+</a></div></section>' +
       '<section><div class="kop"><h2>Voor wie zoek je iets?</h2></div><div class="rond">' + wie.map(function (w) { return '<a href="' + w[2] + '"><img src="/images/sub/rond/voor-' + w[1] + '.webp" alt="" loading="lazy" width="84" height="84">' + esc(w[0]) + '</a>'; }).join('') + '</div></section>' +
       '<section><div class="vonk"><img src="/images/sub/rond/h-kieshulp.webp" alt="" loading="lazy"><div><h3>De Keuzehulp</h3><p>Weet je niet wat je moet geven? Beantwoord 3 vragen en je ziet meteen cadeaus die passen.</p></div><a class="knop" href="/vonk/">Help mij kiezen →</a></div></section>' +
-      '<section><div class="kop"><h2>Uitgelichte cadeaus</h2><a data-lux-alles href="' + TABS[0][1] + '">Bekijk alles →</a></div><div class="tabs" role="tablist">' + TABS.map(function (t, i) { return '<button class="chip' + (i ? '' : ' aan') + '" type="button" data-lux-tab="' + i + '">' + esc(t[0]) + '</button>'; }).join('') + '</div><div class="grid" data-lux-grid>' + lijst(0) + '</div></section>' +
+      '<section><div class="kop"><h2>Uitgelichte cadeaus</h2><a data-lux-alles href="' + TABS[0][1] + '">Bekijk alles →</a></div><div class="tabs" role="tablist">' + TABS.map(function (t, i) { return '<button class="chip' + (i ? '' : ' aan') + '" type="button" data-lux-tab="' + i + '">' + esc(t[0]) + '</button>'; }).join('') + '</div><div class="grid" data-lux-grid>' + lijst(0) + '</div><a class="lux-alle" data-lux-knop href="' + TABS[0][1] + '">' + esc(TABS[0][2]) + ' →</a></section>' +
       '<section><div class="kop"><h2>Populaire categorieën</h2><a href="/categorieen">Alle categorieën →</a></div><div class="cats">' + pc.map(function (c) { return '<a class="cat" href="/c/' + c[0] + '"><img src="/images/categorieen/categorie-' + c[3] + '-gw.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'/images/categorieen/categorie-' + c[3] + '.webp\'"><div><b>' + esc(c[1]) + '</b><small>' + esc(c[2]) + '</small></div></a>'; }).join('') + '</div></section>' +
       '<section><div class="kop"><h2>Kies een categorie</h2></div><div class="rond">' + C.map(function (c) { return '<a href="/c/' + c.slug + '"><img src="' + esc(rond(c)) + '" alt="" loading="lazy" width="84" height="84">' + esc(c.naam) + '</a>'; }).join('') + '</div></section>' +
       '<section><div class="kop"><h2>Gratis hulpjes</h2></div><div class="hulp">' +
@@ -73,6 +73,7 @@
     var i = +t.getAttribute('data-lux-tab'), box = t.closest('.lux'); if (!box) return;
     box.querySelector('[data-lux-grid]').innerHTML = lijst(i);
     box.querySelector('[data-lux-alles]').setAttribute('href', TABS[i][1]);
+    var kn = box.querySelector('[data-lux-knop]'); if (kn) { kn.setAttribute('href', TABS[i][1]); kn.textContent = TABS[i][2] + ' →'; }
     box.querySelectorAll('[data-lux-tab]').forEach(function (b) { b.classList.toggle('aan', b === t); });
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'luxe/tab/' + TABS[i][0].toLowerCase().replace(/[^a-z0-9]+/g, '-'), title: 'Homepage: tab', event: true }); } catch (x) {}
   });
