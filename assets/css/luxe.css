@@ -84,3 +84,12 @@ html body .lux h2{font-family:'Playfair Display',serif!important;letter-spacing:
 html .lux h1 em{color:var(--goud2)!important}
 html .lux .hero .label{background:none!important;border:0!important;padding:0!important}
 html .lux .hero p.sub{color:var(--tekst)!important}
+/* LICHT (28-12-2026, Marius: 'licht is licht, donker is donker'): zonder donkere weergave is de homepage licht, in crème en goud. */
+html:not(.donker) .lux{--marine:#F7F3EC;--kaart:#FFFFFF;--ivoor:#141A2A;--tekst:#2A3142;--zacht:#5F667A;--goud2:#8F6620;--rand:#E5D7BE;background:#F7F3EC}
+html:not(.donker) .lux .zoek{background:#fff;border:1px solid #E5D7BE;box-shadow:0 8px 24px rgba(20,26,42,.08)}
+html:not(.donker) .lux .chip,html:not(.donker) .lux button.chip,html:not(.donker) .lux .tabs button.chip{background:#fff!important;color:#141A2A!important;border:1px solid #E5D7BE!important}
+html:not(.donker) .lux .chip:hover,html:not(.donker) .lux button.chip.aan,html:not(.donker) .lux .tabs button.chip.aan{background:var(--goud)!important;color:#141A2A!important;border-color:var(--goud)!important}
+html:not(.donker) .lux .vonk{background:linear-gradient(120deg,#FFFCF7,#F2E7D2)}
+html:not(.donker) .lux .kaart{box-shadow:0 6px 18px rgba(20,26,42,.07)}
+html:not(.donker) .lux .hero p.sub{color:#2A3142!important}
+@media (min-width:821px){html:not(.donker) .lux .hero::before{background:linear-gradient(90deg,rgba(247,243,236,.97) 0%,rgba(247,243,236,.9) 40%,rgba(247,243,236,.15) 75%)}}
