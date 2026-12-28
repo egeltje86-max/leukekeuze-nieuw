@@ -1511,6 +1511,7 @@ html.donker .vjk-m{border:1px solid rgba(217,168,72,0.3)}
 html.donker .vjk-m h3{color:#e7c893}
 html.donker .vjk-m li{border-bottom:1px dotted rgba(217,168,72,0.3)}
 html.donker .vjk-j{color:#a3aaba}
+html.donker .vf-meer>summary{border:1px dashed rgba(217,168,72,0.3);color:#e7c893;background:#1c263c}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}

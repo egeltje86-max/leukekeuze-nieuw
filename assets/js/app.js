@@ -4748,7 +4748,7 @@
     var past = function (lijst, waarde) { return waarde === 'iedereen' || (lijst || []).indexOf(waarde) !== -1 || (lijst || []).indexOf('iedereen') !== -1; };
     var watW = q.wat ? zoekWoorden(q.wat) : [];
     /* Christelijk blijft een eigen afdeling: alleen als je die interesse zelf kiest, en dan alleen christelijke producten. */
-    var alle = LK.zichtbaar().filter(function (p) { return hobby === 'christelijk' ? p.cat === 'christelijk' : nietChristelijk(p); }).filter(function (p) {
+    var alle = LK.zichtbaar().filter(function (p) { return hobby === 'christelijk' ? p.cat === 'christelijk' : q.moment === 'doop-belijdenis' ? (p.cat === 'christelijk' || p.afd === 'christelijk') : nietChristelijk(p); }).filter(function (p) { /* 28-12-2026: bij doop en belijdenis alleen christelijke cadeaus */
       return q.voor === 'iedereen' || hobby === 'dieren' || (watW.length && !hobby) || p.cat !== 'dieren'; /* 6-11: 'vader die vist' (hobby sport) geeft geen aquarium- of vogelspullen */
     }).filter(function (p) { return binnenPrijs(p, q.budget); });   /* budget is heilig */
     if (adventLaat() && !/advent/i.test((q.zin || '') + ' ' + (q.wat || ''))) alle = alle.filter(function (p) { return !isAdvent(p); }); /* 11-12-2026: geen adventskalender na 3 december */
@@ -7844,6 +7844,25 @@
     var nk = tmp.firstElementChild; kaart.replaceWith(nk); vulIconen(nk); netteLinks(nk); nk.classList.add('vonk-wissel');
     var g2 = document.querySelector('[data-meer-grid]'); if (g2) { var weg = g2.querySelector('[data-fav="' + nieuw.id.replace(/"/g, '') + '"]'); var pk = weg && weg.closest('.prodkaart'); if (pk) pk.remove(); }
   });
+  /* 28-12-2026: feesten van de Keuzehulp. vonkInSeizoen: staat het feest vandaag in zijn eigen weken? vonkMomentSet: de cadeaus van de gelegenheid of collectie van de site (bron). */
+  function vonkInSeizoen(o) {
+    if (!o.seizoen) return true;
+    var n = new Date(), md = (n.getMonth() + 1) * 100 + n.getDate(), num = function (x) { var d = x.split('-'); return (+d[0]) * 100 + (+d[1]); };
+    var van = num(o.seizoen[0]), tot = num(o.seizoen[1]);
+    return van <= tot ? (md >= van && md <= tot) : (md >= van || md <= tot);
+  }
+  var VMSET = {};
+  function vonkMomentSet(id) {
+    var o = (window.LK_VONK.moment || []).find(function (x) { return x.id === id; });
+    if (!o || !o.bron) return null;
+    var lijst = LK.zichtbaar(), sleutel = id + '|' + lijst.length;
+    if (VMSET[sleutel]) return VMSET[sleutel];
+    var g = o.bron === 'collectie' ? window.LK_COLLECTIE(id) : window.LK_GELEGENHEID(id), set = {};
+    if (g && g.vakken) verzamelLijst(g).forEach(function (p) { set[p.id] = 1; });
+    else if (id === 'geboorte') lijst.forEach(function (p) { if ((p.voor || []).indexOf('baby') !== -1 || /kraam|babyshower|geboorte/.test((p.tags || []).join(' '))) set[p.id] = 1; });
+    else if (id === 'doop-belijdenis') lijst.forEach(function (p) { if (LK.hoortBij(p, 'christelijk', 'doop-belijdenis-kinderen') || LK.hoortBij(p, 'christelijk', 'doop-belijdenis')) set[p.id] = 1; });
+    return (VMSET[sleutel] = set);
+  }
   function vonk(q) {
     if (/^\d{1,4}-\d{1,4}$/.test(q.budget) && !PRIJZEN.some(function (band) { return band.id === q.budget; })) {
       q = Object.assign({}, q, { budget: 'r' + q.budget });
@@ -7860,8 +7879,7 @@
 
     function vraag(titel, opties, sleutel) {
       /* 7-12-2026: na pakjesavond (6-12 t/m 14-10) geen Sinterklaas als feest. */
-      if (sleutel === 'moment') { var nu0 = new Date(), md0 = (nu0.getMonth() + 1) * 100 + nu0.getDate();
-        if (md0 > 1205 || md0 < 1015) opties = opties.filter(function (o) { return o.id !== 'sinterklaas'; }); }
+      if (sleutel === 'moment') opties = opties.filter(function (o) { return o.id === q.moment || vonkInSeizoen(o); }); /* 28-12-2026: elk feest alleen in zijn eigen weken (data.js) */
       if (VONKF) return vfVraag(titel, opties, sleutel);
       return '<div class="vonk-vraag"><h2>' + titel + '</h2><div class="keuzes">' + opties.map(function (o) {
         var nq = Object.assign({}, q); nq[sleutel] = o.id; delete nq.mix;
@@ -7870,21 +7888,33 @@
     }
     /* VONK FEEST: keuzes met een rond plaatje van Nova (persoon, moment) of een gekleurd rondje (leeftijd, bedrag). */
     var VF_BEELD = { haar: 'voor-haar', hem: 'voor-hem', kind: 'voor-kinderen', tiener: 'voor-tieners', 'opa-oma': 'cad-opa-oma', collega: 'voor-collega',
-      sinterklaas: 'gel-sinterklaas', kerst: 'gel-kerst', verjaardag: 'gel-verjaardag', zomaar: 'col-originele-cadeaus' };
+      sinterklaas: 'gel-sinterklaas', kerst: 'gel-kerst', verjaardag: 'gel-verjaardag', zomaar: 'col-originele-cadeaus',
+      bedankt: 'gel-bedankt', beterschap: 'gel-beterschap', valentijn: 'gel-valentijn', moederdag: 'gel-moederdag', vaderdag: 'gel-vaderdag', geslaagd: 'gel-geslaagd',
+      'juf-meester': 'gel-juf-meester', geboorte: 'gel-geboorte', jubileum: 'gel-jubileum', housewarming: 'gel-housewarming', 'afscheid-pensioen': 'gel-afscheid-pensioen',
+      'doop-belijdenis': 'gel-doop-belijdenis', uitdeelcadeautjes: 'gel-uitdeelcadeautjes',
+      'oud-en-nieuw': '/images/sub/iconen/icoon-eten-drinken-wijn-bubbels-champagne', carnaval: '/images/sub/iconen/icoon-speelgoed-rollenspel-verkleden-verkleedkleding' };
     var VF_ONDER = { haar: 'Vriendin, moeder, zus', hem: 'Vriend, vader, broer', kind: 'Tot 12 jaar', tiener: '13 tot 18 jaar', 'opa-oma': 'Voor de grootouders',
-      collega: 'Lootje of bedankje', sinterklaas: 'Pakjesavond', kerst: 'Onder de boom', verjaardag: 'Taart en slingers', zomaar: 'Omdat het kan' };
+      collega: 'Lootje of bedankje', sinterklaas: 'Pakjesavond', kerst: 'Onder de boom', verjaardag: 'Taart en slingers', zomaar: 'Omdat het kan',
+      bedankt: 'Voor juf, buren of gastvrouw', beterschap: 'Een opkikker', 'oud-en-nieuw': 'Proosten op het nieuwe jaar', valentijn: 'Voor je lief', carnaval: 'Verkleden en feesten',
+      moederdag: 'Voor mama', vaderdag: 'Voor papa', geslaagd: 'Diploma of rijbewijs', 'juf-meester': 'Einde van het schooljaar', geboorte: 'Welkom kleintje',
+      jubileum: 'Ja-woord of jaren samen', housewarming: 'Een nieuw thuis', 'afscheid-pensioen': 'Tot ziens en succes', 'doop-belijdenis': 'Een bijzondere dag',
+      uitdeelcadeautjes: 'Voor de hele klas' };
     function vfRond(sleutel, o) {
       if (o.id === 'iedereen' || o.id === 'geen') return '<span class="vf-rond vf-alles">' + ic('vonk') + '</span>';
-      if (VF_BEELD[o.id]) return '<span class="vf-rond"><img src="/images/sub/rond/' + VF_BEELD[o.id] + '-klein.webp" alt="" width="56" height="56" decoding="async"></span>';
+      if (VF_BEELD[o.id]) return '<span class="vf-rond"><img src="' + (VF_BEELD[o.id].charAt(0) === '/' ? '' : '/images/sub/rond/') + VF_BEELD[o.id] + '-klein.webp" alt="" width="56" height="56" decoding="async"></span>';
       if (sleutel === 'leeftijd') return '<span class="vf-rond vf-munt vf-l' + esc(o.id) + '"><b>' + esc(o.id.replace('-', '–')) + '</b><small>jaar</small></span>';
       if (sleutel === 'budget') { var mt = MUNT_TEKST[o.id] || ['', o.label]; return '<span class="vf-rond vf-munt vf-b' + esc(o.id) + '"><small>' + esc(mt[0]) + '</small><b>' + esc(mt[1]) + '</b></span>'; }
       return '<span class="vf-rond vf-alles">' + ic('vonk') + '</span>';
     }
     function vfVraag(titel, opties, sleutel) {
       var lijst = opties.slice().sort(function (x, y) { var l = function (o) { return o.id === 'iedereen' || o.id === 'geen' ? 1 : 0; }; return l(x) - l(y); });
+      var meerLijst = [];
       if (sleutel === 'moment') { var nu = new Date(), sint = nu.getMonth() < 11 || (nu.getMonth() === 11 && nu.getDate() <= 5);
-        lijst.sort(function (x, y) { var r = function (o) { return o.id === 'iedereen' ? 9 : o.id === (sint ? 'sinterklaas' : 'kerst') ? 0 : o.id === (sint ? 'kerst' : 'sinterklaas') ? 1 : 2; }; return r(x) - r(y); }); }
-      return '<div class="vonk-vraag vf-vraag"><h2>' + titel + '</h2><div class="vf-keuzes">' + lijst.map(function (o) {
+        /* 28-12-2026: eerst de feesten van nu (seizoen), dan de vaste vier, 'Meer gelegenheden' apart, 'Maakt niet uit' onderaan. */
+        lijst.sort(function (x, y) { var r = function (o) { return o.id === 'iedereen' ? 9 : o.id === (sint ? 'sinterklaas' : 'kerst') ? 0 : o.id === (sint ? 'kerst' : 'sinterklaas') ? 1 : o.seizoen ? 2 : 3; }; return r(x) - r(y); });
+        meerLijst = lijst.filter(function (o) { return o.meer && o.id !== q.moment; });
+        lijst = lijst.filter(function (o) { return meerLijst.indexOf(o) === -1; }); }
+      var tegel = function (o) {
         var nq = Object.assign({}, q); nq[sleutel] = o.id; delete nq.mix;
         var los = o.id === 'iedereen' || o.id === 'geen';
         var naam = o.label, onder = VF_ONDER[o.id] || '';
@@ -7893,7 +7923,11 @@
         if ((sleutel === 'leeftijd' || sleutel === 'budget') && VF_NAAM[o.id]) { naam = VF_NAAM[o.id]; onder = ''; }
         return '<a class="vf-keuze' + (los ? ' vf-los' : '') + '" href="' + maakAdres('/vonk', nq) + '"' + (q[sleutel] === o.id ? ' aria-current="true"' : '') + '>' + vfRond(sleutel, o) +
           '<span class="vf-tekst"><span class="vf-naam">' + esc(naam) + '</span>' + (onder ? '<span class="vf-onder">' + esc(onder) + '</span>' : '') + '</span></a>';
-      }).join('') + '</div></div>';
+      };
+      var losse = lijst.filter(function (o) { return o.id === 'iedereen' || o.id === 'geen'; }), rest = lijst.filter(function (o) { return losse.indexOf(o) === -1; });
+      return '<div class="vonk-vraag vf-vraag"><h2>' + titel + '</h2><div class="vf-keuzes">' + rest.map(tegel).join('') + '</div>' +
+        (meerLijst.length ? '<details class="vf-meer"><summary>Meer gelegenheden</summary><div class="vf-keuzes">' + meerLijst.map(tegel).join('') + '</div></details>' : '') +
+        (losse.length ? '<div class="vf-keuzes">' + losse.map(tegel).join('') + '</div>' : '') + '</div>';
     }
     function vfKop(klein) {
       return '<section class="vf-kop' + (klein ? ' vf-klein' : '') + '"><img class="vf-snoer" src="/images/straat/lichtsnoer.webp" alt="" width="1440" height="120" decoding="async">' +
@@ -7929,7 +7963,8 @@
         /* 01-11-2026 (Nova/Marius): bij Sinterklaas geen kerstspullen en bij Kerst geen Sinterklaas-spullen. */
         var KERSTW = /kerst|christmas|xmas|rendier|kerstman|sneeuwpop|advent/i, SINTW = /sinterklaas|\bsint\b|\bpiet|pakjesavond|schoencadeau|chocoladeletter|kruidnoot|pepernoot|speculaas/i;
         var pastMom = function (p) {
-          if (!past(p.moment, q.moment)) return false;
+          var vms = vonkMomentSet(q.moment);
+          if (vms ? !vms[p.id] : !past(p.moment, q.moment)) return false;
           if (q.moment === 'sinterklaas' && KERSTW.test(p.titel || '')) return false;
           if (q.moment === 'kerst' && SINTW.test(p.titel || '')) return false;
           return true;
@@ -7943,6 +7978,8 @@
              Bij een kind vult VONK alleen aan met speelgoed, spellen en kinderboeken waarvan de leeftijd past. */
           if (q.voor === 'kind') ruimer = ruimer.filter(function (p) { return (p.afd === 'speelgoed' || p.afd === 'spellen-puzzels' || /kinder/.test((p.groep || '') + ' ' + (p.vak || ''))) && lftZeker(p); });
           anders = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastVoor(p); });
+          /* 28-12-2026: bij een feest uit een gelegenheid of collectie (oud en nieuw, carnaval) geen cadeaus van een ander moment erbij, behalve als er bijna niets is. */
+          if (vonkMomentSet(q.moment) && precies.length + ruimer.length >= 3) anders = [];
         }
         var VOORKEUR = ['geuren-verzorging', 'sieraden', 'dranken', 'elektronica', 'mode-beauty', 'cadeaus', 'wonen', 'eten-drinken', 'keuken', 'speelgoed', 'boeken-media', 'sport-outdoor', 'hobby'];
         var spreid = function (lijst) {
@@ -7968,7 +8005,7 @@
         var punten = function (p) {
           var n = 0;
           if (q.voor !== 'iedereen' && echt(p) === 0) n += 3;
-          if (q.moment !== 'iedereen' && (p.moment || []).indexOf(q.moment) !== -1) n += 2;
+          if (q.moment !== 'iedereen' && ((p.moment || []).indexOf(q.moment) !== -1 || (vonkMomentSet(q.moment) || {})[p.id])) n += 2;
           if (soortKeus && heeftS(p, soortKeus)) n += 2;
           if (p.favoriet) n += 2; if (p.populair) n += 1; if (p.sfeer) n += 1;
           if (isFinite(budMax) && budMax > 0 && p.prijs >= budMax * 0.35) n += 1;
@@ -8127,7 +8164,7 @@
           '<div class="filter-kop"><strong>Aanpassen</strong><button type="button" class="filter-sluit" data-filter-dicht aria-label="Sluiten">' + ic('sluit') + '</button></div>' +
           '<h3>Voor wie</h3>' + chipRij(V.voor, 'voor', q.voor, { leeftijd: null }) +
           (q.voor === 'kind' ? '<h3>Leeftijd</h3>' + chipRij(VONK_LEEFTIJD, 'leeftijd', q.leeftijd) : '') +
-          '<h3>Moment</h3>' + chipRij(V.moment, 'moment', q.moment) +
+          '<h3>Moment</h3>' + chipRij(V.moment.filter(function (o) { return o.id === q.moment || (vonkInSeizoen(o) && !o.meer); }), 'moment', q.moment) +
           '<h3>Budget</h3>' + chipRij(eigenB.concat(BUDGET), 'budget', q.budget) +
           '<h3>Waar houdt ' + hijZij + ' van?</h3>' + chipRij(VONK_HOBBY, 'hobby', q.wat ? '' : hobby, { wat: null, zin: null, ook: null, ookwat: null }) +
           '<h3>Soort cadeau</h3>' + chipRij([{ id: null, label: 'Maakt niet uit' }].concat(['origineel', 'praktisch', 'persoonlijk', 'grappig'].map(function (k) { return { id: k, label: SOORT_LABEL[k] }; })), 'soort', q.soort || null) +

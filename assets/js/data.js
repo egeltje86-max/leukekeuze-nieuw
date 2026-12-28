@@ -428,9 +428,24 @@ window.LK_VONK = {
     { id: 'haar', label: 'Haar' }, { id: 'hem', label: 'Hem' }, { id: 'kind', label: 'Een kind' }, { id: 'tiener', label: 'Een tiener' },
     { id: 'opa-oma', label: 'Opa of oma' }, { id: 'collega', label: 'Een collega' }, { id: 'iedereen', label: 'Maakt niet uit' }
   ],
+  /* 28-12-2026 (Marius: 'kerst mag weg, verzin wat we nog meer kunnen voor gelegenheid'): altijd verjaardag, bedankje, beterschap en zomaar;
+     een feest met 'seizoen' staat er alleen in zijn eigen weken; 'meer' staat onder 'Meer gelegenheden'.
+     'bron' = de gelegenheid of collectie van de site waarvan de cadeaus komen (kerst, sinterklaas, verjaardag en zomaar gebruiken het veld moment van het product). */
   moment: [
-    { id: 'kerst', label: 'Kerst' }, { id: 'sinterklaas', label: 'Sinterklaas' }, { id: 'verjaardag', label: 'Verjaardag' },
-    { id: 'zomaar', label: 'Zomaar' }, { id: 'iedereen', label: 'Maakt niet uit' }
+    { id: 'kerst', label: 'Kerst', seizoen: ['11-01', '12-26'] }, { id: 'sinterklaas', label: 'Sinterklaas', seizoen: ['10-15', '12-05'] },
+    { id: 'oud-en-nieuw', label: 'Oud en nieuw', seizoen: ['12-20', '01-01'], bron: 'collectie' },
+    { id: 'valentijn', label: 'Valentijn', seizoen: ['01-15', '02-14'], bron: 'gelegenheid' },
+    { id: 'carnaval', label: 'Carnaval', seizoen: ['01-10', '02-09'], bron: 'collectie' },
+    { id: 'moederdag', label: 'Moederdag', seizoen: ['04-10', '05-12'], bron: 'gelegenheid' },
+    { id: 'vaderdag', label: 'Vaderdag', seizoen: ['05-20', '06-21'], bron: 'gelegenheid' },
+    { id: 'geslaagd', label: 'Geslaagd', seizoen: ['06-01', '07-15'], bron: 'gelegenheid' },
+    { id: 'juf-meester', label: 'Juf of meester', seizoen: ['06-10', '07-20'], bron: 'gelegenheid' },
+    { id: 'verjaardag', label: 'Verjaardag' }, { id: 'bedankt', label: 'Bedankje', bron: 'gelegenheid' },
+    { id: 'beterschap', label: 'Beterschap', bron: 'gelegenheid' }, { id: 'zomaar', label: 'Zomaar' },
+    { id: 'geboorte', label: 'Geboorte & kraam', bron: 'gelegenheid', meer: true }, { id: 'jubileum', label: 'Trouwen & jubileum', bron: 'gelegenheid', meer: true },
+    { id: 'housewarming', label: 'Nieuw huis', bron: 'gelegenheid', meer: true }, { id: 'afscheid-pensioen', label: 'Afscheid & pensioen', bron: 'gelegenheid', meer: true },
+    { id: 'doop-belijdenis', label: 'Doop & belijdenis', bron: 'gelegenheid', meer: true }, { id: 'uitdeelcadeautjes', label: 'Uitdelen op school', bron: 'gelegenheid', meer: true },
+    { id: 'iedereen', label: 'Maakt niet uit' }
   ]
 };
 
