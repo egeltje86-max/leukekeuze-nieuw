@@ -76,3 +76,11 @@ html:has(.lux) .zoekrij{display:none}
 
 /* 28-12-2026 (Marius: met één klik naar alle grappige cadeaus): grote knop onder de uitgelichte cadeaus, volgt het gekozen tabblad */
 .lux .lux-alle{display:block;max-width:440px;margin:20px auto 0;padding:16px 20px;border-radius:999px;text-align:center;background:linear-gradient(180deg,#F2CB74,#E3B35A);color:#141A2A!important;font:800 17px Manrope,system-ui,sans-serif;min-height:44px}
+/* 28-12-2026: in de donkere weergave (donker.css, nacht.css) overschreven die de foto en de letters van de homepage. Deze regels winnen altijd. */
+html .lux .hero{background:#0B1328 url(/images/banners/banner-cat-wonen-gw.webp) right center/cover no-repeat!important;color:var(--tekst)}
+@media (max-width:820px){html .lux .hero{background:#0B1328 url(/images/banners/banner-cat-wonen-gw-mobiel.webp) center top/100% auto no-repeat!important}}
+html body .lux h1{font:600 clamp(36px,5.4vw,58px)/1.06 'Playfair Display',serif!important;letter-spacing:0!important;color:var(--ivoor)!important}
+html body .lux h2{font-family:'Playfair Display',serif!important;letter-spacing:0!important}
+html .lux h1 em{color:var(--goud2)!important}
+html .lux .hero .label{background:none!important;border:0!important;padding:0!important}
+html .lux .hero p.sub{color:var(--tekst)!important}
