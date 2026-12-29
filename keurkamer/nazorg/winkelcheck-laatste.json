@@ -1,11 +1,11 @@
 {
- "datum": "2026-12-28",
- "nagekeken": 678,
- "klopt": 395,
- "prijs": 5,
- "weg": 2,
- "onbekend": 267,
- "zonderAdres": 196,
+ "datum": "2026-12-29",
+ "nagekeken": 668,
+ "klopt": 422,
+ "prijs": 3,
+ "weg": 1,
+ "onbekend": 233,
+ "zonderAdres": 195,
  "twijfelWinkels": [
   "Favoshop"
  ],
@@ -15,9 +15,9 @@
  ],
  "nietLeesbaar": [
   "Decantalo: 83",
-  "Kaartje2go: 43",
   "Joybuy: 28",
   "Megagadgets: 25",
-  "Nedgame: 13"
+  "Kaartje2go: 15",
+  "Nedgame: 12"
  ]
 }
