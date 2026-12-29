@@ -7994,6 +7994,8 @@
              eerst aanvullen met wat op die pagina staat voor iemand anders (niet baby), en pas daarna met cadeaus van een ander moment. */
           if (vonkMomentSet(q.moment)) {
             var ruimer2 = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastMom(p) && (p.voor || []).indexOf('baby') === -1 && (q.voor === 'kind' || (p.voor || []).indexOf('kind') === -1 || (p.voor || []).length > 1); });
+            /* Bij een kind alleen wat voor een kind is (geen geurkaars of Weleda), als dat er minstens zes zijn. */
+            if (q.voor === 'kind') { var voorKind = ruimer2.filter(function (p) { return (p.voor || []).indexOf('kind') !== -1; }); if (precies.length + ruimer.length + voorKind.length >= 6) ruimer2 = voorKind; }
             ruimer = ruimer.concat(ruimer2);
             anders = anders.filter(function (p) { return ruimer2.indexOf(p) === -1; });
           }
@@ -8057,6 +8059,9 @@
           /* 29-12-2026: bij Beterschap vier van de eerste zes (sinds de ERBIJ-lijst hebben we er genoeg), elk uit een ander vakje als het kan. */
           var PLEK = q.moment === 'beterschap' ? [0, 1, 3, 4] : [1, 4], mw = [], mwV = {};
           var mwAlle = alles.filter(function (p) { return MOMW.test(p.titel || ''); });
+          /* in de volgorde van de handgekozen top van deze persoon (hem: eerst de KitKat en de mok, niet het zeepje) */
+          var mwTop = (window.LK_TOPVAST || {})['/gelegenheid/' + q.moment + ({ tiener: '/tieners', kind: '/kinderen', iedereen: '' }[q.voor] !== undefined ? { tiener: '/tieners', kind: '/kinderen', iedereen: '' }[q.voor] : '/' + q.voor)];
+          if (mwTop && !q.mix) mwAlle = mwAlle.map(function (p, i) { var k = mwTop.indexOf(p.id); return [p, k === -1 ? 999 + i : k]; }).sort(function (a, b) { return a[1] - b[1]; }).map(function (x) { return x[0]; });
           mwAlle.forEach(function (p) { var v = p.groep + '/' + p.vak; if (mw.length < PLEK.length && !mwV[v]) { mwV[v] = 1; mw.push(p); } });
           mwAlle.forEach(function (p) { if (mw.length < PLEK.length && mw.indexOf(p) === -1) mw.push(p); });
           var mwRest = alles.filter(function (p) { return mw.indexOf(p) === -1; });
