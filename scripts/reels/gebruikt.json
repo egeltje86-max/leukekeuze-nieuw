@@ -2,6 +2,20 @@
  "uitleg": "Elk product dat ooit in een fotoreel stond. Kies voor een nieuwe reel nooit een id uit deze lijst (Marius 23-11-2026: geen herhalingen, geen eentonige reels; kies ook niet steeds hetzelfde thema of hetzelfde soort product). Na elke reel: een regel bovenaan erbij (datum, kop, thema, ids). Reels van eind oktober tot 11 november staan hier niet in; kies bij twijfel producten met sinds vanaf 2026-11-16. Nakijken: node scripts/reels/gebruikt.js <id> ...",
  "reels": [
   {
+   "datum": "2026-12-29",
+   "kop": "Wat doet dít nou? (huh3)",
+   "thema": "grappige gadgets",
+   "ids": [
+    "dw-6931722318439",
+    "dvzn-596fad3e4e",
+    "cg-rock-on-koptelefoonhouder",
+    "dvzn-91be613ae8",
+    "cl-diy-neon",
+    "bol-9200000122182194",
+    "dvzn-268544"
+   ]
+  },
+  {
    "datum": "2026-12-27",
    "kop": "Zou jij hier durven slapen? Deel 3",
    "thema": "bijzonder overnachten, nachtje weg",
