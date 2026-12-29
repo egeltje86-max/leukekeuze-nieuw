@@ -7858,6 +7858,15 @@
     var lijst = LK.zichtbaar(), sleutel = id + '|' + lijst.length;
     if (VMSET[sleutel]) return VMSET[sleutel];
     var g = o.bron === 'collectie' ? window.LK_COLLECTIE(id) : window.LK_GELEGENHEID(id), set = {};
+    /* 29-12-2026 (Marius: 'als we die keuze aanbieden moeten we ook echt die keuze hebben'): bij een gelegenheid met handgekozen toppen
+       (beterschap, bedankje, afscheid ...) kiest de Keuzehulp alleen uit die toppen (alle personen samen), niet uit de hele brede lijst. */
+    var HANDG = { beterschap: 1, bedankt: 1, jubileum: 1, housewarming: 1, 'afscheid-pensioen': 1, geslaagd: 1, 'juf-meester': 1, moederdag: 1, vaderdag: 1 };
+    if (HANDG[id] && window.LK_TOPVAST) {
+      var tv = window.LK_TOPVAST, zicht = {}, hs = {}, nH = 0;
+      lijst.forEach(function (p) { zicht[p.id] = 1; });
+      Object.keys(tv).forEach(function (k) { if (k === '/gelegenheid/' + id || k.indexOf('/gelegenheid/' + id + '/') === 0) (tv[k] || []).forEach(function (x) { if (zicht[x] && !hs[x]) { hs[x] = 1; nH++; } }); });
+      if (nH >= 20) return (VMSET[sleutel] = hs);
+    }
     if (g && g.vakken) verzamelLijst(g).forEach(function (p) { set[p.id] = 1; });
     else if (id === 'geboorte') lijst.forEach(function (p) { if ((p.voor || []).indexOf('baby') !== -1 || /kraam|babyshower|geboorte/.test((p.tags || []).join(' '))) set[p.id] = 1; });
     else if (id === 'doop-belijdenis') lijst.forEach(function (p) { if (LK.hoortBij(p, 'christelijk', 'doop-belijdenis-kinderen') || LK.hoortBij(p, 'christelijk', 'doop-belijdenis')) set[p.id] = 1; });
@@ -7961,12 +7970,14 @@
         var B = vonkBasis(q, lft, hobby), past = B.past, alle = B.alle, watW = B.watW, echt = B.echt, pastVoor = B.pastVoor, hob = B.hob, lftZeker = B.lftZeker;
         var watWeinig = watW.length ? (alle.length < 6 ? alle.length : -1) : undefined;
         /* 01-11-2026 (Nova/Marius): bij Sinterklaas geen kerstspullen en bij Kerst geen Sinterklaas-spullen. */
+        var BETER_NIET = /strip|lucky luke|asterix|kuifje|graphic novel|dirkjan|suske|jommeke|kiekeboe|colleen hoover|verity|thriller|\broman\b|game over|\bdood\b|\br\.?i\.?p\b|grafsteen|doodskist|skull|schedel|doodshoofd/i;
         var KERSTW = /kerst|christmas|xmas|rendier|kerstman|sneeuwpop|advent/i, SINTW = /sinterklaas|\bsint\b|\bpiet|pakjesavond|schoencadeau|chocoladeletter|kruidnoot|pepernoot|speculaas/i;
         var pastMom = function (p) {
           var vms = vonkMomentSet(q.moment);
           if (vms ? !vms[p.id] : !past(p.moment, q.moment)) return false;
           if (q.moment === 'sinterklaas' && KERSTW.test(p.titel || '')) return false;
           if (q.moment === 'kerst' && SINTW.test(p.titel || '')) return false;
+          if (q.moment === 'beterschap' && BETER_NIET.test(p.titel || '')) return false;
           return true;
         };
         var precies = alle.filter(function (p) { return hob(p) && pastVoor(p) && pastMom(p) && lftZeker(p) && B.zeker(p); });
@@ -7977,8 +7988,15 @@
           /* 29-11-2026 (controle VONK): bij een kind vulde 'voor iedereen' aan met een Rituals-set, een pizzaschep en een parapluhouder (3 tot 5 jaar, € 50 tot 100).
              Bij een kind vult VONK alleen aan met speelgoed, spellen en kinderboeken waarvan de leeftijd past. */
           if (q.voor === 'kind') ruimer = ruimer.filter(function (p) { return (p.afd === 'speelgoed' || p.afd === 'spellen-puzzels' || /kinder/.test((p.groep || '') + ' ' + (p.vak || ''))) && lftZeker(p); });
-          anders = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastVoor(p); });
+          anders = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastVoor(p) && !(q.moment === 'beterschap' && BETER_NIET.test(p.titel || '')); });
           /* 28-12-2026: bij een feest uit een gelegenheid of collectie (oud en nieuw, carnaval) geen cadeaus van een ander moment erbij, behalve als er bijna niets is. */
+          /* 29-12-2026 (Marius: tiener + beterschap gaf een bodyscrub en een deurmat 'Game Over'): bij een feest uit een gelegenheid of collectie
+             eerst aanvullen met wat op die pagina staat voor iemand anders (niet baby), en pas daarna met cadeaus van een ander moment. */
+          if (vonkMomentSet(q.moment)) {
+            var ruimer2 = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastMom(p) && (p.voor || []).indexOf('baby') === -1 && (q.voor === 'kind' || (p.voor || []).indexOf('kind') === -1 || (p.voor || []).length > 1); });
+            ruimer = ruimer.concat(ruimer2);
+            anders = anders.filter(function (p) { return ruimer2.indexOf(p) === -1; });
+          }
           if (vonkMomentSet(q.moment) && precies.length + ruimer.length >= 3) anders = [];
         }
         var VOORKEUR = ['geuren-verzorging', 'sieraden', 'dranken', 'elektronica', 'mode-beauty', 'cadeaus', 'wonen', 'eten-drinken', 'keuken', 'speelgoed', 'boeken-media', 'sport-outdoor', 'hobby'];
@@ -8011,6 +8029,11 @@
           if (isFinite(budMax) && budMax > 0 && p.prijs >= budMax * 0.35) n += 1;
           if (p.nieuw) n += 0.5;
           /* 28-12-2026: bij een feest uit een gelegenheid (bedankje, beterschap) eerst wat op die pagina met de hand vooraan staat (eerste 24 van de vaste top). */
+          /* 29-12-2026 (Marius: 'bij beterschap moet er ook iets met beterschap erop bij zitten'): wat het moment in de naam draagt komt bovenaan. */
+          var momW = { beterschap: /beterschap|opkikker|kikker in je keel|sterkte|word snel beter|get well/i, bedankt: /bedankt|dankjewel|dank je|merci|thank you/i,
+            geslaagd: /geslaagd|diploma|apetrots|rijbewijs|examen/i, 'juf-meester': /\bjuf\b|meester/i, 'afscheid-pensioen': /pensioen|afscheid/i,
+            housewarming: /nieuwe? (huis|woning)|housewarming|thuis/i, moederdag: /mama|moeder|\bmam\b/i, vaderdag: /papa|vader|\bpap\b/i }[q.moment];
+          if (momW && momW.test(p.titel || '')) n += 6;
           var gTop = (window.LK_TOPVAST || {})['/gelegenheid/' + q.moment];
           if (gTop && gTop.slice(0, 24).indexOf(p.id) !== -1) n += 2;
           /* 3-12-2026 (klantproeven): bij een getypt woord eerst wat in een groep of soort met dat woord staat ('fiets' = Fietsaccessoires, 'roman' = Romans & thrillers),
@@ -8027,6 +8050,13 @@
         var groep = function (lijst) { return soortEerst(daisyconLaag(spreid(schud(lijst)))); };
         var alles = q.voor === 'iedereen' ? groep(precies).concat(groep(ruimer), groep(anders)) :
           groep(precies.filter(function (p) { return echt(p) === 0; })).concat(groep(precies.filter(function (p) { return echt(p) !== 0; })), groep(ruimer), groep(anders));
+        /* 29-12-2026 (Marius): bij Beterschap, Bedankje ... staan in de eerste zes minstens twee cadeaus met dat moment in de naam (als we ze hebben). */
+        var MOMW = { beterschap: /beterschap|opkikker|kikker in je keel|sterkte|word snel beter|get well/i, bedankt: /bedankt|dankjewel|dank je|merci|thank you/i,
+          geslaagd: /geslaagd|diploma|apetrots|rijbewijs|examen/i, 'juf-meester': /\bjuf\b|meester/i, 'afscheid-pensioen': /pensioen|afscheid/i }[q.moment];
+        if (MOMW) {
+          var mw = alles.filter(function (p) { return MOMW.test(p.titel || ''); }).slice(0, 2);
+          mw.forEach(function (p, i) { var at = alles.indexOf(p); if (at > (i ? 4 : 1)) { alles.splice(at, 1); alles.splice(i ? 4 : 1, 0, p); } });
+        }
 
         /* Voorkeur in de volgorde (01-11-2026): bij 'meisje'/'oma' eerst wat niet duidelijk voor jongens/mannen is (en andersom),
            en bij kinderen zonder budget eerst cadeaus tot €80. Niets valt weg, het schuift alleen naar achteren. */
