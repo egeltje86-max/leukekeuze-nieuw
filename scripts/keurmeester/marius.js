@@ -16,7 +16,8 @@ const TAK = [
   [/ronde babyshower|ronde babyknuffels|ronde babykleding|ronde kraamcadeaus|ronde 6b baby/i, ['p.baby']],
   [/ronde 6c kinderkamer|ronde voor kinderen|ronde 6 kinderkleding/i, ['p.kinderen']],
   [/ronde sinterklaas & kerst/i, ['g.sinterklaas', 'g.kerst']],
-  [/ronde afscheid/i, ['g.afscheid']]
+  [/ronde afscheid/i, ['g.afscheid']],
+  [/erbij-lijst beterschap/i, ['g.beterschap']]
 ];
 function lees(root) {
   const s = fs.readFileSync(path.join(root, 'assets/js/producten.js'), 'utf8');

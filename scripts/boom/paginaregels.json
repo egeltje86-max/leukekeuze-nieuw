@@ -609,6 +609,11 @@
  },
  "smal": {
   "_uitleg": "Cadeaus met een tekst voor één soort persoon of moment. Ze krijgen p.smal = soort. Op een Voor wie-pagina staan ze alleen als 'personen' past; 'ouder' blijft staan maar zakt naar onderen. Op andere pagina's zakken ze naar onderen als 'paginas' niet past (app.js: SMAL_PAG). 13-11-2026: een bedankje voor mama, papa of opa en oma (bedankt-mok) mag ook op Bedankt.",
+  "beterschap": {
+   "woorden": "beterschap|opkikker|word snel beter|snel weer beter|get well|knap maar gauw op",
+   "personen": ".",
+   "paginas": "beterschap|snoep|brievenbus|kleine-cadeautjes|onder-15"
+  },
   "pensioen": {
    "woorden": "pensioen|\\bretired\\b|retirement|gepensioneerd",
    "personen": "collega|opa-oma",
@@ -655,11 +660,6 @@
    "woorden": "wikkel 'het spijt me'",
    "personen": "geen",
    "paginas": "snoep-met-een-boodschap|chocolade-snoep"
-  },
-  "beterschap": {
-   "woorden": "beterschap|opkikker",
-   "personen": ".",
-   "paginas": "beterschap|snoep|brievenbus|kleine-cadeautjes|onder-15"
   },
   "felicitatie": {
    "woorden": "cadeaudoosje gefeliciteerd",

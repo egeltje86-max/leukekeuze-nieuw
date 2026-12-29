@@ -8030,7 +8030,7 @@
           if (p.nieuw) n += 0.5;
           /* 28-12-2026: bij een feest uit een gelegenheid (bedankje, beterschap) eerst wat op die pagina met de hand vooraan staat (eerste 24 van de vaste top). */
           /* 29-12-2026 (Marius: 'bij beterschap moet er ook iets met beterschap erop bij zitten'): wat het moment in de naam draagt komt bovenaan. */
-          var momW = { beterschap: /beterschap|opkikker|kikker in je keel|sterkte|word snel beter|get well/i, bedankt: /bedankt|dankjewel|dank je|merci|thank you/i,
+          var momW = { beterschap: /beterschap|opkikker|kikker in je keel|sterkte|snel (weer )?beter|get well|knap maar gauw op|doosje troost|hart onder de riem/i, bedankt: /bedankt|dankjewel|dank je|merci|thank you/i,
             geslaagd: /geslaagd|diploma|apetrots|rijbewijs|examen/i, 'juf-meester': /\bjuf\b|meester/i, 'afscheid-pensioen': /pensioen|afscheid/i,
             housewarming: /nieuwe? (huis|woning)|housewarming|thuis/i, moederdag: /mama|moeder|\bmam\b/i, vaderdag: /papa|vader|\bpap\b/i }[q.moment];
           if (momW && momW.test(p.titel || '')) n += 6;
@@ -8051,11 +8051,17 @@
         var alles = q.voor === 'iedereen' ? groep(precies).concat(groep(ruimer), groep(anders)) :
           groep(precies.filter(function (p) { return echt(p) === 0; })).concat(groep(precies.filter(function (p) { return echt(p) !== 0; })), groep(ruimer), groep(anders));
         /* 29-12-2026 (Marius): bij Beterschap, Bedankje ... staan in de eerste zes minstens twee cadeaus met dat moment in de naam (als we ze hebben). */
-        var MOMW = { beterschap: /beterschap|opkikker|kikker in je keel|sterkte|word snel beter|get well/i, bedankt: /bedankt|dankjewel|dank je|merci|thank you/i,
+        var MOMW = { beterschap: /beterschap|opkikker|kikker in je keel|sterkte|snel (weer )?beter|get well|knap maar gauw op|doosje troost|hart onder de riem/i, bedankt: /bedankt|dankjewel|dank je|merci|thank you/i,
           geslaagd: /geslaagd|diploma|apetrots|rijbewijs|examen/i, 'juf-meester': /\bjuf\b|meester/i, 'afscheid-pensioen': /pensioen|afscheid/i }[q.moment];
         if (MOMW) {
-          var mw = alles.filter(function (p) { return MOMW.test(p.titel || ''); }).slice(0, 2);
-          mw.forEach(function (p, i) { var at = alles.indexOf(p); if (at > (i ? 4 : 1)) { alles.splice(at, 1); alles.splice(i ? 4 : 1, 0, p); } });
+          /* 29-12-2026: bij Beterschap vier van de eerste zes (sinds de ERBIJ-lijst hebben we er genoeg), elk uit een ander vakje als het kan. */
+          var PLEK = q.moment === 'beterschap' ? [0, 1, 3, 4] : [1, 4], mw = [], mwV = {};
+          var mwAlle = alles.filter(function (p) { return MOMW.test(p.titel || ''); });
+          mwAlle.forEach(function (p) { var v = p.groep + '/' + p.vak; if (mw.length < PLEK.length && !mwV[v]) { mwV[v] = 1; mw.push(p); } });
+          mwAlle.forEach(function (p) { if (mw.length < PLEK.length && mw.indexOf(p) === -1) mw.push(p); });
+          var mwRest = alles.filter(function (p) { return mw.indexOf(p) === -1; });
+          mw.forEach(function (p, i) { mwRest.splice(PLEK[i], 0, p); });
+          alles = mwRest;
         }
 
         /* Voorkeur in de volgorde (01-11-2026): bij 'meisje'/'oma' eerst wat niet duidelijk voor jongens/mannen is (en andersom),
