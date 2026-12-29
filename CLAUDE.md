@@ -1617,3 +1617,9 @@ Marius stuurde een klanttest ('LeukeKeuze Verbeteronderzoek', van een ander hulp
 - 89 lege plekken in 45 gidsen met de hand gevuld; 6 cadeaus van het gestopte Kado-versturen op uitverkocht.
 
 - **Laptop hersteld (24-12)**: de halve update staat in `git stash` ('half-bijgewerkt-2312'), de kopie is gelijk aan main en de ochtendrun van 24-12 pushte weer zelf. Etalage-editie loopt nu tot 1-1-2027; een verlopen editie toont geen datum meer (`etalagePagina`). **Wijzig je de site terwijl de piloot draait, dan mislukt zijn push** ('Automatic merge failed'): zet je bronbestanden op een tak en start de piloot met `-f tak=<tak>`, dan bouwt GitHub alles in één keer.
+
+## 132. Keuzehulp: alleen aanbieden waar we cadeaus voor hebben (29-12-2026)
+- Marius: 'als we die keuze aanbieden moeten we ook echt die keuze hebben'; 'kijk van elke mogelijke keus of we cadeaus hebben die er passen'.
+- **ERBIJ-lijst Beterschap** (document `keuze/erbij-beterschap-2912`): alle 48 erbij (`herkomst: erbij-beterschap`), vooraan bij Beterschap (picks.json, openingen.json) en in de Keuzehulp. In `paginaregels.json` staat `beterschap` nu als eerste bij `smal` (anders ging 'Beterschap mama' naar ouder).
+- **Keuzehulp** (app.js): `VONK_BIJ` = welk feest bij welke persoon hoort (geen Vaderdag bij een kind); een bedrag staat er alleen als er minstens 6 passende cadeaus zijn (`vonkTel`); bij een gelegenheid nooit meer opvullen met cadeaus van een ander moment; `vonkTop` zet de handgekozen top van die persoon en dat moment voor; geen kerst- of Sintspullen buiten het seizoen (`vonkFeestWeg`); geen kaartjes; grove grappen niet als eerste tip; bij een kind eerst speelgoed.
+- **Controle**: server starten en `node scripts/controle/keuzehulp.js` (374 keuzes, ongeveer 2 minuten, moet 0 fouten geven). Draai hem na elke wijziging aan de Keuzehulp of een nieuwe gelegenheid.

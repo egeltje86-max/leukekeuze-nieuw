@@ -7851,6 +7851,43 @@
     var van = num(o.seizoen[0]), tot = num(o.seizoen[1]);
     return van <= tot ? (md >= van && md <= tot) : (md >= van || md <= tot);
   }
+  /* 29-12-2026 (Marius: 'kijk van elke mogelijke keus of we cadeaus hebben die er passen'): een feest staat er alleen bij wie het past
+     (geen Vaderdag bij een kind), en een bedrag alleen als er minstens zes passende cadeaus voor zijn (vonkTel). Nakijken: scripts/controle/keuzehulp.js */
+  var VONK_BIJ = { 'oud-en-nieuw': 'haar hem tiener opa-oma collega iedereen', valentijn: 'haar hem tiener iedereen', carnaval: 'haar hem tiener k3-5 k6-8 k9-12 iedereen',
+    moederdag: 'haar iedereen', vaderdag: 'hem iedereen', geslaagd: 'haar hem tiener iedereen', 'juf-meester': 'haar hem iedereen',
+    bedankt: 'haar hem tiener opa-oma collega k3-5 k6-8 k9-12 iedereen', beterschap: 'haar hem tiener opa-oma collega k3-5 k6-8 k9-12 iedereen',
+    geboorte: 'haar hem opa-oma collega k0-2 iedereen', jubileum: 'haar hem opa-oma collega iedereen', housewarming: 'haar hem opa-oma collega iedereen',
+    'afscheid-pensioen': 'haar hem opa-oma collega iedereen', 'doop-belijdenis': 'haar hem tiener k0-2 k3-5 k6-8 k9-12 iedereen', uitdeelcadeautjes: 'k3-5 k6-8 k9-12 iedereen' };
+  function vonkBij(q, id) { var b = VONK_BIJ[id]; return !b || !q.voor || b.split(' ').indexOf(q.voor === 'kind' ? 'k' + (q.leeftijd || '6-8') : q.voor) !== -1; }
+  /* De handgekozen top die bij deze persoon en dit moment hoort (voor de volgorde). */
+  function vonkTop(q) {
+    var S = { haar: 'haar', hem: 'hem', tiener: 'tieners', kind: 'kinderen', 'opa-oma': 'opa-oma', collega: 'collega' }[q.voor], T = window.LK_TOPVAST || {}, m = q.moment, uit = [];
+    var bij = function (k, n) { (T[k] || []).slice(0, n).forEach(function (x) { if (uit.indexOf(x) === -1) uit.push(x); }); };
+    if (m === 'valentijn') { if (S === 'haar' || S === 'hem') bij('/c/valentijn/voor-' + S, 40); else if (S === 'tieners') bij('/c/valentijn/kleine-gebaren', 40); bij('/c/valentijn', 40); return uit; }
+    if (m === 'geboorte') { bij('/voor/baby/kraamcadeaus', 27); bij('/voor/baby/babyshower', 12); return uit; }
+    if (q.voor === 'kind' && q.leeftijd === '0-2') { bij('/voor/baby', 40); return uit; }
+    if (m && m !== 'zomaar' && m !== 'iedereen') bij('/gelegenheid/' + m + (S ? '/' + S : ''), 40);
+    if (m === 'zomaar' || m === 'iedereen' || m === 'verjaardag') { if (S) bij('/voor/' + S, 48); else bij('/gelegenheid/verjaardag', 40); }
+    return uit;
+  }
+  var VONK_KERSTW = /kerst|christmas|xmas|rendier|kerstman|sneeuwpop|advent/i, VONK_SINTW = /sinterklaas|\bsint\b|\bpiet|pakjesavond|schoencadeau|chocoladeletter|kruidnoot|pepernoot|speculaas/i;
+  /* Buiten de feestmaanden geen kerst- of Sinterklaasspullen in de Keuzehulp (tenzij je dat feest kiest of erom vraagt). */
+  function vonkFeestWeg(p, q) {
+    if (q.moment === 'kerst' || q.moment === 'sinterklaas' || /kerst|sint|advent/i.test((q.wat || '') + ' ' + (q.zin || ''))) return false;
+    var n = new Date(), md = (n.getMonth() + 1) * 100 + n.getDate(), t = p.titel || '';
+    return (VONK_KERSTW.test(t) && !(md >= 1101 && md <= 1225)) || (VONK_SINTW.test(t) && !(md >= 1015 && md <= 1205));
+  }
+  /* Hoeveel passende cadeaus zijn er voor deze persoon, dit moment en dit bedrag? */
+  function vonkTel(q, bud) {
+    var qq = Object.assign({}, q, { budget: bud }), lft = q.voor === 'kind' ? VONK_LEEFTIJD.filter(function (x) { return x.id === q.leeftijd; })[0] : null;
+    var hobby = VONK_HOBBY.some(function (x) { return x.id === q.hobby; }) ? q.hobby : '';
+    var B = vonkBasis(qq, lft, hobby), vms = vonkMomentSet(q.moment);
+    return B.alle.filter(function (p) {
+      if (!B.hob(p) || !B.zeker(p) || !B.lftZeker(p) || vonkFeestWeg(p, q) || isKaartje(p)) return false;
+      if (vms ? !vms[p.id] : !B.past(p.moment, q.moment)) return false;
+      return (q.moment === 'geboorte' && q.voor !== 'kind') || B.pastVoor(p);
+    }).length;
+  }
   var VMSET = {};
   function vonkMomentSet(id) {
     var o = (window.LK_VONK.moment || []).find(function (x) { return x.id === id; });
@@ -7860,11 +7897,12 @@
     var g = o.bron === 'collectie' ? window.LK_COLLECTIE(id) : window.LK_GELEGENHEID(id), set = {};
     /* 29-12-2026 (Marius: 'als we die keuze aanbieden moeten we ook echt die keuze hebben'): bij een gelegenheid met handgekozen toppen
        (beterschap, bedankje, afscheid ...) kiest de Keuzehulp alleen uit die toppen (alle personen samen), niet uit de hele brede lijst. */
-    var HANDG = { beterschap: 1, bedankt: 1, jubileum: 1, housewarming: 1, 'afscheid-pensioen': 1, geslaagd: 1, 'juf-meester': 1, moederdag: 1, vaderdag: 1 };
+    var HANDG = { beterschap: 1, bedankt: 1, jubileum: 1, housewarming: 1, 'afscheid-pensioen': 1, geslaagd: 1, 'juf-meester': 1, moederdag: 1, vaderdag: 1, valentijn: 1, geboorte: 1 };
     if (HANDG[id] && window.LK_TOPVAST) {
       var tv = window.LK_TOPVAST, zicht = {}, hs = {}, nH = 0;
       lijst.forEach(function (p) { zicht[p.id] = 1; });
-      Object.keys(tv).forEach(function (k) { if (k === '/gelegenheid/' + id || k.indexOf('/gelegenheid/' + id + '/') === 0) (tv[k] || []).forEach(function (x) { if (zicht[x] && !hs[x]) { hs[x] = 1; nH++; } }); });
+      Object.keys(tv).forEach(function (k) { if (k === '/gelegenheid/' + id || k.indexOf('/gelegenheid/' + id + '/') === 0 || (id === 'valentijn' && k.indexOf('/c/valentijn') === 0) || (id === 'geboorte' && (k === '/voor/baby/kraamcadeaus' || k === '/voor/baby/babyshower'))) (tv[k] || []).forEach(function (x) { if (zicht[x] && !hs[x]) { hs[x] = 1; nH++; } }); });
+      if (id === 'geboorte') lijst.forEach(function (p) { if (/kraam|babyshower/.test((p.tags || []).join(' '))) hs[p.id] = 1; });
       if (nH >= 20) return (VMSET[sleutel] = hs);
     }
     if (g && g.vakken) verzamelLijst(g).forEach(function (p) { set[p.id] = 1; });
@@ -7888,7 +7926,8 @@
 
     function vraag(titel, opties, sleutel) {
       /* 7-12-2026: na pakjesavond (6-12 t/m 14-10) geen Sinterklaas als feest. */
-      if (sleutel === 'moment') opties = opties.filter(function (o) { return o.id === q.moment || vonkInSeizoen(o); }); /* 28-12-2026: elk feest alleen in zijn eigen weken (data.js) */
+      if (sleutel === 'moment') opties = opties.filter(function (o) { return o.id === q.moment || (vonkInSeizoen(o) && vonkBij(q, o.id)); });
+      if (sleutel === 'budget') opties = opties.filter(function (o) { return o.id === 'geen' || o.id === q.budget || vonkTel(q, o.id) >= 6; }); /* 28-12-2026: elk feest alleen in zijn eigen weken (data.js) */
       if (VONKF) return vfVraag(titel, opties, sleutel);
       return '<div class="vonk-vraag"><h2>' + titel + '</h2><div class="keuzes">' + opties.map(function (o) {
         var nq = Object.assign({}, q); nq[sleutel] = o.id; delete nq.mix;
@@ -7978,9 +8017,11 @@
           if (q.moment === 'sinterklaas' && KERSTW.test(p.titel || '')) return false;
           if (q.moment === 'kerst' && SINTW.test(p.titel || '')) return false;
           if (q.moment === 'beterschap' && BETER_NIET.test(p.titel || '')) return false;
+          if (vonkFeestWeg(p, q)) return false;
+          if (isKaartje(p) && !watW.length) return false; /* een kaartje is geen cadeau */
           return true;
         };
-        var precies = alle.filter(function (p) { return hob(p) && pastVoor(p) && pastMom(p) && lftZeker(p) && B.zeker(p); });
+        var precies = alle.filter(function (p) { return hob(p) && (pastVoor(p) || (q.moment === 'geboorte' && q.voor !== 'kind')) && pastMom(p) && lftZeker(p) && B.zeker(p); });
         /* Weinig treffers? Eerst 'voor iedereen' (zelfde moment), dan dezelfde persoon met een ander moment. Altijd binnen budget en interesse. */
         var ruimer = [], anders = [];
         if (precies.length < 12) {
@@ -7988,24 +8029,28 @@
           /* 29-11-2026 (controle VONK): bij een kind vulde 'voor iedereen' aan met een Rituals-set, een pizzaschep en een parapluhouder (3 tot 5 jaar, € 50 tot 100).
              Bij een kind vult VONK alleen aan met speelgoed, spellen en kinderboeken waarvan de leeftijd past. */
           if (q.voor === 'kind') ruimer = ruimer.filter(function (p) { return (p.afd === 'speelgoed' || p.afd === 'spellen-puzzels' || /kinder/.test((p.groep || '') + ' ' + (p.vak || ''))) && lftZeker(p); });
-          anders = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastVoor(p) && !(q.moment === 'beterschap' && BETER_NIET.test(p.titel || '')); });
+          anders = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastVoor(p) && !vonkFeestWeg(p, q) && !(q.moment === 'beterschap' && BETER_NIET.test(p.titel || '')); });
           /* 28-12-2026: bij een feest uit een gelegenheid of collectie (oud en nieuw, carnaval) geen cadeaus van een ander moment erbij, behalve als er bijna niets is. */
           /* 29-12-2026 (Marius: tiener + beterschap gaf een bodyscrub en een deurmat 'Game Over'): bij een feest uit een gelegenheid of collectie
              eerst aanvullen met wat op die pagina staat voor iemand anders (niet baby), en pas daarna met cadeaus van een ander moment. */
           if (vonkMomentSet(q.moment)) {
-            var ruimer2 = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastMom(p) && (p.voor || []).indexOf('baby') === -1 && (q.voor === 'kind' || (p.voor || []).indexOf('kind') === -1 || (p.voor || []).length > 1); });
+            var ruimer2 = alle.filter(function (p) { return precies.indexOf(p) === -1 && ruimer.indexOf(p) === -1 && hob(p) && pastMom(p) && B.zeker(p) && (p.voor || []).indexOf('baby') === -1 && (q.voor === 'kind' || (p.voor || []).indexOf('kind') === -1 || (p.voor || []).length > 1); });
             /* Bij een kind alleen wat voor een kind is (geen geurkaars of Weleda), als dat er minstens zes zijn. */
             if (q.voor === 'kind') { var voorKind = ruimer2.filter(function (p) { return (p.voor || []).indexOf('kind') !== -1; }); if (precies.length + ruimer.length + voorKind.length >= 6) ruimer2 = voorKind; }
             ruimer = ruimer.concat(ruimer2);
             anders = anders.filter(function (p) { return ruimer2.indexOf(p) === -1; });
           }
-          if (vonkMomentSet(q.moment) && precies.length + ruimer.length >= 3) anders = [];
+          if (vonkMomentSet(q.moment) && precies.length + ruimer.length >= 1) anders = []; /* liever twee cadeaus die kloppen dan zes waarvan vier niet */
         }
         var VOORKEUR = ['geuren-verzorging', 'sieraden', 'dranken', 'elektronica', 'mode-beauty', 'cadeaus', 'wonen', 'eten-drinken', 'keuken', 'speelgoed', 'boeken-media', 'sport-outdoor', 'hobby'];
         var spreid = function (lijst) {
           var groep = {}, volgorde = [];
-          lijst.forEach(function (p) { var k = hobby ? p.cat + '/' + p.sub : p.cat; if (!groep[k]) { groep[k] = []; volgorde.push(k); } groep[k].push(p); });
+          lijst.forEach(function (p) { var k = hobby || q.voor === 'kind' ? p.cat + '/' + p.sub : p.cat; if (!groep[k]) { groep[k] = []; volgorde.push(k); } groep[k].push(p); });
           volgorde.sort(function (a, b) { var ia = VOORKEUR.indexOf(a), ib = VOORKEUR.indexOf(b); return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib); });
+          /* 29-12-2026: bij een kind eerst speelgoed (elke soort apart), dan boeken, games, hobby en buiten; badjassen en haarborstels pas daarna. */
+          if (q.voor === 'kind') { var kr = function (k) { return /^(speelgoed|spellen|cadeaus)/.test(k) ? 0 : /^(boeken|elektronica|hobby|sport|eten)/.test(k) ? 1 : 2; };
+            var plekK = {}; lijst.forEach(function (p, i) { var k = p.cat + '/' + p.sub; if (plekK[k] === undefined) plekK[k] = i; });
+            volgorde.sort(function (a, b) { return kr(a) - kr(b) || plekK[a] - plekK[b]; }); }
           if (q.mix) volgorde.sort(function (a, b) { return mixGetal(a + q.mix) - mixGetal(b + q.mix); });
           /* 3-12-2026 (klantproeven): bij een getypt woord eerst de soorten waarvan de naam bij dat woord past ('fiets': Fietsaccessoires voor een belevenis). */
           if (watW.length) { var vp = function (c) { return groep[c].some(eigenNaamPast) ? 0 : 1; }; volgorde = volgorde.map(function (c, i) { return [c, i]; }).sort(function (x, y) { return vp(x[0]) - vp(y[0]) || x[1] - y[1]; }).map(function (x) { return x[0]; }); }
@@ -8016,6 +8061,7 @@
         /* Punten (01-11-2026): hoe beter een cadeau past, hoe hoger het komt. Zoals grote cadeauzoekers het doen: budget is hard,
            de rest telt op. Echt voor deze persoon gekozen +3, past bij het moment +2, gevraagde soort +2, onze favoriet +2, populair +1,
            mooie sfeerfoto +1, past bij de hoogte van het budget +1 (geen cadeau van €3 bij 'tot €50'), nieuw +0,5. */
+        var topP = vonkTop(q); /* 29-12-2026: wat met de hand gekozen is voor deze persoon en dit moment gaat voor */
         var budMax = prijsFilter(q.budget).max, soortKeus = q.soort && q.soort !== 'geen' ? q.soort : '';
         var eigenNaamPast = function (p) {
           var a = window.LK_CAT(p.afd), g = a && window.LK_SUB(a, p.groep), v = g && window.LK_VAK ? window.LK_VAK(g, p.vak) : null;
@@ -8036,6 +8082,7 @@
             geslaagd: /geslaagd|diploma|apetrots|rijbewijs|examen/i, 'juf-meester': /\bjuf\b|meester/i, 'afscheid-pensioen': /pensioen|afscheid/i,
             housewarming: /nieuwe? (huis|woning)|housewarming|thuis/i, moederdag: /mama|moeder|\bmam\b/i, vaderdag: /papa|vader|\bpap\b/i }[q.moment];
           if (momW && momW.test(p.titel || '')) n += 6;
+          var tk = topP.indexOf(p.id); if (tk !== -1) n += tk < 12 ? 5 : 4;
           var gTop = (window.LK_TOPVAST || {})['/gelegenheid/' + q.moment];
           if (gTop && gTop.slice(0, 24).indexOf(p.id) !== -1) n += 2;
           /* 3-12-2026 (klantproeven): bij een getypt woord eerst wat in een groep of soort met dat woord staat ('fiets' = Fietsaccessoires, 'roman' = Romans & thrillers),
@@ -8078,6 +8125,7 @@
           if (q.g === 'haar' && ((v.indexOf('hem') !== -1 && v.indexOf('haar') === -1) || JONGENS.test(tt))) s += 2;
           if (q.g === 'hem' && ((v.indexOf('haar') !== -1 && v.indexOf('hem') === -1) || MEISJES.test(tt))) s += 2;
           if ((kind || q.voor === 'tiener') && q.budget === 'geen' && p.prijs > 80) s += 1;
+          if (q.soort !== 'grappig' && !watW.length && GROF_T.test(p.titel || '')) s += 2; /* grove grap nooit als eerste tip */
           if (grapWeg(p)) s += 2; /* KEUZEHULP 3-12-2026: leeftijdsgrap (looprek, 'I'm retired') niet bovenaan, tenzij je om iets grappigs vraagt */
           /* Sinterklaas of Kerst gekozen: wat in dat feestvak staat (of het feest in de naam heeft) eerst. */
           if (feest && !LK.hoortBij(p, 'cadeaus', q.moment) && !(q.moment === 'kerst' ? KERSTW : SINTW).test(tt)) s += 1;
@@ -8208,8 +8256,8 @@
           '<div class="filter-kop"><strong>Aanpassen</strong><button type="button" class="filter-sluit" data-filter-dicht aria-label="Sluiten">' + ic('sluit') + '</button></div>' +
           '<h3>Voor wie</h3>' + chipRij(V.voor, 'voor', q.voor, { leeftijd: null }) +
           (q.voor === 'kind' ? '<h3>Leeftijd</h3>' + chipRij(VONK_LEEFTIJD, 'leeftijd', q.leeftijd) : '') +
-          '<h3>Moment</h3>' + chipRij(V.moment.filter(function (o) { return o.id === q.moment || (vonkInSeizoen(o) && !o.meer); }), 'moment', q.moment) +
-          '<h3>Budget</h3>' + chipRij(eigenB.concat(BUDGET), 'budget', q.budget) +
+          '<h3>Moment</h3>' + chipRij(V.moment.filter(function (o) { return o.id === q.moment || (vonkInSeizoen(o) && !o.meer && vonkBij(q, o.id)); }), 'moment', q.moment) +
+          '<h3>Budget</h3>' + chipRij(eigenB.concat(BUDGET.filter(function (o) { return o.id === 'geen' || o.id === q.budget || vonkTel(q, o.id) >= 6; })), 'budget', q.budget) +
           '<h3>Waar houdt ' + hijZij + ' van?</h3>' + chipRij(VONK_HOBBY, 'hobby', q.wat ? '' : hobby, { wat: null, zin: null, ook: null, ookwat: null }) +
           '<h3>Soort cadeau</h3>' + chipRij([{ id: null, label: 'Maakt niet uit' }].concat(['origineel', 'praktisch', 'persoonlijk', 'grappig'].map(function (k) { return { id: k, label: SOORT_LABEL[k] }; })), 'soort', q.soort || null) +
           '<div class="vonk-paneel-voet"><a class="knop knop-rand" href="/vonk">Opnieuw beginnen</a><button class="knop knop-goud" type="button" data-filter-dicht>Toon ' + alles.length + ' cadeaus</button></div>' +
@@ -8223,7 +8271,7 @@
           var n = vonkBasis(nq, nl, VONK_HOBBY.some(function (x) { return x.id === nq.hobby; }) ? nq.hobby : '').aantal();
           if (n) opties.push('<a class="chip" href="' + adres(wijz) + '">' + esc(tekst) + ' <small>(' + n + ')</small></a>');
         };
-        BUDGET.filter(function (o) { return o.id !== q.budget; }).forEach(function (o) { probeer({ budget: o.id }, o.id === 'geen' ? 'Elk budget' : o.label); });
+        BUDGET.filter(function (o) { return o.id !== q.budget && (o.id === 'geen' || vonkTel(q, o.id) >= 6); }).forEach(function (o) { probeer({ budget: o.id }, o.id === 'geen' ? 'Elk budget' : o.label); });
         if (q.moment !== 'iedereen') probeer({ moment: 'iedereen' }, 'Elk moment');
         if (q.voor !== 'iedereen') probeer({ voor: 'iedereen', leeftijd: null }, 'Voor iedereen');
         if (hobby && !q.wat) probeer({ hobby: null }, 'Zonder ' + label(VONK_HOBBY, hobby).toLowerCase());
