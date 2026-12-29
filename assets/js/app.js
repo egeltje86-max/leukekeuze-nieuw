@@ -8586,7 +8586,7 @@
             'Bestel op tijd: een adventskalender die op 3 december binnenkomt, mist precies waar hij voor bedoeld is.'
           ] },
         { kop: 'Chocolade of zelf vullen', tekst: 'Je kunt niet misgaan met chocolade. Of kies een stoffen kalender die je elk jaar zelf vult.',
-          ids: ['dw-4260611772017', 'dk-00045165'] },
+          ids: ['dw-4260611772017', 'dk-00045165', 'yoursu-acaccf128e'] },
         { kop: 'Net even anders', tekst: 'Voor wie elk jaar al een chocoladekalender krijgt: mini-puzzels, thee, popcorn, geurkaarsjes of een puzzelverhaal dat je in 24 dagen oplost.',
           ids: ['bol-9300000224606020', 'bol-9300000360844904', 'mindf-6e1985bec2', 'wwk-2280887', '999g-999exi30'] },
         { kop: 'Voor kinderen', tekst: 'Elke ochtend een vakje voor het naar school gaan. Deze zijn gemaakt voor kleine handen.',
@@ -9511,7 +9511,7 @@
         { kop: 'Kleine bedankjes (tot €20)', tekst: 'Iets lekkers of een klein plantje voor op het bureau. Niet te veel, wel attent.',
           ids: ['bol-9300000017147055', 'bol-9300000239566022', 'bp-l114', 'hobbym-c698125695'] },
         { kop: 'Voor op de werkplek', tekst: 'Praktisch en toch een cadeau: dingen waar iemand elke werkdag plezier van heeft.',
-          ids: ['cg-d0e947b38d', 'gt-lexon-usb-lamp', 'cl-diy-neon', 'dvzn-c15dcffb40'] },
+          ids: ['cg-d0e947b38d', 'hema-0ac46be3b6', 'cl-diy-neon', 'dvzn-c15dcffb40'] },
         { kop: 'Afscheid met een knipoog', tekst: 'Gaat een collega weg? Een grappig cadeau maakt het afscheid luchtiger. Leuk om met het hele team te geven.',
           ids: ['dvzn-990557', 'amz-b0dcw33ywj', 'bol-9300000225912982', 'amz-b0g3hmpmjf'] }
       ],
@@ -9547,7 +9547,7 @@
         { kop: 'Om samen in te schrijven', tekst: 'Een boek waarin iedere collega een berichtje of herinnering schrijft. Dat bewaart iemand jaren.',
           ids: ['amz-9465708399', 'bol-9200000064944767'] },
         { kop: 'Voor op de nieuwe werkplek (€10 tot €30)', tekst: 'Iets handigs voor de nieuwe baan, zodat ze bij elke kop koffie even aan jullie denken.',
-          ids: ['dvzn-339379', 'bol-9300000023740845', 'gt-lexon-usb-lamp', 'mega-492fdf1f4c'] },
+          ids: ['dvzn-339379', 'bol-9300000023740845', 'hema-0ac46be3b6', 'mega-492fdf1f4c'] },
         { kop: 'Met het hele team (€20 en meer)', tekst: 'Als iedereen een paar euro geeft, kun je samen voor iets moois gaan.',
           ids: ['gestr-fe3d14ff38', 'bol-9300000244686329', 'bol-9300000245107849', 'bol-9300000141326647'] },
         { kop: 'Zo regel je het samen in 4 stappen', tekst: 'Met een paar afspraken is het zo geregeld.',
@@ -10172,7 +10172,7 @@
       ['Wat koop je voor onder de 25 euro voor Kerst?', 'Iets lekkers in een mooie verpakking, iets gezelligs voor in huis, of een puzzel of spel voor de kerstdagen. Alles in deze gids blijft onder de 25 euro.'],
       ['Wat geef je iemand die je niet goed kent?', 'Iets dat op gaat: koffie, thee of chocolade. Dat valt bijna altijd goed en past in elk huis.'],
       ['Wanneer moet ik kerstcadeaus bestellen?', 'Liefst begin december. Vlak voor Kerst is het druk bij de bezorgers en zijn populaire cadeaus soms uitverkocht.']] },
-    'kerstcadeau-collega': { top: [['Onze topkeuze', 'gt-lexon-usb-lamp'], ['Klein bedankje', 'hema-8eff9a5ada'], ['Met het hele team', 'dvzn-814850']], faq: [
+    'kerstcadeau-collega': { top: [['Onze topkeuze', 'hema-0ac46be3b6'], ['Klein bedankje', 'hema-8eff9a5ada'], ['Met het hele team', 'dvzn-814850']], faq: [
       ['Hoeveel geef je uit aan een kerstcadeau voor een collega?', 'Voor een losse collega is 5 tot 15 euro gebruikelijk. Geef je met het team, dan legt iedereen een paar euro in en kun je samen iets groters kiezen.'],
       ['Wat geef je een collega die je niet goed kent?', 'Iets dat op gaat of dat iedereen gebruikt: lekkers, een lampje of een plantje voor op het bureau. Niet te persoonlijk, wel attent.'],
       ['Mag een kerstcadeau voor een collega grappig zijn?', 'Als je elkaar een beetje kent wel. Houd het vriendelijk, zodat iedereen erom kan lachen.']] },

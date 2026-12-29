@@ -46,10 +46,7 @@
     var pc = [['speelgoed', 'Speelgoed', 'Spelen, ontdekken en groeien', 'speelgoed'], ['wonen', 'Wonen', 'Maak van je huis een warm thuis', 'wonen'], ['beauty-verzorging', 'Beauty & verzorging', 'Even verwennen', 'geuren-verzorging'], ['elektronica', 'Elektronica & gaming', 'Slimme en leuke gadgets', 'elektronica'], ['eten-drinken', 'Eten & drinken', 'Lekker cadeau', 'eten-drinken']];
     function rond(c) { var r = c.rond || ('images/categorieen/rond/cat-' + c.slug + '.webp'); return r.charAt(0) === '/' ? r : '/' + r; }
     return '<div class="lux">' +
-      '<div class="hero"><div class="w"><div class="hero-in"><p class="label">Fijn dat je er bent</p><h1>Leuke cadeaus<br><em>voor elk moment</em></h1>' +
-      '<p class="sub">Van grappige vondsten tot iets moois voor in huis. Zoek, kies en koop gewoon bij bekende winkels.</p>' +
-      '<form class="zoek" action="/zoek" role="search"><input name="q" placeholder="Zoek iets leuks, bijv. lego" aria-label="Zoek een cadeau"><button aria-label="Zoek">' + ZOEK + '</button></form>' +
-      '<div class="chips"><b>Populair:</b>' + seizoen().map(function (x) { return '<a class="chip" href="' + x[1] + '">' + esc(x[0]) + '</a>'; }).join('') + '</div></div></div></div>' +
+      heroHtml() +
       '<div class="w">' +
       '<section><div class="budget"><span>Budget:</span><a class="chip" href="/c/cadeaus/onder-15">Tot €15</a><a class="chip" href="/collectie/kleine-cadeautjes">Tot €25</a><a class="chip" href="/zoek?prijs=r25-50">€25 tot €50</a><a class="chip" href="/zoek?prijs=r50-100">€50 tot €100</a><a class="chip" href="/zoek?prijs=r100-9999">€100+</a></div></section>' +
       '<section><div class="kop"><h2>Voor wie zoek je iets?</h2></div><div class="rond">' + wie.map(function (w) { return '<a href="' + w[2] + '"><img src="/images/sub/rond/voor-' + w[1] + '.webp" alt="" loading="lazy" width="84" height="84">' + esc(w[0]) + '</a>'; }).join('') + '</div></section>' +
@@ -77,5 +74,9 @@
     box.querySelectorAll('[data-lux-tab]').forEach(function (b) { b.classList.toggle('aan', b === t); });
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'luxe/tab/' + TABS[i][0].toLowerCase().replace(/[^a-z0-9]+/g, '-'), title: 'Homepage: tab', event: true }); } catch (x) {}
   });
-  window.LK_LUXE_HOME = { html: html };
+  function heroHtml() { return '<div class="hero"><div class="w"><div class="hero-in"><p class="label">Lachen gegarandeerd</p><h1>Grappige cadeaus<br><em>die écht verrassen</em></h1>' +
+      '<p class="sub">Gekke gadgets, slimme vondsten en leuke acties. Zoek, kies en koop gewoon bij bekende winkels.</p>' +
+      '<form class="zoek" action="/zoek" role="search"><input name="q" placeholder="Zoek iets leuks, bijv. lego" aria-label="Zoek een cadeau"><button aria-label="Zoek">' + ZOEK + '</button></form>' +
+      '<div class="chips"><b>Populair:</b>' + seizoen().map(function (x) { return '<a class="chip" href="' + x[1] + '">' + esc(x[0]) + '</a>'; }).join('') + '</div></div></div></div>'; }
+  window.LK_LUXE_HOME = { html: html, hero: function () { return '<div class="lux lux-kop">' + heroHtml() + '</div>'; } };
 })();
