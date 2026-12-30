@@ -72,7 +72,7 @@
 .lux .tabs button.chip{background:rgba(18,26,46,.7)!important;color:var(--ivoor)!important;border:1px solid var(--rand)!important}
 .lux .tabs button.chip.aan{background:var(--goud)!important;color:#141A2A!important;border-color:var(--goud)!important}
 /* Op de homepage staat de zoekbalk al groot in de foto; de losse zoekbalk onder de kop daar niet dubbel */
-html:has(.lux) .zoekrij{display:none}
+html:has(.lux:not(.lux-kop)) .zoekrij{display:none}
 
 /* 28-12-2026 (Marius: met één klik naar alle grappige cadeaus): grote knop onder de uitgelichte cadeaus, volgt het gekozen tabblad */
 .lux .lux-alle{display:block;max-width:440px;margin:20px auto 0;padding:16px 20px;border-radius:999px;text-align:center;background:linear-gradient(180deg,#F2CB74,#E3B35A);color:#141A2A!important;font:800 17px Manrope,system-ui,sans-serif;min-height:44px}
@@ -108,3 +108,13 @@ html .lux .chip{background:#fff!important;color:#141A2A!important;border:1px sol
 html .lux .chip:hover{background:#141A2A!important;color:#fff!important}
 @media (max-width:1200px) and (min-width:821px){html .lux .hero{background-image:url(/images/banners/banner-home-actie-1200.webp)!important}}
 @media (max-width:820px){html .lux .hero{background:#FDD232 url(/images/banners/banner-home-actie-mobiel.webp) center top/100% auto no-repeat!important;padding-top:66vw!important}}
+
+/* BANNER BOVEN DE CADEAUSTRAAT (30-12-2026, Marius: homepage van voor 27-12 terug, banner houden). De zoekbalk staat weer bovenaan, dus niet nog een keer in de banner. */
+.lux.lux-kop{width:100vw;margin:0 calc(50% - 50vw) 22px;background:none!important}
+.lux.lux-kop .zoek{display:none}
+@media (min-width:821px){html .lux.lux-kop .hero{min-height:380px}}
+@media (max-width:820px){html .lux.lux-kop .hero-in{padding-bottom:16px}}
+.lux.lux-kop{margin-bottom:4px}
+.lux-kop + .cb-cat{margin-top:14px;padding-top:10px}
+@media (max-width:820px){html .lux.lux-kop .hero{padding-top:66vw!important}.lux.lux-kop .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.lux.lux-kop .chips::-webkit-scrollbar{display:none}.lux.lux-kop .chips>*{flex:0 0 auto}}
+.lux.lux-kop .hero{margin-bottom:0!important}

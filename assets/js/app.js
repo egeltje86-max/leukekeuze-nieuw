@@ -1773,7 +1773,7 @@
       '<span class="bh-balk-pijl" aria-hidden="true">›</span></a>';
     return '<a class="bh-balk" href="/c/belevenissen" data-tel="belevenissen-balk">' +
       '<img src="images/producten/dk-9393c6d57b-klein.webp" alt="" decoding="async" width="400" height="400">' +
-      '<span class="bh-balk-tekst"><small>Belevenissen voor Kerst</small><strong>Geef een belevenis</strong><span>Racen, vliegen, duiken · vanaf ' + eu + ' · de bon komt per mail</span></span>' +
+      '<span class="bh-balk-tekst">' + (mdB >= '11-15' && mdB <= '12-24' ? '<small>Belevenissen voor Kerst</small>' : '<small>Cadeau om te doen</small>') + '<strong>Geef een belevenis</strong><span>Racen, vliegen, duiken · vanaf ' + eu + ' · de bon komt per mail</span></span>' +
       '<span class="bh-balk-pijl" aria-hidden="true">›</span></a>';
   }
   /* ===== WINKELTJE (live 17-11-2026, GO Marius na de test /nieuw/winkel/: 'Go') =====
@@ -1994,7 +1994,9 @@
        krijgen de homepage zoals hij was, met dezelfde titel en links. Uit: window.LK_STRAAT_AAN = false of ?proef=straat-uit (weer aan: ?proef=straat). */
     /* LUXE HOME (27-12-2026, GO Marius): de nieuwe homepage in de richting van 19 oktober (assets/js/luxe.js). Alleen voor bezoekers.
        Uit: window.LK_LUXE = false of ?proef=luxe-uit (onthouden, localStorage lkluxe; weer aan: ?proef=luxe). Dan weer de Cadeaustraat. */
-    if (WIJZER === 'b' && window.LK_LUXE_HOME && window.LK_LUXE !== false) {
+    /* 30-12-2026 (Marius: 'zet de website terug, maar behoud de banner'): de homepage van vóór 27-12 is weer de standaard (categorieën en Cadeaustraat, zoekbalk bovenaan),
+       met de gele banner erboven (LK_LUXE_HOME.hero in LK_STRAAT_BOVEN). De luxe homepage alleen nog met window.LK_LUXE = true. */
+    if (WIJZER === 'b' && window.LK_LUXE_HOME && window.LK_LUXE === true) {
       var luxUit = false;
       try { if (/[?&]proef=luxe-uit\b/.test(location.search)) localStorage.setItem('lkluxe', '0'); else if (/[?&]proef=luxe\b(?!-)/.test(location.search)) localStorage.removeItem('lkluxe'); luxUit = localStorage.getItem('lkluxe') === '0'; } catch (x) {}
       if (!luxUit) { zetTitel(''); return window.LK_LUXE_HOME.html(); }
@@ -4835,7 +4837,7 @@
     /* 3-12-2026 (werklijst S03, klanttest): twee duidelijke routes boven de categorieën: zelf zoeken of de Keuzehulp. Uit: window.LK_TWEE_ROUTES = false */
     var tweeRoutes = function () { return window.LK_TWEE_ROUTES === false ? '' : '<p class="cb-belofte">Het juiste cadeau, zonder keuzestress. Wij zeggen ook wat je níet moet geven.</p><div class="cb-twee cb-een" data-tel="homeroute"><a class="cb-route cb-route-goud" href="/vonk/">' + ic('vonk') + '<span>Help mij kiezen</span></a></div>' + seizoenLinks().filter(function (l) { return l[0] !== window.LK_HOME_SEIZOEN_NAAR; }).map(function (l) { return '<a class="cb-lootlink" href="' + l[0] + '" data-tel="homeroute-' + l[2] + '">' + l[1] + ' ›</a>'; }).join(''); }; /* FASE 1 (12-12-2026, Muse): belofte en lootjes binnen één tik */
     /* 20-12-2026 (keuring Marius): eerst wat nu nog kan (seizoen), dan de categorieën, daarna pas uitleg, de Keuzehulp, recent verkocht en de belevenissen */
-    window.LK_STRAAT_BOVEN = opHome(function () { return bfBord() + (window.LK_HOME_SEIZOEN ? window.LK_HOME_SEIZOEN() : '') + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + waaromRegel() + tweeRoutes() + (window.LK_RECENT ? window.LK_RECENT() : '') + '<div class="cb-blok cb-beleef-top">' + belevenisBalk() + '</div>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
+    window.LK_STRAAT_BOVEN = opHome(function () { return (window.LK_LUXE_HOME && window.LK_HOME_BANNER !== false ? window.LK_LUXE_HOME.hero() : '') + bfBord() + (window.LK_HOME_SEIZOEN ? window.LK_HOME_SEIZOEN() : '') + '<section class="cb-cat" data-tel="categorie"><h2>Kies een categorie</h2><p>Tik op een rondje en je ziet meteen onze mooiste cadeaus. Of zoek hieronder in de Cadeaustraat.</p>' + catRondjes() + '</section>' + waaromRegel() + tweeRoutes() + (window.LK_RECENT ? window.LK_RECENT() : '') + '<div class="cb-blok cb-beleef-top">' + belevenisBalk() + '</div>' + (ULT ? '' : '<div class="cb-wissel">' + soortWissel('cadeau') + '</div>'); }); /* ULTIEM: de keuze cadeau of product is dubbel met de categorieën hierboven */
     window.LK_STRAAT_NA_KIES = opHome(function () { var r = rijmBlok('home'); return laatstBekekenStraat() + (r ? '<div class="cb-rijm">' + r + '</div>' : '') + '<div class="cb-blok cb-seizoen">' + seizoenBlok(bfBordAan()) + '</div>'; });
     /* Wat met de straat van de homepage was verdwenen en goed werkte (Marius 22-11-2026: 'blijven opletten dat er geen dingen verloren gaan die goed zijn'):
        het blok Belevenissen met de Lamborghini-race (best verdienende cadeau), de topwinkels, de eigen kleurboeken en 'zo werkt het'. */

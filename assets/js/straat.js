@@ -1150,7 +1150,7 @@
     var d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate(), ids, kop, naar, tekst;
     if (md >= 1206 && md <= 1221) { ids = TOP5_IDS['/collectie/op-tijd-voor-kerst']; kop = 'Nog op tijd voor kerst'; naar = '/collectie/op-tijd-voor-kerst/'; tekst = 'Alle cadeaus die nog op tijd komen'; }
     else if (md >= 1222 && md <= 1226) { ids = ['goodfu-eec7b1df9d', 'dk-9393c6d57b', 'dk-1a1d8d2d06', 'goodfu-d70c1a19e4', 'dk-15d8cc0fbd']; kop = md <= 1224 ? 'Te laat om te bestellen? Geef het per mail' : 'Te laat? Cadeaubon of uitje per mail'; naar = '/collectie/last-minute-kerstcadeau/'; tekst = 'Alle cadeaus per mail'; }
-    else if (md >= 1227 || md <= 115) {
+    else if (window.LK_HOME_VERJAARDAG === true && (md >= 1227 || md <= 115)) { /* uit sinds 30-12-2026: Marius wil hier de banner */
       /* 27-12 t/m 15-1: kerst is voorbij, dan verjaardagen: vier uit de vaste top van Verjaardag, elk uit een ander vakje, onder de € 60 */
       var vt = (window.LK_TOPVAST && window.LK_TOPVAST['/gelegenheid/verjaardag']) || [], vk = {}, al = Object.create(null);
       LK.zichtbaar().forEach(function (p) { if (p.prijs > 0) al[p.id] = p; });
