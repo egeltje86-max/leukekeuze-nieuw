@@ -2619,6 +2619,8 @@
         (n != null ? '<small>' + getal(n) + (n === 1 ? ' cadeau' : ' cadeaus') + '</small>' : '') + (aan ? ic('vink') : '') + '</a>';
     };
     var keus = function (soort, kop, vraag, waarde, inhoud, noot) {
+      /* 30-12-2026 (Marius: geen doodlopende vragen): valt er niets te kiezen, dan ook geen knop. */
+      if ((inhoud.match(/data-ult-kies=/g) || []).length < 2) return '';
       return '<details class="ult-keus" data-ult="' + soort + '"><summary><small>' + esc(kop) + '</small><b>' + esc(waarde) + '</b>' + ic('omlaag') + '</summary>' +
         '<div class="ult-blad" role="dialog" aria-label="' + esc(kop) + '"><p class="ult-blad-kop">' + esc(vraag) + '</p><div class="ult-opties">' + inhoud + '</div>' + (noot ? '<p class="ult-blad-noot">' + esc(noot) + '</p>' : '') + '</div></details>';
     };
@@ -2638,22 +2640,25 @@
       voorHtml = o.voor.map(function (x, i) {
         if (x.aan) voorWaarde = x.naam;
         if (x.aan && i > 0) wis.push([o.voor[0].naar + qs(q), x.naam]);
+        if (!x.aan && x.tel && x.tel(q) === 0) return '';
         return optie('voor', i ? x.naam : '', x.naar + qs(q), x.naam, x.aan, null);
       }).join('');
     }
     if (voorHtml) h += keus('voor', 'Voor wie', 'Voor wie zoek je?', voorWaarde, voorHtml);
     /* Bedrag */
-    var voorNu = o.voor === true ? q.voor : '';
+    var voorNu = o.voor === true ? q.voor : '', nAlle = tel({ voor: voorNu, prijs: '' });
     h += keus('prijs', 'Bedrag', 'Hoeveel mag het kosten?', ultNaam(ULT_PRIJS, q.prijs), ULT_PRIJS.map(function (x) {
       var aan = x[0] === (q.prijs || ''), n = tel({ voor: voorNu, prijs: x[0] });
-      return n === 0 && !aan ? '' : optie('prijs', x[0], link({ voor: q.voor, prijs: x[0], sort: q.sort }), x[1], aan, n);
+      /* geen cadeaus in dit bedrag, of precies dezelfde als bij 'Elk bedrag': geen keus */
+      return !aan && x[0] && n != null && (n === 0 || n === nAlle) ? '' : optie('prijs', x[0], link({ voor: q.voor, prijs: x[0], sort: q.sort }), x[1], aan, n);
     }).join(''), 'Het bedrag is de prijs bij de winkel, zonder verzendkosten. Een cadeau van precies € 25 valt onder Tot € 25.'); /* 3-12-2026 (werklijst S11) */
     if (q.prijs) wis.push([link({ voor: q.voor, sort: q.sort }), ultNaam(ULT_PRIJS, q.prijs, 1)]);
     /* Volgorde */
-    h += keus('sort', 'Volgorde', 'In welke volgorde?', ultNaam(ULT_SORT, q.sort), ULT_SORT.map(function (x) {
+    if (!(o.aantal < 3) || q.sort) h += keus('sort', 'Volgorde', 'In welke volgorde?', ultNaam(ULT_SORT, q.sort), ULT_SORT.map(function (x) {
       return optie('sort', x[0], link({ voor: q.voor, prijs: q.prijs, sort: x[0] }), x[1], x[0] === (q.sort || ''), null);
     }).join(''));
     if (q.sort) wis.push([link({ voor: q.voor, prijs: q.prijs }), ultNaam(ULT_SORT, q.sort, 1)]);
+    if (!h && !wis.length) return '';
     var uit = '<div class="ult-balk" role="group" aria-label="Kies voor wie, het bedrag en de volgorde"><div class="ult-rij">' + h + '</div></div>';
     if (wis.length) uit += '<div class="ult-wis">' + (o.aantal != null ? '<span class="ult-n">' + getal(o.aantal) + (o.aantal === 1 ? ' cadeau' : ' cadeaus') + '</span>' : '') +
       wis.map(function (x) { return '<a href="' + esc(x[0]) + '" aria-label="' + esc(x[1]) + ' weghalen">' + esc(x[1]) + ic('sluit') + '</a>'; }).join('') +
@@ -3343,7 +3348,7 @@
       var wsVoor = (!g.labels && g.vakken && !g.korting) ? (g.voorWie || GELEGENHEID_VOOR).map(function (slug) {
         var p2 = window.LK_PERSOON(slug); if (!p2) return null;
         if (basisAlles.filter(function (p) { return voorFilter(p, slug, hoofdPad); }).length < 1) return null;
-        return { naam: p2.kort, naar: hoofdPad + '/' + slug + '/', aan: !!(pv && pv.slug === slug) };
+        return { naam: p2.kort, naar: hoofdPad + '/' + slug + '/', aan: !!(pv && pv.slug === slug), tel: function (nq) { return basisAlles.filter(function (p) { return voorFilter(p, slug, hoofdPad) && binnenPrijs(p, nq.prijs); }).length; } };
       }).filter(Boolean) : [];
       if (wsVoor.length) wsVoor.unshift({ naam: 'Iedereen', naar: hoofdPad + '/', aan: !pv });
       var wsBoven = (g.eerlijk ? '<p class="eerlijk-regel">' + ic('vonk') + '<span>' + esc(g.eerlijk) + '</span></p>' : '') +
@@ -7882,7 +7887,29 @@
     return (VONK_KERSTW.test(t) && !(md >= 1101 && md <= 1225)) || (VONK_SINTW.test(t) && !(md >= 1015 && md <= 1205));
   }
   /* Hoeveel passende cadeaus zijn er voor deze persoon, dit moment en dit bedrag? */
+  var VTEL = {}, VTEL_N = -1;
   function vonkTel(q, bud) {
+    var n = LK.zichtbaar().length; if (n !== VTEL_N) { VTEL = {}; VTEL_N = n; }
+    var k = [q.voor, q.leeftijd || '', q.moment || 'iedereen', q.hobby || '', q.wat || '', bud].join('|');
+    return VTEL[k] === undefined ? (VTEL[k] = vonkTel1(Object.assign({}, q, { moment: q.moment || 'iedereen' }), bud)) : VTEL[k];
+  }
+  /* 30-12-2026 (Marius: 'doodlopende vragen, opties die eigenlijk niet te kiezen zijn'): een keuze staat er alleen als er minstens zes cadeaus achter zitten.
+     Een bedrag dat evenveel geeft als 'Maakt niet uit' is geen keus en valt weg. Blijft er alleen 'Maakt niet uit' over, dan slaat de Keuzehulp de vraag over. */
+  function vonkBedragen(q, BUDGET) {
+    var tot = vonkTel(q, 'geen');
+    return BUDGET.filter(function (o) { if (o.id === 'geen' || o.id === q.budget) return true; var n = vonkTel(q, o.id); return n >= 6 && n < tot; });
+  }
+  function vonkMomenten(q, lijst) {
+    return lijst.filter(function (o) { return o.id === 'iedereen' || o.id === q.moment || (vonkInSeizoen(o) && vonkBij(q, o.id) && vonkTel(Object.assign({}, q, { moment: o.id }), q.budget || 'geen') >= 6); });
+  }
+  /* Een link in 'Aanpassen' mag nooit naar een lege uitslag gaan: past het feest niet bij de nieuwe persoon, of is er niets in dat bedrag, dan wordt dat 'maakt niet uit'. */
+  function vonkHeel(nq) {
+    if (!nq.voor || !nq.moment || !nq.budget || (nq.voor === 'kind' && !nq.leeftijd)) return nq;
+    if (nq.moment !== 'iedereen' && (!vonkBij(nq, nq.moment) || vonkTel(nq, 'geen') < 6)) nq.moment = 'iedereen';
+    if (nq.budget !== 'geen' && vonkTel(nq, nq.budget) < 6) nq.budget = 'geen';
+    return nq;
+  }
+  function vonkTel1(q, bud) {
     var qq = Object.assign({}, q, { budget: bud }), lft = q.voor === 'kind' ? VONK_LEEFTIJD.filter(function (x) { return x.id === q.leeftijd; })[0] : null;
     var hobby = VONK_HOBBY.some(function (x) { return x.id === q.hobby; }) ? q.hobby : '';
     var B = vonkBasis(qq, lft, hobby), vms = vonkMomentSet(q.moment);
@@ -7921,17 +7948,20 @@
     zetTitel('Keuzehulp: in 3 vragen een cadeau');
     var V = window.LK_VONK;
     var kind = q.voor === 'kind', lft = kind ? VONK_LEEFTIJD.filter(function (x) { return x.id === q.leeftijd; })[0] : null;
+    /* 30-12-2026: vraag zonder echte keus overslaan (zie vonkBedragen) */
+    var BUDGET = PRIJZEN.map(function (p) { return { id: p.id === 'alle' ? 'geen' : p.id, label: p.id === 'alle' ? 'Maakt niet uit' : p.label }; });
+    if (q.voor && (!kind || lft) && !q.moment && vonkMomenten(q, V.moment).length < 2) q = Object.assign({}, q, { moment: 'iedereen' });
+    if (q.voor && (!kind || lft) && q.moment && !q.budget && vonkBedragen(q, BUDGET).length < 2) q = Object.assign({}, q, { budget: 'geen' });
     var stap = !q.voor ? 1 : (kind && !lft) ? 1.5 : !q.moment ? 2 : !q.budget ? 3 : 4;
     var stappen = kind ? [1, 1.5, 2, 3] : [1, 2, 3];
     var balk = '<div class="vonk-stapjes" aria-hidden="true">' + stappen.map(function (n) { return '<span class="' + (n <= stap ? 'aan' : '') + '"></span>'; }).join('') + '</div>';
     var kop = paginakop({ titel: 'Keuzehulp', tekst: 'Beantwoord 3 vragen. De Keuzehulp kiest direct passende cadeaus voor je.', kruimel: [{ tekst: 'Keuzehulp' }], klasse: 'vonk-kop' });
-    var BUDGET = PRIJZEN.map(function (p) { return { id: p.id === 'alle' ? 'geen' : p.id, label: p.id === 'alle' ? 'Maakt niet uit' : p.label }; });
     var label = function (lijst, id) { var x = lijst.find(function (o) { return o.id === id; }); return x ? x.label : id; };
 
     function vraag(titel, opties, sleutel) {
       /* 7-12-2026: na pakjesavond (6-12 t/m 14-10) geen Sinterklaas als feest. */
-      if (sleutel === 'moment') opties = opties.filter(function (o) { return o.id === q.moment || (vonkInSeizoen(o) && vonkBij(q, o.id)); });
-      if (sleutel === 'budget') opties = opties.filter(function (o) { return o.id === 'geen' || o.id === q.budget || vonkTel(q, o.id) >= 6; }); /* 28-12-2026: elk feest alleen in zijn eigen weken (data.js) */
+      if (sleutel === 'moment') opties = vonkMomenten(q, opties);
+      if (sleutel === 'budget') opties = vonkBedragen(q, opties); /* 28-12-2026: elk feest alleen in zijn eigen weken (data.js) */
       if (VONKF) return vfVraag(titel, opties, sleutel);
       return '<div class="vonk-vraag"><h2>' + titel + '</h2><div class="keuzes">' + opties.map(function (o) {
         var nq = Object.assign({}, q); nq[sleutel] = o.id; delete nq.mix;
@@ -8192,6 +8222,8 @@
         if (tipsBinnenBudget.indexOf(p) === -1 && winkelVrij(tipsBinnenBudget, p)) tipsBinnenBudget.push(p);
         return tipsBinnenBudget.length === 6;
       });
+      /* 30-12-2026: hooguit twee per winkel, maar liever zes tips dan een half lege pagina: dan aanvullen uit dezelfde winkel. */
+      if (tipsBinnenBudget.length < 6) zes.concat(alles).some(function (p) { if (tipsBinnenBudget.indexOf(p) === -1) tipsBinnenBudget.push(p); return tipsBinnenBudget.length >= 6; });
       zes = tipsBinnenBudget;
       if (!q.zes) {
         geh.per[sleutel] = zes.map(function (p) { return p.id; });
@@ -8251,7 +8283,8 @@
       var chipRij = function (opties, sl, huidig, extra) {
         return '<div class="chips filter-chips">' + opties.map(function (o) {
           var w = {}; w[sl] = huidig === o.id && sl === 'hobby' ? null : o.id; Object.assign(w, extra || {});
-          return '<a class="chip" href="' + adres(w) + '"' + (((huidig === o.id)) ? ' aria-current="true"' : '') + '>' + esc(o.label) + '</a>';
+          var heel = Object.assign({}, q); delete heel.mix; delete heel.zes; Object.keys(w).forEach(function (k) { if (w[k] === null) delete heel[k]; else heel[k] = w[k]; });
+          return '<a class="chip" href="' + maakAdres('/vonk', vonkHeel(heel)) + '"' + (((huidig === o.id)) ? ' aria-current="true"' : '') + '>' + esc(o.label) + '</a>';
         }).join('') + '</div>';
       };
       var eigenB = q.budget && !BUDGET.some(function (o) { return o.id === q.budget; }) ? [{ id: q.budget, label: prijsFilter(q.budget).label }] : [];
@@ -8260,10 +8293,10 @@
           '<div class="filter-kop"><strong>Aanpassen</strong><button type="button" class="filter-sluit" data-filter-dicht aria-label="Sluiten">' + ic('sluit') + '</button></div>' +
           '<h3>Voor wie</h3>' + chipRij(V.voor, 'voor', q.voor, { leeftijd: null }) +
           (q.voor === 'kind' ? '<h3>Leeftijd</h3>' + chipRij(VONK_LEEFTIJD, 'leeftijd', q.leeftijd) : '') +
-          '<h3>Moment</h3>' + chipRij(V.moment.filter(function (o) { return o.id === q.moment || (vonkInSeizoen(o) && !o.meer && vonkBij(q, o.id)); }), 'moment', q.moment) +
-          '<h3>Budget</h3>' + chipRij(eigenB.concat(BUDGET.filter(function (o) { return o.id === 'geen' || o.id === q.budget || vonkTel(q, o.id) >= 6; })), 'budget', q.budget) +
-          '<h3>Waar houdt ' + hijZij + ' van?</h3>' + chipRij(VONK_HOBBY, 'hobby', q.wat ? '' : hobby, { wat: null, zin: null, ook: null, ookwat: null }) +
-          '<h3>Soort cadeau</h3>' + chipRij([{ id: null, label: 'Maakt niet uit' }].concat(['origineel', 'praktisch', 'persoonlijk', 'grappig'].map(function (k) { return { id: k, label: SOORT_LABEL[k] }; })), 'soort', q.soort || null) +
+          '<h3>Moment</h3>' + chipRij(vonkMomenten(q, V.moment).filter(function (o) { return o.id === q.moment || !o.meer; }), 'moment', q.moment) +
+          (function () { var bl = eigenB.concat(vonkBedragen(q, BUDGET)); return bl.length > 1 ? '<h3>Budget</h3>' + chipRij(bl, 'budget', q.budget) : ''; })() +
+          (function () { var hl = VONK_HOBBY.filter(function (h) { return h.id === hobby || (!(h.id === 'drankje' && (kind || q.voor === 'tiener')) && vonkTel(Object.assign({}, q, { hobby: h.id, wat: '' }), q.budget) >= 6); }); return hl.length > 1 || hobby ? '<h3>Waar houdt ' + hijZij + ' van?</h3>' + chipRij(hl, 'hobby', q.wat ? '' : hobby, { wat: null, zin: null, ook: null, ookwat: null }) : ''; })() +
+          (function (sk) { return sk.length ? '<h3>Soort cadeau</h3>' + chipRij([{ id: null, label: 'Maakt niet uit' }].concat(sk.map(function (k) { return { id: k, label: SOORT_LABEL[k] }; })), 'soort', q.soort || null) : ''; })(['origineel', 'praktisch', 'persoonlijk', 'grappig'].filter(function (k) { return k === q.soort || alles.filter(function (p) { return heeftS(p, k); }).length >= 3; })) +
           '<div class="vonk-paneel-voet"><a class="knop knop-rand" href="/vonk">Opnieuw beginnen</a><button class="knop knop-goud" type="button" data-filter-dicht>Toon ' + alles.length + ' cadeaus</button></div>' +
         '</div></div>';
       /* Niets gevonden: eerlijk zeggen, en laten zien waar het wél zit (alleen opties die echt iets opleveren). */
@@ -8275,7 +8308,7 @@
           var n = vonkBasis(nq, nl, VONK_HOBBY.some(function (x) { return x.id === nq.hobby; }) ? nq.hobby : '').aantal();
           if (n) opties.push('<a class="chip" href="' + adres(wijz) + '">' + esc(tekst) + ' <small>(' + n + ')</small></a>');
         };
-        BUDGET.filter(function (o) { return o.id !== q.budget && (o.id === 'geen' || vonkTel(q, o.id) >= 6); }).forEach(function (o) { probeer({ budget: o.id }, o.id === 'geen' ? 'Elk budget' : o.label); });
+        vonkBedragen(q, BUDGET).filter(function (o) { return o.id !== q.budget; }).forEach(function (o) { probeer({ budget: o.id }, o.id === 'geen' ? 'Elk budget' : o.label); });
         if (q.moment !== 'iedereen') probeer({ moment: 'iedereen' }, 'Elk moment');
         if (q.voor !== 'iedereen') probeer({ voor: 'iedereen', leeftijd: null }, 'Voor iedereen');
         if (hobby && !q.wat) probeer({ hobby: null }, 'Zonder ' + label(VONK_HOBBY, hobby).toLowerCase());
@@ -8292,7 +8325,7 @@
          Alleen interesses waar binnen deze keuzes minstens 6 cadeaus achter zitten. Kiezen = nieuwe zes, en naar boven. */
       if (zes.length && !q.wat && !ook) {
         var telH = function (id) { var B2 = vonkBasis(q, lft, id); return B2.alle.filter(function (p) { return B2.hob(p) && (B2.pastVoor(p) || (p.voor || []).indexOf('iedereen') !== -1); }).length; };
-        var hobbies = VONK_HOBBY.filter(function (h) { return !(h.id === 'drankje' && (kind || q.voor === 'tiener')) && telH(h.id) >= 6; });
+        var hobbies = VONK_HOBBY.filter(function (h) { return !(h.id === 'drankje' && (kind || q.voor === 'tiener')) && telH(h.id) >= 6 && (h.id === hobby || vonkTel(Object.assign({}, q, { hobby: h.id }), q.budget) >= 6); });
         if (hobbies.length) persoonlijker = '<div class="vonk-pers">' + ic('vonk') + '<label><span>Nog persoonlijker? Waar houdt ' + hijZij + ' van?</span>' +
           '<select data-vonk-hobby="' + esc(adres({ hobby: '__H__', wat: null, zin: null, ook: null, ookwat: null })) + '">' +
           '<option value="">' + (hobby ? 'Alle interesses' : 'Kies een interesse') + '</option>' +
@@ -9934,7 +9967,7 @@
         { kop: 'Herinneringen vastleggen', tekst: 'Een wegwerpcamera die rondgaat, een boekje vol wensen of een instant camera voor foto’s die je meteen in een boekje plakt.',
           ids: ['hema-wegwerp-flits', 'invul-4d71b57459', 'beauti-0c66c55189', 'bol-9300000303263562', 'bol-9300000226738205'] }
       ],
-      slot: 'Meer uitjes staan bij <a href="/c/belevenissen">Belevenissen</a> en meer spellen bij <a href="/c/spellen-puzzels/partyspellen">Partyspellen</a>. Gratis opdrachten: <a href="/vrijgezellenfeest-opdrachten/">opdrachten en bingokaart</a>.' },
+      slot: 'Meer uitjes staan bij <a href="/c/belevenissen">Belevenissen</a> en meer spellen bij <a href="/c/spellen-puzzels/kaart-partyspellen/partyspellen">Partyspellen</a>. Gratis opdrachten: <a href="/vrijgezellenfeest-opdrachten/">opdrachten en bingokaart</a>.' },
     { slug: 'goede-voornemens', beeld: 'bol-30007dffbc', vakken: ['hobby/papier-planners', 'sport-outdoor/fitness-yoga', 'hobby'],
       titel: 'Goede voornemens: cadeaus die helpen met een goed begin van het jaar', kort: 'Meer bewegen, meer lezen, rust, creatief bezig zijn en slim plannen: kleine cadeaus die helpen.',
       intro: 'De meeste goede voornemens houden het een paar weken vol. Wat helpt: klein beginnen en iets hebben dat je eraan herinnert. Hier vind je per voornemen een paar cadeaus die dat makkelijker maken, voor iemand anders of gewoon voor jezelf. Je hoeft niet jarig te zijn om jezelf iets leuks te geven.',
