@@ -1,0 +1,4151 @@
+{
+ "datum": "2026-12-30",
+ "totaal": 11546,
+ "leeg": [
+  {
+   "naam": "Hond > Manden & kussens",
+   "adres": "/c/dieren/hond/manden-kussens/",
+   "n": 4
+  },
+  {
+   "naam": "Scheren & baard > Scheerapparaten & trimmers",
+   "adres": "/c/beauty-verzorging/scheren-baard/scheerapparaten-trimmers/",
+   "n": 5
+  },
+  {
+   "naam": "Hond > Riemen & halsbanden",
+   "adres": "/c/dieren/hond/riemen-halsbanden/",
+   "n": 5
+  },
+  {
+   "naam": "Bijbels & boeken > Psalmboeken",
+   "adres": "/c/christelijk/bijbels-boeken/psalmboeken/",
+   "n": 5
+  }
+ ],
+ "mager": [
+  {
+   "naam": "Gaming > Gamestoelen",
+   "adres": "/c/elektronica/gaming/gamestoelen/",
+   "n": 6
+  },
+  {
+   "naam": "Tablets, tv & slim wonen > Slimme speakers",
+   "adres": "/c/elektronica/tablets-tv-slim-wonen/slimme-speakers/",
+   "n": 6
+  },
+  {
+   "naam": "Woondecoratie > Spiegels",
+   "adres": "/c/wonen/woondecoratie/spiegels/",
+   "n": 6
+  },
+  {
+   "naam": "Papier & planners > Scrapbooking & origami",
+   "adres": "/c/hobby/papier-planners/scrapbooking-origami/",
+   "n": 6
+  },
+  {
+   "naam": "Darts > Flights & shafts",
+   "adres": "/c/sport-outdoor/darts/flights-shafts/",
+   "n": 6
+  },
+  {
+   "naam": "Darts > Verlichting & surrounds",
+   "adres": "/c/sport-outdoor/darts/verlichting-surrounds/",
+   "n": 6
+  },
+  {
+   "naam": "Fitness & yoga > Yoga & pilates",
+   "adres": "/c/sport-outdoor/fitness-yoga/yoga-pilates/",
+   "n": 6
+  },
+  {
+   "naam": "Fitness & yoga > Hardlopen",
+   "adres": "/c/sport-outdoor/fitness-yoga/hardlopen/",
+   "n": 6
+  },
+  {
+   "naam": "Water & strand > Blokarten & powerkiten",
+   "adres": "/c/belevenissen/water-strand/blokarten-powerkiten/",
+   "n": 6
+  },
+  {
+   "naam": "Hello Kitty & vriendjes > Beauty & badkamer",
+   "adres": "/c/speelgoed/hello-kitty/beauty/",
+   "n": 7
+  },
+  {
+   "naam": "KPop Demon Hunters > Kleding",
+   "adres": "/c/speelgoed/kpop-demon-hunters/kleding/",
+   "n": 7
+  },
+  {
+   "naam": "Lekkernijen > Noten & zoutjes",
+   "adres": "/c/eten-drinken/lekkernijen/noten-zoutjes/",
+   "n": 7
+  },
+  {
+   "naam": "Uitjes & natuur > Wandeltochten",
+   "adres": "/c/belevenissen/uitjes-natuur/wandeltochten/",
+   "n": 7
+  },
+  {
+   "naam": "Doop, belijdenis & kinderen > Speelgoed & cadeautjes",
+   "adres": "/c/christelijk/doop-belijdenis-kinderen/speelgoed-cadeautjes/",
+   "n": 7
+  },
+  {
+   "naam": "One Piece & anime > Jujutsu Kaisen",
+   "adres": "/c/speelgoed/one-piece-anime/jujutsu-kaisen/",
+   "n": 8
+  },
+  {
+   "naam": "Accessoires > Riemen & petten",
+   "adres": "/c/mode-sieraden/accessoires/riemen-petten/",
+   "n": 8
+  },
+  {
+   "naam": "Zelf maken > Sieraden maken",
+   "adres": "/c/hobby/zelf-maken/sieraden-maken/",
+   "n": 8
+  },
+  {
+   "naam": "Buiten leven > Vuurkorven & terrasverwarmers",
+   "adres": "/c/tuin-klussen/buiten-leven/vuurkorven-terrasverwarmers/",
+   "n": 8
+  },
+  {
+   "naam": "Boeken > Luisterboeken",
+   "adres": "/c/boeken-media/boeken/luisterboeken/",
+   "n": 8
+  },
+  {
+   "naam": "Leren & ontdekken > Luisterboxen (Toniebox)",
+   "adres": "/c/speelgoed/leren-ontdekken/luisterboxen-toniebox/",
+   "n": 9
+  },
+  {
+   "naam": "Hello Kitty & vriendjes > Games & spellen",
+   "adres": "/c/speelgoed/hello-kitty/games-spellen/",
+   "n": 9
+  },
+  {
+   "naam": "Tablets, tv & slim wonen > Tablets",
+   "adres": "/c/elektronica/tablets-tv-slim-wonen/tablets/",
+   "n": 9
+  },
+  {
+   "naam": "Tassen > Reisaccessoires",
+   "adres": "/c/mode-sieraden/tassen-portemonnees/reisaccessoires/",
+   "n": 9
+  },
+  {
+   "naam": "Schoenen & sloffen > Laarzen & boots",
+   "adres": "/c/mode-sieraden/schoenen-sloffen/laarzen-boots/",
+   "n": 9
+  },
+  {
+   "naam": "Lekkernijen > Warme chocolademelk",
+   "adres": "/c/eten-drinken/lekkernijen/warme-chocolademelk/",
+   "n": 9
+  },
+  {
+   "naam": "Buiten leven > Tuingereedschap",
+   "adres": "/c/tuin-klussen/buiten-leven/handgereedschap-tuin/",
+   "n": 9
+  },
+  {
+   "naam": "Muziek & films > Dvd & Blu-ray",
+   "adres": "/c/boeken-media/muziek-films/dvd-blu-ray/",
+   "n": 9
+  },
+  {
+   "naam": "Hello Kitty & vriendjes > Knuffels",
+   "adres": "/c/speelgoed/hello-kitty/knuffels/",
+   "n": 10
+  },
+  {
+   "naam": "KPop Demon Hunters > Tassen & hangers",
+   "adres": "/c/speelgoed/kpop-demon-hunters/tassen/",
+   "n": 10
+  },
+  {
+   "naam": "Pokémon > Andere verzamelkaarten",
+   "adres": "/c/spellen-puzzels/pokemon-verzamelkaarten/andere-verzamelkaarten/",
+   "n": 10
+  },
+  {
+   "naam": "Audio > Radio's",
+   "adres": "/c/elektronica/audio/radio-s/",
+   "n": 10
+  },
+  {
+   "naam": "Audio > Oordopjes",
+   "adres": "/c/elektronica/audio/oordopjes/",
+   "n": 10
+  },
+  {
+   "naam": "Tablets, tv & slim wonen > Slimme lampen & sfeerlicht",
+   "adres": "/c/elektronica/tablets-tv-slim-wonen/slimme-lampen-sfeerlicht/",
+   "n": 10
+  },
+  {
+   "naam": "Schoenen & sloffen > Sneakers",
+   "adres": "/c/mode-sieraden/schoenen-sloffen/sneakers/",
+   "n": 10
+  },
+  {
+   "naam": "Koffie & thee zetten > Koffie zetten",
+   "adres": "/c/koken-tafelen/koffie-thee-zetten/koffiemachines/",
+   "n": 10
+  },
+  {
+   "naam": "Bier & sterke drank > Wodka",
+   "adres": "/c/eten-drinken/bier-sterke-drank/wodka/",
+   "n": 10
+  },
+  {
+   "naam": "Fietsen & steps > Elektrische fietsen",
+   "adres": "/c/sport-outdoor/fietsen-steps/elektrische-fietsen/",
+   "n": 10
+  },
+  {
+   "naam": "Kat > Krabpalen & manden",
+   "adres": "/c/dieren/kat/krabpalen-manden/",
+   "n": 10
+  },
+  {
+   "naam": "Workshops, escape & proeven > Escape rooms",
+   "adres": "/c/belevenissen/workshops-escape-proeven/escape-rooms/",
+   "n": 10
+  },
+  {
+   "naam": "Workshops, escape & proeven > Puzzel- & speurtochten",
+   "adres": "/c/belevenissen/workshops-escape-proeven/puzzel-speurtochten/",
+   "n": 10
+  },
+  {
+   "naam": "Bijbels & boeken > Christelijke muziek",
+   "adres": "/c/christelijk/bijbels-boeken/christelijke-muziek/",
+   "n": 10
+  },
+  {
+   "naam": "Leren & ontdekken > Programmeren & robots",
+   "adres": "/c/speelgoed/leren-ontdekken/programmeren-robots/",
+   "n": 11
+  },
+  {
+   "naam": "Hello Kitty & vriendjes > Kleding & paraplu’s",
+   "adres": "/c/speelgoed/hello-kitty/kleding/",
+   "n": 11
+  },
+  {
+   "naam": "KPop Demon Hunters > Mokken & bekers",
+   "adres": "/c/speelgoed/kpop-demon-hunters/keuken/",
+   "n": 11
+  },
+  {
+   "naam": "One Piece & anime > Andere anime",
+   "adres": "/c/speelgoed/one-piece-anime/andere-anime/",
+   "n": 11
+  },
+  {
+   "naam": "Bier & sterke drank > Tequila",
+   "adres": "/c/eten-drinken/bier-sterke-drank/tequila/",
+   "n": 11
+  },
+  {
+   "naam": "Modelbouw > Modeltreinen",
+   "adres": "/c/hobby/modelbouw/modeltreinen/",
+   "n": 11
+  },
+  {
+   "naam": "Bestuurbare auto's > RC-auto's op brandstof",
+   "adres": "/c/hobby/rc-auto-s/rc-auto-s-op-brandstof/",
+   "n": 11
+  },
+  {
+   "naam": "Outdoor & avontuur > Hengelsport",
+   "adres": "/c/sport-outdoor/outdoor-avontuur/hengelsport/",
+   "n": 11
+  },
+  {
+   "naam": "Uitjes & natuur > Nog meer uitjes",
+   "adres": "/c/belevenissen/uitjes-natuur/nog-meer-uitjes/",
+   "n": 11
+  },
+  {
+   "naam": "Uitjes & natuur > Fietsen, steppen & scooteren",
+   "adres": "/c/belevenissen/uitjes-natuur/fietsen-steppen-scooteren/",
+   "n": 11
+  }
+ ],
+ "dubbel": [
+  [
+   {
+    "id": "bol-9300000180243940",
+    "titel": "Little Dutch knuffeldoekje hert, Fairy Garden",
+    "prijs": 12.99,
+    "shop": "bol",
+    "vak": "speelgoed/poppen-knuffels/knuffels"
+   },
+   {
+    "id": "bol-9300000180243924",
+    "titel": "Little Dutch knuffeldoekje Hert (Fairy Garden)",
+    "prijs": 11.29,
+    "shop": "bol",
+    "vak": "speelgoed/poppen-knuffels/knuffels"
+   }
+  ]
+ ],
+ "oud": [
+  {
+   "id": "bol-9300000163354878",
+   "titel": "Winmau PDC-set: Blade 6 dartbord met blauwe surround",
+   "prijs": 120,
+   "shop": "Amazon",
+   "vak": "sport-outdoor/darts/verlichting-surrounds",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9300000224716751",
+   "titel": "BRIO Builder ruimteraket (91 delen)",
+   "prijs": 31.38,
+   "shop": "Amazon",
+   "vak": "speelgoed/speelfiguren-voertuigen/racebanen-treinen",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9300000269049372",
+   "titel": "Lord M. – Arthur Japin",
+   "prijs": 26.99,
+   "shop": "Amazon",
+   "vak": "boeken-media/boeken/romans-thrillers",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "dc-2518147005",
+   "titel": "Hennessy XO cognac in geschenkdoos",
+   "prijs": 233.15,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/cognac",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-1078238160",
+   "titel": "Jameson Irish Whiskey",
+   "prijs": 24.95,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/whisky",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-1310137563",
+   "titel": "Belvedere wodka",
+   "prijs": 44.6,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/wodka",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "dc-1116946024",
+   "titel": "Grey Goose wodka (1 liter)",
+   "prijs": 46.95,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/wodka",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "dc-2479646222",
+   "titel": "Crystal Head Onyx wodka in schedelfles",
+   "prijs": 80.75,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/wodka",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "dc-2951570415",
+   "titel": "Suntory Haku Japanse wodka",
+   "prijs": 35.95,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/wodka",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-2770778184",
+   "titel": "Tignanello 2023 (Toscane, Italië)",
+   "prijs": 172,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rode-wijn",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-3004176108",
+   "titel": "Ciacci Piccolomini Brunello di Montalcino 2020",
+   "prijs": 80.65,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rode-wijn",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-2620875218",
+   "titel": "Allegrini Amarone della Valpolicella 2021",
+   "prijs": 68.7,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rode-wijn",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-2170541655",
+   "titel": "Graham's 30 jaar Tawny port",
+   "prijs": 101.8,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/port-dessertwijn",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-1652149584",
+   "titel": "Veuve Clicquot Brut Yellow Label champagne in geschenkdoos",
+   "prijs": 57,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/champagne",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-391537950",
+   "titel": "Ruinart Blanc de Blancs champagne",
+   "prijs": 99.75,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/champagne",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-2163335415",
+   "titel": "Riedel Ouverture champagneglazen (set van 2)",
+   "prijs": 25,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/drankaccessoires/glazen-karaffen",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-2096174492",
+   "titel": "Muga Rioja 2022",
+   "prijs": 25.3,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rode-wijn",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-1774276360",
+   "titel": "Cune Imperial Reserva 2020 (Rioja)",
+   "prijs": 25.85,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rode-wijn",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-1680371208",
+   "titel": "Cune Gran Reserva 2019 (Rioja)",
+   "prijs": 18.4,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rode-wijn",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-2059774751",
+   "titel": "Ramón Bilbao Reserva 2019 (Rioja)",
+   "prijs": 15.3,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rode-wijn",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-2042172830",
+   "titel": "Pesquera Crianza 2023 (Ribera del Duero)",
+   "prijs": 19.75,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rode-wijn",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "dc-3051279959",
+   "titel": "Prunotto Moscato d'Asti 2025",
+   "prijs": 19.55,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/prosecco-cava",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "lego-11380",
+   "titel": "LEGO Icons racefiets (11380)",
+   "prijs": 79.99,
+   "shop": "bol",
+   "vak": "speelgoed/bouwen/lego",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "lego-11381",
+   "titel": "LEGO Icons Jaguar E-Type (11381)",
+   "prijs": 104.99,
+   "shop": "bol",
+   "vak": "speelgoed/bouwen/lego",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "wk-0531720",
+   "titel": "Graham's 20 Year Old Tawny Port in koker (20 cl)",
+   "prijs": 19.95,
+   "shop": "Wijnkring",
+   "vak": "eten-drinken/wijn-bubbels/port-dessertwijn",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "wk-0532390",
+   "titel": "Graham's 40 Year Old Tawny Port (in luxe houten kist)",
+   "prijs": 215,
+   "shop": "Wijnkring",
+   "vak": "eten-drinken/wijn-bubbels/port-dessertwijn",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "pry-k1614",
+   "titel": "Gouden kralenarmband met hartslotje",
+   "prijs": 24.2,
+   "shop": "Prydligt",
+   "vak": "mode-sieraden/sieraden/armbanden",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "lego-72046",
+   "titel": "LEGO Game Boy (72046)",
+   "prijs": 174,
+   "shop": "Coolblue",
+   "vak": "speelgoed/bouwen/lego",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000233155918",
+   "titel": "Squishmallows Pikachu (35 cm)",
+   "prijs": 30.34,
+   "shop": "Amazon",
+   "vak": "speelgoed/poppen-knuffels/squishmallows",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9300000150694924",
+   "titel": "Crayola Pokémon-kunstenaarskoffer (115 delen)",
+   "prijs": 29.99,
+   "shop": "Amazon",
+   "vak": "speelgoed/knutselen/tekenen-kleuren",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9300000146923717",
+   "titel": "Pokémon: stap voor stap leren tekenen",
+   "prijs": 19.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "bol-9300000145384800",
+   "titel": "Squishmallows Hello Kitty (30 cm)",
+   "prijs": 23.99,
+   "shop": "Amazon",
+   "vak": "speelgoed/poppen-knuffels/squishmallows",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "bol-9300000196801615",
+   "titel": "Nerf Minecraft-boog",
+   "prijs": 23.99,
+   "shop": "Amazon",
+   "vak": "speelgoed/buiten-spelen/buitenspellen-ballen",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "amz-b0hky1v4y9",
+   "titel": "Space Dinos: kleurboek met dino’s in de ruimte",
+   "prijs": 7.44,
+   "shop": "Amazon",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-06"
+  },
+  {
+   "id": "amz-b0hmjp8cbl",
+   "titel": "Space Dinos Technology Edition: kleurboek met raketten en maanwagens",
+   "prijs": 7.44,
+   "shop": "Amazon",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-06"
+  },
+  {
+   "id": "amz-b0hmfl6pg4",
+   "titel": "Dinos at Work: kleurboek met dino’s en voertuigen",
+   "prijs": 7.44,
+   "shop": "Amazon",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-06"
+  },
+  {
+   "id": "amz-b0hn1xkg2s",
+   "titel": "Dinos on Vacation: kleurboek met dino’s op reis",
+   "prijs": 7.44,
+   "shop": "Amazon",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-06"
+  },
+  {
+   "id": "amz-b0hmfl96b8",
+   "titel": "Dino Christmas Adventures: kerstkleurboek met dino’s",
+   "prijs": 7.44,
+   "shop": "Amazon",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-06"
+  },
+  {
+   "id": "amz-b0hl242jc8",
+   "titel": "Dinos Halloween: griezelig leuk kleurboek met dino’s",
+   "prijs": 7.44,
+   "shop": "Amazon",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-06"
+  },
+  {
+   "id": "bol-9300000322634439",
+   "titel": "NIVEA MEN adventskalender",
+   "prijs": 62.09,
+   "shop": "Joybuy",
+   "vak": "beauty-verzorging/giftsets/giftsets-voor-hem",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "bol-9200000105015747",
+   "titel": "Handboek voor opa's en oma's",
+   "prijs": 16.99,
+   "shop": "Amazon",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "dc-2491246453",
+   "titel": "El Jimador Blanco tequila",
+   "prijs": 26.95,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/tequila",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9200000104835927",
+   "titel": "SES dino-ei uitbroeden",
+   "prijs": 8.82,
+   "shop": "Amazon",
+   "vak": "speelgoed/leren-ontdekken/experimenteren-wetenschap",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9300000244477211",
+   "titel": "NIVEA MEN cadeauset Power Anti-Age",
+   "prijs": 19.99,
+   "shop": "Joybuy",
+   "vak": "beauty-verzorging/giftsets/giftsets-voor-hem",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "bol-9300000187294796",
+   "titel": "Marshall Willen II mini-speaker – kies je kleur",
+   "prijs": 89,
+   "shop": "Amazon",
+   "vak": "elektronica/audio/bluetooth-speakers",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9300000226738205",
+   "titel": "Polaroid Now Gen 3 instant camera – kies je kleur",
+   "prijs": 98,
+   "shop": "Amazon",
+   "vak": "elektronica/foto-video/camera-s-instant-camera-s",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9300000132852206",
+   "titel": "Het te gekke invulboek van oma, opa en kleinkind",
+   "prijs": 13.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000176344032",
+   "titel": "De ark van Noach met geluiden",
+   "prijs": 14.99,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/doop-belijdenis-kinderen/kinderbijbels-boeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000167796261",
+   "titel": "PLAYMOBIL Junior Ark van Noach om mee te nemen (71681)",
+   "prijs": 31.49,
+   "shop": "Amazon",
+   "vak": "christelijk/doop-belijdenis-kinderen/speelgoed-cadeautjes",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9300000250371014",
+   "titel": "Bijbels dagboek 2027",
+   "prijs": 15.99,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/christelijke-boeken",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000169368629",
+   "titel": "Creatief stoer Bijbels dagboek",
+   "prijs": 13.99,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/christelijke-boeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000087743317",
+   "titel": "Zij Lacht gebedenboek",
+   "prijs": 15.99,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/christelijke-boeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000124200796",
+   "titel": "Makkelijk met Miljuschka (kookboek)",
+   "prijs": 22.5,
+   "shop": "Amazon",
+   "vak": "boeken-media/boeken/kookboeken",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9300000243671138",
+   "titel": "LEGO grote Kerstman-minifiguur (40820)",
+   "prijs": 49.99,
+   "shop": "bol",
+   "vak": "speelgoed/bouwen/lego",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "dc-1181737344",
+   "titel": "Roberto Cavalli wodka",
+   "prijs": 39.15,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/wodka",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "dc-2474446086",
+   "titel": "Cîroc Pineapple wodka",
+   "prijs": 50.9,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/wodka",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000236927582",
+   "titel": "HSV Vrouwendagboek",
+   "prijs": 25.99,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/christelijke-boeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000337284179",
+   "titel": "Kleurboek bij de HSV Kinderbijbel",
+   "prijs": 18.99,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/doop-belijdenis-kinderen/kinderbijbels-boeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "amz-b0gznp93jv",
+   "titel": "Wera gereedschap-adventskalender 2026 (24-delig)",
+   "prijs": 45.71,
+   "shop": "Amazon",
+   "vak": "tuin-klussen/buiten-leven/handgereedschap",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0dblqhry5",
+   "titel": "Alpi Nature thee-adventskalender 2026 (24 soorten)",
+   "prijs": 29.99,
+   "shop": "Amazon",
+   "vak": "eten-drinken/lekkernijen/thee",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0h3p928j7",
+   "titel": "Mini-boekjes-adventskalender 2026 (24 klassiekers)",
+   "prijs": 23.99,
+   "shop": "Amazon",
+   "vak": "hobby/papier-planners/agenda-s-planners",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0h6hy6473",
+   "titel": "Beauty-adventskalender 2026 (24 cosmeticaverrassingen)",
+   "prijs": 39.99,
+   "shop": "Amazon",
+   "vak": "beauty-verzorging/giftsets/giftsets-voor-haar",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0h6lx7nn5",
+   "titel": "UCANBE make-up-adventskalender 2026 (24 dagen)",
+   "prijs": 32.99,
+   "shop": "Amazon",
+   "vak": "beauty-verzorging/make-up-haar/make-up",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0gr96fwxr",
+   "titel": "UNGLINGA proefjes-adventskalender 2026 (voor kinderen)",
+   "prijs": 20.99,
+   "shop": "Amazon",
+   "vak": "speelgoed/leren-ontdekken/experimenteren-wetenschap",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b09b2s8wkd",
+   "titel": "Amazon Echo Show 5 (3e generatie)",
+   "prijs": 119.99,
+   "shop": "Amazon",
+   "vak": "elektronica/tablets-tv-slim-wonen/slimme-speakers",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0b39hhvgv",
+   "titel": "Ravensburger Pokémon-puzzel: Pikachu en zijn vriendjes (2 x 24)",
+   "prijs": 7.31,
+   "shop": "Amazon",
+   "vak": "spellen-puzzels/puzzels/kinderpuzzels",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b09vt565j8",
+   "titel": "Clementoni Minnie Mouse-puzzel (30 stukjes)",
+   "prijs": 18.64,
+   "shop": "Amazon",
+   "vak": "spellen-puzzels/puzzels/kinderpuzzels",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b07my1tm6h",
+   "titel": "Clementoni eerste puzzels: wilde dieren (2 tot 5 stukjes)",
+   "prijs": 9.99,
+   "shop": "Amazon",
+   "vak": "spellen-puzzels/puzzels/kinderpuzzels",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b09f6n8sv9",
+   "titel": "Kruiden- en specerijen-adventskalender (24 potjes)",
+   "prijs": 45.99,
+   "shop": "Amazon",
+   "vak": "eten-drinken/lekkernijen/sauzen-kruiden",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0clcmzs2r",
+   "titel": "Hete sauzen-adventskalender 2026 (24 flesjes)",
+   "prijs": 39.99,
+   "shop": "Amazon",
+   "vak": "eten-drinken/lekkernijen/sauzen-kruiden",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0h4fv16v7",
+   "titel": "D&D-dobbelstenen-adventskalender 2026",
+   "prijs": 21.57,
+   "shop": "Amazon",
+   "vak": "spellen-puzzels/kaart-partyspellen/kaart-dobbelspellen",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0hfr453hw",
+   "titel": "BBQ-adventskalender 2026 met grillgereedschap",
+   "prijs": 50.99,
+   "shop": "Amazon",
+   "vak": "tuin-klussen/buiten-leven/bbq-buitenkoken",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0ffstgpqw",
+   "titel": "Outdoor-adventskalender voor heren (24 campingtools)",
+   "prijs": 33.99,
+   "shop": "Amazon",
+   "vak": "sport-outdoor/outdoor-avontuur/kampeerspullen",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0h7w2fvsd",
+   "titel": "Geurkaarsen-adventskalender 2026 (24 kaarsjes)",
+   "prijs": 55.99,
+   "shop": "Amazon",
+   "vak": "wonen/kaarsen-geur/geurkaarsen",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0cb6fkpy7",
+   "titel": "Edelsteentjes-adventskalender (24 stenen)",
+   "prijs": 18.69,
+   "shop": "Amazon",
+   "vak": "speelgoed/leren-ontdekken/experimenteren-wetenschap",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0drvjk17m",
+   "titel": "Gouden ticket om zelf te vullen (2 kraskaarten)",
+   "prijs": 4.49,
+   "shop": "Amazon",
+   "vak": "spellen-puzzels/kaart-partyspellen/kaart-dobbelspellen",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0b3tdry1m",
+   "titel": "Gastenboek “Een legende gaat met pensioen”",
+   "prijs": 11.99,
+   "shop": "Amazon",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0cnkf8w3q",
+   "titel": "Tegeltje “Succes met betere collega’s vinden dan wij”",
+   "prijs": 9.95,
+   "shop": "Amazon",
+   "vak": "wonen/woondecoratie/wanddecoratie-posters",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0g3hmpmjf",
+   "titel": "Mok “Het beste voor je nieuwe baan… Verrader!”",
+   "prijs": 17.99,
+   "shop": "Amazon",
+   "vak": "koken-tafelen/mokken-glazen/mokken-theeglazen",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0dcw33ywj",
+   "titel": "Notitieboek “Gecertificeerd beste collega ter wereld”",
+   "prijs": 5.98,
+   "shop": "Amazon",
+   "vak": "hobby/papier-planners/notitieboeken",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-9465708399",
+   "titel": "Boek “Tot ziens, collega!” (afscheidsboek voor het team)",
+   "prijs": 16.95,
+   "shop": "Amazon",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0hgq4q3pd",
+   "titel": "Pet “Officieel met pensioen”",
+   "prijs": 10.99,
+   "shop": "Amazon",
+   "vak": "mode-sieraden/accessoires/riemen-petten",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b0bk9sm1lg",
+   "titel": "Nightmare Before Christmas-pyjama voor het hele gezin",
+   "prijs": 27,
+   "shop": "Amazon",
+   "vak": "mode-sieraden/kleding/pyjama-s-badjassen",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-9065395156",
+   "titel": "HSV Bijbel “Dagelijkse Broodkruimels”",
+   "prijs": 25,
+   "shop": "Amazon",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-9065395083",
+   "titel": "HSV Journal Bijbel (met ruimte voor aantekeningen)",
+   "prijs": 55,
+   "shop": "Amazon",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-9065393749",
+   "titel": "HSV-Studiebijbel",
+   "prijs": 95,
+   "shop": "Amazon",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-9065394834",
+   "titel": "HSV Bijbel in groen leer met duimgrepen (met koker)",
+   "prijs": 95,
+   "shop": "Amazon",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-9089122303",
+   "titel": "NBG-51 Bijbel (paperback)",
+   "prijs": 19.95,
+   "shop": "Amazon",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b09sg9bb7m",
+   "titel": "ETUOLIFE kaarsen maken set met sojawas",
+   "prijs": 14.86,
+   "shop": "Amazon",
+   "vak": "hobby/zelf-maken/kaarsen-zeep-maken",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "amz-b09c7k7gr8",
+   "titel": "Figured'Art diamond painting eenhoorn (40 x 50 cm)",
+   "prijs": 29.9,
+   "shop": "Amazon",
+   "vak": "hobby/handwerken/diamond-painting",
+   "gecontroleerd": "2026-10-25"
+  },
+  {
+   "id": "bol-9300000240443530",
+   "titel": "Lattafa Yara Moi parfumolie (20 ml)",
+   "prijs": 16.99,
+   "shop": "Amazon",
+   "vak": "beauty-verzorging/parfum/damesparfum",
+   "gecontroleerd": "2026-11-15"
+  },
+  {
+   "id": "cl-28102",
+   "titel": "Authentic Models zakhorloge Royal Navy",
+   "prijs": 69,
+   "shop": "Countrylifestyle",
+   "vak": "mode-sieraden/horloges/herenhorloges",
+   "gecontroleerd": "2026-10-30"
+  },
+  {
+   "id": "bol-9200000051833314",
+   "titel": "Brieven aan mijn lief: schrijf nu, open later",
+   "prijs": 16.99,
+   "shop": "bol",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000223645302",
+   "titel": "Nintendo Switch 2",
+   "prijs": 430.94,
+   "shop": "Amazon",
+   "vak": "elektronica/gaming/consoles",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9300000034103256",
+   "titel": "Hot Wheels Mario Kart Regenboog Raceset",
+   "prijs": 84.99,
+   "shop": "Amazon",
+   "vak": "speelgoed/speelfiguren-voertuigen/speelgoedauto-s-garages",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9200000125025508",
+   "titel": "Animal Crossing: New Horizons (Switch)",
+   "prijs": 45.99,
+   "shop": "Amazon",
+   "vak": "elektronica/gaming/games-nintendo-switch",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9300000234106716",
+   "titel": "007 First Light (PS5)",
+   "prijs": 55,
+   "shop": "Coolblue",
+   "vak": "elektronica/gaming/games-playstation",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9200000122182194",
+   "titel": "Perplexus Beast 3D-Doolhofspel",
+   "prijs": 13.46,
+   "shop": "Amazon",
+   "vak": "spellen-puzzels/breinbrekers-escape/escape-room-breinbrekers",
+   "gecontroleerd": "2026-11-14"
+  },
+  {
+   "id": "bol-9300000171452105",
+   "titel": "Little Dutch babyboek Mijn eerste jaar",
+   "prijs": 12.95,
+   "shop": "bol",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000147583964",
+   "titel": "Het te gekke zussen invulboek",
+   "prijs": 13.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "drm-m-0f8b0c4d6b",
+   "titel": "Dr. Martens Rick Owens laarzen met Stalen neus",
+   "prijs": 370,
+   "shop": "Dr. Martens",
+   "vak": "mode-sieraden/schoenen-sloffen/laarzen-boots",
+   "gecontroleerd": "2026-10-31"
+  },
+  {
+   "id": "nedg-8b50e2d844",
+   "titel": "Pokémon Jigglypuff ledlamp (25 cm)",
+   "prijs": 28,
+   "shop": "Nedgame",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "supz-91eb795c4c",
+   "titel": "Pokéball-mok",
+   "prijs": 19,
+   "shop": "Superzero",
+   "vak": "koken-tafelen/mokken-glazen/mokken-theeglazen",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "emp-1b75c906ec",
+   "titel": "Pokémon-horloge Evoli en Pikachu",
+   "prijs": 21.99,
+   "shop": "EMP",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/kleding",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "emp-00dd1f4812",
+   "titel": "Disney adventskalender 2026",
+   "prijs": 53.99,
+   "shop": "EMP",
+   "vak": "hobby/papier-planners/agenda-s-planners",
+   "gecontroleerd": "2026-11-10"
+  },
+  {
+   "id": "nedg-5aacc8cc59",
+   "titel": "PlayStation-kersttrui",
+   "prijs": 44,
+   "shop": "Nedgame",
+   "vak": "mode-sieraden/kleding/kersttruien",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000322634455",
+   "titel": "NIVEA Teen adventskalender (12 dagen)",
+   "prijs": 34.49,
+   "shop": "Joybuy",
+   "vak": "beauty-verzorging/giftsets/giftsets-voor-haar",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "nedgam-1df0951995",
+   "titel": "Pokémon Squishmallow Eevee (35 cm)",
+   "prijs": 29.99,
+   "shop": "Nedgame",
+   "vak": "speelgoed/poppen-knuffels/squishmallows",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000248996731",
+   "titel": "Kleurboek voor fans van KPop Demon Hunters",
+   "prijs": 11.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bellat-cee628147d",
+   "titel": "Foute kerstbretels met kerstprint",
+   "prijs": 6.99,
+   "shop": "Bellatio",
+   "vak": "mode-sieraden/accessoires/riemen-petten",
+   "gecontroleerd": "2026-11-20"
+  },
+  {
+   "id": "bellat-39d86aa14d",
+   "titel": "Foute kerstmuts Ho Ho Ho met lampjes",
+   "prijs": 7.99,
+   "shop": "Bellatio",
+   "vak": "mode-sieraden/accessoires/sjaals-mutsen",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "nedgam-aae4a4588e",
+   "titel": "Tamagotchi Connection Dainty Bows",
+   "prijs": 34.99,
+   "shop": "Nedgame",
+   "vak": "elektronica/gadgets/fun-retro-gadgets",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000148509593",
+   "titel": "Carolina Herrera Good Girl Blush eau de parfum (30 ml)",
+   "prijs": 48.69,
+   "shop": "Joybuy",
+   "vak": "beauty-verzorging/parfum/damesparfum",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "hema-a0470135e0",
+   "titel": "HEMA bagagetracker",
+   "prijs": 13.99,
+   "shop": "HEMA",
+   "vak": "mode-sieraden/accessoires/sleutelhangers",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "smartp-b72ac80821",
+   "titel": "Gastenboek met eigen foto en tekst",
+   "prijs": 21.99,
+   "shop": "Smartphoto",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000359891054",
+   "titel": "Boek “Eindelijk met pensioen, en nu?”",
+   "prijs": 16.95,
+   "shop": "bol",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000237004451",
+   "titel": "52 keer pret op het toilet – pensioen-editie",
+   "prijs": 8.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000065875609",
+   "titel": "Boek “Zin in je pensioen”",
+   "prijs": 20,
+   "shop": "bol",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000072014713",
+   "titel": "Invulboek “Bedankt juf, bedankt meester”",
+   "prijs": 19.95,
+   "shop": "bol",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9200000126688201",
+   "titel": "Dankbaarheidsdagboek",
+   "prijs": 15.45,
+   "shop": "bol",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9200000072365497",
+   "titel": "Toiletgastenboek",
+   "prijs": 7.99,
+   "shop": "bol",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "superz-f16bbf44cc",
+   "titel": "Game Boy-mok die verandert als hij warm wordt",
+   "prijs": 15,
+   "shop": "Superzero",
+   "vak": "koken-tafelen/mokken-glazen/mokken-theeglazen",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000182077276",
+   "titel": "Reisdagboek van WeAreTravellers",
+   "prijs": 18.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000083339892",
+   "titel": "Reisdagboek voor de camper",
+   "prijs": 20,
+   "shop": "bol",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000225512276",
+   "titel": "Het leukste reisdagboek",
+   "prijs": 12.05,
+   "shop": "bol",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000064090979",
+   "titel": "Boek “999 vragen om te stellen voordat je gaat trouwen”",
+   "prijs": 17.5,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000091505917",
+   "titel": "Kraambezoekboek van Pauline Oud",
+   "prijs": 15.95,
+   "shop": "bol",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000113297269",
+   "titel": "Invulboek “Mooie woorden” voor het kraambezoek",
+   "prijs": 14.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000102241017",
+   "titel": "Zwangerschapsdagboek “Mijn 9 maanden”",
+   "prijs": 19.95,
+   "shop": "bol",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000023961179",
+   "titel": "Animal Crossing lamp met logo",
+   "prijs": 14.99,
+   "shop": "Nedgame",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000175725315",
+   "titel": "LEGO Japanse abrikoos (10369)",
+   "prijs": 21.99,
+   "shop": "Amazon",
+   "vak": "speelgoed/bouwen/lego",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9200000002753781",
+   "titel": "Opinel No. 8 zakmes (carbonstaal)",
+   "prijs": 14.43,
+   "shop": "Amazon",
+   "vak": "sport-outdoor/outdoor-avontuur/noodpakket-survival",
+   "gecontroleerd": "2026-11-16"
+  },
+  {
+   "id": "boeken-b4ca80eae9",
+   "titel": "Kralenset om vriendschapsarmbandjes te maken",
+   "prijs": 16.99,
+   "shop": "Boekenwereld",
+   "vak": "hobby/zelf-maken/sieraden-maken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "joybuy-b670344450",
+   "titel": "ECOODA carbon baarshengel",
+   "prijs": 39.99,
+   "shop": "Joybuy",
+   "vak": "sport-outdoor/outdoor-avontuur/hengelsport",
+   "gecontroleerd": "2026-11-16"
+  },
+  {
+   "id": "t2-boekenwereld-9b089c0e22",
+   "titel": "Bijbel met psalmen (HSV), hardcover met eucalyptusprint",
+   "prijs": 52.5,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "t2-boekenwereld-0f1e45659a",
+   "titel": "Bijbel met psalmen (HSV), hardcover met bloemen",
+   "prijs": 55,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "t2-boekenwereld-ea8c4dee66",
+   "titel": "Bijbel met psalmen (HSV), blauw",
+   "prijs": 52.5,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "t2-boekenwereld-d7c5f55df2",
+   "titel": "Bijbel met psalmen (HSV), bruin",
+   "prijs": 45,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "t2-boekenwereld-2f6b325332",
+   "titel": "Bijbel (HSV) in groen leer met duimgrepen",
+   "prijs": 95,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "t2-boekenwereld-9780a9fcfa",
+   "titel": "Bijbel (HSV) in bruin kunstleer",
+   "prijs": 65,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "t2-boekenwereld-0f4dcaa917",
+   "titel": "Mijn doopbijbel",
+   "prijs": 17.99,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/doop-belijdenis-kinderen/doop",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "t2-boekenwereld-48a9c917d6",
+   "titel": "Gefeliciteerd met je belijdenis (boekje)",
+   "prijs": 13.99,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/doop-belijdenis-kinderen/belijdenis",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "t2-boekenwereld-eeac7dc45b",
+   "titel": "Psalmen met 21 gebedsmomenten",
+   "prijs": 24.95,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/christelijke-boeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "t2-boekenwereld-e815766cba",
+   "titel": "O'Baby babyshowerboek",
+   "prijs": 19.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "t2-boekenwereld-b0e9d04a02",
+   "titel": "Het dikke doeboek voor zwangere mensen",
+   "prijs": 14.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "t2-boekenwereld-5ac1708068",
+   "titel": "Zwangerschapsboek voor mannen",
+   "prijs": 17.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "t2-boekenwereld-c8dc9b1642",
+   "titel": "Mijn zwangerschapsjournal",
+   "prijs": 15.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "decantalo-ccd89e40ae",
+   "titel": "Ama Impossible alcoholvrije pétillant naturel",
+   "prijs": 15.3,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/alcoholvrij/alcoholvrije-wijn-bier",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "a-emp-1fd51a7d4e",
+   "titel": "Snoopy kersttrui oversize (dames)",
+   "prijs": 44.9,
+   "shop": "EMP",
+   "vak": "mode-sieraden/kleding/kersttruien",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "a-emp-dd262961e9",
+   "titel": "Harry Potter adventskalender in een koffer",
+   "prijs": 107.99,
+   "shop": "EMP",
+   "vak": "speelgoed/speelfiguren-voertuigen/actiefiguren-superhelden",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "t2-nedgame-cd9217ee6b",
+   "titel": "Marvel Funko Pocket Pop! adventskalender",
+   "prijs": 44,
+   "shop": "Nedgame",
+   "vak": "speelgoed/speelfiguren-voertuigen/actiefiguren-superhelden",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "joybuy-5ec8ad0448",
+   "titel": "Kerstkleed beer in een cadeaudoos (80 x 68 cm)",
+   "prijs": 9.99,
+   "shop": "Joybuy",
+   "vak": "wonen/woontextiel/vloerkleden",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "joybuy-9d8623a07e",
+   "titel": "Mendale oversized hoodie deken, extra dik en zacht",
+   "prijs": 14.99,
+   "shop": "Joybuy",
+   "vak": "wonen/woontextiel/plaids",
+   "gecontroleerd": "2026-11-18"
+  },
+  {
+   "id": "westwing-541ce4ddbb",
+   "titel": "Ralph Lauren Home wollen sierkussen RL Bear",
+   "prijs": 329,
+   "shop": "Westwing",
+   "vak": "wonen/woontextiel/kussens",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "joybuy-f0da97b96f",
+   "titel": "De'Longhi Nespresso Lattissima One (zwart)",
+   "prijs": 171,
+   "shop": "Joybuy",
+   "vak": "koken-tafelen/koffie-thee-zetten/koffiemachines",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "westwing-af91a1a97d",
+   "titel": "Vondels mondgeblazen kersthanger notenkraker",
+   "prijs": 21.99,
+   "shop": "Westwing",
+   "vak": "wonen/kerstdecoratie/kerstballen-hangers",
+   "gecontroleerd": "2026-11-20"
+  },
+  {
+   "id": "cb-dji-flip",
+   "titel": "DJI Flip drone met afstandsbediening",
+   "prijs": 349,
+   "shop": "Coolblue",
+   "vak": "elektronica/foto-video/drones",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "jb-fitbit-charge6",
+   "titel": "Fitbit Charge 6 activity tracker – kies je kleur",
+   "prijs": 79.98,
+   "shop": "Joybuy",
+   "vak": "elektronica/smartwatches/activity-trackers",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "jb-huawei-band10",
+   "titel": "Huawei Band 10 activity tracker",
+   "prijs": 39.96,
+   "shop": "Joybuy",
+   "vak": "elektronica/smartwatches/activity-trackers",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "cb-psvr2",
+   "titel": "Sony PlayStation VR2 (voor PS5)",
+   "prijs": 449,
+   "shop": "Coolblue",
+   "vak": "elektronica/gaming/vr-brillen",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cb-psvr2-laad",
+   "titel": "Oplaadstation voor PS VR2-controllers",
+   "prijs": 47.99,
+   "shop": "Coolblue",
+   "vak": "elektronica/gaming/vr-brillen",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cb-quest-hoes",
+   "titel": "BlueBuilt beschermhoes voor Meta Quest 3/3S",
+   "prijs": 44.99,
+   "shop": "Coolblue",
+   "vak": "elektronica/gaming/vr-brillen",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cb-sonic-racing",
+   "titel": "Sonic Racing: CrossWorlds (Switch)",
+   "prijs": 40.99,
+   "shop": "Coolblue",
+   "vak": "elektronica/gaming/games-nintendo-switch",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "ned-switch-oled-mario",
+   "titel": "Nintendo Switch OLED Mario Red Edition",
+   "prijs": 249,
+   "shop": "Nedgame",
+   "vak": "elektronica/gaming/consoles",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "westwing-35afdfbdd0",
+   "titel": "Erbario Toscano diffuser Pesca Sambac (fruity & floral), 250 ml",
+   "prijs": 54.99,
+   "shop": "Westwing",
+   "vak": "wonen/kaarsen-geur/huisgeuren-geurstokjes",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "westwing-26c990229a",
+   "titel": "Culti Milano diffuser Elie Saab (sinaasappel & cederhout), 500 ml",
+   "prijs": 84.99,
+   "shop": "Westwing",
+   "vak": "wonen/kaarsen-geur/huisgeuren-geurstokjes",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "bol-9300000195166339",
+   "titel": "Karella CB-Smart elektronisch dartbord",
+   "prijs": 149.95,
+   "shop": "Amazon",
+   "vak": "sport-outdoor/darts/elektronische-dartborden",
+   "gecontroleerd": "2026-11-14"
+  },
+  {
+   "id": "bol-9200000022086028",
+   "titel": "Karella CB-90 elektronisch dartbord",
+   "prijs": 159.95,
+   "shop": "Amazon",
+   "vak": "sport-outdoor/darts/elektronische-dartborden",
+   "gecontroleerd": "2026-11-14"
+  },
+  {
+   "id": "bol-9200000131888013",
+   "titel": "Karella Futura CB-50 elektronisch dartbord",
+   "prijs": 116.73,
+   "shop": "Amazon",
+   "vak": "sport-outdoor/darts/elektronische-dartborden",
+   "gecontroleerd": "2026-11-15"
+  },
+  {
+   "id": "bol-9200000131888011",
+   "titel": "Karella CB-25 elektronisch dartbord",
+   "prijs": 69.95,
+   "shop": "Amazon",
+   "vak": "sport-outdoor/darts/elektronische-dartborden",
+   "gecontroleerd": "2026-11-15"
+  },
+  {
+   "id": "ww-meraki-northern-dawn",
+   "titel": "Meraki handverzorgingsset Northern Dawn (handzeep en handcrème)",
+   "prijs": 24.99,
+   "shop": "Westwing",
+   "vak": "beauty-verzorging/giftsets/giftsets-voor-haar",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "jb-la-belle",
+   "titel": "Jean Paul Gaultier La Belle eau de parfum",
+   "prijs": 57.49,
+   "shop": "Joybuy",
+   "vak": "beauty-verzorging/parfum/damesparfum",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "bol-9300000061797315",
+   "titel": "Winmau dartkabinet Blade 6 (zwart)",
+   "prijs": 54,
+   "shop": "Amazon",
+   "vak": "sport-outdoor/darts/dartborden",
+   "gecontroleerd": "2026-11-15"
+  },
+  {
+   "id": "bol-9200000036922606",
+   "titel": "Crayola afwasbaar stoepkrijt (16 stuks)",
+   "prijs": 7.62,
+   "shop": "Amazon",
+   "vak": "speelgoed/buiten-spelen/buitenspellen-ballen",
+   "gecontroleerd": "2026-11-16"
+  },
+  {
+   "id": "bol-9300000147912319",
+   "titel": "Spider-Man: het ultieme kleurboek",
+   "prijs": 16.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "bol-9300000039747234",
+   "titel": "Schleich dinosaurussen grote vulkaan-expeditie",
+   "prijs": 49.99,
+   "shop": "Amazon",
+   "vak": "speelgoed/speelfiguren-voertuigen/dieren-dinofiguren",
+   "gecontroleerd": "2026-11-16"
+  },
+  {
+   "id": "bol-9300000228658775",
+   "titel": "LEGO One Piece: piratenschip Going Merry (75639)",
+   "prijs": 129.99,
+   "shop": "LEGO",
+   "vak": "speelgoed/bouwen/lego",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000265640051",
+   "titel": "LEGO Wednesday Nimmermeer Academie (76788)",
+   "prijs": 47.51,
+   "shop": "bol",
+   "vak": "speelgoed/bouwen/lego",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "bol-9300000157956359",
+   "titel": "LEGO Duplo mijn eerste dierentrein (10412)",
+   "prijs": 13.99,
+   "shop": "Amazon",
+   "vak": "speelgoed/bouwen/lego-duplo",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "bol-9300000232669818",
+   "titel": "LEGO Icons The Simpsons: Krusty Burger (10352)",
+   "prijs": 199.99,
+   "shop": "LEGO",
+   "vak": "speelgoed/bouwen/lego",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "bol-9300000260145212",
+   "titel": "Winmau Blade X officieel PDC-dartbord",
+   "prijs": 99,
+   "shop": "Amazon",
+   "vak": "sport-outdoor/darts/dartborden",
+   "gecontroleerd": "2026-11-14"
+  },
+  {
+   "id": "bol-9300000231010773",
+   "titel": "Winmau Pro Zone Precision Blade 6 dartmat",
+   "prijs": 59.95,
+   "shop": "Amazon",
+   "vak": "sport-outdoor/darts/dartmatten-oches",
+   "gecontroleerd": "2026-11-15"
+  },
+  {
+   "id": "cl-pd-8",
+   "titel": "Play-Doh 8-pack regenboog",
+   "prijs": 8.99,
+   "shop": "Amazon",
+   "vak": "speelgoed/knutselen/klei-slijm",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "cl-cr-geur",
+   "titel": "Crayola Silly Scents geurstiften (12 stuks)",
+   "prijs": 6.99,
+   "shop": "Amazon",
+   "vak": "speelgoed/knutselen/tekenen-kleuren",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "cl-pustefix",
+   "titel": "Pustefix bellenblaastrompet",
+   "prijs": 8,
+   "shop": "Amazon",
+   "vak": "speelgoed/buiten-spelen/zand-water",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "cl-uno",
+   "titel": "UNO",
+   "prijs": 5.99,
+   "shop": "Amazon",
+   "vak": "spellen-puzzels/kaart-partyspellen/kaart-dobbelspellen",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "cl-wieishet",
+   "titel": "Wie is het?",
+   "prijs": 17.99,
+   "shop": "Amazon",
+   "vak": "spellen-puzzels/kinderspellen/kinderspellen",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "cl-pk-booster",
+   "titel": "Pokémon boosterpack (10 kaarten)",
+   "prijs": 7.95,
+   "shop": "DexterCards",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/verzamelkaarten-pokemon",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "cl-pk-charizard-tin",
+   "titel": "Pokémon Mega Charizard tin",
+   "prijs": 49.95,
+   "shop": "DexterCards",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/boxen-collecties",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "cl-yugioh",
+   "titel": "Yu-Gi-Oh! starter deck Yugi Muto",
+   "prijs": 12.99,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/andere-verzamelkaarten",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-airpods5",
+   "titel": "Apple AirPods 5 – kies je oplaadcase",
+   "prijs": 149,
+   "shop": "Coolblue",
+   "vak": "elektronica/audio/oordopjes",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-bose-flex2",
+   "titel": "Bose SoundLink Flex (2e generatie) – kies je kleur",
+   "prijs": 162,
+   "shop": "Coolblue",
+   "vak": "elektronica/audio/bluetooth-speakers",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-quest3s",
+   "titel": "Meta Quest 3S VR-bril – kies je opslag",
+   "prijs": 359,
+   "shop": "Coolblue",
+   "vak": "elektronica/gaming/vr-brillen",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-pokopia",
+   "titel": "Pokémon Pokopia (Switch 2)",
+   "prijs": 60,
+   "shop": "Amazon",
+   "vak": "elektronica/gaming/games-nintendo-switch",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "cl-minecraft",
+   "titel": "Minecraft – kies je console",
+   "prijs": 29.99,
+   "shop": "Coolblue",
+   "vak": "elektronica/gaming/games",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-pulse-elite",
+   "titel": "Sony PlayStation Pulse Elite",
+   "prijs": 110,
+   "shop": "Coolblue",
+   "vak": "elektronica/gaming/gaming-headsets",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "cl-va6",
+   "titel": "Garmin Vivoactive 6 Music – kies je kleur",
+   "prijs": 251,
+   "shop": "Coolblue",
+   "vak": "elektronica/smartwatches/smartwatches",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-gw9",
+   "titel": "Samsung Galaxy Watch 9 (40 mm) – kies je kleur",
+   "prijs": 339.95,
+   "shop": "Joybuy",
+   "vak": "elektronica/smartwatches/smartwatches",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "cl-ipad-air",
+   "titel": "Apple iPad Air 11 inch",
+   "prijs": 766,
+   "shop": "Coolblue",
+   "vak": "elektronica/tablets-tv-slim-wonen/tablets",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-mario-tee",
+   "titel": "Super Mario T-shirt",
+   "prijs": 19.99,
+   "shop": "EMP",
+   "vak": "mode-sieraden/kleding/t-shirts-met-print",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "cl-ch-goodgirl",
+   "titel": "Carolina Herrera Good Girl 30 ml",
+   "prijs": 49.99,
+   "shop": "Joybuy",
+   "vak": "beauty-verzorging/parfum/damesparfum",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "cl-le-male",
+   "titel": "Jean Paul Gaultier Le Male",
+   "prijs": 49.19,
+   "shop": "Joybuy",
+   "vak": "beauty-verzorging/parfum/herenparfum",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "cl-cosrx-snail",
+   "titel": "COSRX Snail 96 Mucin Power Essence",
+   "prijs": 10.99,
+   "shop": "Joybuy",
+   "vak": "beauty-verzorging/bad-huid-spa/gezichtsverzorging",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "cl-boj-serum",
+   "titel": "Beauty of Joseon Glow Serum",
+   "prijs": 10.19,
+   "shop": "Joybuy",
+   "vak": "beauty-verzorging/bad-huid-spa/gezichtsverzorging",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "cl-beurer-warmte",
+   "titel": "Beurer HK 43 elektrisch warmtekussen",
+   "prijs": 29.99,
+   "shop": "Amazon",
+   "vak": "beauty-verzorging/bad-huid-spa/spa-ontspanning",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "cl-beanboozled",
+   "titel": "Jelly Belly BeanBoozled",
+   "prijs": 10.99,
+   "shop": "Amazon",
+   "vak": "eten-drinken/chocolade-snoep/snoep-drop",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "cl-rioja-crianza",
+   "titel": "Rioja Bordón Crianza",
+   "prijs": 9.95,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rode-wijn",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "cl-chablis",
+   "titel": "Chablis van Jean-Marc Brocard",
+   "prijs": 21.2,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/witte-wijn",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "cl-verdejo",
+   "titel": "Arrumaco Verdejo (Spanje)",
+   "prijs": 6.45,
+   "shop": "Wijnkring",
+   "vak": "eten-drinken/wijn-bubbels/witte-wijn",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "cl-the-pale",
+   "titel": "Caves d'Esclans The Pale rosé",
+   "prijs": 14.1,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rose",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-faustino-rosado",
+   "titel": "Faustino VII Rosado",
+   "prijs": 7.4,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rose",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "cl-riscal-rosado",
+   "titel": "Marqués de Riscal Rosado",
+   "prijs": 10.3,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rose",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "cl-graham-white",
+   "titel": "Graham's Fine White Port",
+   "prijs": 12.3,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/port-dessertwijn",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "cl-px-gonzalez",
+   "titel": "González Byass Néctar Pedro Ximénez",
+   "prijs": 13.25,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/port-dessertwijn",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-suntory-toki",
+   "titel": "Suntory Toki",
+   "prijs": 34,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/whisky",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-famous-grouse",
+   "titel": "The Famous Grouse",
+   "prijs": 22,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/whisky",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "cl-tanqueray",
+   "titel": "Tanqueray London Dry Gin",
+   "prijs": 21.3,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/gin",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-roku",
+   "titel": "Roku Japanese Craft Gin",
+   "prijs": 31.1,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/gin",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-malfy",
+   "titel": "Malfy Gin Originale",
+   "prijs": 31.7,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/gin",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "cl-bombay-dry",
+   "titel": "Bombay Dry Gin",
+   "prijs": 20.55,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/gin",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "cl-ampersand",
+   "titel": "Ampersand Strawberry Gin",
+   "prijs": 17.7,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/gin",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-beefeater-light",
+   "titel": "Beefeater Light Gin",
+   "prijs": 16.3,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/gin",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-captain-morgan",
+   "titel": "Captain Morgan Original Spiced Gold",
+   "prijs": 19.3,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/rum",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-santa-teresa",
+   "titel": "Santa Teresa Gran Reserva",
+   "prijs": 21.35,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/rum",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "cl-havana-3",
+   "titel": "Havana Club Añejo 3 Jaar",
+   "prijs": 16.55,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/rum",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "cl-bacardi-mojito",
+   "titel": "Bacardi Mojito",
+   "prijs": 15.65,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/rum",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "cl-contrabando",
+   "titel": "Contrabando Añejo 5 Jaar",
+   "prijs": 16.25,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/rum",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "cl-ron-miel",
+   "titel": "Ron Miel honingrum",
+   "prijs": 14.1,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/likeur",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "cl-aperol",
+   "titel": "Aperol",
+   "prijs": 13.35,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/likeur",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-calvados-pm",
+   "titel": "Calvados Père Magloire",
+   "prijs": 27.3,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/cognac",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-grappa-nonino",
+   "titel": "Grappa Nonino Friulana",
+   "prijs": 30.75,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/cognac",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "cl-osborne-103",
+   "titel": "Osborne 103 Solera Reserva",
+   "prijs": 12.15,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/cognac",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-soberano",
+   "titel": "Soberano brandy",
+   "prijs": 15.1,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/cognac",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "cl-jose-cuervo",
+   "titel": "José Cuervo Especial Reposado",
+   "prijs": 21.1,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/tequila",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-sauza",
+   "titel": "Sauza Hacienda",
+   "prijs": 21.2,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/bier-sterke-drank/tequila",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "cl-al-mercado",
+   "titel": "Al Mercado Brut 0% sparkling",
+   "prijs": 7.99,
+   "shop": "Wijnkring",
+   "vak": "eten-drinken/alcoholvrij/alcoholvrije-wijn-bier",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "cl-tanqueray-0",
+   "titel": "Tanqueray 0.0%",
+   "prijs": 18.5,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/alcoholvrij/alcoholvrije-wijn-bier",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-win-verdejo",
+   "titel": "Win 0.0 Verdejo",
+   "prijs": 9.95,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/alcoholvrij/alcoholvrije-wijn-bier",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "cl-hl-boek",
+   "titel": "Boek: Handlettering doe je zo!",
+   "prijs": 10,
+   "shop": "Boekenwereld.com",
+   "vak": "hobby/schilderen-tekenen/kalligrafie-handlettering",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-casio-cts300",
+   "titel": "Casio CT-S300 keyboard (61 toetsen, zwart)",
+   "prijs": 172,
+   "shop": "bol",
+   "vak": "hobby/muziek-maken/keyboards-piano-s",
+   "gecontroleerd": "2026-11-19"
+  },
+  {
+   "id": "cl-casio-lks250",
+   "titel": "Casio LK-S250 met lichtgevende toetsen",
+   "prijs": 208,
+   "shop": "Coolblue",
+   "vak": "hobby/muziek-maken/keyboards-piano-s",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-casio-cdp110",
+   "titel": "Casio CDP-S110 digitale piano (88 gewogen toetsen)",
+   "prijs": 299.96,
+   "shop": "bol",
+   "vak": "hobby/muziek-maken/keyboards-piano-s",
+   "gecontroleerd": "2026-11-19"
+  },
+  {
+   "id": "cl-ting-planagenda",
+   "titel": "TING planagenda 2026-2027",
+   "prijs": 18.95,
+   "shop": "Boekenwereld.com",
+   "vak": "hobby/papier-planners/agenda-s-planners",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-mus-bujo",
+   "titel": "MUS bullet journal",
+   "prijs": 18.99,
+   "shop": "Boekenwereld.com",
+   "vak": "hobby/papier-planners/bullet-journal",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-vx-camper",
+   "titel": "Victorinox Camper",
+   "prijs": 26.46,
+   "shop": "Amazon",
+   "vak": "sport-outdoor/outdoor-avontuur/messen-multitools",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "cl-cadac-safari",
+   "titel": "Cadac Safari Chef 30",
+   "prijs": 147,
+   "shop": "Coolblue",
+   "vak": "tuin-klussen/buiten-leven/bbq-buitenkoken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-theo-in-golden",
+   "titel": "Theo in Golden – Allen Levi",
+   "prijs": 22.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/romans-thrillers",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-al-het-blauw",
+   "titel": "Al het blauw van de hemel – Melissa da Costa",
+   "prijs": 24.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/romans-thrillers",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-ottolenghi-even-simpel",
+   "titel": "Even simpel – Yotam Ottolenghi",
+   "prijs": 34.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/kookboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-vertel-onze-kinderen",
+   "titel": "Vertel onze kinderen hoeveel ik van ze hou – Yoeri van Haaften",
+   "prijs": 22.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-feedback-cadeautje",
+   "titel": "Feedback is een cadeautje – Japke-d. Bouma",
+   "prijs": 16.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-dirkjan-28",
+   "titel": "Dirkjan 28 – Mark Retera",
+   "prijs": 8.5,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/strips-manga",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-pap-vertel-eens",
+   "titel": "Pap, vertel eens – Elma van Vliet",
+   "prijs": 22.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-1000-dagen-vragen",
+   "titel": "1000 dagen, 1000 vragen – Ineke de Kruijff",
+   "prijs": 24.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-dagboek-slot-stitch",
+   "titel": "Dagboek met slot – Lilo & Stitch",
+   "prijs": 13.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-denksport-pubquiz",
+   "titel": "Denksport – Het PubQuiz Puzzelboek",
+   "prijs": 19.5,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-denksport-voetbal",
+   "titel": "Denksport – Het Voetbal Puzzelboek",
+   "prijs": 19.5,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-denksport-nederland",
+   "titel": "Denksport – Het Verhaal van Nederland Puzzelboek",
+   "prijs": 19.5,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-senioren-puzzelboek",
+   "titel": "Het seniorenpuzzelboek",
+   "prijs": 8.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-brain-sudoku",
+   "titel": "Brain Boosters – Sudoku's voor elke dag",
+   "prijs": 8.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-waar-is-wally",
+   "titel": "Waar is Wally?",
+   "prijs": 14.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-escape-boek-kluis",
+   "titel": "Escape boek – De geheime code van de Grote Kluis",
+   "prijs": 12.5,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-escape-boek",
+   "titel": "Escape boek",
+   "prijs": 12.5,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-nbv21-paperback",
+   "titel": "NBV21 Bijbel (paperback)",
+   "prijs": 22,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-nbv21-hardback",
+   "titel": "NBV21 Bijbel, dyslexie-editie (gebonden)",
+   "prijs": 59.95,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-nbv21-midsize",
+   "titel": "NBV21 Midsize",
+   "prijs": 19.95,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-nbv21-tienerbijbel",
+   "titel": "NBV21 Tienerbijbel",
+   "prijs": 52.5,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/doop-belijdenis-kinderen/kinderbijbels-boeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-nbv21-dagboek",
+   "titel": "NBV21 Dagboek",
+   "prijs": 27.5,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/christelijke-boeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-bgt-paperback",
+   "titel": "Bijbel in Gewone Taal",
+   "prijs": 19.95,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/bijbels",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-bgt-dagboek",
+   "titel": "Bijbel in gewone taal dagboek",
+   "prijs": 24.95,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/christelijke-boeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-hsv-gezinsdagboek",
+   "titel": "HSV Gezinsdagboek",
+   "prijs": 25.99,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/christelijke-boeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-hsv-tienerdagboek",
+   "titel": "HSV Tienerdagboek",
+   "prijs": 22.99,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/bijbels-boeken/christelijke-boeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-kleine-kijkbijbel",
+   "titel": "De kleine kijkbijbel",
+   "prijs": 14.95,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/doop-belijdenis-kinderen/kinderbijbels-boeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-gruffalo",
+   "titel": "De Gruffalo – Julia Donaldson",
+   "prijs": 11.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/prentenboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-rupsje-nooitgenoeg",
+   "titel": "Rupsje Nooitgenoeg – Eric Carle",
+   "prijs": 14.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/prentenboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-nijntje",
+   "titel": "Nijntje – Dick Bruna",
+   "prijs": 7.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/prentenboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-dikkie-dik-bad",
+   "titel": "Dikkie Dik gaat in bad – Jet Boeke",
+   "prijs": 11.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/prentenboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-jip-janneke",
+   "titel": "Jip en Janneke – Annie M.G. Schmidt",
+   "prijs": 27.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/voorleesboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-pluk",
+   "titel": "Pluk van de Petteflet – Annie M.G. Schmidt",
+   "prijs": 21.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/voorleesboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-pippi",
+   "titel": "Pippi Langkous – Astrid Lindgren",
+   "prijs": 21.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/voorleesboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-alex-tweelingbroer",
+   "titel": "Alex en de gemene tweelingbroer – Alex Klein",
+   "prijs": 16.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-griezelbus-1",
+   "titel": "De Griezelbus 1 – Paul van Loon",
+   "prijs": 17.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-kleur-paw-patrol",
+   "titel": "Superdik PAW Patrol kleurboek",
+   "prijs": 6.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "cl-kleur-bluey",
+   "titel": "Bluey's kleurblok",
+   "prijs": 5.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-kleur-squishmallows",
+   "titel": "Het officiële Squishmallows kleurboek",
+   "prijs": 5.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-kleur-minecraft",
+   "titel": "Het officiële Minecraft avonturen kleurboek",
+   "prijs": 7.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-kleur-pokemon",
+   "titel": "Pokémon pixel kleurpret",
+   "prijs": 9.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-kleur-pokemon-nummer",
+   "titel": "Pokémon kleuren op nummer",
+   "prijs": 9.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-kleur-cosy-dieren",
+   "titel": "Cosy kleurboek – Lieve dieren",
+   "prijs": 6.99,
+   "shop": "Boekenwereld.com",
+   "vak": "hobby/schilderen-tekenen/tekenen-schetsen",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-lp-mariah",
+   "titel": "Mariah Carey – Merry Christmas (LP)",
+   "prijs": 24.5,
+   "shop": "Amazon",
+   "vak": "boeken-media/muziek-films/vinyl",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "cl-lp-nevermind",
+   "titel": "Nirvana – Nevermind (LP)",
+   "prijs": 33,
+   "shop": "Amazon",
+   "vak": "boeken-media/muziek-films/vinyl",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "cl-cd-kpop-demon",
+   "titel": "KPop Demon Hunters – soundtrack (cd)",
+   "prijs": 24.99,
+   "shop": "EMP",
+   "vak": "boeken-media/muziek-films/cd-s",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "emp-6a6337ac66",
+   "titel": "Kerstmok \"Creepy Christmas Tree\"",
+   "prijs": 16.99,
+   "shop": "EMP",
+   "vak": "koken-tafelen/mokken-glazen/mokken-theeglazen",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "bell-aa25af3f94",
+   "titel": "Kersttrui kerstman en rendier (kinderen)",
+   "prijs": 19.99,
+   "shop": "Bellatio",
+   "vak": "mode-sieraden/kleding/kersttruien",
+   "gecontroleerd": "2026-11-20"
+  },
+  {
+   "id": "hobbym-b29c275d52",
+   "titel": "LED-lichtboom met ster (210 cm, 370 lampjes)",
+   "prijs": 49.99,
+   "shop": "Hobbymax",
+   "vak": "wonen/kerstdecoratie/kerstverlichting",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "superz-43b3b29f52",
+   "titel": "Funko Pop! Ahsoka bobblehead (Star Wars)",
+   "prijs": 15,
+   "shop": "Superzero",
+   "vak": "speelgoed/speelfiguren-voertuigen/actiefiguren-superhelden",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "superz-9c02bd09a1",
+   "titel": "Funko Pop! Batman Ninja",
+   "prijs": 15,
+   "shop": "Superzero",
+   "vak": "speelgoed/speelfiguren-voertuigen/actiefiguren-superhelden",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "emp-998f528ede",
+   "titel": "One Piece knuffel Luffy",
+   "prijs": 19.99,
+   "shop": "EMP",
+   "vak": "speelgoed/poppen-knuffels/knuffels",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "emp-b50201f909",
+   "titel": "World of Warcraft pet Lion's Head (zwart)",
+   "prijs": 19.99,
+   "shop": "EMP",
+   "vak": "mode-sieraden/accessoires/riemen-petten",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "superz-3a21f02550",
+   "titel": "Funko Pop! Star Wars Ezra Bridger",
+   "prijs": 10,
+   "shop": "Superzero",
+   "vak": "speelgoed/speelfiguren-voertuigen/actiefiguren-superhelden",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "nedg-90ff019ac4",
+   "titel": "Tekken 8 Collector's Edition (Xbox Series X)",
+   "prijs": 128,
+   "shop": "Nedgame",
+   "vak": "elektronica/gaming/games",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "superz-40fb315180",
+   "titel": "Star Wars Black Series elektronische helm Shoretrooper",
+   "prijs": 125,
+   "shop": "Superzero",
+   "vak": "speelgoed/speelfiguren-voertuigen/actiefiguren-superhelden",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "emp-158c174b58",
+   "titel": "Minecraft bureaulamp wolf",
+   "prijs": 19.99,
+   "shop": "EMP",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "dgsw-c15c790f1b",
+   "titel": "Pennen maken: Disney Stitch",
+   "prijs": 19.99,
+   "shop": "De Grote Speelgoedwinkel",
+   "vak": "speelgoed/knutselen/knutselsets",
+   "gecontroleerd": "2026-11-16"
+  },
+  {
+   "id": "emp-686f3103d9",
+   "titel": "One Piece-pet Monkey D. Luffy",
+   "prijs": 32.99,
+   "shop": "EMP",
+   "vak": "mode-sieraden/accessoires/riemen-petten",
+   "gecontroleerd": "2026-11-20"
+  },
+  {
+   "id": "dk-85478160d2",
+   "titel": "Ferrari Experience – per persoon, 30 minuten",
+   "prijs": 79,
+   "shop": "Doenkado",
+   "vak": "belevenissen/avontuur-snelheid/droomauto-rijden",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "dk-726a82d16c",
+   "titel": "Slipcursus experience – per persoon, 2 uur",
+   "prijs": 89,
+   "shop": "Doenkado",
+   "vak": "belevenissen/avontuur-snelheid/droomauto-rijden",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "dk-904317b4e5",
+   "titel": "Helikoptervlucht – per persoon, 30 minuten",
+   "prijs": 149,
+   "shop": "Doenkado",
+   "vak": "belevenissen/avontuur-snelheid/paragliden-helikoptervlucht",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "dk-106dfb2cf5",
+   "titel": "Workshop pindakaas maken – voor 2 personen, 1 uur",
+   "prijs": 59.9,
+   "shop": "Doenkado",
+   "vak": "belevenissen/workshops-escape-proeven/workshops",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "dk-a6c3154c27",
+   "titel": "Workshop basisfotografie – per persoon, 3,5-4 uur",
+   "prijs": 50,
+   "shop": "Doenkado",
+   "vak": "belevenissen/workshops-escape-proeven/workshops",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "dk-0ee1a61145",
+   "titel": "Workshop natuurfotografie – per persoon, 3,5-4 uur",
+   "prijs": 50,
+   "shop": "Doenkado",
+   "vak": "belevenissen/workshops-escape-proeven/workshops",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "mega-279aa01d45",
+   "titel": "Voetwarmer dinosaurus",
+   "prijs": 8.95,
+   "shop": "Megagadgets",
+   "vak": "wonen/woontextiel/kruiken-warmte",
+   "gecontroleerd": "2026-11-22"
+  },
+  {
+   "id": "mega-bd127c7946",
+   "titel": "Zelfroerende koffiemok",
+   "prijs": 9.95,
+   "shop": "Megagadgets",
+   "vak": "koken-tafelen/mokken-glazen/mokken-theeglazen",
+   "gecontroleerd": "2026-11-22"
+  },
+  {
+   "id": "nedg-93346570ea",
+   "titel": "Super Mario-knuffel Lemmy Koopa (20 cm)",
+   "prijs": 34.99,
+   "shop": "Nedgame",
+   "vak": "speelgoed/poppen-knuffels/knuffels",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "dc-b3eedc9418",
+   "titel": "Ramón Bilbao Rioja cadeaubox 'Levanta la Copa'",
+   "prijs": 69.5,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rode-wijn",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "dc-f6d6aacfaf",
+   "titel": "Emilio Moro cadeaubox met 2 flessen rode wijn",
+   "prijs": 45.45,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rode-wijn",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "dgsw-074dfafa4e",
+   "titel": "Little Dutch houten racewagens met poppetjes (pullback)",
+   "prijs": 17.99,
+   "shop": "De Grote Speelgoedwinkel",
+   "vak": "speelgoed/speelfiguren-voertuigen/speelgoedauto-s-garages",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "dropte-66ae173ff2",
+   "titel": "Katja Apekoppen door de brievenbus, wikkel 'Het spijt me' of andere tekst",
+   "prijs": 14.95,
+   "shop": "Droptelegram",
+   "vak": "eten-drinken/chocolade-snoep/snoep-met-een-boodschap",
+   "gecontroleerd": "2026-11-12"
+  },
+  {
+   "id": "amz-b0851y4314",
+   "titel": "Pac-Man en spookjes-lamp (Paladone)",
+   "prijs": 26.99,
+   "shop": "Amazon",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "amz-b09f5yx15j",
+   "titel": "Sonic-stressbal (hoofd van Sonic)",
+   "prijs": 7.91,
+   "shop": "Amazon",
+   "vak": "speelgoed/speelfiguren-voertuigen/fidgets-tollen",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "amz-b0dfz2c44q",
+   "titel": "Squishmallows neonlamp voor aan de muur",
+   "prijs": 33.78,
+   "shop": "Amazon",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "amz-b07rd5h39b",
+   "titel": "Harry Potter Gouden Snaai-leeslampje met klem",
+   "prijs": 17.9,
+   "shop": "Amazon",
+   "vak": "wonen/verlichting/tafellampen",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "amz-b0f8nh1d8c",
+   "titel": "Hello Kitty wekker met nachtlampje",
+   "prijs": 30.49,
+   "shop": "Amazon",
+   "vak": "wonen/woondecoratie/klokken",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "amz-b0bryt6qpp",
+   "titel": "Minecraft Creeper-wekker met nachtlampje",
+   "prijs": 25.41,
+   "shop": "Amazon",
+   "vak": "wonen/woondecoratie/klokken",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "amz-b0f79mknp7",
+   "titel": "Naruto-wekker die de tijd op het plafond zet",
+   "prijs": 21.99,
+   "shop": "Amazon",
+   "vak": "wonen/woondecoratie/klokken",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "amz-b0bkv168nr",
+   "titel": "Stranger Things lamp met kleurenkap",
+   "prijs": 32.99,
+   "shop": "Amazon",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "amz-b0gpf4v494",
+   "titel": "Minecraft Chicken Jockey-lampje (Paladone)",
+   "prijs": 12.19,
+   "shop": "Amazon",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-16"
+  },
+  {
+   "id": "amz-b0cp1927qy",
+   "titel": "Minecraft diamanten zwaard-lamp, 40 cm (Paladone)",
+   "prijs": 20.33,
+   "shop": "Amazon",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "amz-b0fcsxm3vp",
+   "titel": "Harry Potter Patronus-lamp met toverstaf als afstandsbediening (Paladone)",
+   "prijs": 22.15,
+   "shop": "Amazon",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "amz-b09xn65fpb",
+   "titel": "Stitch drinkfles van metaal (Paladone)",
+   "prijs": 17.56,
+   "shop": "Amazon",
+   "vak": "koken-tafelen/koken-bakken/drinkflessen-lunchboxen",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "amz-b0cdy28krc",
+   "titel": "Trick Shot: het spel met gekke balletjes-trucs (Fizz)",
+   "prijs": 21.98,
+   "shop": "Amazon",
+   "vak": "spellen-puzzels/kaart-partyspellen/partyspellen",
+   "gecontroleerd": "2026-11-13"
+  },
+  {
+   "id": "dgsw-14d9a4ca4b",
+   "titel": "Vriendenboek voetbal",
+   "prijs": 10.95,
+   "shop": "De Grote Speelgoedwinkel",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "nedg-1d96bf88d7",
+   "titel": "Harry Potter-lampje Zwerkbal",
+   "prijs": 5,
+   "shop": "Nedgame",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "superz-15b5f7c367",
+   "titel": "Marvel-neonlamp logo",
+   "prijs": 35,
+   "shop": "Superzero",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "joybuy-97190085dd",
+   "titel": "Emma Molly set van 3 geurkaarsen",
+   "prijs": 8.99,
+   "shop": "Joybuy",
+   "vak": "wonen/kaarsen-geur/geurkaarsen",
+   "gecontroleerd": "2026-11-19"
+  },
+  {
+   "id": "joybuy-3f1fa26fd1",
+   "titel": "Feeric geurset Winter in Prague",
+   "prijs": 12.89,
+   "shop": "Joybuy",
+   "vak": "wonen/kaarsen-geur/geurkaarsen",
+   "gecontroleerd": "2026-11-16"
+  },
+  {
+   "id": "joybuy-b4596f9fec",
+   "titel": "Aromaverstuiver wolk met 2 oliën (Emma Molly)",
+   "prijs": 39.99,
+   "shop": "Joybuy",
+   "vak": "wonen/kaarsen-geur/huisgeuren-geurstokjes",
+   "gecontroleerd": "2026-11-19"
+  },
+  {
+   "id": "trendm-62b5131d21",
+   "titel": "Spaanse sloffen voor kinderen (zwart)",
+   "prijs": 8.24,
+   "shop": "Trendmax",
+   "vak": "mode-sieraden/schoenen-sloffen/pantoffels-sloffen",
+   "gecontroleerd": "2026-11-19"
+  },
+  {
+   "id": "trendm-517d0bc656",
+   "titel": "Roze damespantoffels met bont",
+   "prijs": 16.99,
+   "shop": "Trendmax",
+   "vak": "mode-sieraden/schoenen-sloffen/pantoffels-sloffen",
+   "gecontroleerd": "2026-11-19"
+  },
+  {
+   "id": "primod-983a7b6f71",
+   "titel": "Gebreide slofsokken voor dames (wit)",
+   "prijs": 11.99,
+   "shop": "Primodo",
+   "vak": "mode-sieraden/schoenen-sloffen/pantoffels-sloffen",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "boeken-ebcfb9c1a9",
+   "titel": "Boek: Dierenpantoffels haken",
+   "prijs": 25.99,
+   "shop": "Boekenwereld",
+   "vak": "hobby/handwerken/haken-breien",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "trendm-ff81e04a8c",
+   "titel": "Kaarsenbord goud, rond (33 cm)",
+   "prijs": 5.5,
+   "shop": "Trendmax",
+   "vak": "wonen/kaarsen-geur/kandelaars-lantaarns",
+   "gecontroleerd": "2026-11-19"
+  },
+  {
+   "id": "boeken-77576e7700",
+   "titel": "Bumba: verjaardagsboek met kaarsje en muziek",
+   "prijs": 9.99,
+   "shop": "Boekenwereld",
+   "vak": "boeken-media/kinderboeken/voorleesboeken",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "boeken-0ae0425e14",
+   "titel": "Kawaii tekenen (boek)",
+   "prijs": 7.99,
+   "shop": "Boekenwereld",
+   "vak": "speelgoed/knutselen/tekenen-kleuren",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "superz-dc5969854c",
+   "titel": "One Piece-mok met de Jolly Roger in reliëf",
+   "prijs": 17.5,
+   "shop": "Superzero",
+   "vak": "koken-tafelen/mokken-glazen/mokken-theeglazen",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "superz-708e682831",
+   "titel": "Star Wars-mok met lichtzwaarden, verandert met warmte",
+   "prijs": 14,
+   "shop": "Superzero",
+   "vak": "koken-tafelen/mokken-glazen/mokken-theeglazen",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "emp-f58e0339d5",
+   "titel": "The Lord of the Rings-deurmat met het reisgezelschap",
+   "prijs": 19.99,
+   "shop": "EMP",
+   "vak": "wonen/woontextiel/deurmatten",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "emp-b7934d2740",
+   "titel": "Schaal in de vorm van de Ene Ring (The Lord of the Rings)",
+   "prijs": 24.99,
+   "shop": "EMP",
+   "vak": "wonen/woondecoratie/beelden-decoratie",
+   "gecontroleerd": "2026-11-16"
+  },
+  {
+   "id": "trendm-ccb03d4ecc",
+   "titel": "Narwal-nachtlampje (20 cm)",
+   "prijs": 7.99,
+   "shop": "Trendmax",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-19"
+  },
+  {
+   "id": "emp-6baf416ca1",
+   "titel": "Batman-badjas met oortjes op de capuchon",
+   "prijs": 75.99,
+   "shop": "EMP",
+   "vak": "mode-sieraden/kleding/pyjama-s-badjassen",
+   "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "emp-46f0bb250e",
+   "titel": "Star Trek-badjas The Next Generation",
+   "prijs": 64.99,
+   "shop": "EMP",
+   "vak": "mode-sieraden/kleding/pyjama-s-badjassen",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "emp-1434b18db5",
+   "titel": "Metallica-badjas met capuchon",
+   "prijs": 75.99,
+   "shop": "EMP",
+   "vak": "mode-sieraden/kleding/pyjama-s-badjassen",
+   "gecontroleerd": "2026-11-19"
+  },
+  {
+   "id": "nedg-199fcff470",
+   "titel": "Pokémon-mok Jigglypuff in stripstijl",
+   "prijs": 5,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/mokken-keuken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "nedg-b6e0dc2dac",
+   "titel": "Pokémon Pearl (DS)",
+   "prijs": 49.99,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/games",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "nedg-3a5c3cd447",
+   "titel": "Funko Pop! Pokémon Espeon",
+   "prijs": 16.99,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/figuren",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "nedg-e86b91d4ed",
+   "titel": "Pokémon-mok Snorlax in stripstijl",
+   "prijs": 9.99,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/mokken-keuken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "nedg-e4dd0ad85b",
+   "titel": "Pokémon-verzamelmapje Tinkaton (4 kaarten per pagina)",
+   "prijs": 8,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/kaartmappen",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "nedg-95249eb47e",
+   "titel": "Pokémon TCG Storm Emeralda boosterpakje (Japans)",
+   "prijs": 6.99,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/verzamelkaarten-pokemon",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "nedg-537b9a6879",
+   "titel": "Pokémon TCG Night Wanderer boosterpakje (Japans)",
+   "prijs": 5.99,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/verzamelkaarten-pokemon",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "nedg-4f64452443",
+   "titel": "Pokémon-knuffel Machop (Sitting Cuties)",
+   "prijs": 29.99,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/knuffels",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "nedg-e3e560ea1f",
+   "titel": "Pokémon-knuffel slapende Charmander (16 cm)",
+   "prijs": 12,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/knuffels",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "nedg-ee6cfcb257",
+   "titel": "Pokémon-knuffel Duskull",
+   "prijs": 24.99,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/knuffels",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "nedg-2007c6e25f",
+   "titel": "Pokémon-knuffel Machoke (Sitting Cuties)",
+   "prijs": 29.99,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/knuffels",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "nedg-3cdf3e5178",
+   "titel": "Pokémon White (DS)",
+   "prijs": 129.99,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/games",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "emp-09141a6ae0",
+   "titel": "Loungefly Pokémon-schoudertas Morpeko",
+   "prijs": 69.99,
+   "shop": "EMP",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/tassen",
+   "gecontroleerd": "2026-11-20"
+  },
+  {
+   "id": "emp-6de38e6678",
+   "titel": "Pokémon-beker Pikachu",
+   "prijs": 16.99,
+   "shop": "EMP",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/mokken-keuken",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "emp-aecd7eb724",
+   "titel": "Pokémon-mok Pikachu (geel)",
+   "prijs": 14.99,
+   "shop": "EMP",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/mokken-keuken",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "emp-7d9572a67b",
+   "titel": "Pokémon-kersttrui voor kinderen: Pikachu met kerstmuts",
+   "prijs": 48.99,
+   "shop": "EMP",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/kleding",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "emp-5306c76f53",
+   "titel": "Pokémon-hoodie voor kinderen: Pikachu Rocks (zwart-geel)",
+   "prijs": 43.99,
+   "shop": "EMP",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/kleding",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "emp-26864b4f26",
+   "titel": "Pokémon-hoodie Heat Logo (zwart op zwart)",
+   "prijs": 64.99,
+   "shop": "EMP",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/kleding",
+   "gecontroleerd": "2026-11-19"
+  },
+  {
+   "id": "coolbl-382cda0ab8",
+   "titel": "Razer Cobra gamingmuis Pikachu & Eevee Edition",
+   "prijs": 77,
+   "shop": "Coolblue",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/games",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "boekw-6b55994e4c",
+   "titel": "Pokémon haken (boek met haakpatronen)",
+   "prijs": 29.95,
+   "shop": "Boekenwereld.com",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/spellen-school",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "boekw-47af4d277d",
+   "titel": "Pokémon Color Fun (kleurboek)",
+   "prijs": 7.95,
+   "shop": "Boekenwereld.com",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/spellen-school",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "emp-9f119d4a0f",
+   "titel": "Hello Kitty and Friends-oorknopjes, set van 3 paar",
+   "prijs": 14.99,
+   "shop": "EMP",
+   "vak": "speelgoed/hello-kitty/sieraden",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "emp-32c8ba0933",
+   "titel": "Loungefly Hello Kitty-schoudertas, gewatteerd",
+   "prijs": 86.99,
+   "shop": "EMP",
+   "vak": "speelgoed/hello-kitty/tassen",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "emp-3247437b4d",
+   "titel": "Hello Kitty-drinkfles met rietje",
+   "prijs": 7.99,
+   "shop": "EMP",
+   "vak": "speelgoed/hello-kitty/keuken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "emp-65241e941c",
+   "titel": "Kuromi-rugzak ‘Carry The Cuteness’ (lila)",
+   "prijs": 19.99,
+   "shop": "EMP",
+   "vak": "speelgoed/hello-kitty/tassen",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "emp-266882d181",
+   "titel": "Pochacco-minirugzak",
+   "prijs": 53.99,
+   "shop": "EMP",
+   "vak": "speelgoed/hello-kitty/tassen",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "nedg-16f017d611",
+   "titel": "Funko Bitty Pop! Hello Kitty-adventskalender",
+   "prijs": 32.99,
+   "shop": "Nedgame",
+   "vak": "speelgoed/hello-kitty/figuren",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "nedg-4053b8aef1",
+   "titel": "Kuromi-knuffel Pink Black Party",
+   "prijs": 17.99,
+   "shop": "Nedgame",
+   "vak": "speelgoed/hello-kitty/knuffels",
+   "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "emp-792f825f97",
+   "titel": "KPop Demon Hunters-mok Derpy (harig)",
+   "prijs": 16.99,
+   "shop": "EMP",
+   "vak": "speelgoed/kpop-demon-hunters/keuken",
+   "gecontroleerd": "2026-11-17"
+  },
+  {
+   "id": "nedg-c2a83f6252",
+   "titel": "One Piece-figuur Luffy Egghead (Banpresto)",
+   "prijs": 25,
+   "shop": "Nedgame",
+   "vak": "speelgoed/one-piece-anime/one-piece",
+   "gecontroleerd": "2026-11-22"
+  },
+  {
+   "id": "nedg-71c17d011b",
+   "titel": "One Piece-kaarthoesjes Luffy & Ace (voor het kaartspel)",
+   "prijs": 8.99,
+   "shop": "Nedgame",
+   "vak": "speelgoed/one-piece-anime/one-piece",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "emp-b4c1c4fd4e",
+   "titel": "Funko Bitty Pop! Demon Slayer",
+   "prijs": 5.99,
+   "shop": "EMP",
+   "vak": "speelgoed/one-piece-anime/demon-slayer",
+   "gecontroleerd": "2026-11-26"
+  },
+  {
+   "id": "nedg-3bf32ced17",
+   "titel": "Ravensburger 3D-puzzel Pokémon Poké Ball (55 stukjes)",
+   "prijs": 9.99,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/puzzels/3d-puzzels",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "mega-a233ca2e84",
+   "titel": "Damascus koksmes Wagyu met leren hoes (20 cm)",
+   "prijs": 129.95,
+   "shop": "Megagadgets",
+   "vak": "koken-tafelen/koken-bakken/pannen-messen",
+   "gecontroleerd": "2026-11-18"
+  },
+  {
+   "id": "toptui-7225297ba7",
+   "titel": "Fiskars X5 vrijetijdsbijl (klein)",
+   "prijs": 43.99,
+   "shop": "Toptuincentrum",
+   "vak": "sport-outdoor/outdoor-avontuur/kampeerspullen",
+   "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "amz-b0hsm1d278",
+   "titel": "Sudoku Groot Letter (100 puzzels, van makkelijk tot moeilijk)",
+   "prijs": 8.99,
+   "shop": "Amazon",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "amz-b0hsm5vpdx",
+   "titel": "Weet je nog van vroeger? 80 woordzoekers in groot letter over de jaren 50 tot 80",
+   "prijs": 10,
+   "shop": "Amazon",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "amz-b0hsfrggcl",
+   "titel": "Bijbelse Woordzoekers Groot Letter (45 puzzels van Genesis tot Openbaring)",
+   "prijs": 10.99,
+   "shop": "Amazon",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "amz-b0hsfwjl32",
+   "titel": "Kerst en Winter Woordzoekers Groot Letter (31 puzzels)",
+   "prijs": 7.99,
+   "shop": "Amazon",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "nesp-a01f809baf",
+   "titel": "Nespresso x Swarovski adventskalender voor Vertuo-machines",
+   "prijs": 59,
+   "shop": "Nespresso",
+   "vak": "eten-drinken/lekkernijen/koffie",
+   "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "nedg-ed835d4b0d",
+   "titel": "The Legend of Zelda Triforce lamp",
+   "prijs": 39.99,
+   "shop": "Nedgame",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-f14fa8e7e9",
+   "titel": "Verity (Colleen Hoover)",
+   "prijs": 14.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/romans-thrillers",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-9d32ca787a",
+   "titel": "De zeven zussen (Lucinda Riley)",
+   "prijs": 15,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/romans-thrillers",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-aa82f7d7be",
+   "titel": "Het Efteling familiekookboek",
+   "prijs": 19.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/kookboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-b06e5ffd7f",
+   "titel": "ANWB Vogelgids van Europa",
+   "prijs": 44.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-8e59bd1502",
+   "titel": "Sterrenkijken (boek)",
+   "prijs": 14.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-c7826cbacf",
+   "titel": "Hof van doorns en rozen (Sarah J. Maas)",
+   "prijs": 19.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/romans-thrillers",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-b3e896be92",
+   "titel": "Kerstromance (roman)",
+   "prijs": 16.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/romans-thrillers",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-10ca583862",
+   "titel": "Blauw water (roman)",
+   "prijs": 16.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/romans-thrillers",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-d69b296760",
+   "titel": "De Romanov-voorspelling (Steve Berry)",
+   "prijs": 22.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/romans-thrillers",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-4ac6ae928d",
+   "titel": "Het campingkookboek",
+   "prijs": 9.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/kookboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-5f4fff89f4",
+   "titel": "Biografie van de Zuiderzee",
+   "prijs": 24.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-3c3e7a93a1",
+   "titel": "Harry Potter reisgids",
+   "prijs": 24.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "ww-0175d4e521",
+   "titel": "Koffietafelboek Great Escapes Alps",
+   "prijs": 49.99,
+   "shop": "Westwing",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-c42a8af926",
+   "titel": "De hongerspelen (Suzanne Collins)",
+   "prijs": 20.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/romans-thrillers",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-2442d8c0c8",
+   "titel": "Duizend stukjes van jou (roman)",
+   "prijs": 15.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/romans-thrillers",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-13257074a3",
+   "titel": "Zwartspreuk (roman)",
+   "prijs": 15.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/romans-thrillers",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-ef10e269db",
+   "titel": "Dagboek van een muts",
+   "prijs": 15,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-62541691a8",
+   "titel": "Geluksmomentjes (kleurboek)",
+   "prijs": 17.5,
+   "shop": "Boekenwereld.com",
+   "vak": "hobby/schilderen-tekenen/tekenen-schetsen",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-2fe6d90291",
+   "titel": "Nijntje doeboek",
+   "prijs": 5.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/prentenboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-2bd06c6d98",
+   "titel": "Transport-encyclopedie voor kinderen",
+   "prijs": 14.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-33bd37f8d0",
+   "titel": "Opa, vertel eens (invulboek)",
+   "prijs": 20.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-a0f1657f57",
+   "titel": "Gastenboek voor kraambezoek en babyborrel",
+   "prijs": 19.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-3c37471c46",
+   "titel": "Bucketlist stedentrips (boek)",
+   "prijs": 24.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-7c731e0681",
+   "titel": "Juf Braaksel en de magische ring",
+   "prijs": 18.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-86231ef525",
+   "titel": "Geronimo Stilton: Fantasia XVIII",
+   "prijs": 25,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-5460890a77",
+   "titel": "Bumba kleurboek om met water te kleuren",
+   "prijs": 10.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-c8fc761804",
+   "titel": "Het officiële Minecraft-kleurboek",
+   "prijs": 9.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/kleurboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-d4bee5de86",
+   "titel": "Happy Cats, kleurboek voor volwassenen",
+   "prijs": 16.95,
+   "shop": "Boekenwereld.com",
+   "vak": "hobby/schilderen-tekenen/tekenen-schetsen",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-13ba1e4d12",
+   "titel": "Reuzestickerboek voetbal",
+   "prijs": 7.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/prentenboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-6c054ef8f4",
+   "titel": "De grote encyclopedie over de oceaan",
+   "prijs": 16.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-865593dd56",
+   "titel": "Mijn peuterbijbel",
+   "prijs": 28.95,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/doop-belijdenis-kinderen/kinderbijbels-boeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-bcc12b34dd",
+   "titel": "Kinderbijbel met harde kaft",
+   "prijs": 34.99,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/doop-belijdenis-kinderen/kinderbijbels-boeken",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "superz-744e89aa11",
+   "titel": "Dragon Ball Super-figuur Vegeta (Super Hero)",
+   "prijs": 29,
+   "shop": "Superzero",
+   "vak": "speelgoed/one-piece-anime/dragon-ball",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "kook-3291bb3114",
+   "titel": "La Perla di Torino truffels in Dubai-stijl (8 stuks)",
+   "prijs": 11,
+   "shop": "K-ook",
+   "vak": "eten-drinken/lekkernijen/sauzen-kruiden",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "mega-5cdd9b8e63",
+   "titel": "Super Papa-mok (500 ml)",
+   "prijs": 5.95,
+   "shop": "Megagadgets",
+   "vak": "koken-tafelen/mokken-glazen/mokken-theeglazen",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-3fb2bc617a",
+   "titel": "Opgeruimd, de manga (Marie Kondo)",
+   "prijs": 17.5,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/strips-manga",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-1dd9827244",
+   "titel": "Harry Potter: magisch breien",
+   "prijs": 27.5,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-df773e2d8d",
+   "titel": "De hobbit (Tolkien)",
+   "prijs": 21.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/romans-thrillers",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-6372caa307",
+   "titel": "Macramé (boek)",
+   "prijs": 14.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-b2183f677f",
+   "titel": "How to bullet journal (boek)",
+   "prijs": 15,
+   "shop": "Boekenwereld.com",
+   "vak": "hobby/papier-planners/bullet-journal",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-8faaeccc8e",
+   "titel": "De survivalgids (boek)",
+   "prijs": 13.5,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-eb100d271a",
+   "titel": "75 leuke e-bikeroutes door Nederland",
+   "prijs": 24.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-8157a2cf73",
+   "titel": "CreaChick weekplanner",
+   "prijs": 19.99,
+   "shop": "Boekenwereld.com",
+   "vak": "hobby/papier-planners/agenda-s-planners",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-547a4a8662",
+   "titel": "MUS bullet journal Cloudforest",
+   "prijs": 19.99,
+   "shop": "Boekenwereld.com",
+   "vak": "hobby/papier-planners/bullet-journal",
+   "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "boekw-508e34cd32",
+   "titel": "Het voorleesboek voor de allerliefste opa",
+   "prijs": 17.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/voorleesboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-5ca610df56",
+   "titel": "De wereld rond met Geronimo Stilton",
+   "prijs": 20,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-149add1b2a",
+   "titel": "Het ruimteboek",
+   "prijs": 25.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-b3091d08eb",
+   "titel": "Mijn eerste encyclopedie",
+   "prijs": 22.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "nedg-fb3c645bcc",
+   "titel": "Xbox Wireless Stereo Headset 2024",
+   "prijs": 109.99,
+   "shop": "Nedgame",
+   "vak": "elektronica/gaming/controllers-accessoires",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-3599355b75",
+   "titel": "Landschapsbiografie van de Drents-Friese grensstreek",
+   "prijs": 30,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-3ed35c38aa",
+   "titel": "Filmpuzzelboek",
+   "prijs": 10,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-6ef0e974ec",
+   "titel": "Los elke sudoku op (boek)",
+   "prijs": 22.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/puzzelboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-ca2a8914cd",
+   "titel": "Het 6 minuten slaapdagboek",
+   "prijs": 19.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-e324e8df15",
+   "titel": "Mijn bullet journal (invulboek)",
+   "prijs": 17.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-e2bee92b09",
+   "titel": "Vriendenboekje voor de allerbeste vrienden",
+   "prijs": 17.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-9e81d3379c",
+   "titel": "Vriendenboekje met drie biggetjes",
+   "prijs": 9.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-6fd297eb8a",
+   "titel": "Mijn zwangerschap (invulboek)",
+   "prijs": 13.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-b6fc3ec84b",
+   "titel": "Het negen maanden invulboek",
+   "prijs": 19.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-b60578f6ca",
+   "titel": "Het babyboek (invulboek)",
+   "prijs": 19.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-9ca1161ee8",
+   "titel": "Gastenboek met harde kaft",
+   "prijs": 24.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-cd096a770d",
+   "titel": "Toiletgastenboek",
+   "prijs": 7.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-a2202ebfc8",
+   "titel": "Het bucketlist-boek voor vrienden",
+   "prijs": 15.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-ab6f6b1d57",
+   "titel": "Het bucketlist-boek voor op reis",
+   "prijs": 15.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-0d3b3fb2b8",
+   "titel": "Reisdagboek Travel",
+   "prijs": 8.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-7b63a044ec",
+   "titel": "Het tweede prentenboek van Ot en Sien",
+   "prijs": 11.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/prentenboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-dbda5012dd",
+   "titel": "Kom je thuis, klein kuiken? (Kartonboek)",
+   "prijs": 12.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/prentenboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-25637ecc67",
+   "titel": "Kiekeboe dinosaurus (Kartonboek)",
+   "prijs": 11.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/prentenboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-3bfd6ef466",
+   "titel": "Voorleesverhalen op de boerderij",
+   "prijs": 13.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/voorleesboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-99e944955e",
+   "titel": "Het grote Liselotje-voorleesboek",
+   "prijs": 25.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/voorleesboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-731363c312",
+   "titel": "Zo zonde van de zee (prentenboek)",
+   "prijs": 10,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-148b1432fd",
+   "titel": "Glitterstickerboek zomer",
+   "prijs": 8.5,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/prentenboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-7185e8a199",
+   "titel": "Lannoo's grote encyclopedie van planten en zwammen",
+   "prijs": 25.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-110fb17c9d",
+   "titel": "Aan de slag met de peuterbijbel (doeboek)",
+   "prijs": 15.99,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/doop-belijdenis-kinderen/kinderbijbels-boeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-0c564d3e0f",
+   "titel": "Kleine Beer knisperboekje",
+   "prijs": 8.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/prentenboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-4139242adc",
+   "titel": "Dorrestijns vogelgids",
+   "prijs": 26.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-f63c379e31",
+   "titel": "Slim tuinieren doe je zo",
+   "prijs": 22.5,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-1dfbf400eb",
+   "titel": "Vermeer (kunstboek)",
+   "prijs": 18,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-6310da3906",
+   "titel": "Oma, vertel eens (invulboek)",
+   "prijs": 20.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-0eeb3a7e46",
+   "titel": "Dankbaarheidsdagboek",
+   "prijs": 15.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-f4d6189cfb",
+   "titel": "Mijn grote AVI E3-boek over vrienden",
+   "prijs": 19.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-cfb4da52d5",
+   "titel": "Juf Braaksel en de geniale ontsnapping",
+   "prijs": 18.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-c99125a74a",
+   "titel": "Het dikke dinoboek",
+   "prijs": 19.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-3f238677c2",
+   "titel": "Het dikke ruimteboek",
+   "prijs": 17,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-d0cb8bf6d1",
+   "titel": "Basisboek manga tekenen",
+   "prijs": 28.99,
+   "shop": "Boekenwereld.com",
+   "vak": "hobby/schilderen-tekenen/tekenen-schetsen",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-1655a6b613",
+   "titel": "Kleuren met stickers: mangafiguren",
+   "prijs": 9.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/strips-manga",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-71d380355c",
+   "titel": "Spider-Man vriendenboek",
+   "prijs": 15.95,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/invulboeken-dagboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-391e17e763",
+   "titel": "Minecraft mini-bouwwerken (boek)",
+   "prijs": 15,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "bol-9300000044588906",
+   "titel": "Van Gogh Zonnebloemen notitieboek (Flame Tree)",
+   "prijs": 13.08,
+   "shop": "bol",
+   "vak": "hobby/papier-planners/notitieboeken",
+   "gecontroleerd": "2026-11-29"
+  }
+ ]
+}
