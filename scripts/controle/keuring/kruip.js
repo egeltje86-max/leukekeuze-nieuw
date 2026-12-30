@@ -2,7 +2,7 @@
 // node kruip.js <padenbestand> <breedte> <uitbestand.jsonl> [parallel=3]
 // Veiligheid: alles buiten localhost wordt tegengehouden (dus nooit een klik bij een partner, geen telling in GoatCounter).
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
-const ROOT = '/home/claude/leukekeuze-nieuw', BASIS = 'http://localhost:8765';
+const ROOT = process.env.LK_ROOT || process.cwd(), BASIS = 'http://localhost:8765';
 const paden = fs.readFileSync(process.argv[2], 'utf8').split('\n').map(x => x.trim()).filter(Boolean);
 const BR = +process.argv[3], UIT = process.argv[4], PAR = +process.argv[5] || 3;
 const mobiel = BR < 700;
@@ -81,6 +81,8 @@ async function eenPagina(ctx, pad) {
       // tikvlakken op de telefoon: zichtbare knoppen/links in #app kleiner dan 32px hoog (alleen tellen)
       uit.kleinTik = [...app.querySelectorAll('button, a.knop, .chip')].filter(e => { const rc = e.getBoundingClientRect(); return rc.width > 0 && rc.height > 0 && rc.height < 30 && getComputedStyle(e).visibility !== 'hidden'; }).map(e => ((e.textContent || '').trim().slice(0, 18) + ' ' + Math.round(e.getBoundingClientRect().height))).slice(0, 5);
       // gegevens voor Google
+      // 30-12-2026 (ronde): hoeveel cadeaus staan er op deze lijstpagina (uit de keuzeknop Bedrag, anders de kaartjes zelf)
+      const tk = (document.querySelector('.ult-keus[data-ult=prijs] .ult-opties a small') || {}).textContent || ''; uit.aantal = tk ? parseInt(tk.replace(/\D/g, ''), 10) || 0 : uit.kaarten + uit.pk;
       uit.canon = (document.querySelector('link[rel=canonical]') || {}).href || '';
       uit.robots = (document.querySelector('meta[name=robots]') || {}).content || '';
       uit.desc = ((document.querySelector('meta[name=description]') || {}).content || '').length;
@@ -90,18 +92,27 @@ async function eenPagina(ctx, pad) {
     r.linkMist = (r.links || []).filter(h => !/^\/(zoek|vonk|favorieten|lijst)\b/.test(h) && !/\?naar=winkel/.test(h) && !opSchijf(h)).slice(0, 12);
     r.nLinks = (r.links || []).length; delete r.srcs; delete r.links;
   } catch (e) { r.fout = String(e.message || e).slice(0, 200); }
-  await p.close();
   fs.appendFileSync(UIT, JSON.stringify(r) + '\n');
+  await p.close();
 }
 
+/* 30-12-2026: elke werker heeft een eigen browser, elke pagina een eigen venster, en na 25 pagina's (of als er iets hangt) een verse browser. Eerst liep het geheugen vol. */
 (async () => {
-  const b = await chromium.launch();
-  const ctx = await b.newContext(mobiel ? { viewport: { width: BR, height: 800 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36' } : Object.assign({ viewport: { width: BR, height: 900 } }, process.env.MENS ? { userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36' } : {}));
-  await ctx.route('**/*', route => route.request().url().startsWith(BASIS) ? route.continue() : route.abort());
-  // MENS=1: als een gewone bezoeker (zoekmachines en Playwright krijgen anders de opzet voor Google)
-  if (process.env.MENS) await ctx.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); } catch (e) {} });
-  let i = 0; const t0 = Date.now();
-  const werker = async () => { while (i < paden.length) { const pad = paden[i++]; await eenPagina(ctx, pad); if (i % 50 === 0) console.log(i + '/' + paden.length, Math.round((Date.now() - t0) / 1000) + 's'); } };
+  const OPT = mobiel ? { viewport: { width: BR, height: 800 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36' } : Object.assign({ viewport: { width: BR, height: 900 } }, process.env.MENS ? { userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36' } : {});
+  let i = 0; const t0 = Date.now(); const klok = (ms) => new Promise((r) => setTimeout(() => r('laat'), ms));
+  const werker = async () => { let b = null, n = 0;
+    const weg = async () => { if (!b) return; const x = b; b = null; if (await Promise.race([x.close().catch(() => {}), klok(8000)]) === 'laat') { try { x.process && x.process().kill('SIGKILL'); } catch (e) {} } };
+    while (i < paden.length) { const pad = paden[i++]; if (!b) { b = await chromium.launch(); n = 0; }
+      const taak = (async () => { const ctx = await b.newContext(OPT);
+        await ctx.route('**/*', route => route.request().url().startsWith(BASIS) ? route.continue() : route.abort());
+        // MENS=1: als een gewone bezoeker (zoekmachines en Playwright krijgen anders de opzet voor Google)
+        if (process.env.MENS) await ctx.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); } catch (e) {} });
+        await eenPagina(ctx, pad); await ctx.close(); })().catch(() => 'stuk');
+      const uit = await Promise.race([taak, klok(75000)]);
+      if (uit && !fs.readFileSync(UIT, 'utf8').includes('"pad":' + JSON.stringify(pad) + ',')) fs.appendFileSync(UIT, JSON.stringify({ pad, br: BR, fout: 'bleef hangen' }) + '\n');
+      if (uit || ++n >= 25) await weg();
+      if (i % 50 === 0) console.log(i + '/' + paden.length, Math.round((Date.now() - t0) / 1000) + 's'); }
+    await weg(); };
   await Promise.all(Array.from({ length: PAR }, werker));
-  await b.close(); console.log('klaar', paden.length, 'pagina\'s', Math.round((Date.now() - t0) / 1000) + 's');
+  console.log('klaar', paden.length, 'pagina\'s', Math.round((Date.now() - t0) / 1000) + 's'); process.exit(0);
 })();

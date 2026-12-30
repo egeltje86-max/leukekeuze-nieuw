@@ -1,0 +1,57 @@
+# De ronde (30-12-2026, opdracht Marius): elke dag een ander deel van de site testen, in 7 dagen 100%. Verandert niets aan de site;
+# schrijft alleen de uitslag in scripts/ronde/stand/. Uitleg: scripts/ronde/ronde.js. Veel fouten (25 of meer)? Dan faalt de taak en mailt GitHub Marius.
+name: De ronde (dagelijkse test)
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dag:
+        description: '0 = maandag ... 6 = zondag; leeg = vandaag'
+        type: string
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: ronde
+  cancel-in-progress: false
+jobs:
+  ronde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Playwright
+        run: |
+          mkdir -p "$HOME/pw" && cd "$HOME/pw" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          echo "NODE_PATH=$HOME/pw/node_modules" >> "$GITHUB_ENV"
+      - name: De ronde
+        env:
+          DAG: ${{ inputs.dag }}
+        run: |
+          node scripts/controle/keuring/server.js . 8765 > /tmp/server.log 2>&1 &
+          sleep 3
+          node scripts/ronde/ronde.js "$DAG"
+      - name: Uitslag bewaren
+        run: |
+          git config user.name "LeukeKeuze ronde"
+          git config user.email "ronde@leukekeuze.nl"
+          cp -r scripts/ronde/stand "$RUNNER_TEMP/stand"
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main && git reset -q --hard origin/main || { sleep 15; continue; }
+            rm -rf scripts/ronde/stand && cp -r "$RUNNER_TEMP/stand" scripts/ronde/stand
+            git add scripts/ronde/stand
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -q -m "Ronde: uitslag van vandaag"
+            if git push -q origin HEAD:main; then exit 0; fi
+            sleep 15
+          done
+          echo "::error title=Ronde::Uitslag bewaren lukte niet."; exit 1
+      - name: Veel fouten?
+        run: node -e "const l=require('./scripts/ronde/stand/stand.json').laatst;console.log(l.fouten.length+' fouten, '+l.dekking+'% van de site deze week');if(l.fouten.length>=25){console.log('::error title=Ronde::'+l.fouten.length+' fouten, zie scripts/ronde/stand/rapport.md');process.exit(1)}"
