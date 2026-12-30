@@ -10582,8 +10582,8 @@
       [/sinterklaas|schoencadeau|surprise/, 'sinterklaas'], [/kerst|advent|secret-santa/, 'kerst'], [/kraam|babyshower|zwanger/, 'baby'],
       [/belevenis|weekendje/, 'beleven'], [/black-friday/, 'blackfriday'], [/hypes|virale|gamer|grappig|cadeau-1[3-8]-jaar/, 'tiener'],
       [/cadeau-kind-|speelgoed-van-het-jaar|kinderbijbel/, 'kind'], [/euro|klein-cadeau|collega/, 'bedrag'],
-      [/cadeau-[3-6]0-jaar|beterschap|afscheid|pensioen|housewarming|valentijn|samen|trouwdag|schoonouders|verlanglijstje|vrijgezel|dry-january|goede-voornemens/, 'moment'],
-      [/voetballer|wijn|hond|noodpakket/, 'hobby'], [/vrouw|moeder|vriendin|zus|oma|geuren|sfeerlicht/, 'haar'], [/man|vader|vriend|broer|opa/, 'hem']
+      [/cadeau-[3-6]0-jaar|afscheid|pensioen|housewarming|valentijn|samen|trouwdag|schoonouders|verlanglijstje|vrijgezel|dry-january|goede-voornemens/, 'moment'],
+      [/voetballer|wijn|hond|noodpakket/, 'hobby'], [/beterschap|vrouw|moeder|vriendin|zus|oma|geuren|sfeerlicht/, 'haar'], [/man|vader|vriend|broer|opa/, 'hem']
     ];
     for (var i = 0; i < T.length; i++) if (T[i][0].test(slug)) return T[i][1];
     return 'hobby';
@@ -10707,7 +10707,7 @@
     var woorden = (g.intro + ' ' + g.delen.map(function (d) { return d.tekst + ' ' + (d.lijst || []).concat(d.stappen || []).join(' '); }).join(' ')).split(/\s+/).length + aantal * 22;
     var meta = '<p class="gids-meta"><span>' + ic('klok') + Math.max(2, Math.round(woorden / 200)) + ' min lezen</span>' +
       (aantal ? '<span>' + ic('cadeau') + aantal + ' cadeaus' + (gidsBereik(g) ? ', ' + gidsBereik(g).replace('Van', 'van').replace('.', '') : '') + '</span>' : '') +
-      '<span>' + ic('vink') + 'Bijgewerkt ' + (g.bijgewerkt || (window.LK_GIDS_DATUM && window.LK_GIDS_DATUM[g.slug]) || 'november 2026') + '</span></p>';
+      '<span>' + ic('vink') + 'Bijgewerkt ' + (g.bijgewerkt || (window.LK_GIDS_DATUM && window.LK_GIDS_DATUM[g.slug]) || 'december 2026') + '</span></p>';
     var h = paginakop({ titel: gTitel, kruimel: [{ tekst: 'Cadeaugidsen', naar: '/gids' }, { tekst: gTitel }] }) +
       '<div class="binnen' + (G3 ? ' gids3' : '') + (F ? ' gids-feest' : '') + '">' + (F ? gidsKop(gidsThema(g.slug), true) : '') + '<article class="tekstpagina gids">' + meta + (G3 ? gidsBeelden(g, delenMet) : '') + '<p class="gids-intro">' + esc(introKort) + '</p>' +
       (introRest ? '<details class="lees-verder"><summary>Lees verder</summary><p>' + esc(introRest) + '</p></details>' : '') + '</article>' +

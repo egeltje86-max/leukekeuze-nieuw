@@ -17,6 +17,7 @@ const datumTekst = nlDatum.day + ' ' + MAAND[+nlDatum.month - 1] + ' ' + nlDatum
 const RE = /^\[(?:vanaf (\d\d-\d\d))?\s*(?:tot (\d\d-\d\d))?\] /;
 const uit = fs.readFileSync(bron, 'utf8').split('\n').filter(r => {
   const m = r.match(RE); if (!m) return true;
+  if (m[1] && m[2] && m[1] > m[2]) return vandaag >= m[1] || vandaag <= m[2]; /* over de jaarwisseling, bijv. 12-27 tot 02-14 */
   return (!m[1] || vandaag >= m[1]) && (!m[2] || vandaag <= m[2]);
 }).map(r => r.replace(RE, '')).join('\n');
 const DATUM = /Dit bestand is bijgewerkt op [^.]+\./;
