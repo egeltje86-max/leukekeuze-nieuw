@@ -2,6 +2,20 @@
  "uitleg": "Elk product dat ooit in een fotoreel stond. Kies voor een nieuwe reel nooit een id uit deze lijst (Marius 23-11-2026: geen herhalingen, geen eentonige reels; kies ook niet steeds hetzelfde thema of hetzelfde soort product). Na elke reel: een regel bovenaan erbij (datum, kop, thema, ids). Reels van eind oktober tot 11 november staan hier niet in; kies bij twijfel producten met sinds vanaf 2026-11-16. Nakijken: node scripts/reels/gebruikt.js <id> ...",
  "reels": [
   {
+   "datum": "2026-12-30",
+   "kop": "Wie ga jij nog bedanken?",
+   "thema": "bedankt, eind van het jaar",
+   "ids": [
+    "bol-9300000123659117",
+    "bol-9300000058575384",
+    "bol-9200000013360729",
+    "bol-9300000174409401",
+    "bol-9300000147260622",
+    "bol-9300000387685254",
+    "bol-9300000085669902"
+   ]
+  },
+  {
    "datum": "2026-12-29",
    "kop": "Wat doet dít nou? (huh3)",
    "thema": "grappige gadgets",
