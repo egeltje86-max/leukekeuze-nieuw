@@ -83,6 +83,7 @@ window.LK_INSTELLINGEN = {
       verjaardag: { kicker: 'Iemand jarig?', titel: 'Verjaardagscadeaus', tekst: 'Cadeaus, wensen voor op de kaart en versiering.', knop: 'Bekijk verjaardag', naar: '/gelegenheid/verjaardag', beeld: 'images/producten/hema-4fd24defa3.webp' },
       vrijgezel: { kicker: 'Feest plannen', titel: 'Vrijgezellenfeest', tekst: 'Uitjes, spelletjes, opdrachten en een bingokaart.', knop: 'Bekijk de gids', naar: '/gids/vrijgezellenfeest', beeld: 'images/producten/beauti-4a9389b7f6.webp' },
       carnaval: { kicker: 'Alaaf!', titel: 'Carnaval', tekst: 'Verkleedpakken, onesies en schmink voor de kinderen.', knop: 'Bekijk carnaval', naar: '/collectie/carnaval', beeld: 'images/producten/bol-9300000227577026.webp' },
+      pasen: { kicker: 'Zondag 28 maart', titel: 'Pasen', tekst: 'Paashazen, eierdopjes en alles om eieren te zoeken.', knop: 'Bekijk de Paashoek', naar: '/collectie/pasen', beeld: 'images/producten/dvzn-90cc98042c.webp' },
       valentijn: { kicker: '14 februari', titel: 'Liefde & Valentijn', tekst: 'Romantische cadeaus voor haar en hem.', knop: 'Bekijk', naar: '/c/valentijn', beeld: 'images/sub/sub-valentijn-voor-haar.webp' }
     },
     periodes: [
@@ -94,7 +95,8 @@ window.LK_INSTELLINGEN = {
       { vanaf: '12-26', tot: '01-14', kaarten: ['dryjan', 'voornemens', 'verjaardag'] },
       { vanaf: '01-15', tot: '02-09', kaarten: ['valentijn', 'carnaval', 'verjaardag'] },
       { vanaf: '02-10', tot: '02-14', kaarten: ['valentijn', 'verjaardag', 'vrijgezel'] },
-      { vanaf: '02-15', tot: '09-30', kaarten: ['verjaardag', 'vrijgezel', 'aanbiedingen'] }
+      { vanaf: '02-15', tot: '03-28', kaarten: ['pasen', 'verjaardag', 'vrijgezel'] },
+      { vanaf: '03-29', tot: '09-30', kaarten: ['verjaardag', 'vrijgezel', 'aanbiedingen'] }
     ]
   },
   /* Stap 2 indeling: het blok 'Persoonlijk maakt bijzonder' (4 producten uit de collectie Persoonlijke cadeaus; ids mogen hier vast gezet worden). */
@@ -436,6 +438,7 @@ window.LK_VONK = {
     { id: 'oud-en-nieuw', label: 'Oud en nieuw', seizoen: ['12-20', '01-01'], bron: 'collectie' },
     { id: 'valentijn', label: 'Valentijn', seizoen: ['01-15', '02-14'], bron: 'gelegenheid' },
     { id: 'carnaval', label: 'Carnaval', seizoen: ['01-10', '02-09'], bron: 'collectie' },
+    { id: 'pasen', label: 'Pasen', seizoen: ['02-15', '03-28'], bron: 'collectie' },
     { id: 'moederdag', label: 'Moederdag', seizoen: ['04-10', '05-12'], bron: 'gelegenheid' },
     { id: 'vaderdag', label: 'Vaderdag', seizoen: ['05-20', '06-21'], bron: 'gelegenheid' },
     { id: 'geslaagd', label: 'Geslaagd', seizoen: ['06-01', '07-15'], bron: 'gelegenheid' },
@@ -1119,6 +1122,14 @@ window.LK_COLLECTIES = [
     faq: [['Wanneer is carnaval in 2027?', 'In Brabant en Limburg van zaterdag 6 tot en met dinsdag 9 februari 2027. Plaatselijk kan het programma anders zijn.'],
       ['Welke maat verkleedpak moet ik kiezen?', 'Kijk bij de winkel naar de maattabel. Neem bij twijfel een maat groter, dan past er een warme trui onder.'],
       ['Is schmink veilig voor kinderen?', 'Kies schmink die voor kinderen bedoeld is, zoals Snazaroo, en volg de leeftijd en het advies op de verpakking. Test het eerst op een klein stukje huid.']] },
+  /* 30-12-2026 (Marius: 'Jaaa' op de Paashoek, alle 46 aangetikt): Pasen is op 28 maart 2027. Vaste lijst (ids), in de menu's vanaf 15 februari (eerst Valentijn). */
+  { slug: 'pasen', naam: 'Pasen', kicker: 'De Paashoek', beeld: 'images/producten/dvzn-90cc98042c.webp', seoTitel: 'Paascadeaus: konijnen, eierdopjes en eieren zoeken',
+    tekst: 'Eerste paasdag is op zondag 28 maart 2027. Hier vind je paashazen en kuikens om te knuffelen, vrolijke eierdopjes voor het ontbijt, spullen om eieren te verven en te verstoppen, en LEGO voor Pasen.',
+    zoek: 'pasen paascadeau paashaas paasei paaseieren eieren zoeken eieren verven kuiken konijn paasontbijt paasbrunch paasmandje eierdop',
+    ids: ["legoshop-483be0c1f6", "dvzn-90cc98042c", "knufp-1448df3a21", "hobbym-d11a619e98", "hobbym-d787628bf1", "dvzn-e8eb9475ba", "dvzn-19c9c932d9", "hobbym-b477d34d15", "legoshop-b5fc1ec9df", "dvzn-ba1668e743", "hema-8b234f17ad", "dw-8004735050332", "hema-81d6d7e398", "tt-dvzn-c0a7b1a834", "knufp-a382161bf9", "dgsw-fb39db6576", "legoshop-2a4c156e4a", "knufp-44b1397436", "dvzn-1283a61b3d", "hobbym-3c5f9a4abf", "hobbym-d5a8bdfd77", "hema-6fd31e9617", "kook-96b3722f8e", "dgsw-ed98cc83d0", "dvzn-b0baccac8f", "bol-9300000237345467", "hobbym-a61596a984", "knufp-331e12600f", "dvzn-377b1e7d38", "knufp-ab2a4b5f9a", "knufp-cb42066b42", "knufp-2daf977694", "knufp-3357a3c160", "massa-465eb332e7", "knufp-d43d098154", "country-99330bc54f", "knufp-0ece3b945b", "legoshop-efd497fd40", "country-2fba0a2b15", "dgsw-42caa4ae38", "dgsw-988bfc319f", "dgsw-e03290d801", "dgsw-57228fd5a3", "fiftie-71c3227da3", "dvzn-29578bc5e5", "hobbym-e2bce93be1", "hobbym-c7233caebb", "hobbym-b75f4ee7d6", "hobbym-38dc304560", "hema-5dbde2a4c0", "country-ffd5c3faab", "country-e723f281ba", "bloom-48f7f71a90", "hema-e20f7717cc", "hema-ebb6553636", "hema-a99447be88", "hema-d2cd56c14b", "bol-9300000269708160", "dvzn-3a9c8ad9ed", "hema-7343c1ccd1", "cl-hema-badjas-konijn", "dvzn-655af9bd06", "bol-9300000073568594", "bol-9300000228008481", "boekw-dbda5012dd", "bol-1004004007104226", "massa-c0f1333f57", "country-bc7d12c419", "sissyb-8742e8d53c", "dgsw-97694761dc", "knufp-cd0db8afd8", "lucide-cb7799320e"], vakken: LK_ALLE_GROEPEN, seizoen: ['02-15', '03-28'], lijstKop: 'Alles voor Pasen',
+    faq: [['Wanneer is het Pasen in 2027?', 'Eerste paasdag is zondag 28 maart 2027, tweede paasdag maandag 29 maart. Goede Vrijdag is op 26 maart.'],
+      ['Wat geef je een kind met Pasen in plaats van chocolade?', 'Een kleine knuffelhaas, een kuikentje dat piept, een flapjesboek of een LEGO-setje. Of vulbare eitjes waar je zelf iets kleins in stopt.'],
+      ['Wat neem je mee naar een paasontbijt?', 'Een set eierdopjes is een leuk en klein cadeau voor wie je uitnodigt. Er staan er meerdere onder de vijftien euro.']] },
   { slug: 'last-minute-kerstcadeau', naam: 'Cadeaus per e-mail', kicker: 'Last minute', beeld: 'images/sub/sub-belevenissen-avontuur-snelheid.webp', seoTitel: 'Last minute kerstcadeau: belevenis of cadeaubon per mail',
     tekst: 'Doenkado stuurt je bon per e-mail. Bij Good4fun kun je kiezen tussen e-mail en post. Controleer de verzendwijze voordat je bestelt.',
     zoek: 'last minute kerstcadeau cadeaubon per mail belevenis per mail digitaal cadeau e-voucher te laat cadeau kerst',

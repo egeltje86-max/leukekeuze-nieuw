@@ -3097,6 +3097,7 @@
   }
   /* 2.0 PROEF: samengestelde pagina (gelegenheid of collectie): labels + vakken + evt. maximale prijs. */
   function verzamelLijst(g) {
+    if (g.ids) return LK.zichtbaar().filter(function (p) { return g.ids.indexOf(p.id) !== -1; }); /* 30-12-2026: een collectie met een vaste lijst (Paashoek) */
     return LK.zichtbaar().filter(function (p) {
       if (p.cat === 'christelijk' || p.los) return false;
       if (p.drank && !g.drank && window.LK_DRANK_OVERAL !== true && !(drankVerdwaald(p) && !g.kind)) return false; /* 15-11-2026: drank alleen op de drankplek (geenDrank); 2-12-2026: een verdwaalde sterke fles mag (drankVerdwaald) */
@@ -7856,6 +7857,7 @@
   /* 29-12-2026 (Marius: 'kijk van elke mogelijke keus of we cadeaus hebben die er passen'): een feest staat er alleen bij wie het past
      (geen Vaderdag bij een kind), en een bedrag alleen als er minstens zes passende cadeaus voor zijn (vonkTel). Nakijken: scripts/controle/keuzehulp.js */
   var VONK_BIJ = { 'oud-en-nieuw': 'haar hem tiener opa-oma collega iedereen', valentijn: 'haar hem tiener iedereen', carnaval: 'haar hem tiener k3-5 k6-8 k9-12 iedereen',
+    pasen: 'haar hem opa-oma tiener k0-2 k3-5 k6-8 k9-12 iedereen',
     moederdag: 'haar iedereen', vaderdag: 'hem iedereen', geslaagd: 'haar hem tiener iedereen', 'juf-meester': 'haar hem iedereen',
     bedankt: 'haar hem tiener opa-oma collega k3-5 k6-8 k9-12 iedereen', beterschap: 'haar hem tiener opa-oma collega k3-5 k6-8 k9-12 iedereen',
     geboorte: 'haar hem opa-oma collega k0-2 iedereen', jubileum: 'haar hem opa-oma collega iedereen', housewarming: 'haar hem opa-oma collega iedereen',
@@ -7942,10 +7944,10 @@
       bedankt: 'gel-bedankt', beterschap: 'gel-beterschap', valentijn: 'gel-valentijn', moederdag: 'gel-moederdag', vaderdag: 'gel-vaderdag', geslaagd: 'gel-geslaagd',
       'juf-meester': 'gel-juf-meester', geboorte: 'gel-geboorte', jubileum: 'gel-jubileum', housewarming: 'gel-housewarming', 'afscheid-pensioen': 'gel-afscheid-pensioen',
       'doop-belijdenis': 'gel-doop-belijdenis', uitdeelcadeautjes: 'gel-uitdeelcadeautjes',
-      'oud-en-nieuw': '/images/sub/iconen/icoon-eten-drinken-wijn-bubbels-champagne', carnaval: '/images/sub/iconen/icoon-speelgoed-rollenspel-verkleden-verkleedkleding' };
+      'oud-en-nieuw': '/images/sub/iconen/icoon-eten-drinken-wijn-bubbels-champagne', carnaval: '/images/sub/iconen/icoon-speelgoed-rollenspel-verkleden-verkleedkleding', pasen: '/images/sub/iconen/icoon-speelgoed-poppen-knuffels-knuffels' };
     var VF_ONDER = { haar: 'Vriendin, moeder, zus', hem: 'Vriend, vader, broer', kind: 'Tot 12 jaar', tiener: '13 tot 18 jaar', 'opa-oma': 'Voor de grootouders',
       collega: 'Lootje of bedankje', sinterklaas: 'Pakjesavond', kerst: 'Onder de boom', verjaardag: 'Taart en slingers', zomaar: 'Omdat het kan',
-      bedankt: 'Voor juf, buren of gastvrouw', beterschap: 'Een opkikker', 'oud-en-nieuw': 'Proosten op het nieuwe jaar', valentijn: 'Voor je lief', carnaval: 'Verkleden en feesten',
+      bedankt: 'Voor juf, buren of gastvrouw', beterschap: 'Een opkikker', 'oud-en-nieuw': 'Proosten op het nieuwe jaar', valentijn: 'Voor je lief', carnaval: 'Verkleden en feesten', pasen: 'Eieren en paashazen',
       moederdag: 'Voor mama', vaderdag: 'Voor papa', geslaagd: 'Diploma of rijbewijs', 'juf-meester': 'Einde van het schooljaar', geboorte: 'Welkom kleintje',
       jubileum: 'Ja-woord of jaren samen', housewarming: 'Een nieuw thuis', 'afscheid-pensioen': 'Tot ziens en succes', 'doop-belijdenis': 'Een bijzondere dag',
       uitdeelcadeautjes: 'Voor de hele klas' };
@@ -11723,6 +11725,7 @@
     ['/c/wonen/kaarsen-geur', 'kaars|kaarsen|geurkaars|geurkaarsen'], /* 20-12-2026 ronde 2 */
     ['/c/christelijk/bijbels-boeken/christelijke-boeken', 'christelijk boek|christelijke boeken|bijbels boek'],
     ['/c/elektronica/gaming', 'gamen|gaming|game cadeau'],
+    ['/collectie/pasen', 'pasen|paascadeau|paascadeaus|paascadeautje|paascadeautjes|paashaas|paashazen|paasei|paaseieren|paashoek|paasmandje|eieren zoeken'],
     ['/collectie/kleine-cadeautjes', 'cadeauset 10|cadeauset tot 10'],
     ['/', 'leuke keuze.nl|leukekeuze.nl|leuke keuze'],
     ['/collectie/last-minute-kerstcadeau', 'cadeaubon per mail|belevenis per mail|cadeau per mail|digitaal cadeau|digitale cadeaubon|e-voucher|evoucher|te laat cadeau|kerstcadeau per mail'],
