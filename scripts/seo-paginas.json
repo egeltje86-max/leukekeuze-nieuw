@@ -582,5 +582,21 @@
  "/verjaardagskalender/": {
   "titel": "Verjaardagskalender maken en printen (gratis)",
   "omschrijving": "Maak gratis je eigen verjaardagskalender: namen en verjaardagen invullen en printen op A4. Zonder jaartal, elk jaar te gebruiken. Je gegevens blijven op je eigen apparaat."
+ },
+ "/gids/grappig-cadeau/": {
+  "titel": "Grappig cadeau: 24 ideeën voor man, vrouw of collega",
+  "omschrijving": "Grappige cadeaus die je meteen snapt: van boze hotdog tot Useless Box. 24 ideeën met prijs en winkel, de meeste onder €20."
+ },
+ "/gids/beterschap-cadeau/": {
+  "titel": "Beterschap cadeau: 24 ideeën (ook door de brievenbus)",
+  "omschrijving": "Wat geef je iemand die ziek is? 24 beterschapscadeaus met prijs: mok, beer, thee, iets lekkers, een boek of iets door de brievenbus."
+ },
+ "/gids/cadeau-voor-gamer/": {
+  "titel": "Cadeau voor een gamer: 24 ideeën (ook zonder kennis)",
+  "omschrijving": "Wat geef je een gamer? 24 ideeën met prijs: gamelampen, retro spelletjes, tegoed, controllers en spellen voor PS5, Switch en Xbox."
+ },
+ "/gids/cadeau-20-euro/": {
+  "titel": "Cadeau van 20 euro: 24 leuke ideeën voor man en vrouw",
+  "omschrijving": "Wat geef je voor 20 euro? 24 cadeaus tot €20 met prijs en winkel: grappig, een spel, iets warms, iets lekkers of voor een gamer."
  }
 }

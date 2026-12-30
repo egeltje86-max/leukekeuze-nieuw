@@ -1010,6 +1010,7 @@
 /gids/afscheidscadeau-collega/
 /gids/babyshower-cadeau/
 /gids/belevenis-cadeau/
+/gids/beterschap-cadeau/
 /gids/black-friday-2026/
 /gids/cadeau-1-jaar-samen/
 /gids/cadeau-10-euro/
@@ -1018,6 +1019,7 @@
 /gids/cadeau-15-euro/
 /gids/cadeau-16-jaar/
 /gids/cadeau-18-jaar/
+/gids/cadeau-20-euro/
 /gids/cadeau-25-euro/
 /gids/cadeau-30-jaar/
 /gids/cadeau-40-jaar/
@@ -1044,6 +1046,7 @@
 /gids/cadeau-voetballer/
 /gids/cadeau-voor-broer/
 /gids/cadeau-voor-collega/
+/gids/cadeau-voor-gamer/
 /gids/cadeau-voor-man-die-alles-heeft/
 /gids/cadeau-voor-man/
 /gids/cadeau-voor-moeder/
@@ -1062,6 +1065,7 @@
 /gids/dry-january/
 /gids/geuren-trends-2026/
 /gids/goede-voornemens/
+/gids/grappig-cadeau/
 /gids/housewarming-cadeau/
 /gids/hypes-2026/
 /gids/kerstcadeau-collega/
