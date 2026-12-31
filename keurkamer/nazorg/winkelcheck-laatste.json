@@ -1,33 +1,24 @@
 {
- "datum": "2026-12-30",
- "nagekeken": 1955,
- "klopt": 1406,
+ "datum": "2026-12-31",
+ "nagekeken": 712,
+ "klopt": 414,
  "prijs": 5,
  "weg": 2,
- "onbekend": 529,
- "zonderAdres": 224,
+ "onbekend": 283,
+ "zonderAdres": 196,
  "twijfelWinkels": [
   "Favoshop"
  ],
  "grotePrijssprong": [
-  "dk-00043822: Kersthanger panda van vilt (WWF) van 5.95 naar 2.97",
-  "shoesb-440e5ca055: Rohde pantoffels 2607 (grijs) van 25.00 naar 59.95",
-  "babysl-cd84f2d2f9: Baby Dutch winter-babyslofjes (bruin) van 10.00 naar 39.95",
-  "bax-7a557c41f4: BumbleBee Hive Dark Blue sopraan ukelele van 16.95 naar 39.00",
-  "beauti-4a9389b7f6: Team Bride-sjerpen voor de vriendinnen (Ginger Ray) van 18.95 naar 9.47",
-  "beauti-3051fb8f99: Ballonnenboog in roze en wit (Ginger Ray) van 21.95 naar 10.97"
+  "bax-7a557c41f4: BumbleBee Hive Dark Blue sopraan ukelele van 16.95 naar 39.00"
  ],
  "nietLeesbaar": [
-  "Megagadgets: 136",
-  "Decantalo: 82",
-  "Badjasparadijs.nl: 49",
-  "Kaartje2go: 41",
+  "Decantalo: 81",
+  "Kaartje2go: 43",
+  "Megagadgets: 29",
   "Joybuy: 27",
-  "Parfumania: 21",
   "Trendmax: 20",
-  "Nedgame: 20",
-  "Badjas.com: 18",
-  "Wijnvoordeel: 16",
-  "Primodo: 12"
+  "Primodo: 12",
+  "Nedgame: 12"
  ]
 }
