@@ -9502,7 +9502,7 @@
         { kop: 'Samen spelen op pakjesavond', tekst: 'Een dobbelspel, een boek vol spelletjes of een kaartspel voor na het uitpakken.', ids: ['bol-9300000182484627', 'bol-1004004005951228', 'dvzn-045d07751b', 'cl-flip7'] }
       ],
       slot: 'Meer ideeën: <a href="/collectie/schoencadeautjes">Schoencadeautjes</a>, <a href="/gids/sinterklaas-onder-10">Sinterklaascadeaus onder de €10</a>, <a href="/gids/sinterklaas-voor-volwassenen">Sinterklaas voor volwassenen</a> en <a href="/c/cadeaus/sinterklaas">alle sinterklaascadeaus</a>. Een gedicht maak je gratis met de <a href="/sint-rijmmachine/">Sint-rijmmachine</a>, lootjes trek je met <a href="/lootjes-trekken/">Lootjes trekken</a>.' },
-    { slug: 'sinterklaas-onder-10', beeld: 'cl-lego-60481', vakken: ['cadeaus/sinterklaas', 'cadeaus/sint-onder-15', 'cadeaus/voor-kinderen', 'cadeaus/onder-15', 'speelgoed'], titel: 'Sinterklaascadeaus onder de €10: voor in de schoen en als klein pakje', kort: 'Kleine cadeautjes voor de schoen en pakjesavond, allemaal onder een tientje.',
+    { slug: 'sinterklaas-onder-10', max: 10, beeld: 'cl-lego-60481', vakken: ['cadeaus/sinterklaas', 'cadeaus/sint-onder-15', 'cadeaus/voor-kinderen', 'cadeaus/onder-15', 'speelgoed'], titel: 'Sinterklaascadeaus onder de €10: voor in de schoen en als klein pakje', kort: 'Kleine cadeautjes voor de schoen en pakjesavond, allemaal onder een tientje.',
       intro: 'Elke avond een schoen zetten, en dan ook nog pakjesavond: dat loopt snel op. Daarom koos ik cadeautjes onder de 10 euro waar kinderen echt blij van worden. Kleine setjes, boekjes en spelletjes, van merken die je kent.',
       delen: [
         { kop: 'Voor in de schoen', tekst: 'Klein genoeg om in een schoen te passen, en toch iets om mee te spelen.',
@@ -9536,7 +9536,7 @@
           ids: ['bol-9200000091821418', 'coolgi-29be901732', 'bol-9300000245107849', 'cg-magnetron-sloffen'] }
       ],
       slot: 'Alle sinterklaascadeaus vind je bij <a href="/c/cadeaus/sinterklaas">Sinterklaas</a>. Zoek je iets voor een kind? Kijk dan bij <a href="/gids/sinterklaas-onder-10">Sinterklaascadeaus onder de €10</a>.' },
-    { slug: 'kerstcadeau-onder-25', beeld: 'hema-10bdca1c6e', vakken: ['cadeaus/kerst', 'cadeaus/onder-15', 'eten-drinken', 'wonen/kerst'], titel: 'Kerstcadeaus onder de €25', kort: 'Mooie cadeaus voor onder de boom die niet veel kosten. Van €10 tot €24.',
+    { slug: 'kerstcadeau-onder-25', max: 25, beeld: 'hema-10bdca1c6e', vakken: ['cadeaus/kerst', 'cadeaus/onder-15', 'eten-drinken', 'wonen/kerst'], titel: 'Kerstcadeaus onder de €25', kort: 'Mooie cadeaus voor onder de boom die niet veel kosten. Van €10 tot €24.',
       intro: 'Met Kerst geef je vaak aan meer mensen tegelijk. Dan is het fijn als een cadeau niet te duur is, maar wel echt leuk om te krijgen. Deze cadeaus kosten allemaal minder dan 25 euro.',
       delen: [
         { kop: 'Lekkers voor onder de boom', tekst: 'Koffie, thee, chocolade of olijfolie in een mooie verpakking. Altijd goed, voor iedereen.',
@@ -9672,7 +9672,7 @@
           ids: ['bol-9300000228928212', 'cl-set-acqua', 'bol-9300000247496139', 'cl-ysl-y'] }
       ],
       slot: 'Alle geuren vind je bij <a href="/c/geuren-verzorging/geuren">Geuren</a>. Tip: twijfel je? Kies een ontdekkingsset, dan kan de ander zelf de favoriet uitzoeken.' },
-    { slug: 'sinterklaas-onder-15', beeld: 'cl-kpop', vakken: ['cadeaus/sinterklaas', 'cadeaus/sint-onder-15', 'speelgoed/knutselen-kleuren'], titel: 'Sinterklaascadeaus onder de €15', kort: 'Leuke surprises en kleine cadeautjes voor pakjesavond, zonder dat het veel kost.',
+    { slug: 'sinterklaas-onder-15', max: 15, beeld: 'cl-kpop', vakken: ['cadeaus/sinterklaas', 'cadeaus/sint-onder-15', 'speelgoed/knutselen-kleuren'], titel: 'Sinterklaascadeaus onder de €15', kort: 'Leuke surprises en kleine cadeautjes voor pakjesavond, zonder dat het veel kost.',
       intro: 'Op pakjesavond gaat het niet om dure cadeaus, maar om iets leuks om uit te pakken. Daarom zette ik de beste cadeautjes onder de 15 euro op een rij. Handig als je meerdere kinderen hebt, of als je lootjes trekt met een vast bedrag.',
       delen: [
         { kop: 'Voor kinderen die graag iets maken', tekst: 'Knutselsetjes zijn ideaal voor de schoen of als klein pakje: goedkoop, en ze zijn er na pakjesavond nog dagen zoet mee.',
@@ -9680,7 +9680,7 @@
         { kop: 'Puzzels en spelletjes', tekst: 'Een puzzel of spelletje kun je meteen samen doen, als de pakjes open zijn.',
           ids: ['cl-kpop', 'bol-9300000178728048', 'bol-9300000232180888', 'bol-9300000221675724'] },
         { kop: 'Voor de lootjes onder volwassenen en tieners', tekst: 'Een mok van hun favoriete serie of film, of iets lekkers: altijd raak.',
-          ids: ['nedg-e1cd4db186', 'bol-9300000155871150', 'cl-beanboozled', 'cadeau-f102403119'] }
+          ids: ['nedg-e1cd4db186', 'emp-9df2a79690', 'cl-beanboozled', 'cadeau-f102403119'] }
       ],
       slot: 'Meer ideeën vind je bij <a href="/c/cadeaus/sint-onder-15">alle Sinterklaascadeaus onder €15</a> en <a href="/c/cadeaus/sinterklaas">Sinterklaas</a>. Tip: koop op tijd, rond 5 december zijn populaire cadeautjes vaak snel uitverkocht.' },
     { slug: 'cadeau-voor-collega', beeld: 'dvzn-c15dcffb40', vakken: ['cadeaus/collega', 'boeken-media/agendas-planners-kalenders'], titel: 'Cadeau voor een collega: 12 ideeën die altijd goed vallen', kort: 'Voor een verjaardag, afscheid, kerst of gewoon als bedankje.',
