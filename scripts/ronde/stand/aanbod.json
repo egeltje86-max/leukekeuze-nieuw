@@ -1,7 +1,17 @@
 {
- "datum": "2026-12-30",
- "totaal": 11546,
+ "datum": "2026-12-31",
+ "totaal": 11537,
  "leeg": [
+  {
+   "naam": "collectie/worstenkoning",
+   "adres": "/collectie/worstenkoning/",
+   "n": 3
+  },
+  {
+   "naam": "collectie/toppers-van-nu/opa-oma",
+   "adres": "/collectie/toppers-van-nu/opa-oma/",
+   "n": 3
+  },
   {
    "naam": "Hond > Manden & kussens",
    "adres": "/c/dieren/hond/manden-kussens/",
@@ -92,6 +102,11 @@
   {
    "naam": "Doop, belijdenis & kinderen > Speelgoed & cadeautjes",
    "adres": "/c/christelijk/doop-belijdenis-kinderen/speelgoed-cadeautjes/",
+   "n": 7
+  },
+  {
+   "naam": "collectie/carnaval/tieners",
+   "adres": "/collectie/carnaval/tieners/",
    "n": 7
   },
   {
@@ -324,6 +339,14 @@
    "gecontroleerd": "2026-11-13"
   },
   {
+   "id": "bol-9300000131876375",
+   "titel": "LEGO wilde bloemen boeket (10313)",
+   "prijs": 43.79,
+   "shop": "bol",
+   "vak": "speelgoed/bouwen/lego",
+   "gecontroleerd": "2026-11-30"
+  },
+  {
    "id": "dc-2518147005",
    "titel": "Hennessy XO cognac in geschenkdoos",
    "prijs": 233.15,
@@ -522,6 +545,14 @@
    "shop": "Coolblue",
    "vak": "speelgoed/bouwen/lego",
    "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "lego-10348",
+   "titel": "LEGO Japanse esdoorn bonsaiboompje (10348)",
+   "prijs": 38.97,
+   "shop": "bol",
+   "vak": "speelgoed/bouwen/lego",
+   "gecontroleerd": "2026-11-30"
   },
   {
    "id": "bol-9300000233155918",
@@ -1194,6 +1225,22 @@
    "shop": "Nedgame",
    "vak": "elektronica/gadgets/fun-retro-gadgets",
    "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "nedgam-31caee8a5f",
+   "titel": "Pokémon Mimikyu knuffel (20 cm)",
+   "prijs": 24.99,
+   "shop": "Nedgame",
+   "vak": "speelgoed/poppen-knuffels/knuffels",
+   "gecontroleerd": "2026-11-30"
+  },
+  {
+   "id": "nedgam-534c828f2f",
+   "titel": "Pokémon Squishmallow Dragonite (25 cm)",
+   "prijs": 27.99,
+   "shop": "Nedgame",
+   "vak": "speelgoed/poppen-knuffels/squishmallows",
+   "gecontroleerd": "2026-11-30"
   },
   {
    "id": "bol-9300000148509593",
@@ -1890,6 +1937,14 @@
    "shop": "Coolblue",
    "vak": "elektronica/tablets-tv-slim-wonen/tablets",
    "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-mando-giftset",
+   "titel": "Star Wars Mandalorian muts- en sjaalset",
+   "prijs": 12,
+   "shop": "Nedgame",
+   "vak": "mode-sieraden/accessoires/sjaals-mutsen",
+   "gecontroleerd": "2026-11-30"
   },
   {
    "id": "cl-mario-tee",
@@ -2692,6 +2747,14 @@
    "gecontroleerd": "2026-11-26"
   },
   {
+   "id": "emp-ed1055a6cd",
+   "titel": "Funko Mystery Minis Avengers: Doomsday",
+   "prijs": 15.99,
+   "shop": "EMP",
+   "vak": "speelgoed/speelfiguren-voertuigen/actiefiguren-superhelden",
+   "gecontroleerd": "2026-11-30"
+  },
+  {
    "id": "superz-3a21f02550",
    "titel": "Funko Pop! Star Wars Ezra Bridger",
    "prijs": 10,
@@ -2964,6 +3027,22 @@
    "gecontroleerd": "2026-11-21"
   },
   {
+   "id": "joybuy-c0f1e8e99f",
+   "titel": "Oplaadbaar nachtlampje met timer en 7 kleuren",
+   "prijs": 6.99,
+   "shop": "Joybuy",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-30"
+  },
+  {
+   "id": "superz-4016ed387b",
+   "titel": "Spider-Man-neonlamp voor aan de muur",
+   "prijs": 25,
+   "shop": "Superzero",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-11-30"
+  },
+  {
    "id": "superz-15b5f7c367",
    "titel": "Marvel-neonlamp logo",
    "prijs": 35,
@@ -3116,6 +3195,14 @@
    "gecontroleerd": "2026-11-19"
   },
   {
+   "id": "emp-ad1216009b",
+   "titel": "The Lord of the Rings-badjas Andúril en de Witte Boom",
+   "prijs": 64.99,
+   "shop": "EMP",
+   "vak": "mode-sieraden/kleding/pyjama-s-badjassen",
+   "gecontroleerd": "2026-11-30"
+  },
+  {
    "id": "nedg-199fcff470",
    "titel": "Pokémon-mok Jigglypuff in stripstijl",
    "prijs": 5,
@@ -3210,6 +3297,14 @@
    "shop": "Nedgame",
    "vak": "spellen-puzzels/pokemon-verzamelkaarten/games",
    "gecontroleerd": "2026-11-23"
+  },
+  {
+   "id": "emp-d0bdc61033",
+   "titel": "Pokémon-schoudertasje Jigglypuff",
+   "prijs": 21.99,
+   "shop": "EMP",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/tassen",
+   "gecontroleerd": "2026-11-30"
   },
   {
    "id": "emp-09141a6ae0",
@@ -3340,12 +3435,28 @@
    "gecontroleerd": "2026-11-21"
   },
   {
+   "id": "emp-0c5205def1",
+   "titel": "Funko Pocket Pop! Zoey-sleutelhanger",
+   "prijs": 8.99,
+   "shop": "EMP",
+   "vak": "speelgoed/kpop-demon-hunters/poppen-figuren",
+   "gecontroleerd": "2026-11-30"
+  },
+  {
    "id": "emp-792f825f97",
    "titel": "KPop Demon Hunters-mok Derpy (harig)",
    "prijs": 16.99,
    "shop": "EMP",
    "vak": "speelgoed/kpop-demon-hunters/keuken",
    "gecontroleerd": "2026-11-17"
+  },
+  {
+   "id": "emp-45ff4f2294",
+   "titel": "KPop Demon Hunters-notitieboekset HUNTR/X",
+   "prijs": 14.99,
+   "shop": "EMP",
+   "vak": "speelgoed/kpop-demon-hunters/school-knutselen",
+   "gecontroleerd": "2026-11-30"
   },
   {
    "id": "nedg-c2a83f6252",
@@ -4138,6 +4249,14 @@
    "shop": "Boekenwereld.com",
    "vak": "boeken-media/kinderboeken/leesboeken",
    "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "dc-e9622f532e",
+   "titel": "Reyneke biodynamische sauvignon blanc (2024)",
+   "prijs": 27.8,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/witte-wijn",
+   "gecontroleerd": "2026-11-30"
   },
   {
    "id": "bol-9300000044588906",
