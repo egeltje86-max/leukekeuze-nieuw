@@ -18,7 +18,13 @@ async function eenPagina(ctx, pad) {
     const t0 = Date.now();
     await p.goto(BASIS + pad, { waitUntil: 'load', timeout: 45000 });
     if (/^\/p\//.test(pad)) await p.mouse.wheel(0, 150); // productpagina: de lijst laadt pas als je iets doet
-    await p.waitForFunction(() => window.LK && window.LK.ga, null, { timeout: 20000 }).catch(() => { r.console.push('APP START NIET (LK.ga ontbreekt na 20 s)'); });
+    // 31-12-2026: de wensshows (nieuwjaar, kerst) zijn losse pagina's met een eigen show.js, zonder de app. Daar kijken we of de show zelf werkt.
+    // Na kerst stuurt de kerstshow door naar /kerstwensen/: kijk dus naar het adres waar we uitkomen.
+    await p.waitForTimeout(150);
+    if (/^\/(nieuwjaarswensen|kerstwens-versturen)\/?$/.test(new URL(p.url()).pathname)) {
+      await p.waitForFunction(() => { const c = document.getElementById('lucht'), k = c && c.width && c.getContext('2d'); if (!k || !document.getElementById('naam') || !document.getElementById('stuur')) return false;
+        const d = k.getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i]) return true; return false; }, null, { timeout: 20000 }).catch(() => { r.console.push('WENSSHOW START NIET (niets getekend of formulier weg na 20 s)'); });
+    } else await p.waitForFunction(() => window.LK && window.LK.ga, null, { timeout: 20000 }).catch(() => { r.console.push('APP START NIET (LK.ga ontbreekt na 20 s)'); });
     await p.waitForTimeout(700);
     r.ms = Date.now() - t0;
     // helemaal naar beneden en terug: luie plaatjes laden
