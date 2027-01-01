@@ -1,7 +1,17 @@
 {
- "datum": "2026-12-31",
- "totaal": 11537,
+ "datum": "2027-01-01",
+ "totaal": 11519,
  "leeg": [
+  {
+   "naam": "collectie/last-minute-kerstcadeau/opa-oma",
+   "adres": "/collectie/last-minute-kerstcadeau/opa-oma/",
+   "n": 1
+  },
+  {
+   "naam": "collectie/adventskalenders/opa-oma",
+   "adres": "/collectie/adventskalenders/opa-oma/",
+   "n": 2
+  },
   {
    "naam": "collectie/worstenkoning",
    "adres": "/collectie/worstenkoning/",
@@ -13,13 +23,28 @@
    "n": 3
   },
   {
+   "naam": "collectie/brievenbuscadeaus/kinderen",
+   "adres": "/collectie/brievenbuscadeaus/kinderen/",
+   "n": 3
+  },
+  {
    "naam": "Hond > Manden & kussens",
    "adres": "/c/dieren/hond/manden-kussens/",
    "n": 4
   },
   {
+   "naam": "voor/hem/portemonnees-tassen",
+   "adres": "/voor/hem/portemonnees-tassen/",
+   "n": 4
+  },
+  {
    "naam": "Scheren & baard > Scheerapparaten & trimmers",
    "adres": "/c/beauty-verzorging/scheren-baard/scheerapparaten-trimmers/",
+   "n": 5
+  },
+  {
+   "naam": "Darts > Flights & shafts",
+   "adres": "/c/sport-outdoor/darts/flights-shafts/",
    "n": 5
   },
   {
@@ -31,14 +56,14 @@
    "naam": "Bijbels & boeken > Psalmboeken",
    "adres": "/c/christelijk/bijbels-boeken/psalmboeken/",
    "n": 5
+  },
+  {
+   "naam": "collectie/toppers-van-nu/collega",
+   "adres": "/collectie/toppers-van-nu/collega/",
+   "n": 5
   }
  ],
  "mager": [
-  {
-   "naam": "Gaming > Gamestoelen",
-   "adres": "/c/elektronica/gaming/gamestoelen/",
-   "n": 6
-  },
   {
    "naam": "Tablets, tv & slim wonen > Slimme speakers",
    "adres": "/c/elektronica/tablets-tv-slim-wonen/slimme-speakers/",
@@ -47,16 +72,6 @@
   {
    "naam": "Woondecoratie > Spiegels",
    "adres": "/c/wonen/woondecoratie/spiegels/",
-   "n": 6
-  },
-  {
-   "naam": "Papier & planners > Scrapbooking & origami",
-   "adres": "/c/hobby/papier-planners/scrapbooking-origami/",
-   "n": 6
-  },
-  {
-   "naam": "Darts > Flights & shafts",
-   "adres": "/c/sport-outdoor/darts/flights-shafts/",
    "n": 6
   },
   {
@@ -90,8 +105,18 @@
    "n": 7
   },
   {
+   "naam": "Gaming > Gamestoelen",
+   "adres": "/c/elektronica/gaming/gamestoelen/",
+   "n": 7
+  },
+  {
    "naam": "Lekkernijen > Noten & zoutjes",
    "adres": "/c/eten-drinken/lekkernijen/noten-zoutjes/",
+   "n": 7
+  },
+  {
+   "naam": "Papier & planners > Scrapbooking & origami",
+   "adres": "/c/hobby/papier-planners/scrapbooking-origami/",
    "n": 7
   },
   {
@@ -108,11 +133,6 @@
    "naam": "collectie/carnaval/tieners",
    "adres": "/collectie/carnaval/tieners/",
    "n": 7
-  },
-  {
-   "naam": "One Piece & anime > Jujutsu Kaisen",
-   "adres": "/c/speelgoed/one-piece-anime/jujutsu-kaisen/",
-   "n": 8
   },
   {
    "naam": "Accessoires > Riemen & petten",
@@ -135,13 +155,13 @@
    "n": 8
   },
   {
-   "naam": "Leren & ontdekken > Luisterboxen (Toniebox)",
-   "adres": "/c/speelgoed/leren-ontdekken/luisterboxen-toniebox/",
+   "naam": "Hello Kitty & vriendjes > Games & spellen",
+   "adres": "/c/speelgoed/hello-kitty/games-spellen/",
    "n": 9
   },
   {
-   "naam": "Hello Kitty & vriendjes > Games & spellen",
-   "adres": "/c/speelgoed/hello-kitty/games-spellen/",
+   "naam": "One Piece & anime > Jujutsu Kaisen",
+   "adres": "/c/speelgoed/one-piece-anime/jujutsu-kaisen/",
    "n": 9
   },
   {
@@ -160,8 +180,8 @@
    "n": 9
   },
   {
-   "naam": "Lekkernijen > Warme chocolademelk",
-   "adres": "/c/eten-drinken/lekkernijen/warme-chocolademelk/",
+   "naam": "Schoenen & sloffen > Sneakers",
+   "adres": "/c/mode-sieraden/schoenen-sloffen/sneakers/",
    "n": 9
   },
   {
@@ -173,6 +193,31 @@
    "naam": "Muziek & films > Dvd & Blu-ray",
    "adres": "/c/boeken-media/muziek-films/dvd-blu-ray/",
    "n": 9
+  },
+  {
+   "naam": "collectie/oud-en-nieuw",
+   "adres": "/collectie/oud-en-nieuw/",
+   "n": 9
+  },
+  {
+   "naam": "collectie/oud-en-nieuw/haar",
+   "adres": "/collectie/oud-en-nieuw/haar/",
+   "n": 9
+  },
+  {
+   "naam": "collectie/oud-en-nieuw/hem",
+   "adres": "/collectie/oud-en-nieuw/hem/",
+   "n": 9
+  },
+  {
+   "naam": "collectie/persoonlijke-cadeaus/kinderen",
+   "adres": "/collectie/persoonlijke-cadeaus/kinderen/",
+   "n": 9
+  },
+  {
+   "naam": "Leren & ontdekken > Luisterboxen (Toniebox)",
+   "adres": "/c/speelgoed/leren-ontdekken/luisterboxen-toniebox/",
+   "n": 10
   },
   {
    "naam": "Hello Kitty & vriendjes > Knuffels",
@@ -195,23 +240,18 @@
    "n": 10
   },
   {
-   "naam": "Audio > Oordopjes",
-   "adres": "/c/elektronica/audio/oordopjes/",
-   "n": 10
-  },
-  {
    "naam": "Tablets, tv & slim wonen > Slimme lampen & sfeerlicht",
    "adres": "/c/elektronica/tablets-tv-slim-wonen/slimme-lampen-sfeerlicht/",
    "n": 10
   },
   {
-   "naam": "Schoenen & sloffen > Sneakers",
-   "adres": "/c/mode-sieraden/schoenen-sloffen/sneakers/",
+   "naam": "Koffie & thee zetten > Koffie zetten",
+   "adres": "/c/koken-tafelen/koffie-thee-zetten/koffiemachines/",
    "n": 10
   },
   {
-   "naam": "Koffie & thee zetten > Koffie zetten",
-   "adres": "/c/koken-tafelen/koffie-thee-zetten/koffiemachines/",
+   "naam": "Lekkernijen > Warme chocolademelk",
+   "adres": "/c/eten-drinken/lekkernijen/warme-chocolademelk/",
    "n": 10
   },
   {
@@ -245,9 +285,9 @@
    "n": 10
   },
   {
-   "naam": "Leren & ontdekken > Programmeren & robots",
-   "adres": "/c/speelgoed/leren-ontdekken/programmeren-robots/",
-   "n": 11
+   "naam": "collectie/pasen/hem",
+   "adres": "/collectie/pasen/hem/",
+   "n": 10
   },
   {
    "naam": "Hello Kitty & vriendjes > Kleding & paraplu’s",
@@ -262,6 +302,11 @@
   {
    "naam": "One Piece & anime > Andere anime",
    "adres": "/c/speelgoed/one-piece-anime/andere-anime/",
+   "n": 11
+  },
+  {
+   "naam": "Audio > Oordopjes",
+   "adres": "/c/elektronica/audio/oordopjes/",
    "n": 11
   },
   {
@@ -293,6 +338,11 @@
    "naam": "Uitjes & natuur > Fietsen, steppen & scooteren",
    "adres": "/c/belevenissen/uitjes-natuur/fietsen-steppen-scooteren/",
    "n": 11
+  },
+  {
+   "naam": "collectie/brievenbuscadeaus/tieners",
+   "adres": "/collectie/brievenbuscadeaus/tieners/",
+   "n": 11
   }
  ],
  "dubbel": [
@@ -300,7 +350,7 @@
    {
     "id": "bol-9300000180243940",
     "titel": "Little Dutch knuffeldoekje hert, Fairy Garden",
-    "prijs": 12.99,
+    "prijs": 11,
     "shop": "bol",
     "vak": "speelgoed/poppen-knuffels/knuffels"
    },
@@ -345,6 +395,14 @@
    "shop": "bol",
    "vak": "speelgoed/bouwen/lego",
    "gecontroleerd": "2026-11-30"
+  },
+  {
+   "id": "lr-350099993000",
+   "titel": "Katoenen plaid met kwastjes, Parfeto (ecru)",
+   "prijs": 43.6,
+   "shop": "La Redoute",
+   "vak": "wonen/woontextiel/plaids",
+   "gecontroleerd": "2026-12-01"
   },
   {
    "id": "dc-2518147005",
@@ -1579,6 +1637,14 @@
    "gecontroleerd": "2026-11-26"
   },
   {
+   "id": "t2-boekenwereld-e876cc46a3",
+   "titel": "Babyboek 'Mijn eerste jaar'",
+   "prijs": 14.99,
+   "shop": "Boekenwereld",
+   "vak": "wonen/foto-persoonlijk/fotoboeken",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
    "id": "joybuy-f0da97b96f",
    "titel": "De'Longhi Nespresso Lattissima One (zwart)",
    "prijs": 171,
@@ -2427,14 +2493,6 @@
    "gecontroleerd": "2026-11-21"
   },
   {
-   "id": "cl-brain-sudoku",
-   "titel": "Brain Boosters – Sudoku's voor elke dag",
-   "prijs": 8.95,
-   "shop": "Boekenwereld.com",
-   "vak": "boeken-media/boeken/puzzelboeken",
-   "gecontroleerd": "2026-11-21"
-  },
-  {
    "id": "cl-waar-is-wally",
    "titel": "Waar is Wally?",
    "prijs": 14.99,
@@ -2779,6 +2837,14 @@
    "gecontroleerd": "2026-11-21"
   },
   {
+   "id": "tf-7714b5af06",
+   "titel": "Teufel CAGE gaming-koptelefoon met microfoon",
+   "prijs": 79.99,
+   "shop": "Teufel",
+   "vak": "elektronica/gaming/gaming-headsets",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
    "id": "emp-158c174b58",
    "titel": "Minecraft bureaulamp wolf",
    "prijs": 19.99,
@@ -3035,6 +3101,14 @@
    "gecontroleerd": "2026-11-30"
   },
   {
+   "id": "joybuy-fb0efd4d7a",
+   "titel": "Fortnite-lampje kist met geluiden uit het spel",
+   "prijs": 24.99,
+   "shop": "Joybuy",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
    "id": "superz-4016ed387b",
    "titel": "Spider-Man-neonlamp voor aan de muur",
    "prijs": 25,
@@ -3219,14 +3293,6 @@
    "gecontroleerd": "2026-11-21"
   },
   {
-   "id": "nedg-3a5c3cd447",
-   "titel": "Funko Pop! Pokémon Espeon",
-   "prijs": 16.99,
-   "shop": "Nedgame",
-   "vak": "spellen-puzzels/pokemon-verzamelkaarten/figuren",
-   "gecontroleerd": "2026-11-25"
-  },
-  {
    "id": "nedg-e86b91d4ed",
    "titel": "Pokémon-mok Snorlax in stripstijl",
    "prijs": 9.99,
@@ -3339,6 +3405,14 @@
    "gecontroleerd": "2026-11-29"
   },
   {
+   "id": "emp-ea43eeccee",
+   "titel": "Pokémon-kersttrui Gengar (heren)",
+   "prijs": 64.99,
+   "shop": "EMP",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/kleding",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
    "id": "emp-5306c76f53",
    "titel": "Pokémon-hoodie voor kinderen: Pikachu Rocks (zwart-geel)",
    "prijs": 43.99,
@@ -3360,14 +3434,6 @@
    "prijs": 77,
    "shop": "Coolblue",
    "vak": "spellen-puzzels/pokemon-verzamelkaarten/games",
-   "gecontroleerd": "2026-11-21"
-  },
-  {
-   "id": "boekw-6b55994e4c",
-   "titel": "Pokémon haken (boek met haakpatronen)",
-   "prijs": 29.95,
-   "shop": "Boekenwereld.com",
-   "vak": "spellen-puzzels/pokemon-verzamelkaarten/spellen-school",
    "gecontroleerd": "2026-11-21"
   },
   {
@@ -3545,6 +3611,14 @@
    "shop": "Nespresso",
    "vak": "eten-drinken/lekkernijen/koffie",
    "gecontroleerd": "2026-11-24"
+  },
+  {
+   "id": "sif-613c5e1d36",
+   "titel": "Sif Jakobs ring Follina Pianura Piccolo (goud)",
+   "prijs": 38,
+   "shop": "Sif Jakobs",
+   "vak": "mode-sieraden/sieraden/ringen",
+   "gecontroleerd": "2026-12-01"
   },
   {
    "id": "nedg-ed835d4b0d",
@@ -3819,12 +3893,28 @@
    "gecontroleerd": "2026-11-29"
   },
   {
+   "id": "superz-b3e1bb0dd6",
+   "titel": "Minecraft bij-lampje (11 cm)",
+   "prijs": 15,
+   "shop": "Superzero",
+   "vak": "wonen/verlichting/sfeerlampen",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
    "id": "kook-3291bb3114",
    "titel": "La Perla di Torino truffels in Dubai-stijl (8 stuks)",
    "prijs": 11,
    "shop": "K-ook",
    "vak": "eten-drinken/lekkernijen/sauzen-kruiden",
    "gecontroleerd": "2026-11-28"
+  },
+  {
+   "id": "dc-b4b36a1c52",
+   "titel": "Terrazas de los Andes Malbec Reserva (2023)",
+   "prijs": 18.55,
+   "shop": "Decantalo",
+   "vak": "eten-drinken/wijn-bubbels/rode-wijn",
+   "gecontroleerd": "2026-12-01"
   },
   {
    "id": "mega-5cdd9b8e63",
@@ -3891,6 +3981,14 @@
    "gecontroleerd": "2026-11-28"
   },
   {
+   "id": "ww-98e875c0e1",
+   "titel": "Zilveren armband Mia met parel",
+   "prijs": 265,
+   "shop": "Westwing",
+   "vak": "mode-sieraden/sieraden/armbanden",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
    "id": "boekw-8157a2cf73",
    "titel": "CreaChick weekplanner",
    "prijs": 19.99,
@@ -3945,6 +4043,14 @@
    "shop": "Nedgame",
    "vak": "elektronica/gaming/controllers-accessoires",
    "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "ww-9dfda2d820",
+   "titel": "Gel-effect nagellak Sweet Almond: 01 Blanc White",
+   "prijs": 9.99,
+   "shop": "Westwing",
+   "vak": "beauty-verzorging/make-up-haar/nagels",
+   "gecontroleerd": "2026-12-01"
   },
   {
    "id": "boekw-3599355b75",
@@ -4089,6 +4195,14 @@
    "shop": "Boekenwereld.com",
    "vak": "boeken-media/kinderboeken/prentenboeken",
    "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "boekw-efde70cca9",
+   "titel": "Het grote voorleesboek voor rond de vijf",
+   "prijs": 22.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/voorleesboeken",
+   "gecontroleerd": "2026-12-01"
   },
   {
    "id": "boekw-3bfd6ef466",
@@ -4251,6 +4365,14 @@
    "gecontroleerd": "2026-11-29"
   },
   {
+   "id": "ww-d93908654e",
+   "titel": "Eau de Parfum set Scent Discovery Collection, 5-delig",
+   "prijs": 26.99,
+   "shop": "Westwing",
+   "vak": "beauty-verzorging/parfum/parfumsets",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
    "id": "dc-e9622f532e",
    "titel": "Reyneke biodynamische sauvignon blanc (2024)",
    "prijs": 27.8,
@@ -4259,12 +4381,124 @@
    "gecontroleerd": "2026-11-30"
   },
   {
+   "id": "ww-dffeaacb62",
+   "titel": "Kaasset Alessi & Cheese, 3-delig",
+   "prijs": 137,
+   "shop": "Westwing",
+   "vak": "koken-tafelen/tafelen-borrel/borrelplanken-serveren",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
+   "id": "ww-09b16a36c6",
+   "titel": "Handgeblazen whiskyglazen Roger, 2-delig",
+   "prijs": 44.99,
+   "shop": "Westwing",
+   "vak": "eten-drinken/drankaccessoires/glazen-karaffen",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
+   "id": "prydli-f1990240f2",
+   "titel": "Safebuddy smartwatch voor kinderen (blauw)",
+   "prijs": 82.5,
+   "shop": "Prydligt",
+   "vak": "elektronica/smartwatches/smartwatches",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
    "id": "bol-9300000044588906",
    "titel": "Van Gogh Zonnebloemen notitieboek (Flame Tree)",
    "prijs": 13.08,
    "shop": "bol",
    "vak": "hobby/papier-planners/notitieboeken",
    "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "slagh-16bff16500",
+   "titel": "Dagticket Attractiepark Slagharen",
+   "prijs": 24.9,
+   "shop": "Slagharen",
+   "vak": "belevenissen/uitjes-natuur/dagjes-uit",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
+   "id": "slagh-604514d7ad",
+   "titel": "Kerst in Slagharen: dagje uit in de kerstvakantie",
+   "prijs": 24.9,
+   "shop": "Slagharen",
+   "vak": "belevenissen/uitjes-natuur/dagjes-uit",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
+   "id": "slagh-bd814f8535",
+   "titel": "Slagharen jaarabonnement Brons (tot 9 januari 2028)",
+   "prijs": 59.9,
+   "shop": "Slagharen",
+   "vak": "belevenissen/uitjes-natuur/dagjes-uit",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
+   "id": "slagh-8d5f6a035b",
+   "titel": "Slagharen jaarabonnement Platinum (tot 9 januari 2028)",
+   "prijs": 117.9,
+   "shop": "Slagharen",
+   "vak": "belevenissen/uitjes-natuur/dagjes-uit",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
+   "id": "slagh-9bbb898580",
+   "titel": "Weekend in een Wigwam Deluxe in Slagharen (2 nachten)",
+   "prijs": 263.9,
+   "shop": "Slagharen",
+   "vak": "belevenissen/uitjes-natuur/overnachten",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
+   "id": "slagh-c6fa7e2771",
+   "titel": "Weekend in een Cowboy Cottage in Slagharen (2 nachten)",
+   "prijs": 315.9,
+   "shop": "Slagharen",
+   "vak": "belevenissen/uitjes-natuur/overnachten",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
+   "id": "slagh-2debebe853",
+   "titel": "Weekend in de Rancho Grande in Slagharen (tot 8 personen)",
+   "prijs": 653.9,
+   "shop": "Slagharen",
+   "vak": "belevenissen/uitjes-natuur/overnachten",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
+   "id": "boekw-2c781fb0f5",
+   "titel": "De Junior Bosatlas",
+   "prijs": 37.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
+   "id": "boekw-6ace59b34a",
+   "titel": "Geschiedenis van Nederland (boek)",
+   "prijs": 32.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/boeken/non-fictie-hobby",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
+   "id": "boekw-37703fa291",
+   "titel": "Proefjesboek",
+   "prijs": 18.99,
+   "shop": "Boekenwereld.com",
+   "vak": "boeken-media/kinderboeken/leesboeken",
+   "gecontroleerd": "2026-12-01"
+  },
+  {
+   "id": "boekw-b110bc3d4b",
+   "titel": "Het grote Bijbelverhalenboek (Corien Oranje)",
+   "prijs": 32.95,
+   "shop": "Boekenwereld.com",
+   "vak": "christelijk/doop-belijdenis-kinderen/kinderbijbels-boeken",
+   "gecontroleerd": "2026-12-01"
   }
  ]
 }
