@@ -3356,7 +3356,7 @@
           return '<p class="eerlijk-regel code-regel">' + ic('cadeau') + '<span>Extra bij ' + esc(c.winkel) + ': ' + esc(c.opProduct.replace(/^Black Week: /, '')) + '. <a href="/collectie/kortingscodes">Alle codes en voorwaarden</a></span></p>';
         }).join('') : '');
       var wsVerz = window.LK_STRAAT_LIJST.html({ lijst: g.korting || ultSort ? lijst : LK.cz.pagina(lijst, pad),
-        balk: ULT ? ultBalk({ pad: pad, q: { prijs: q.prijs, sort: ultSort }, tel: TEL, voor: wsVoor, aantal: lijst.length }) : '', plat: ULT && !!ultSort, h1: pv ? g.naam + ' voor ' + voorNaam : g.naam, tekst: g.tekst || '', voor: wsVoor, boven: wsBoven, naEtalage: pv ? '' : mandjesBlok(g) + (g.slug === 'black-friday' ? bfWinkelsBlok('ws') : ''), kleur: g.kleur,
+        balk: ULT ? ultBalk({ pad: pad, q: { prijs: q.prijs, sort: ultSort }, tel: TEL, voor: wsVoor, aantal: lijst.length }) : '', plat: ULT && !!ultSort, h1: pv ? g.naam + ' voor ' + voorNaam : g.naam, tekst: g.tekst || '', voor: wsVoor, boven: wsBoven, naEtalage: pv ? '' : mandjesBlok(g) + (g.slug === 'black-friday' ? bfWinkelsBlok('ws') : ''), kleur: g.kleur, delenVast: g.delen,
         label: pv ? g.naam : (isGel ? 'Gelegenheid' : 'Collectie'), sleutels: [hoofdPad.slice(1)], rondNaam: (isGel ? 'gel-' : 'col-') + g.slug,
         terug: pv ? [hoofdPad + '/', 'Terug naar ' + g.naam] : ['/', 'Naar de Cadeaustraat'], alles: pad + '/?alles=1',
         onder: !pv && g.faq && g.faq.length && window.LK_GIDSFAQ ? window.LK_GIDSFAQ(g) : '' /* 13-12-2026 (inspectie 2): de vragen zichtbaar onderaan */ });

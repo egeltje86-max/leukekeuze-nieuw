@@ -1248,7 +1248,13 @@
   /* Onderwerp van Voor wie (/voor/haar/wonen-sfeer), gelegenheid, collectie (ook per persoon) */
   function lijstPagina(o) {
     if (o.rondNaam && !o.rond) o.rond = novaRond(o.rondNaam);
-    o.delen = deelPerGroep(o.lijst);
+    /* 1-1-2027: een collectie mag zelf zijn soorten noemen (`delen` in data.js: naam, rondje en woorden in de titel; zonder woorden = de rest),
+       zodat boven oranje hoedjes niet 'Woondecoratie' staat. */
+    if (o.delenVast) {
+      var rest = o.lijst.slice(), per = {};
+      o.delenVast.forEach(function (d, i) { if (!d.re) return; per[i] = rest.filter(function (p) { return d.re.test(p.titel); }); rest = rest.filter(function (p) { return !d.re.test(p.titel); }); });
+      o.delen = o.delenVast.map(function (d, i) { return { naam: d.naam, naar: '', ic: d.ic, lijst: d.re ? per[i] : rest, los: true }; }).filter(function (d) { return d.lijst.length; });
+    } else o.delen = deelPerGroep(o.lijst);
     return winkelWeergave(o);
   }
   function meer(m) {
