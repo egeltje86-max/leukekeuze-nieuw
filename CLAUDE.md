@@ -1663,3 +1663,9 @@ Marius stuurde een klanttest ('LeukeKeuze Verbeteronderzoek', van een ander hulp
 - **Kliks bij de netwerken zijn grotendeels automatisch** (bol, TradeTracker, Awin): stuur op de eigen teller voor kliks en op de netwerken voor verkopen en commissie.
 - **Niets live** zonder GO: stemmen op een cadeau (voorbeeld-artifact 'Stem op een cadeau'), hulpjes op andere sites (link altijd nofollow, nooit verplicht), de Google-proef met testgroepen en controlegroepen, en winkellinks afschermen voor robots. Alles staat in de Claude Doc 'Bezoekersgroei: uitwerking voor Marius en Nova'.
 - Werk wordt beoordeeld op bezoekers, echte winkelkliks, verkopen en commissie, niet op aantallen producten of pagina's.
+
+## 140. Stem op een cadeau (live 1-1-2027, GO Marius 'go')
+- `/stem/`: iemand kiest 2 of 3 cadeaus (en voor wie), stuurt `/stem/?g=<code>` in de groepsapp; wie het opent typt een voornaam, stemt en ziet de stand. Code: blok 'STEMMEN OP EEN CADEAU' in app.js en onderaan licht.css. `/stem/?p=<id>.<id>` zet cadeaus klaar (link op Mijn lijstje bij 2 of meer hartjes). Uit: `window.LK_STEM = false`.
+- Server: Supabase-functie `stemmen` (bron `scripts/stemmen/stemmen.ts`), tabellen `lk_stem_groepen` en `lk_stem_stemmen` (RLS aan, alleen de functie). Hooguit 60 stemmen, een stem per telefoon (veranderen mag), de stand alleen voor wie stemde of de stemming maakte, na 60 dagen gewist; de maker kan zelf verwijderen. Nooit namen in de chat, alleen tellen.
+- Tellingen: `stem/gemaakt/<n>`, `stem/gedeeld`, `stem/geopend`, `stem/gestemd`, `stem/zelf-ook`; winkelknop als `klik/<winkel>/<id>`. Geslaagd als 10 echte groepen gemiddeld 3 stemmers halen en 1 op de 10 stemmingen een winkelklik geeft. Pas daarna groter tonen (homepage eerst als voorbeeld).
+- Testen met nagedane serverantwoorden; echt testen kan alleen via de laptop (`controlroom\lk-stemtest1.py`, ruimt zichzelf op).

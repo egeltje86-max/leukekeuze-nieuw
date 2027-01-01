@@ -7,6 +7,7 @@ Disallow: /scripts/
 Disallow: /nieuw/
 Disallow: /*naar=winkel
 Disallow: /lootjes-trekken/?
+Disallow: /stem/?
 Disallow: /*cadeau=
 # Filteradressen (19-11-2026, GOOGLE-HERSTEL, GO Marius): dezelfde pagina met een filter erachter.
 # Google telt toch alleen de gewone pagina (canonical), dus hier hoeft hij geen tijd aan te besteden.

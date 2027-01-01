@@ -5305,6 +5305,7 @@
   /* 17-11-2026: de Amazon Storefront (ideeënlijsten), met partnercode. Gebruikt op /tiktok, in het menu en op de homepage. */
   var AMZ_SHOP = 'https://www.amazon.nl/shop/leukekeuze?tag=leukekeuze-21';
   var TIKTOK_REELS = [
+    { vanaf: '2027-01-01', datum: '1 januari', kop: 'Goede voornemens die je wél volhoudt', tekst: 'Golfen op de wc, een gokkast-spaarpot, een burger van snoep, een hangmat voor je voeten, een Offline-kussen met zakken voor snacks, een eerlijke mok voor op het werk en een kat die kruimels opzuigt.', ids: ['mega-cf15325c3b', 'mega-286c7cb191', 'bol-9300000017407527', 'cg-d0e947b38d', 'tt-dvzn-302066d389', 'cadeau-36da9646a6', 'grotek-105094ae86'], naar: '/collectie/grappige-cadeaus/', naarTekst: 'Meer grappige cadeaus' },
     { vanaf: '2026-12-26', datum: '26 december', kop: 'Koude voeten? 7 knusse cadeaus voor de winter', tekst: 'Axolotl-sloffen, een egel die je handen warm houdt, sloffen voor in de magnetron, een Zweinstein-deken, pizzasokken in een pizzadoos, hartjes-handwarmers en een sherpa-plaid van HEMA.', ids: ['dvzn-dcd93d79e7', 'massa-6d36452e0b', 'dvzn-29043e5ee8', 'nedg-7c1aa8ede0', 'cl-pizza-sokken', 'dvzn-c7b512f0cd', 'cl-hema-sherpa'], naar: '/c/mode-sieraden/schoenen-sloffen/pantoffels-sloffen/', naarTekst: 'Meer sloffen' },
     { vanaf: '2026-12-24', datum: '24 december', kop: 'Wat doet dít nou? 6 cadeaus onder € 20', tekst: 'Een boek dat een kluis is, een wijnfles die aan een ketting zweeft, een smeltende klok, pingpong op je bureau, een kweekkurk voor avocado\'s en een baardkam met flesopener.', ids: ['cg-c472f3ec05', 'cg-ketting-wijnfleshouder', 't2-cadeau-nl-31dfd27d21', 'dvzn-279882', 'dvzn-221671', 'dvzn-0b435dbafd'], naar: '/collectie/grappige-cadeaus/', naarTekst: 'Meer grappige cadeaus' },
     { vanaf: '2026-12-23', datum: '23 december', kop: '7 cadeaus waar iedereen om lacht', tekst: 'Een gillende aap, een scheten-soundbox, motorolie-douchegel, een gitaar-pizzasnijder, een snackkanon voor je hond, een haai-kattenmand en een ijskoeler voor je bierkrat.', ids: ['dgsw-c704b700de', 'cadeau-e18451a7c4', 'cadeau-00aec2f255', 'dvzn-db3798f588', 'cg-hondensnack-launcher', 'cg-haai-kattenmand-deluxe', 'cg-ijsblok-bierkoeler'], naar: '/collectie/grappige-cadeaus/', naarTekst: 'Meer grappige cadeaus' },
@@ -8367,6 +8368,178 @@
 
 
 
+  /* ===== STEMMEN OP EEN CADEAU (1-1-2027, GO Marius: 'go'): /stem/ =====
+     Iemand kiest 2 of 3 cadeaus en stuurt een linkje (/stem/?g=<code>) in de groepsapp. Wie het opent, typt zijn voornaam, stemt en ziet de stand.
+     De server (Supabase-functie 'stemmen', bron scripts/stemmen/stemmen.ts) bewaart voor wie het is, de product-ids, voornamen en stemmen; na 60 dagen weg.
+     Maker: localStorage 'lkstem-b-<g>'; stemmer: 'lkstem-t-<g>'. /stem/?p=<id>.<id> zet cadeaus alvast klaar (knop op Mijn lijstje).
+     Tellingen: stem/gemaakt/<n>, stem/gedeeld, stem/geopend, stem/gestemd, stem/zelf-ook; de winkelknop telt als klik/<winkel>/<id>. Uit: window.LK_STEM = false. */
+  var STEM_API = 'https://oivhdejsvmsudfrulwsn.supabase.co/functions/v1/stemmen', SM = { ids: [], voor: '', zoek: '' }, SV = null, SM_TIMER = null;
+  function stemTel(w) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'stem/' + w, title: 'Stem op een cadeau', event: true }); } catch (e) {} }
+  function stemVraag(data) {
+    return fetch(STEM_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.fout) throw new Error(j.fout || 'Het lukt even niet.'); return j; }); }, function () { throw new Error('Geen verbinding. Kijk of je internet hebt en probeer het opnieuw.'); });
+  }
+  function stemUrl(g) { return 'https://leukekeuze.nl/stem/?g=' + encodeURIComponent(g); }
+  function stemKop(voor) { return voor ? 'Wat geven we ' + voor + '?' : 'Welk cadeau wordt het?'; }
+  function stemMag(p) { return p && p.status === 'goedgekeurd' && !p.drank && p.prijs >= 4 && !isKaartje(p) && !GROF_T.test(p.titel || ''); }
+  /* Voor wie? -> uit welke handgekozen top de voorstellen komen */
+  function stemSlug(t) {
+    t = ' ' + String(t || '').toLowerCase() + ' ';
+    return /\b(opa|oma|grootouders)/.test(t) ? 'opa-oma' : /\b(mama|mam|ma|moeder|vriendin|zus|zusje|tante|vrouw|schoonmoeder|nicht)\b/.test(t) ? 'haar' : /\b(papa|pap|pa|vader|vriend|broer|oom|man|schoonvader|neef)\b/.test(t) ? 'hem' :
+      /\b(collega|baas|juf|meester|chef)/.test(t) ? 'collega' : /\b(baby|kraam)/.test(t) ? 'baby' : /\b(tiener|puber)/.test(t) ? 'tieners' : /\b(kind|kleinkind|zoontje|dochtertje)/.test(t) ? 'kinderen' : '';
+  }
+  function stemKand() {
+    var z = SM.zoek.trim().toLowerCase();
+    if (z) {
+      var w = z.split(/[^a-z0-9à-ÿ]+/).filter(function (x) { return x.length > 1; }); if (!w.length) return [];
+      return LK.zichtbaar(true).filter(function (p) { if (!stemMag(p)) return false; var t = ((p.titel || '') + ' ' + (p.merk || '')).toLowerCase(); return w.every(function (x) { return t.indexOf(x) !== -1; }); }).slice(0, 12);
+    }
+    var bekeken = []; try { bekeken = JSON.parse(localStorage.getItem('lk-bekeken') || '[]'); } catch (e) {}
+    var slug = stemSlug(SM.voor), top = (slug && (window.LK_TOPVAST || {})['/voor/' + slug]) || [], gezien = {}, uit = [];
+    [].concat(SM.ids, (LK.favorieten() || []).slice(0, 6), bekeken.slice(0, 4), top, LOOT_WOW).forEach(function (id) {
+      if (gezien[id] || uit.length >= 12) return; gezien[id] = 1; var p = LK.vind(id);
+      if (stemMag(p) || (p && SM.ids.indexOf(id) !== -1)) uit.push(p);
+    });
+    return uit;
+  }
+  function stemTegel(p) {
+    return '<button class="lw-tegel" type="button" data-stem-kies="' + esc(p.id) + '" aria-pressed="' + (SM.ids.indexOf(p.id) !== -1) + '"><span class="lw-foto">' + LK.productBeeld(p) + '<span class="lw-vink" aria-hidden="true">✓</span></span>' +
+      '<span class="lw-naam">' + esc(p.titel) + '</span><span class="lw-prijs">' + LK.euro(p.prijs) + '</span><span class="stem-winkel">bij ' + esc(p.shop) + '</span></button>';
+  }
+  function stemTeken() {
+    var l = document.querySelector('[data-stem-lijst]'), g = document.querySelector('[data-stem-gekozen]'), m = document.querySelector('[data-stem-maak]'); if (!l) return;
+    var gk = SM.ids.map(function (id) { return LK.vind(id); }).filter(Boolean), k = stemKand();
+    g.innerHTML = gk.length ? '<ul class="lw-chips">' + gk.map(function (p) { return '<li><span>' + esc(p.titel) + '</span><button type="button" data-stem-weg="' + esc(p.id) + '" aria-label="Haal ' + esc(p.titel) + ' weg">✕</button></li>'; }).join('') + '</ul>' : '';
+    l.innerHTML = k.length ? '<div class="lw-raster">' + k.map(stemTegel).join('') + '</div>' : '<p class="lt-sub">Niets gevonden. Probeer een ander woord, bijvoorbeeld lego of kaars.</p>';
+    m.disabled = SM.ids.length < 2; m.textContent = SM.ids.length < 2 ? 'Kies nog ' + (2 - SM.ids.length) + (SM.ids.length ? ' cadeau' : ' cadeaus') : 'Maak de stemlink (' + SM.ids.length + ' gekozen)';
+    vulIconen(l);
+  }
+  var STEM_FAQ = [
+    ['Kost stemmen op een cadeau iets?', 'Nee, het is gratis. Niemand hoeft een account te maken of een e-mailadres in te vullen.'],
+    ['Hoe stuur ik de stemming naar de groep?', 'Kies 2 of 3 cadeaus en tik op Maak de stemlink. Daarna stuur je het linkje met één tik in je WhatsApp-groep, of je kopieert het.'],
+    ['Wie ziet wat ik stem?', 'Iedereen die het linkje heeft en zelf heeft gestemd, ziet de stand met de voornamen erbij. Zo weet je samen waar je aan toe bent.'],
+    ['Kan ik mijn stem veranderen?', 'Ja. Open het linkje op dezelfde telefoon en tik op Verander mijn stem.'],
+    ['Kopen we het cadeau bij LeukeKeuze?', 'Nee. Je koopt bij de winkel die bij het cadeau staat. Spreek in de groep af wie bestelt, dan komt het niet dubbel.'],
+    ['Wat bewaren jullie?', 'Alleen voor wie het cadeau is, de gekozen cadeaus, de voornamen en de stemmen. Na 60 dagen gooien we alles weg.']
+  ];
+  function stemPagina(q) {
+    if (q.g) return stemGroep(q.g);
+    zetTitel('Stem op een cadeau: samen kiezen via WhatsApp');
+    SM = { ids: String(q.p || '').split('.').filter(function (x) { return /^[a-z0-9-]{3,40}$/.test(x) && LK.vind(x); }).slice(0, 3), voor: '', zoek: '' }; SV = null;
+    setTimeout(stemTeken, 0);
+    return paginakop({ titel: 'Stem op een cadeau', tekst: 'Samen een cadeau geven? Kies 2 of 3 cadeaus en laat de groepsapp stemmen. Zo is het in een paar minuten beslist.', kruimel: [{ tekst: 'Stem op een cadeau' }], donker: true, klasse: 'lt-kop',
+        naHtml: '<ul class="lt-vertrouw"><li>Gratis</li><li>Zonder account</li><li>Via WhatsApp</li></ul>' }) +
+      '<div class="binnen lt"><div data-stem-vak><section class="lt-kaart"><h2><span class="lt-stap">1</span>Voor wie is het?</h2>' +
+          '<label class="lt-veld stem-voor">Voor wie? <small>(mag leeg)</small><input type="text" data-stem-voor maxlength="25" autocomplete="off" placeholder="Bijv. mama, opa Henk of onze juf"></label></section>' +
+        '<section class="lt-kaart"><h2><span class="lt-stap">2</span>Kies 2 of 3 cadeaus</h2><p class="lt-sub">Tik ze aan. Zoek gerust zelf iets, of begin met deze ideeën.</p><div data-stem-gekozen></div>' +
+          '<label class="lw-zoek"><span class="verborgen">Zoek een cadeau</span><input type="search" data-stem-zoek maxlength="40" placeholder="Zoek, bijv. lego of kaars" autocomplete="off" enterkeyhint="search"></label>' +
+          '<div data-stem-lijst></div></section>' +
+        '<div class="stem-onder"><button class="knop knop-goud lt-trek" type="button" data-stem-maak disabled>Kies nog 2 cadeaus</button><p class="lt-fout" data-stem-fout role="alert"></p></div>' +
+        '<p class="lt-privacy">🔒 We bewaren alleen de gekozen cadeaus, voornamen en stemmen. Na 60 dagen gooien we alles weg.</p></div>' +
+      '<section class="sectie lt-uitleg"><h2>Zo werkt het</h2><ol class="lt-hoe"><li>Kies 2 of 3 cadeaus die je leuk vindt.</li><li>Stuur het linkje in de groepsapp. Let op: niet in een groep waar de jarige ook in zit.</li><li>Iedereen stemt met een voornaam en ziet meteen de stand.</li><li>Het cadeau met de meeste stemmen wint. Een van jullie bestelt het bij de winkel.</li></ol>' +
+        '<h2>Vragen</h2><div class="lt-faq">' + STEM_FAQ.map(kpVraag).join('') + '</div>' +
+        '<p class="lt-terug"><a class="knop knop-rand" href="/lootjes-trekken/">Liever lootjes trekken?</a> <a class="knop knop-rand" href="/vonk">Nog geen idee? Help mij kiezen</a></p></section></div>';
+  }
+  function stemGroep(g) {
+    zetTitel('Stem op een cadeau'); SV = { g: g, token: lootLeesOpslag('lkstem-t-' + g), beheer: lootLeesOpslag('lkstem-b-' + g), keus: '', naam: '', d: null, wijzig: false };
+    setTimeout(function () { stemLaad(true); }, 0);
+    return '<section class="lt-open stem-open"><div class="binnen"><p class="lt-hoi">Stem op een cadeau</p><h1 data-stem-kop>Even laden…</h1></div></section><div class="binnen lt"><div data-stem-groep><p class="lt-sub">Even geduld…</p></div></div>';
+  }
+  function stemLaad(eerste) {
+    var v = SV; if (!v) return;
+    stemVraag({ actie: 'open', g: v.g, token: v.token, beheer: v.beheer }).then(function (d) { if (SV !== v) return; v.d = d; if (d.mijn && !v.wijzig) v.keus = d.mijn.cadeau; if (eerste) stemTel('geopend'); stemToon(); }, function (e) {
+      if (SV !== v) return; var k = document.querySelector('[data-stem-kop]'), b = document.querySelector('[data-stem-groep]'); if (!b || (v.d && !eerste)) return;
+      k.textContent = 'Dit lukt even niet'; b.innerHTML = '<p class="lt-fout">' + esc(e.message) + '</p><p class="lt-terug"><a class="knop knop-goud" href="/stem/">Zelf een stemming maken</a></p>';
+    });
+  }
+  function stemDeel(v) {
+    var url = stemUrl(v.g), tekst = stemKop(v.d.voor) + ' 🎁 Stem op jouw favoriet, het duurt 10 seconden: ' + url;
+    return '<section class="lt-kaart stem-deel"><h2>Stuur het linkje naar de groep</h2><p class="lt-sub">Iedereen die het opent, kan stemmen. Zit ' + (v.d.voor ? esc(v.d.voor) : 'degene die het cadeau krijgt') + ' ook in de groep? Stuur het dan los naar de anderen.</p>' +
+      '<a class="lt-wa lt-wa-groot" href="https://wa.me/?text=' + encodeURIComponent(tekst) + '" target="_blank" rel="noopener" data-stem-wa>' + ic('whatsapp') + '<span>Delen via WhatsApp</span></a>' +
+      '<div class="lt-rij2"><button class="knop knop-rand" type="button" data-loot-kopieer="' + esc(url) + '">Kopieer het linkje</button></div></section>';
+  }
+  function stemFoto(p) { return '<span class="stem-foto">' + (p ? LK.productBeeld(p) : '') + '</span>'; }
+  function stemToon() {
+    var v = SV, d = v && v.d, k = document.querySelector('[data-stem-kop]'), b = document.querySelector('[data-stem-groep]'); if (!d || !b) return;
+    var zicht = new Set(LK.zichtbaar(true).map(function (p) { return p.id; })), L = d.cadeaus.map(function (id) { var p = LK.vind(id); return { id: id, p: p, ok: !!p && zicht.has(id) }; });
+    var naam = function (x) { return x.p ? esc(x.p.titel) : 'Dit cadeau staat niet meer op de site'; }, prijs = function (x) { return x.ok ? '<b class="stem-prijs">' + LK.euro(x.p.prijs) + '</b>' : '<small>niet meer te koop</small>'; };
+    var h = '';
+    k.textContent = stemKop(d.voor); zetTitel(stemKop(d.voor));
+    if (d.baas && !d.stemmen.length) h += stemDeel(v);
+    if (!d.mijn || v.wijzig) {
+      h += '<section class="lt-kaart"><h2>' + (d.baas ? 'Stem zelf ook' : 'Wat is jouw favoriet?') + '</h2><p class="lt-sub">' + (d.aantal ? 'Al ' + d.aantal + (d.aantal === 1 ? ' stem' : ' stemmen') + '. ' : '') + 'Na je stem zie je de stand.</p>' +
+        (d.mijn ? '' : '<label class="lt-veld stem-voor">Jouw voornaam<input type="text" data-stem-naam maxlength="25" autocomplete="given-name" placeholder="Bijv. Lisa" value="' + esc(v.naam) + '"></label>') +
+        '<div class="stem-rij">' + L.map(function (x) {
+          return '<div class="stem-optie"><button type="button" class="stem-k" data-stem-op="' + esc(x.id) + '" aria-pressed="' + (v.keus === x.id) + '"' + (x.ok ? '' : ' disabled') + '>' + stemFoto(x.p) + '<span class="stem-t"><span class="stem-n">' + naam(x) + '</span>' + prijs(x) + '<span class="stem-mijn">✓ Jouw keuze</span></span></button>' +
+            (x.ok ? '<a class="stem-meer" href="/p/' + esc(x.id) + '/" target="_blank" rel="noopener">Meer over dit cadeau ›</a>' : '') + '</div>';
+        }).join('') + '</div><button class="knop knop-goud lt-trek" type="button" data-stem-stuur' + (v.keus ? '' : ' disabled') + '>' + (v.keus ? 'Stem' : 'Tik eerst op een cadeau') + '</button><p class="lt-fout" data-stem-fout role="alert"></p></section>' +
+        '<p class="lt-privacy">🔒 Je voornaam en je stem zijn te zien voor wie ook gestemd heeft. Na 60 dagen gooien we alles weg.</p>';
+    }
+    if (d.stemmen && (d.mijn || d.stemmen.length) && !v.wijzig) {
+      var tot = d.stemmen.length, U = L.map(function (x) { return { x: x, wie: d.stemmen.filter(function (s) { return s.cadeau === x.id; }).map(function (s) { return s.naam; }) }; }).sort(function (a, c) { return c.wie.length - a.wie.length; });
+      var hoog = U[0].wie.length, gelijk = U.filter(function (u) { return u.wie.length === hoog; }).length > 1;
+      h += '<section class="lt-kaart stem-uit"><h2>' + (gelijk ? 'Het staat gelijk' : tot === 1 ? 'De eerste stem is binnen' : 'Dit staat bovenaan') + '</h2><p class="lt-sub">' + tot + (tot === 1 ? ' stem' : ' stemmen') + ' tot nu toe.' + (gelijk && tot > 1 ? ' Laat nog iemand stemmen, of hak samen de knoop door.' : '') + '</p>' +
+        U.map(function (u) {
+          var w = u.wie.length === hoog && hoog > 0, n = u.wie.length, kk = u.x.ok && w ? (LK.productKaart(u.x.p).match(/<a class="kaart-koop"[\s\S]*?<\/a>/) || [])[0] || '<a class="kaart-koop" href="/p/' + esc(u.x.id) + '/">Bekijk dit cadeau</a>' : '';
+          return '<div class="stem-stand' + (w ? ' stem-wint' : '') + '">' + stemFoto(u.x.p) + '<div class="stem-t">' + (w ? '<span class="stem-lab">' + (gelijk ? 'Gedeelde eerste' : 'Meeste stemmen') + '</span>' : '') + '<a class="stem-n" href="/p/' + esc(u.x.id) + '/">' + naam(u.x) + '</a>' + prijs(u.x) +
+            '<span class="stem-balk" aria-hidden="true"><i style="width:' + Math.round(n / tot * 100) + '%"></i></span><span class="stem-wie"><b>' + n + (n === 1 ? ' stem' : ' stemmen') + '</b>' + (n ? ': ' + esc(u.wie.join(', ')) : '') + '</span></div>' + (kk ? '<div class="prodkaart stem-knop">' + kk + '</div>' : '') + '</div>';
+        }).join('') +
+        '<div class="lt-rij2"><button class="knop knop-rand" type="button" data-stem-ververs>↻ Ververs de stand</button>' + (d.mijn ? '<button class="knop knop-rand" type="button" data-stem-wijzig>Verander mijn stem</button>' : '') + '</div>' +
+        '<p class="lt-sub lt-tip">Je bestelt bij de winkel zelf. Spreek af wie dat doet, dan komt het cadeau niet dubbel.</p></section>';
+      h += stemDeel(v);
+    }
+    if (d.mijn && !d.baas && !v.wijzig) h += '<section class="sectie lt-zelf"><h2>Zelf ook een cadeau kiezen met een groep?</h2><p>Kies 2 of 3 cadeaus en laat iedereen stemmen. Gratis en zonder account.</p><a class="knop knop-goud" href="/stem/" data-stem-zelf>Maak een stemming</a></section>';
+    if (d.baas && !v.wijzig) h += '<p class="lt-terug"><button class="knop knop-rand" type="button" data-stem-wis>Stemming verwijderen</button></p><div data-stem-wisvraag hidden><p class="lt-sub">Weet je het zeker? Alle stemmen zijn dan weg en het linkje werkt niet meer.</p><div class="lt-rij2"><button class="knop knop-goud" type="button" data-stem-wisja>Ja, verwijder</button><button class="knop knop-rand" type="button" data-stem-wisnee>Nee</button></div></div>';
+    b.innerHTML = h; vulIconen(b);
+  }
+  document.addEventListener('input', function (e) {
+    var t = e.target; if (!t || !t.matches) return;
+    if (t.matches('[data-stem-naam]')) { if (SV) SV.naam = t.value; return; }
+    if (t.matches('[data-stem-zoek]')) SM.zoek = t.value; else if (t.matches('[data-stem-voor]')) SM.voor = t.value; else return;
+    clearTimeout(SM_TIMER); SM_TIMER = setTimeout(stemTeken, 250);
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-stem-kies],[data-stem-weg],[data-stem-maak],[data-stem-op],[data-stem-stuur],[data-stem-ververs],[data-stem-wijzig],[data-stem-wa],[data-stem-zelf],[data-stem-wis],[data-stem-wisja],[data-stem-wisnee]') : null;
+    if (!t) return;
+    var fv = document.querySelector('[data-stem-fout]'), fout = function (x) { if (fv) { fv.textContent = x; fv.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, heeft = function (a) { return t.hasAttribute('data-stem-' + a); };
+    if (heeft('wa')) { stemTel('gedeeld'); return; }
+    if (heeft('zelf')) { stemTel('zelf-ook'); return; }
+    if (heeft('kies') || heeft('weg')) {
+      var id = t.getAttribute('data-stem-kies') || t.getAttribute('data-stem-weg'), i = SM.ids.indexOf(id);
+      if (i !== -1) SM.ids.splice(i, 1); else if (SM.ids.length >= 3) { rijmToast('Je kunt er 3 kiezen. Haal er eerst een weg.'); return; } else SM.ids.push(id);
+      if (fv) fv.textContent = '';
+      stemTeken(); var n = document.querySelector('[data-stem-kies="' + id + '"]'); if (n && heeft('kies')) n.focus({ preventScroll: true }); return;
+    }
+    if (heeft('maak')) {
+      if (SM.ids.length < 2) return; t.disabled = true; t.textContent = 'Even geduld…';
+      var voor = SM.voor.replace(/\s+/g, ' ').trim().slice(0, 25);
+      stemVraag({ actie: 'maak', voor: voor, cadeaus: SM.ids }).then(function (r) {
+        lootBewaar('lkstem-b-' + r.g, r.beheer); stemTel('gemaakt/' + SM.ids.length);
+        try { history.pushState(null, '', '/stem/?g=' + encodeURIComponent(r.g)); } catch (x) {}
+        var m = document.getElementById('app'); m.innerHTML = stemGroep(r.g); SV.beheer = r.beheer; vulIconen(m); try { window.scrollTo(0, 0); } catch (x) {}
+      }, function (er) { stemTeken(); fout(er.message); });
+      return;
+    }
+    if (!SV || !SV.d) return;
+    if (heeft('op')) { SV.keus = t.getAttribute('data-stem-op'); stemToon(); var o = document.querySelector('[data-stem-op="' + SV.keus + '"]'); if (o) o.focus({ preventScroll: true }); return; }
+    if (heeft('stuur')) {
+      var nm = SV.naam.replace(/\s+/g, ' ').trim(), v = SV;
+      if (!v.d.mijn && !nm) { fout('Vul eerst je voornaam in.'); var ni = document.querySelector('[data-stem-naam]'); if (ni) ni.focus({ preventScroll: true }); return; }
+      t.disabled = true; t.textContent = 'Even geduld…';
+      stemVraag({ actie: 'stem', g: v.g, token: v.token, beheer: v.beheer, naam: nm, cadeau: v.keus }).then(function (r) {
+        v.token = r.token; lootBewaar('lkstem-t-' + v.g, r.token); v.wijzig = false; v.d = { voor: r.voor, cadeaus: r.cadeaus, aantal: r.stemmen.length, mijn: r.mijn, baas: r.baas, stemmen: r.stemmen };
+        stemTel('gestemd'); stemToon(); try { window.scrollTo(0, 0); } catch (x) {}
+      }, function (er) { t.disabled = false; t.textContent = 'Stem'; fout(er.message); });
+      return;
+    }
+    if (heeft('ververs')) { stemLaad(false); rijmToast('De stand is ververst'); return; }
+    if (heeft('wijzig')) { SV.wijzig = true; stemToon(); try { window.scrollTo(0, 0); } catch (x) {} return; }
+    var wv = document.querySelector('[data-stem-wisvraag]');
+    if (heeft('wis')) { wv.hidden = false; wv.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (heeft('wisnee')) { wv.hidden = true; return; }
+    if (heeft('wisja')) stemVraag({ actie: 'wis', g: SV.g, beheer: SV.beheer }).then(function () { lootBewaar('lkstem-b-' + SV.g, null); lootBewaar('lkstem-t-' + SV.g, null); location.href = '/stem/'; }, function (er) { rijmToast(er.message); });
+  });
+
   /* ---------- Verlanglijstje (was: Favorieten) ----------
      Het hartje bewaart cadeaus op dit apparaat. Delen gaat via een link: /lijst/?n=<naam>&v=<gelegenheid>&p=<id>,<id>
      Geen account en geen opslag nodig; wie de link opent, klikt via onze partnerlinks door naar de winkel (wens Marius 28-10-2026). */
@@ -8387,7 +8560,8 @@
       '<div class="lijst-deel-velden"><label>Je naam<input type="text" data-lijst-naam maxlength="30" placeholder="Bijv. Sanne" value="' + esc(naam) + '"></label>' +
       '<label>Waarvoor?<select data-lijst-voor>' + GELEGENHEDEN.map(function (g) { return '<option value="' + g[0] + '">' + g[2] + ' ' + (g[0] === 'verjaardag' ? 'Mijn verjaardag' : g[0] === 'jubileum' ? 'Ons jubileum' : g[1].charAt(0).toUpperCase() + g[1].slice(1)) + '</option>'; }).join('') + '</select></label></div>' +
       '<div class="lijst-deel-knoppen"><button class="knop knop-whatsapp" type="button" data-lijst-whatsapp>' + ic('whatsapp') + ' Deel via WhatsApp</button>' +
-      '<button class="knop knop-rand" type="button" data-lijst-kopieer>Kopieer de link</button></div></div>';
+      '<button class="knop knop-rand" type="button" data-lijst-kopieer>Kopieer de link</button></div></div>' +
+      (lijst.length > 1 && window.LK_STEM !== false ? '<p class="stem-hint">Samen een cadeau geven? <a href="/stem/?p=' + lijst.slice(0, 3).map(function (p) { return p.id; }).join('.') + '">Laat de groep stemmen op deze cadeaus ›</a></p>' : '');
     return paginakop({ titel: 'Mijn lijstje', tekst: 'Bewaar cadeaus met het hartje en deel je lijstje met wie je wilt. Geen account nodig.', kruimel: [{ tekst: 'Lijstje' }], donker: true }) +
       '<div class="binnen"><section class="sectie">' +
       (lijst.length ? '<div class="sectie-kop"><div><h2>' + (lijst.length === 1 ? '1 cadeau' : lijst.length + ' cadeaus') + ' op je lijstje</h2></div></div>' : '') +
@@ -8493,6 +8667,7 @@
       '<h2>Wat blijft er op je eigen apparaat?</h2><p>Bewaar je een product met het hartje, dan staat dat alleen in je eigen browser (lokale opslag). Dat geldt ook voor je winkelmandje, de laatst bekeken producten en de naam die je invult bij je verlanglijstje. Wij kunnen dat niet zien; wis je je browsergegevens, dan is het weg. Deze site plaatst zelf geen tracking- of advertentiecookies.</p>' +
       '<h2>Je verlanglijstje delen</h2><p>Deel je je lijstje, dan staan je voornaam (als je die invult) en de gekozen producten in de deellink. Alleen wie die link krijgt, ziet dat. Het lijstje zelf bewaren wij niet op een server.</p>' +
       '<h2>Lootjes trekken</h2><p>Bij lootjes trekken bewaren we wel iets, anders kan iedereen zijn eigen lootje niet openen. In een database bij Supabase (servers in de Europese Unie, Frankfurt) staan dan: de groepsnaam, het feest en het budget, de voornamen die je invult, wie wie getrokken heeft, welke stellen elkaar niet mogen trekken, en als iemand dat zelf invult zijn verlanglijstje (cadeaus van onze site en een korte eigen wens). Wie wie heeft, ziet alleen degene die het lootje opent; de organisator ziet alleen wie al heeft gekeken. Vul daarom alleen voornamen in, geen achternamen of andere gegevens. Alles van een groep wordt na 60 dagen automatisch gewist. Wil je dat het eerder weg is, mail ons dan met de naam van de groep.</p>' +
+      '<h2>Stemmen op een cadeau</h2><p>Maak je een stemming, dan staat in dezelfde database: voor wie het cadeau is (als je dat invult), de gekozen cadeaus, de voornamen van wie stemt en hun stem. Iedereen die het linkje heeft en zelf heeft gestemd, ziet de stand met de voornamen. Vul daarom alleen voornamen in. Na 60 dagen wordt alles automatisch gewist; wie de stemming maakte kan hem ook zelf eerder verwijderen.</p>' +
       '<h2>De Sint-rijmmachine</h2><p>Bij de rijmmachine vul je een voornaam en een paar woorden over iemand in. Die gegevens sturen we naar onze eigen rekenfunctie bij Supabase en van daaruit naar OpenAI, die het gedicht schrijft. Wij slaan je invoer en het gedicht nergens op. OpenAI gebruikt deze gegevens niet om zijn modellen te trainen en bewaart ze volgens zijn eigen beleid tijdelijk voor controle op misbruik (op dit moment maximaal 30 dagen). Vul daarom alleen in wat je ook in een gedicht zou zetten: geen adres, telefoonnummer, gezondheid of andere gevoelige dingen. Om misbruik tegen te gaan telt onze rekenfunctie kort hoeveel gedichten er per internetadres worden gemaakt; dat wordt niet bewaard.</p>' +
       '<h2>Keuzehulp en zoeken</h2><p>De Keuzehulp en de zoekfunctie werken helemaal in je eigen browser. Wat je daar intypt, wordt niet naar ons of naar anderen gestuurd.</p>' +
       '<h2>Hosting</h2><p>De website staat bij GitHub Pages (GitHub, Inc.). Bij elk bezoek ziet de server technische gegevens, zoals je IP-adres. GitHub gebruikt die om de site veilig en werkend te houden. Wij krijgen deze gegevens niet.</p>' +
@@ -8500,11 +8675,11 @@
       '<h2>Lettertypes</h2><p>De lettertypes staan op onze eigen site. Er wordt dus niets bij Google Fonts opgehaald.</p>' +
       '<h2>Partnerlinks en cookies van winkels</h2><p>Klik je op “Bekijk bij …”, dan ga je naar de winkel. Vaak loopt die link via een partnernetwerk, zoals Daisycon, TradeTracker, Awin, het bol partnerprogramma of het partnerprogramma van Amazon. Zij plaatsen dan een cookie om te zien dat je via LeukeKeuze kwam. Zo kan de winkel ons een kleine vergoeding geven als je iets koopt. Wij zien niet wie je bent of wat je koopt; alleen hoeveel er via onze links is verkocht. Op de site van de winkel gelden hun eigen privacyverklaring en cookies.</p>' +
       '<h2 lang="en">Privacy Policy (English summary)</h2><p lang="en">Controller: Marius (LeukeKeuze), Kromhout 108, 3311 RH Dordrecht, The Netherlands, leukekeuze.nl@gmail.com. ' +
-      'No accounts and no own tracking or advertising cookies. Favourites, recently viewed items and the name for your wish list are stored only in your own browser; a shared wish list puts the first name and product ids in the link. Drawing lots (lootjes trekken) stores the group name, the first names entered, who drew whom, couples who may not draw each other and optional wishes in a Supabase database in the EU (Frankfurt); everything of a group is deleted automatically after 60 days. ' +
+      'No accounts and no own tracking or advertising cookies. Favourites, recently viewed items and the name for your wish list are stored only in your own browser; a shared wish list puts the first name and product ids in the link. Drawing lots (lootjes trekken) stores the group name, the first names entered, who drew whom, couples who may not draw each other and optional wishes in a Supabase database in the EU (Frankfurt); everything of a group is deleted automatically after 60 days. Voting on a gift (/stem/) stores who the gift is for, the chosen gifts, first names and votes in the same database, also for 60 days. ' +
       'The Sinterklaas poem generator sends the first name and description you enter to our own Supabase function and on to OpenAI, which writes the poem; we store nothing, OpenAI does not train on this data and keeps it temporarily for abuse monitoring under its own policy. The gift helper VONK and the search work entirely in your browser. ' +
       'The site is hosted on GitHub Pages; fonts are served from our own site. Visitor statistics are collected with GoatCounter, without cookies and without storing personal data. Links to shops may run through affiliate networks (Daisycon, TradeTracker, Awin, bol.com, Amazon), which set their own cookies to register sales. ' +
       'Questions or requests about your data: e-mail us. You can also file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>' +
-      '<h2>Je rechten</h2><p>Behalve bij lootjes trekken (zie hierboven, na 60 dagen gewist) bewaren wij zelf geen persoonsgegevens van je. Wil je iets inzien of eerder laten wissen, of heb je een andere vraag over privacy? Mail naar <a href="mailto:leukekeuze.nl@gmail.com">leukekeuze.nl@gmail.com</a>. Je mag ook een klacht indienen bij de Autoriteit Persoonsgegevens.</p>'],
+      '<h2>Je rechten</h2><p>Behalve bij lootjes trekken en stemmen op een cadeau (zie hierboven, na 60 dagen gewist) bewaren wij zelf geen persoonsgegevens van je. Wil je iets inzien of eerder laten wissen, of heb je een andere vraag over privacy? Mail naar <a href="mailto:leukekeuze.nl@gmail.com">leukekeuze.nl@gmail.com</a>. Je mag ook een klacht indienen bij de Autoriteit Persoonsgegevens.</p>'],
     'voorwaarden': ['Algemene voorwaarden (Terms and Conditions)',
       '<p>Laatst bijgewerkt: 23 oktober 2026.</p>' +
       '<p>Deze voorwaarden gelden voor het gebruik van leukekeuze.nl, een website van LeukeKeuze (Marius, zie het <a href="/info/colofon">colofon</a>).</p>' +
@@ -10835,7 +11010,7 @@
       '<div class="lade-label">Acties</div><div class="lade-links">' + collectiesVan('acties').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       '<div class="lade-label">Cadeau-ideeën</div><div class="lade-links">' + collectiesVan('ideeen').map(function (c) { return link('/collectie/' + c.slug, c.naam); }).join('') + '</div>' +
       (ULT ? filmLade : '') +
-      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'Keuzehulp') + link('/gids', 'Cadeaugidsen') + link('/etalage/', 'De etalage') + link('/winkels', 'Onze winkels') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + (wensShow('kerst') ? link('/kerstwens-versturen/', 'Kerstwens met lichtjes') : '') + (wensShow('nieuwjaar') ? link('/nieuwjaarswensen/', 'Nieuwjaarswens met vuurwerk') : '') + link('/kerstwensen/', 'Kerstwensen') + link('/verjaardagswensen/', 'Verjaardagswensen') + link('/buren-briefje/', 'Briefje voor de buren') + link('/vrijgezellenfeest-opdrachten/', 'Vrijgezellenfeest-opdrachten') + link('/verjaardagskalender/', 'Verjaardagskalender maken') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
+      '<div class="lade-label">Meer</div><div class="lade-extra">' + link('/vonk', 'Keuzehulp') + link('/gids', 'Cadeaugidsen') + link('/etalage/', 'De etalage') + link('/winkels', 'Onze winkels') + link('/stem/', 'Stem op een cadeau') + link('/woordzoeker/', 'Gratis woordzoeker') + link('/dobbelspel/', 'Dobbelspel met cadeautjes') + link('/kleurplaten/', 'Gratis kleurplaten') + (wensShow('kerst') ? link('/kerstwens-versturen/', 'Kerstwens met lichtjes') : '') + (wensShow('nieuwjaar') ? link('/nieuwjaarswensen/', 'Nieuwjaarswens met vuurwerk') : '') + link('/kerstwensen/', 'Kerstwensen') + link('/verjaardagswensen/', 'Verjaardagswensen') + link('/buren-briefje/', 'Briefje voor de buren') + link('/vrijgezellenfeest-opdrachten/', 'Vrijgezellenfeest-opdrachten') + link('/verjaardagskalender/', 'Verjaardagskalender maken') + link('/nachtje-weg/', 'Nachtje weg als cadeau') + link('/favorieten', 'Mijn lijstje') + link('/info/hoe-werkt-het', 'Hoe werkt het?') + '</div>' + themaKnoppen();
   }
   /* Collecties in twee groepen: acties (kortingen) en cadeau-ideeën. Verborgen collecties blijven bereikbaar via hun adres. */
   var COLLECTIE_ACTIES = ['black-friday', 'aanbiedingen', 'kortingscodes'];
@@ -11105,6 +11280,7 @@
     else if (d[0] === 'vonk') html = vonk(a.q);
     else if (d[0] === 'sint-rijmmachine') html = metFaqLd(rijmmachine());
     else if (d[0] === 'lootjes-trekken' && window.LK_LOOTJES !== false) html = a.q.l || a.q.g ? lootjes(a.q) : metFaqLd(lootjes(a.q));
+    else if (d[0] === 'stem' && window.LK_STEM !== false) html = a.q.g ? stemPagina(a.q) : metFaqLd(stemPagina(a.q));
     else if (d[0] === 'tiktok' && window.LK_TIKTOK !== false) html = tiktokPagina();
     else if (d[0] === 'woordzoeker' && window.LK_WOORDZOEKER !== false) html = metFaqLd(woordzoekerPagina());
     else if (d[0] === 'dobbelspel' && window.LK_DOBBELSPEL !== false) html = dobbelPagina();
