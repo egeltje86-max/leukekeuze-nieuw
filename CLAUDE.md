@@ -1646,3 +1646,6 @@ Marius stuurde een klanttest ('LeukeKeuze Verbeteronderzoek', van een ander hulp
 - **Twee keer per week** (geplande taak, maandag en donderdag) herstelt Claude de fouten en maakt één lijst voor Marius: eerst een reeks ERBIJ-lijsten voor de magerste groepen, pas daarna WEG-lijsten; nooit door elkaar, er gaat nooit iets vanzelf weg.
 - Een groep mager houden mag als Marius er eerder bewust spullen uit weghaalde (zie de WEG-rondes); dan is samenvoegen een voorstel, geen vulling.
 - `keuring/kruip.js`: elke tester een eigen browser die geregeld ververst wordt (liep eerst vol).
+
+## 137. llms.txt na nieuwjaar (1-1-2027)
+- `[tot 12-26]` zonder begindatum geldt op 1 januari weer: Sinterklaas, kerst en Black Friday stonden daardoor op 1-1 terug in llms.txt. Nu hebben die regels `[vanaf 10-01 tot ...]`. Geef een regel met een einddatum in oktober t/m december altijd ook een begindatum.
