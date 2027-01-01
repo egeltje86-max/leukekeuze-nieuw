@@ -1676,3 +1676,9 @@ Marius stuurde een klanttest ('LeukeKeuze Verbeteronderzoek', van een ander hulp
 - HEMA heeft een hele tompouce-lijn; Primodo heeft een eigen groep 'Oranje artikelen' (hoedjes, mokken, petten, schorten). Primodo, Hobbymax en Trendmax tonen soms geen prijs in de pagina: die zijn toen niet gekozen.
 - Nieuw: een collectie mag in data.js zelf haar soorten noemen (`delen`: naam, rondje, woorden in de titel; zonder woorden = de rest) en een eigen luifelkleur (`kleur`).
 - Voor 2028: datum, tekst, vragen en llms-regel aanpassen.
+
+## 142. Nieuwjaarsavond 1-1-2027: alle gelegenheden aangevuld, in één keer live
+- **Werkwijze (Marius: 'laten we alles eerst bouwen en dan pas live zetten')**: eerst alle ERBIJ-lijsten na elkaar, zijn keuzes alleen vastleggen (commit, niet bouwen), pas aan het eind één bouw, controle en push. Meteen na zijn 'klaar' de volgende lijst sturen.
+- **596 cadeaus erbij**, allemaal door Marius aangetikt, met eigen tekst en advies: Carnaval en Pasen (79), feesten en mijlpalen (93), Vaderdag en zomer (121), Halloween, Sint-Maarten, school, opa en oma en herfst (129), bruiloft, vrijgezellen, kraam, pensioen en afscheid (174). `herkomst`: `erbij-feesten`, `erbij-zomer`, `erbij-najaar`, `erbij-bruid`. Tags voor later: `halloween`, `sint-maarten`, `school`, `vrijgezel` (daar is nog geen eigen pagina voor; maken als het seizoen komt, eerst voorbeeld).
+- **Google**: Marius gaf GO om alles in één keer naar Google te laten gaan ('zet alles maar in 1 keer naar de bezoekers en naar Google'). Search Console die avond: begin november ongeveer 450 vertoningen en 4 tot 8 klikken per dag, half november ongeveer 30, eind december ongeveer 160 per dag, gemiddelde plek rond 78, 0 tot 1 klik.
+- Megagadgets: prijzen nagekeken in de ingebouwde browser (fetch + JSON-LD in de pagina).
