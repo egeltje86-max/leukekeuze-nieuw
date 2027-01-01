@@ -1854,6 +1854,11 @@ html.donker .fr-hof .fr-intro div{background:linear-gradient(85deg,#140903ef,#14
 }
 html.donker.combi .sh .cb-seizoen-top h2,html.donker .cb-seizoen-top h2{color:#eee7da}
 html.donker .cb-seizoen-meer a{color:#e7c893}
+html.donker body .aftel3 .a3-valentijn{background:radial-gradient(120% 140% at 50% 0%,#B02A55 0%,#8A1B40 55%,#65122E 100%)}
+html.donker body .aftel3 .a3-pasen{background:radial-gradient(120% 140% at 50% 0%,#317F50 0%,#215C39 55%,#174129 100%)}
+html.donker body .aftel3 .a3-moeder{background:radial-gradient(120% 140% at 50% 0%,#8A3F86 0%,#672C64 55%,#4A1F48 100%)}
+html.donker body .aftel3 .a3-vader{background:radial-gradient(120% 140% at 50% 0%,#36477C 0%,#24325C 55%,#192442 100%)}
+html.donker body .actie.seizoen-kaart .actie-tekst .kicker{color:#f7d77f}
 /* ---- uit de <style>-blokken in app.js ---- */
 html.donker .rijm-z{color:var(--rz-ink)}
 html.donker .rijm-z .rz-eyebrow{color:#eccc9c}

@@ -852,3 +852,10 @@ html.donker .sh .top5-noot{color:#a3aaba}
 html.combi .sh .cb-seizoen-top h2,.cb-seizoen-top h2{font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.2;margin:4px 0 10px;color:#141A2A}
 .cb-seizoen-meer{margin:8px 0 0;text-align:center}
 .cb-seizoen-meer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-weight:800;color:#8F6620;text-decoration:underline;text-underline-offset:3px}
+
+/* AFTELLEN HET HELE JAAR (1-1-2027): eigen kleur per feest, zelfde balk als bij Sinterklaas en kerst */
+html body .aftel3 .a3-valentijn{background:radial-gradient(120% 140% at 50% 0%,#B02A55 0%,#8A1B40 55%,#65122E 100%)}
+html body .aftel3 .a3-pasen{background:radial-gradient(120% 140% at 50% 0%,#317F50 0%,#215C39 55%,#174129 100%)}
+html body .aftel3 .a3-moeder{background:radial-gradient(120% 140% at 50% 0%,#8A3F86 0%,#672C64 55%,#4A1F48 100%)}
+html body .aftel3 .a3-vader{background:radial-gradient(120% 140% at 50% 0%,#36477C 0%,#24325C 55%,#192442 100%)}
+html body .actie.seizoen-kaart .actie-tekst .kicker{color:#F7D77F}

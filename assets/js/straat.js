@@ -391,8 +391,8 @@
        Ze zijn met de hand gekozen, dus de drankregel van de etalage geldt hier niet. Terug naar de oude etalage: window.LK_HOME_ETALAGE_HAND = false. */
     if (!pr.slug && window.LK_HOME_ETALAGE_HAND !== false) {
       /* 22:10 (Marius: 'doe gouden snaai en auto erbij'): ook de Gouden Snaai-lamp en de Lamborghini-race, allebei verkocht */
-      var hand = ['dvzn-746890', 'mmf-63b16f5c97', 'dk-9393c6d57b', 'goodfu-f6ece9f6bc', 'dvzn-8cd9a3bdbb']; // 22-12: tijdelijk geen Biercheque op de homepage
-      var handL = hand.map(function (id) { return K.PER[id]; }).filter(function (p) { return p && (!max || p.prijs <= max); });
+      var hand = ['dvzn-746890', 'mmf-63b16f5c97', 'dk-9393c6d57b', 'goodfu-f6ece9f6bc', 'dvzn-8cd9a3bdbb', 'cg-useless-box', 'hema-efaa95f521', 'cg-rocking-whisky-glazen', 'cg-f41fe38476', 'mega-cf15325c3b', 'dvzn-228023']; /* 1-1-2027: verkochte cadeaus van december erbij; de eerste acht die te koop zijn, de rest is reserve */ // 22-12: tijdelijk geen Biercheque op de homepage
+      var handL = hand.map(function (id) { return K.PER[id]; }).filter(function (p) { return p && (!max || p.prijs <= max); }).slice(0, 8);
       /* 13-12-2026 (visuele inspectie: 'Tot € 15' gaf maar 2 tips): met een bedrag vullen de gewone tips onder dat bedrag aan */
       if (max && handL.length < 8) { var inH = {}; handL.forEach(function (p) { inH[p.id] = 1; }); handL = handL.concat(et.filter(function (p) { return !inH[p.id] && p.prijs <= max; })).slice(0, Math.max(8, handL.length)); }
       et = handL;
@@ -724,9 +724,10 @@
       '<p>' + (ult ? 'Loop een winkel binnen: elke winkel heeft zijn eigen soort cadeaus, met de mooiste vooraan.' : 'Kies voor wie je zoekt. De straat zet dan alleen de winkels en cadeaus voor die persoon klaar.') + '</p></section>';
     /* ULTIEM (30-11-2026): op de homepage eerst de categorieën, dan meteen de vraag voor wie en hoeveel, dan pas het welkomstbord van de straat */
     var h = opt.voor ? '<a class="terug" href="/">‹ Naar de hele Cadeaustraat</a>' + kop + geld :
-      ult ? boven : boven + welkom + kiezer(st) + naKies + kop;
+      ult ? (window.LK_ETALAGE_EERST === true || opt.voor ? boven : boven + kiezer(st, true) + naKies + welkom + kop) : boven + welkom + kiezer(st) + naKies + kop;
     /* 20-12-2026 (keuring Marius): op de homepage staat de etalage 'Onze tips' vóór het welkomstbord en 'Alle winkels' (was helemaal onderaan) */
-    var etVoor = ult && !opt.voor;
+    /* 1-1-2027 (Marius): weer de volgorde van half december: eerst voor wie, seizoen en welkom, dan de etalage. Andersom: window.LK_ETALAGE_EERST = true. */
+    var etVoor = ult && !opt.voor && window.LK_ETALAGE_EERST === true;
     if (st.etalage.length) {
       h += '<section class="gang top-etalage"><div class="gang-kop"><img src="' + novaRond(st.pr.ic) + '" alt="" loading="lazy">' +
         '<div><small>De etalage</small><h2>' + esc(st.pr.wie ? 'Onze tips ' + st.pr.tekst : 'Onze tips van dit moment') /* 2-12-2026 (Marius: 'we bieden geen beste aan'): was 'Onze beste cadeaus …' */ + (st.max ? ' ' + esc(tekstBedrag(st.max)) : '') + '</h2></div></div>' +
@@ -882,7 +883,7 @@
       { naam: 'Per bedrag', ic: 'cad-onder-15', gidsen: ['cadeau-10-euro', 'cadeau-15-euro', 'cadeau-25-euro', 'cadeau-50-euro'] },
       { naam: 'Voor elk moment', ic: 'gel-verjaardag', gidsen: ['kraamcadeau', 'babyshower-cadeau', 'housewarming-cadeau', 'afscheidscadeau-collega', 'cadeau-voor-pensioen', 'cadeau-trouwdag-jubileum', 'cadeau-1-jaar-samen', 'belevenis-cadeau', 'valentijnscadeau-voor-haar', 'valentijnscadeau-voor-hem', 'valentijn-samen-doen', 'kinderbijbel-kiezen', 'verlanglijstje-maken', 'noodpakket-checklist'] }
     ] };
-  var GIDS_SEIZOEN = { 'black-friday-2026': ['11-01', '12-01'], 'valentijnscadeau-voor-haar': ['01-15', '02-14'], 'valentijnscadeau-voor-hem': ['01-15', '02-14'], 'valentijn-samen-doen': ['01-15', '02-14'], 'adventskalender-kiezen': ['10-15', '12-24'] };
+  var GIDS_SEIZOEN = { 'black-friday-2026': ['11-01', '12-01'], 'valentijnscadeau-voor-haar': ['01-01', '02-14'], 'valentijnscadeau-voor-hem': ['01-01', '02-14'], 'valentijn-samen-doen': ['01-01', '02-14'], 'adventskalender-kiezen': ['10-15', '12-24'] };
   /* Welke gidsen bij een persoon horen (op het adres van de gids) */
   var GIDS_WIE = { haar: /vrouw|moeder|vriendin|zus|oma|zwangere|voor-haar|ouders|^cadeau-(30|40|50|60)-jaar/, hem: /(^|-)man$|vader|vriend$|broer|opa|voetballer|voor-hem|ouders|^cadeau-(30|40|50|60)-jaar/,
     kind: /kind-|schoencadeautjes|sinterklaas-onder-10|speelgoed-van-het-jaar|kinderbijbel|adventskalender|kerstcadeau-kind/, tiener: /1[3468]-jaar|tiener|hypes|virale|sfeerlicht/,

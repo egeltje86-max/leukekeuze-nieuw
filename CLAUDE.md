@@ -1649,3 +1649,11 @@ Marius stuurde een klanttest ('LeukeKeuze Verbeteronderzoek', van een ander hulp
 
 ## 137. llms.txt na nieuwjaar (1-1-2027)
 - `[tot 12-26]` zonder begindatum geldt op 1 januari weer: Sinterklaas, kerst en Black Friday stonden daardoor op 1-1 terug in llms.txt. Nu hebben die regels `[vanaf 10-01 tot ...]`. Geef een regel met een einddatum in oktober t/m december altijd ook een begindatum.
+
+## 138. Feesten het hele jaar op de plek van Sinterklaas en kerst (1-1-2027, GO Marius op het voorstel)
+- Marius: 'we moeten de website zo behouden, maar dan Sinterklaas en kerst een andere naam geven'. De adressen van Sinterklaas en kerst blijven bestaan (nooit hernoemen).
+- **Aftelbalk** (gedeeld.js, `jaarFeesten`): buiten 1-10 t/m 26-12 telt hij af naar de eerste twee van Valentijn, Pasen, Moederdag en Vaderdag binnen 110 dagen; datums rekent hij zelf uit. Uit: `window.LK_AFTEL_JAAR = false`.
+- **Seizoenskaarten** (data.js `periodes`): Valentijn, verjaardag en carnaval vanaf 1-1, Pasen vanaf 10-2, nieuw: moederdag (29-3 t/m 12-5) en vaderdag (13-5 t/m 21-6). Dry January en Goede voornemens alleen nog 26 t/m 31-12 (de gidsen bestaan nog).
+- Valentijn en carnaval staan vanaf 1 januari in het menu en de Keuzehulp.
+- **Luxe banner terug** (1-1-2027, Marius: 'ik vind die banner niet meer mooi, doe die hiervoor, die luxe'): boven de Cadeaustraat staat weer de banner met lamp, plaid en vaas ('Leuke cadeaus voor elk moment', `banner-cat-wonen-gw`), in plaats van de gele actiebanner van 29-12 (beelden `banner-home-actie*` staan er nog). Dit gaat vóór wat §133 over de gele banner zegt.
+- **Homepage in de volgorde van half december** (1-1-2027, Marius: 'terug naar toen we goed verkochten, maar dan met de banner erbij'; de meeste verkopen waren van 7 t/m 19 december): banner, belofte, belevenissenbalk, Help mij kiezen, categorieën, voor wie en bedrag, seizoenskaarten, Cadeaustraat-bord, dan pas 'Onze tips'. De volgorde van 20-12 (tips eerst): `window.LK_ETALAGE_EERST = true`. De tips vullen zich tot acht met cadeaus die in december verkocht zijn.

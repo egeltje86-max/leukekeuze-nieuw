@@ -36,7 +36,7 @@
   function seizoen() {
     var d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate(), l = [];
     if (md >= 1227 || md <= 101) l.push(['Oud en nieuw', '/collectie/oud-en-nieuw/']);
-    if (md >= 102 && md <= 214) l.push(['Valentijn', '/c/valentijn']);
+    if (md >= 101 && md <= 214) l.push(['Valentijn', '/c/valentijn']);
     l.push(['Verjaardag', '/gelegenheid/verjaardag/']);
     return l.concat([['Voor haar', '/voor/haar'], ['Voor hem', '/voor/hem'], ['Grappig', '/collectie/grappige-cadeaus'], ['Onder €15', '/c/cadeaus/onder-15']]);
   }
@@ -74,8 +74,8 @@
     box.querySelectorAll('[data-lux-tab]').forEach(function (b) { b.classList.toggle('aan', b === t); });
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'luxe/tab/' + TABS[i][0].toLowerCase().replace(/[^a-z0-9]+/g, '-'), title: 'Homepage: tab', event: true }); } catch (x) {}
   });
-  function heroHtml() { return '<div class="hero"><div class="w"><div class="hero-in"><p class="label">Lachen gegarandeerd</p><h1>Grappige cadeaus<br><em>die écht verrassen</em></h1>' +
-      '<p class="sub">Gekke gadgets, slimme vondsten en leuke acties. Zoek, kies en koop gewoon bij bekende winkels.</p>' +
+  function heroHtml() { return '<div class="hero"><div class="w"><div class="hero-in"><p class="label">Fijn dat je er bent</p><h1>Leuke cadeaus<br><em>voor elk moment</em></h1>' +
+      '<p class="sub">Van grappige vondsten tot iets moois voor in huis. Zoek, kies en koop gewoon bij bekende winkels.</p>' +
       '<form class="zoek" action="/zoek" role="search"><input name="q" placeholder="Zoek iets leuks, bijv. lego" aria-label="Zoek een cadeau"><button aria-label="Zoek">' + ZOEK + '</button></form>' +
       '<div class="chips"><b>Populair:</b>' + seizoen().map(function (x) { return '<a class="chip" href="' + x[1] + '">' + esc(x[0]) + '</a>'; }).join('') + '</div></div></div></div>'; }
   window.LK_LUXE_HOME = { html: html, hero: function () { return '<div class="lux lux-kop">' + heroHtml() + '</div>'; } };

@@ -80,11 +80,13 @@ window.LK_INSTELLINGEN = {
       /* 24-12-2026 (GO Marius, plan januari): kaarten voor na kerst. Ze wisselen vanzelf op datum (periodes hieronder). */
       dryjan: { kicker: 'Januari zonder alcohol', titel: 'Dry January', tekst: 'Mocktailrecepten, alcoholvrije bubbels en cadeaus voor wie meedoet.', knop: 'Bekijk de gids', naar: '/gids/dry-january', beeld: 'images/sub/sub-dranken-alcoholvrij.webp' },
       voornemens: { kicker: 'Nieuw jaar, nieuwe plannen', titel: 'Goede voornemens', tekst: 'Meer bewegen, lezen, rust of iets nieuws leren: cadeaus die helpen.', knop: 'Bekijk de gids', naar: '/gids/goede-voornemens', beeld: 'images/sub/sub-hobby-tekenen-schilderen.webp' },
-      verjaardag: { kicker: 'Iemand jarig?', titel: 'Verjaardagscadeaus', tekst: 'Cadeaus, wensen voor op de kaart en versiering.', knop: 'Bekijk verjaardag', naar: '/gelegenheid/verjaardag', beeld: 'images/producten/hema-4fd24defa3.webp' },
+      verjaardag: { kicker: 'Iemand jarig?', titel: 'Verjaardag', tekst: 'Cadeaus, wensen voor op de kaart en versiering.', knop: 'Bekijk verjaardag', naar: '/gelegenheid/verjaardag', beeld: 'images/producten/hema-4fd24defa3.webp' },
       vrijgezel: { kicker: 'Feest plannen', titel: 'Vrijgezellenfeest', tekst: 'Uitjes, spelletjes, opdrachten en een bingokaart.', knop: 'Bekijk de gids', naar: '/gids/vrijgezellenfeest', beeld: 'images/producten/beauti-4a9389b7f6.webp' },
       carnaval: { kicker: 'Alaaf!', titel: 'Carnaval', tekst: 'Verkleedpakken, onesies en schmink voor de kinderen.', knop: 'Bekijk carnaval', naar: '/collectie/carnaval', beeld: 'images/producten/bol-9300000227577026.webp' },
       pasen: { kicker: 'Zondag 28 maart', titel: 'Pasen', tekst: 'Paashazen, eierdopjes en alles om eieren te zoeken.', knop: 'Bekijk de Paashoek', naar: '/collectie/pasen', beeld: 'images/producten/dvzn-90cc98042c.webp' },
-      valentijn: { kicker: '14 februari', titel: 'Liefde & Valentijn', tekst: 'Romantische cadeaus voor haar en hem.', knop: 'Bekijk', naar: '/c/valentijn', beeld: 'images/sub/sub-valentijn-voor-haar.webp' }
+      moederdag: { kicker: 'De tweede zondag van mei', titel: 'Moederdag', tekst: 'Van een klein verwenmoment tot iets met haar naam erop.', knop: 'Bekijk Moederdag', naar: '/gelegenheid/moederdag', beeld: 'images/sub/sub-cadeaus-voor-haar-2026b.webp' },
+      vaderdag: { kicker: 'De derde zondag van juni', titel: 'Vaderdag', tekst: 'Gadgets, lekkers en grappige cadeaus voor papa.', knop: 'Bekijk Vaderdag', naar: '/gelegenheid/vaderdag', beeld: 'images/sub/sub-cadeaus-voor-hem-2026b.webp' },
+      valentijn: { kicker: '14 februari', titel: 'Liefde & Valentijn', tekst: 'Romantische cadeaus voor haar en hem.', knop: 'Bekijk Valentijn', naar: '/c/valentijn', beeld: 'images/sub/sub-valentijn-voor-haar.webp' }
     },
     periodes: [
       { vanaf: '10-01', tot: '11-19', kaarten: ['sint', 'bf', 'advent'] },
@@ -92,11 +94,14 @@ window.LK_INSTELLINGEN = {
       { vanaf: '11-28', tot: '11-30', kaarten: ['sint', 'kerst', 'bf'] },
       { vanaf: '12-01', tot: '12-05', kaarten: ['sint', 'kerst', 'aanbiedingen'] },
       { vanaf: '12-06', tot: '12-25', kaarten: ['kerst', 'kerstHaar', 'kerstHem'] },
-      { vanaf: '12-26', tot: '01-14', kaarten: ['dryjan', 'voornemens', 'verjaardag'] },
-      { vanaf: '01-15', tot: '02-09', kaarten: ['valentijn', 'carnaval', 'verjaardag'] },
-      { vanaf: '02-10', tot: '02-14', kaarten: ['valentijn', 'verjaardag', 'vrijgezel'] },
+      { vanaf: '12-26', tot: '12-31', kaarten: ['dryjan', 'voornemens', 'verjaardag'] },
+      /* 1-1-2027 (GO Marius): Valentijn meteen vanaf 1 januari, zoals Sinterklaas vanaf 1 oktober; daarna schuift het volgende feest door. */
+      { vanaf: '01-01', tot: '02-09', kaarten: ['valentijn', 'verjaardag', 'carnaval'] },
+      { vanaf: '02-10', tot: '02-14', kaarten: ['valentijn', 'verjaardag', 'pasen'] },
       { vanaf: '02-15', tot: '03-28', kaarten: ['pasen', 'verjaardag', 'vrijgezel'] },
-      { vanaf: '03-29', tot: '09-30', kaarten: ['verjaardag', 'vrijgezel', 'aanbiedingen'] }
+      { vanaf: '03-29', tot: '05-12', kaarten: ['moederdag', 'verjaardag', 'vrijgezel'] },
+      { vanaf: '05-13', tot: '06-21', kaarten: ['vaderdag', 'verjaardag', 'vrijgezel'] },
+      { vanaf: '06-22', tot: '09-30', kaarten: ['verjaardag', 'vrijgezel', 'aanbiedingen'] }
     ]
   },
   /* Stap 2 indeling: het blok 'Persoonlijk maakt bijzonder' (4 producten uit de collectie Persoonlijke cadeaus; ids mogen hier vast gezet worden). */
@@ -436,8 +441,8 @@ window.LK_VONK = {
   moment: [
     { id: 'kerst', label: 'Kerst', seizoen: ['11-01', '12-26'] }, { id: 'sinterklaas', label: 'Sinterklaas', seizoen: ['10-15', '12-05'] },
     { id: 'oud-en-nieuw', label: 'Oud en nieuw', seizoen: ['12-20', '01-01'], bron: 'collectie' },
-    { id: 'valentijn', label: 'Valentijn', seizoen: ['01-15', '02-14'], bron: 'gelegenheid' },
-    { id: 'carnaval', label: 'Carnaval', seizoen: ['01-10', '02-09'], bron: 'collectie' },
+    { id: 'valentijn', label: 'Valentijn', seizoen: ['01-01', '02-14'], bron: 'gelegenheid' },
+    { id: 'carnaval', label: 'Carnaval', seizoen: ['01-01', '02-09'], bron: 'collectie' },
     { id: 'pasen', label: 'Pasen', seizoen: ['02-15', '03-28'], bron: 'collectie' },
     { id: 'moederdag', label: 'Moederdag', seizoen: ['04-10', '05-12'], bron: 'gelegenheid' },
     { id: 'vaderdag', label: 'Vaderdag', seizoen: ['05-20', '06-21'], bron: 'gelegenheid' },
@@ -985,7 +990,7 @@ window.LK_GELEGENHEDEN = [
     labels: ['hem'], vakken: ['tag:vaderdag', 'eten-drinken/sterke-drank', 'eten-drinken/bier', 'elektronica/gadgets', 'sport-outdoor/darts', 'eten-drinken/delicatessen', 'mode-sieraden/horloges', 'wonen/koffie-thee-zetten', 'tuin-klussen/klussen'] /* 1-11-2026 streng: 179 gekeurde cadeaus */ },
   { slug: 'kerst', seizoen: ['11-01', '12-26'], naam: 'Kerst', naar: '/c/cadeaus/kerst', beeld: 'images/sub/sub-cadeaus-kerst-2026b.webp' },
   { slug: 'geboorte', naam: 'Geboorte & kraam', naar: '/voor/baby', beeld: 'images/sub/sub-cadeaus-baby-kraam-2026b.webp' },
-  { slug: 'valentijn', seizoen: ['01-15', '02-14'], naam: 'Liefde & Valentijn', naar: '/c/valentijn', beeld: 'images/sub/sub-valentijn-voor-haar.webp' },
+  { slug: 'valentijn', seizoen: ['01-01', '02-14'], naam: 'Liefde & Valentijn', naar: '/c/valentijn', beeld: 'images/sub/sub-valentijn-voor-haar.webp' },
   { slug: 'verjaardag', uit: LK_GEEN_FEEST, naam: 'Verjaardag', beeld: 'images/sub/sub-eten-drinken-pakketten.webp', seoTitel: 'Verjaardagscadeau – cadeau voor 18, 30, 40, 50 of 60 jaar', seoKort: 'Verjaardagscadeau',
     tekst: 'Een cadeau voor een verjaardag. Kies hieronder hoe oud hij of zij wordt, of bekijk alles.',
     knoppen: ['jaar'], vakken: LK_ALLE_GROEPEN.concat(['tag:verjaardag']) },
@@ -1117,7 +1122,7 @@ window.LK_COLLECTIES = [
     tekst: 'Carnaval is in 2027 van zaterdag 6 tot en met dinsdag 9 februari. Hier vind je verkleedpakken, onesies en maskers voor kinderen, en voor volwassenen pruiken, hoeden, feestbrillen, boa\'s, snorren, schmink en confettikanonnen. Bestel op tijd, want vlak voor carnaval zijn de populaire pakken vaak op.',
     zoek: 'carnaval verkleden verkleedpak verkleedkleding kostuum onesie schmink masker carnavalspak pruik hoed feestbril boa snor alaaf oeteldonk confetti',
     vakken: ['speelgoed/rollenspel-verkleden/verkleedkleding', 'mode-sieraden/kleding/pyjama-s-badjassen', 'speelgoed/knutselen', 'wonen/woondecoratie/feestversiering'],
-    moet: /verklee|kostuum|onesie|schmink|masker|\bcape\b|toverstaf|lichtzwaard|helm|houweel|ridderset|prinsessenjurk|pruik|hoed|sombrero|snor|\bboa\b|verenboa|bril|bretels|strikje|hawaii|glitter|confetti|alaaf|oeteldonk|prinsenmuts/i, seizoen: ['01-10', '02-09'], lijstKop: 'Alles voor carnaval',
+    moet: /verklee|kostuum|onesie|schmink|masker|\bcape\b|toverstaf|lichtzwaard|helm|houweel|ridderset|prinsessenjurk|pruik|hoed|sombrero|snor|\bboa\b|verenboa|bril|bretels|strikje|hawaii|glitter|confetti|alaaf|oeteldonk|prinsenmuts/i, seizoen: ['01-01', '02-09'], lijstKop: 'Alles voor carnaval',
     uit: /beauty|kerst|grinch|sinterklaas|\bpiet\b|bride|vrijgezel|kraam|baby ?shower|stift|slijm|zeep/i,
     faq: [['Wanneer is carnaval in 2027?', 'In Brabant en Limburg van zaterdag 6 tot en met dinsdag 9 februari 2027. Plaatselijk kan het programma anders zijn.'],
       ['Welke maat verkleedpak moet ik kiezen?', 'Kijk bij de winkel naar de maattabel. Neem bij twijfel een maat groter, dan past er een warme trui onder.'],

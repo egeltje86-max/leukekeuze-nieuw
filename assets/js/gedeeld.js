@@ -734,14 +734,31 @@
   var start = Date.UTC(jaar, 9, 1);          /* vanaf 1 oktober tonen */
   /* 28-11-2026: buiten het seizoen de gebouwde aftellers weghalen (anders bleven na kerst de getallen van de laatste bouwdag staan). */
   function weg() { if (el.parentNode) el.parentNode.removeChild(el); document.documentElement.classList.remove('met-aftel'); }
-  if (nu < start || nu > Date.UTC(jaar, 11, 26)) { weg(); return; }
+  /* 1-1-2027 (GO Marius: 'de website zo behouden, maar Sinterklaas en kerst een andere naam geven'): buiten Sint en kerst telt dezelfde balk af
+     naar de eerste twee feesten die binnen 110 dagen komen. Datums rekent hij zelf uit. Uit: window.LK_AFTEL_JAAR = false. */
+  var buiten = nu < start || nu > Date.UTC(jaar, 11, 26);
+  if (buiten && window.LK_AFTEL_JAAR === false) { weg(); return; }
+  function pasen(j) { /* eerste paasdag (Gauss) */
+    var a = j % 19, b = Math.floor(j / 100), c = j % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30,
+      i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), q = h + l - 7 * m + 114;
+    return Date.UTC(j, Math.floor(q / 31) - 1, (q % 31) + 1);
+  }
+  function zondag(j, maand, nr) { var w = new Date(Date.UTC(j, maand, 1)).getUTCDay(); return Date.UTC(j, maand, 1 + (7 - w) % 7 + (nr - 1) * 7); }
+  function jaarFeesten() {
+    var l = []; [jaar, jaar + 1].forEach(function (j) {
+      l.push([Date.UTC(j, 1, 14), 'valentijn', 'Valentijn', '/c/valentijn'], [pasen(j), 'pasen', 'Pasen', '/collectie/pasen'],
+        [zondag(j, 4, 2), 'moeder', 'Moederdag', '/gelegenheid/moederdag'], [zondag(j, 5, 3), 'vader', 'Vaderdag', '/gelegenheid/vaderdag']);
+    });
+    return l.filter(function (f) { return f[0] >= nu && f[0] - nu <= 110 * dag; }).slice(0, 2);
+  }
+  if (buiten && !jaarFeesten().length) { weg(); return; }
   var thema, n, tekst, link;
   /* COMBI (22-11-2026, voorbeeld; Marius: 'ik mis ook nog zoveel dagen tot Black Friday, Sinterklaas en kerst'): drie aftellers naast elkaar,
      elk in zijn eigen donkere kleur en elk een link. Een feest dat voorbij is valt weg. */
   /* 2-12-2026 (keuring): Black Friday is de vierde vrijdag van november (2026: 27-11, 2027: 26-11, 2028: 24-11), niet altijd de 27e. */
   var bfDag = Date.UTC(jaar, 10, 1 + ((5 - new Date(Date.UTC(jaar, 10, 1)).getUTCDay() + 7) % 7) + 21);
-  if (/(^| )combi( |$)/.test(document.documentElement.className)) {
-    var feesten = [[bfDag, 'bf', 'Black Friday', '/collectie/black-friday', bfDag - 7 * dag],
+  if (buiten || /(^| )combi( |$)/.test(document.documentElement.className)) {
+    var feesten = buiten ? jaarFeesten() : [[bfDag, 'bf', 'Black Friday', '/collectie/black-friday', bfDag - 7 * dag],
       [sint, 'sint', 'Pakjesavond', '/c/cadeaus/sinterklaas', start], [kerst, 'kerst', 'Kerst', '/c/cadeaus/kerst', start]].filter(function (f) { return nu >= f[4] && nu <= f[0] && (f[1] !== 'bf' || window.LK_BF_TONEN === true); }); /* 27-11-2026: Black Friday weg (Marius) */
     if (!feesten.length) { weg(); return; }
     var a3 = document.createElement('div'); a3.className = 'aftel aftel3'; a3.setAttribute('data-aftel', ''); a3.setAttribute('role', 'navigation'); a3.setAttribute('aria-label', 'Aftellen');
