@@ -1529,6 +1529,9 @@ html.donker .stem-balk{background:#232e47}
 html.donker .stem-balk i{background:#b8862e}
 html.donker .stem-wie{color:#c3c8d4}
 html.donker .stem-hint a{color:#e7c893}
+html.donker .gr{border:1px solid rgba(217,168,72,0.3);background:#1c263c}
+html.donker .gr-velden input{color:#eee7da;border:1px solid rgba(217,168,72,0.3);background:#1c263c}
+html.donker .gr-bericht{border:1px dashed rgba(217,168,72,0.3);background:#1c263c;color:#eee7da}
 /* ---- uit assets/css/straat.css ---- */
 html.donker .sh{color:#eee7da}
 html.donker .sh .welkom h1{color:#eee7da}

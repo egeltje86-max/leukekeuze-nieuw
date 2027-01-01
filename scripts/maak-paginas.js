@@ -340,7 +340,7 @@ function maakPagina(info, lade, mega, aftel, zoekrij) {
       const uit = {
         titel: document.title, inhoud: app.innerHTML.replace(/[\u00AD\u200B]/g, ''), links, aantal, /* vaste HTML voor zoekmachines en ChatGPT: zonder de onzichtbare afbreekstreepjes */
         leeg: !!app.querySelector('.leeg') && aantal === 0,
-        nietGevonden: /Even kwijt|niet beschikbaar/.test(app.textContent) && aantal === 0,
+        nietGevonden: /Even kwijt|niet beschikbaar/.test(app.textContent) && aantal === 0 && !app.querySelector('.gidsitem'), /* 1-1-2027: een gids met 'even kwijt' in een producttekst is gewoon een gids */
         tekst: prodTekst || ps[0] || '', seo: window.LK_SEO || '', kruimel, prod, deel, h1: h1.trim(), namen, beeld: img ? img.getAttribute('src') : '', datum,
         gidsGetal: pad.indexOf('/gids/') === 0 && window.LK_GIDS_GETAL ? window.LK_GIDS_GETAL : null, /* 18-11-2026: [beloofd in de titel, echt getoond], voor de Google-titel */
         /* 22-11-2026 (GIDSEN 3.0, beter vindbaar voor ChatGPT en andere zoekers): de cadeaus van een gids, voor de ItemList-gegevens. */
