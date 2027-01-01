@@ -1669,3 +1669,9 @@ Marius stuurde een klanttest ('LeukeKeuze Verbeteronderzoek', van een ander hulp
 - Server: Supabase-functie `stemmen` (bron `scripts/stemmen/stemmen.ts`), tabellen `lk_stem_groepen` en `lk_stem_stemmen` (RLS aan, alleen de functie). Hooguit 60 stemmen, een stem per telefoon (veranderen mag), de stand alleen voor wie stemde of de stemming maakte, na 60 dagen gewist; de maker kan zelf verwijderen. Nooit namen in de chat, alleen tellen.
 - Tellingen: `stem/gemaakt/<n>`, `stem/gedeeld`, `stem/geopend`, `stem/gestemd`, `stem/zelf-ook`; winkelknop als `klik/<winkel>/<id>`. Geslaagd als 10 echte groepen gemiddeld 3 stemmers halen en 1 op de 10 stemmingen een winkelklik geeft. Pas daarna groter tonen (homepage eerst als voorbeeld).
 - Testen met nagedane serverantwoorden; echt testen kan alleen via de laptop (`controlroom\lk-stemtest1.py`, ruimt zichzelf op).
+
+## 141. Koningsdag (1-1-2027, Marius: 'Koningspaar maken nu'; hij tikte alle 45 aan)
+- **Pagina** `/collectie/koningsdag` (27 april 2027, dinsdag; valt hij op zondag dan 26 april), gemaakt zoals Pasen (§134): vaste lijst `ids` in data.js (97: 44 nieuw en 53 die er al stonden), eerste 36 in picks.json. In de menu's en de Keuzehulp van 15-3 t/m 27-4, seizoenskaart van 29-3 t/m 27-4, in de aftelbalk (`a3-koning`, oranje) zodra hij bij de eerste twee feesten hoort. Nu al te vinden via zoeken (koningsdag, vrijmarkt, tompouce, oranje boven) en Google.
+- **Nieuw**: blokken 'Koningsdag (1-1-2027)' en '…, vervolg' in producten.js, `herkomst: erbij-koningsdag`, eigen advies. Lijst: document `keuze/erbij-koningsdag-0101`, werkmap `/home/claude/konings`. Niet gezet: bierpul Oranje boven van Ditverzinjeniet (uitverkocht).
+- HEMA heeft een hele tompouce-lijn; Primodo heeft een eigen groep 'Oranje artikelen' (hoedjes, mokken, petten, schorten). Primodo, Hobbymax en Trendmax tonen soms geen prijs in de pagina: die zijn toen niet gekozen.
+- Voor 2028: datum, tekst, vragen en llms-regel aanpassen.

@@ -85,6 +85,7 @@ window.LK_INSTELLINGEN = {
       carnaval: { kicker: 'Alaaf!', titel: 'Carnaval', tekst: 'Verkleedpakken, onesies en schmink voor de kinderen.', knop: 'Bekijk carnaval', naar: '/collectie/carnaval', beeld: 'images/producten/bol-9300000227577026.webp' },
       pasen: { kicker: 'Zondag 28 maart', titel: 'Pasen', tekst: 'Paashazen, eierdopjes en alles om eieren te zoeken.', knop: 'Bekijk de Paashoek', naar: '/collectie/pasen', beeld: 'images/producten/dvzn-90cc98042c.webp' },
       moederdag: { kicker: 'De tweede zondag van mei', titel: 'Moederdag', tekst: 'Van een klein verwenmoment tot iets met haar naam erop.', knop: 'Bekijk Moederdag', naar: '/gelegenheid/moederdag', beeld: 'images/sub/sub-cadeaus-voor-haar-2026b.webp' },
+      koningsdag: { kicker: 'Dinsdag 27 april', titel: 'Koningsdag', tekst: 'Oranje hoedjes, spelletjes en alles met een tompouce.', knop: 'Bekijk Koningsdag', naar: '/collectie/koningsdag', beeld: 'images/producten/primod-89c06e8d6a.webp' },
       vaderdag: { kicker: 'De derde zondag van juni', titel: 'Vaderdag', tekst: 'Gadgets, lekkers en grappige cadeaus voor papa.', knop: 'Bekijk Vaderdag', naar: '/gelegenheid/vaderdag', beeld: 'images/sub/sub-cadeaus-voor-hem-2026b.webp' },
       valentijn: { kicker: '14 februari', titel: 'Liefde & Valentijn', tekst: 'Romantische cadeaus voor haar en hem.', knop: 'Bekijk Valentijn', naar: '/c/valentijn', beeld: 'images/sub/sub-valentijn-voor-haar.webp' }
     },
@@ -99,7 +100,8 @@ window.LK_INSTELLINGEN = {
       { vanaf: '01-01', tot: '02-09', kaarten: ['valentijn', 'verjaardag', 'carnaval'] },
       { vanaf: '02-10', tot: '02-14', kaarten: ['valentijn', 'verjaardag', 'pasen'] },
       { vanaf: '02-15', tot: '03-28', kaarten: ['pasen', 'verjaardag', 'vrijgezel'] },
-      { vanaf: '03-29', tot: '05-12', kaarten: ['moederdag', 'verjaardag', 'vrijgezel'] },
+      { vanaf: '03-29', tot: '04-27', kaarten: ['koningsdag', 'moederdag', 'verjaardag'] },
+      { vanaf: '04-28', tot: '05-12', kaarten: ['moederdag', 'verjaardag', 'vrijgezel'] },
       { vanaf: '05-13', tot: '06-21', kaarten: ['vaderdag', 'verjaardag', 'vrijgezel'] },
       { vanaf: '06-22', tot: '09-30', kaarten: ['verjaardag', 'vrijgezel', 'aanbiedingen'] }
     ]
@@ -444,6 +446,7 @@ window.LK_VONK = {
     { id: 'valentijn', label: 'Valentijn', seizoen: ['01-01', '02-14'], bron: 'gelegenheid' },
     { id: 'carnaval', label: 'Carnaval', seizoen: ['01-01', '02-09'], bron: 'collectie' },
     { id: 'pasen', label: 'Pasen', seizoen: ['02-15', '03-28'], bron: 'collectie' },
+    { id: 'koningsdag', label: 'Koningsdag', seizoen: ['03-15', '04-27'], bron: 'collectie' },
     { id: 'moederdag', label: 'Moederdag', seizoen: ['04-10', '05-12'], bron: 'gelegenheid' },
     { id: 'vaderdag', label: 'Vaderdag', seizoen: ['05-20', '06-21'], bron: 'gelegenheid' },
     { id: 'geslaagd', label: 'Geslaagd', seizoen: ['06-01', '07-15'], bron: 'gelegenheid' },
@@ -1135,6 +1138,15 @@ window.LK_COLLECTIES = [
     faq: [['Wanneer is het Pasen in 2027?', 'Eerste paasdag is zondag 28 maart 2027, tweede paasdag maandag 29 maart. Goede Vrijdag is op 26 maart.'],
       ['Wat geef je een kind met Pasen in plaats van chocolade?', 'Een kleine knuffelhaas, een kuikentje dat piept, een flapjesboek of een LEGO-setje. Of vulbare eitjes waar je zelf iets kleins in stopt.'],
       ['Wat neem je mee naar een paasontbijt?', 'Een set eierdopjes is een leuk en klein cadeau voor wie je uitnodigt. Er staan er meerdere onder de vijftien euro.']] },
+  /* 1-1-2027 (Marius: 'Koningspaar maken nu', alle 45 aangetikt): Koningsdag, 27 april. Vaste lijst (ids), in de menu's vanaf 15 maart. */
+  { slug: 'koningsdag', naam: 'Koningsdag', kicker: 'Oranje boven', beeld: 'images/producten/primod-89c06e8d6a.webp', seoTitel: 'Koningsdag: oranje kleding, versiering en spelletjes',
+    tekst: 'Koningsdag is op dinsdag 27 april 2027. Hier vind je oranje hoedjes, pruiken en pakken, spelletjes voor op de vrijmarkt, versiering voor de straat en cadeaus met een tompouce, een molen of Delfts blauw.',
+    zoek: 'koningsdag oranje vrijmarkt hup holland tompouce kroon koning koningin vlag wimpel slinger hoed pruik boa kleedje spelletjes',
+    ids: ["primod-89c06e8d6a", "hema-422cadfa1b", "primod-f5600ede25", "coppens-b8a5d93c43", "dgsw-bfb71a6b94", "primod-ee935f8380", "coppens-797362e49a", "bol-9300000232180869", "cl-ikhouvanholland", "hema-8bf61f84f4", "massa-c954d7ef0e", "trendm-b365c8b852", "bol-1004004013638652", "dvzn-5f50f4e125", "coppens-fb353fdceb", "gestri-a72c699e3d", "primod-79d791440e", "coppens-b9d0ceb422", "cl-hema-tompouce", "primod-27916b0925", "bol-9200000088374499", "bol-9300000325567268", "hema-ed67bf5773", "primod-c3e889c982", "bol-9200000036922606", "primod-0d69dd03cb", "massa-96c446fb61", "bol-9300000419074993", "primod-8d8f207672", "primod-364b4a393b", "bol-1004004011067327", "coppens-7df8c44ae9", "hema-638f505bdf", "bol-9200000112629046", "coppens-7dece3f8aa", "primod-e616196639", "stroop-8e773cb4b5", "primod-501db10eb4", "bol-9200000130057541", "primod-f5f762c4a8", "dgsw-080dd09a1f", "bol-9300000069022996", "bol-1004004012234917", "primod-16520446de", "cg-5be4fb30a7", "hema-7f13b2fa5f", "vlagge-ee5e5a3f9c", "hema-26d4841077", "primod-7b74245d08", "mmf-df4c76416c", "coppens-d773eb8616", "hema-86e10a5c54", "dvzn-stroopwafelclip", "bol-9200000092684611", "coppens-95dce82314", "massa-1f9c3f31b8", "bol-9300000445920165", "hema-5fd5d6d8dd", "hema-df5cd0459e", "fiftie-fd49a23d5d", "primod-a9646ad4b5", "bol-9300000169748815", "gestr-ee66c05e42", "hema-2dba54e825", "bol-9300000246230885", "massa-9a7d31c6e2", "badjas-b619c39789", "hema-9512f95de9", "mmf-d875dbd573", "grotek-c5bba62707", "trendm-8992681c93", "coppens-bd6af7c626", "bol-1004004011781804", "hema-08524f14e9", "bol-9200000063613451", "999g-sch58877", "badjas-4a5b49cb5d", "dgsw-1d5359c888", "hema-cae66e4144", "fashio-60e5156dea", "bol-9300000222245324", "cadeau-d3697997b2", "mmf-50402cc863", "dvzn-42c660fefb", "parfum-511c2fa379", "gestri-4150d13664", "cl-denksport-nederland", "knufp-a013055c57", "bol-9300000074407309", "tt-dvzn-80c4e8ce09", "dgsw-d577afffb4", "hema-ada4815acd", "t2-hema-52e407e77f", "bol-9300000000726428", "boekw-eb100d271a", "dgsw-2d898a0ce7", "gestr-dbeb0b45c9"], vakken: LK_ALLE_GROEPEN, seizoen: ['03-15', '04-27'], lijstKop: 'Alles voor Koningsdag',
+    faq: [['Wanneer is Koningsdag in 2027?', 'Koningsdag is op dinsdag 27 april 2027. Valt 27 april op een zondag, dan wordt het een dag eerder gevierd.'],
+      ['Wat trek je aan op Koningsdag?', 'Iets oranje. Een hoed, pet of bretels is al genoeg. Wie op wil vallen neemt een pruik, een tutu of een pak vol vlaggetjes.'],
+      ['Welk spelletje kun je doen op de vrijmarkt?', 'Blikgooien, ringwerpen en zakjes gooien zijn snel uitgelegd en passen naast een kleedje. Laat kinderen een klein bedrag betalen en geef de winnaar een prijsje.'],
+      ['Wat neem je mee als je wordt uitgenodigd?', 'Stroopwafels in een Delfts blauw blik of iets met een tompouce is klein, vrolijk en past bij de dag.']] },
   { slug: 'last-minute-kerstcadeau', naam: 'Cadeaus per e-mail', kicker: 'Last minute', beeld: 'images/sub/sub-belevenissen-avontuur-snelheid.webp', seoTitel: 'Last minute kerstcadeau: belevenis of cadeaubon per mail',
     tekst: 'Doenkado stuurt je bon per e-mail. Bij Good4fun kun je kiezen tussen e-mail en post. Controleer de verzendwijze voordat je bestelt.',
     zoek: 'last minute kerstcadeau cadeaubon per mail belevenis per mail digitaal cadeau e-voucher te laat cadeau kerst',

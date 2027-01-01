@@ -855,6 +855,7 @@ html.combi .sh .cb-seizoen-top h2,.cb-seizoen-top h2{font-family:'Playfair Displ
 
 /* AFTELLEN HET HELE JAAR (1-1-2027): eigen kleur per feest, zelfde balk als bij Sinterklaas en kerst */
 html body .aftel3 .a3-valentijn{background:radial-gradient(120% 140% at 50% 0%,#B02A55 0%,#8A1B40 55%,#65122E 100%)}
+html body .aftel3 .a3-koning{background:radial-gradient(120% 140% at 50% 0%,#B8500A 0%,#963E05 55%,#6E2C02 100%)}
 html body .aftel3 .a3-pasen{background:radial-gradient(120% 140% at 50% 0%,#317F50 0%,#215C39 55%,#174129 100%)}
 html body .aftel3 .a3-moeder{background:radial-gradient(120% 140% at 50% 0%,#8A3F86 0%,#672C64 55%,#4A1F48 100%)}
 html body .aftel3 .a3-vader{background:radial-gradient(120% 140% at 50% 0%,#36477C 0%,#24325C 55%,#192442 100%)}

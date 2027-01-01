@@ -747,6 +747,7 @@
   function jaarFeesten() {
     var l = []; [jaar, jaar + 1].forEach(function (j) {
       l.push([Date.UTC(j, 1, 14), 'valentijn', 'Valentijn', '/c/valentijn'], [pasen(j), 'pasen', 'Pasen', '/collectie/pasen'],
+        [Date.UTC(j, 3, new Date(Date.UTC(j, 3, 27)).getUTCDay() === 0 ? 26 : 27), 'koning', 'Koningsdag', '/collectie/koningsdag'],
         [zondag(j, 4, 2), 'moeder', 'Moederdag', '/gelegenheid/moederdag'], [zondag(j, 5, 3), 'vader', 'Vaderdag', '/gelegenheid/vaderdag']);
     });
     return l.filter(function (f) { return f[0] >= nu && f[0] - nu <= 110 * dag; }).slice(0, 2);
