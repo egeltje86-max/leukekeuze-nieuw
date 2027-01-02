@@ -1,6 +1,6 @@
 {
- "datum": "2027-01-01",
- "totaal": 11519,
+ "datum": "2027-01-02",
+ "totaal": 12197,
  "leeg": [
   {
    "naam": "collectie/last-minute-kerstcadeau/opa-oma",
@@ -38,6 +38,11 @@
    "n": 4
   },
   {
+   "naam": "Tablets, tv & slim wonen > Slimme speakers",
+   "adres": "/c/elektronica/tablets-tv-slim-wonen/slimme-speakers/",
+   "n": 5
+  },
+  {
    "naam": "Scheren & baard > Scheerapparaten & trimmers",
    "adres": "/c/beauty-verzorging/scheren-baard/scheerapparaten-trimmers/",
    "n": 5
@@ -64,11 +69,6 @@
   }
  ],
  "mager": [
-  {
-   "naam": "Tablets, tv & slim wonen > Slimme speakers",
-   "adres": "/c/elektronica/tablets-tv-slim-wonen/slimme-speakers/",
-   "n": 6
-  },
   {
    "naam": "Woondecoratie > Spiegels",
    "adres": "/c/wonen/woondecoratie/spiegels/",
@@ -135,8 +135,8 @@
    "n": 7
   },
   {
-   "naam": "Accessoires > Riemen & petten",
-   "adres": "/c/mode-sieraden/accessoires/riemen-petten/",
+   "naam": "Tablets, tv & slim wonen > Tablets",
+   "adres": "/c/elektronica/tablets-tv-slim-wonen/tablets/",
    "n": 8
   },
   {
@@ -162,16 +162,6 @@
   {
    "naam": "One Piece & anime > Jujutsu Kaisen",
    "adres": "/c/speelgoed/one-piece-anime/jujutsu-kaisen/",
-   "n": 9
-  },
-  {
-   "naam": "Tablets, tv & slim wonen > Tablets",
-   "adres": "/c/elektronica/tablets-tv-slim-wonen/tablets/",
-   "n": 9
-  },
-  {
-   "naam": "Tassen > Reisaccessoires",
-   "adres": "/c/mode-sieraden/tassen-portemonnees/reisaccessoires/",
    "n": 9
   },
   {
@@ -315,6 +305,11 @@
    "n": 11
   },
   {
+   "naam": "Handwerken > Naaien",
+   "adres": "/c/hobby/handwerken/naaien/",
+   "n": 11
+  },
+  {
    "naam": "Modelbouw > Modeltreinen",
    "adres": "/c/hobby/modelbouw/modeltreinen/",
    "n": 11
@@ -342,6 +337,11 @@
   {
    "naam": "collectie/brievenbuscadeaus/tieners",
    "adres": "/collectie/brievenbuscadeaus/tieners/",
+   "n": 11
+  },
+  {
+   "naam": "collectie/adventskalenders/hem",
+   "adres": "/collectie/adventskalenders/hem/",
    "n": 11
   }
  ],
@@ -587,6 +587,14 @@
    "shop": "Wijnkring",
    "vak": "eten-drinken/wijn-bubbels/port-dessertwijn",
    "gecontroleerd": "2026-11-27"
+  },
+  {
+   "id": "pry-k705",
+   "titel": "Gouden armband met bedel – kies je bedel",
+   "prijs": 24.2,
+   "shop": "Prydligt",
+   "vak": "mode-sieraden/sieraden/bedels",
+   "gecontroleerd": "2026-12-02"
   },
   {
    "id": "pry-k1614",
@@ -1277,12 +1285,44 @@
    "gecontroleerd": "2026-11-25"
   },
   {
+   "id": "bierch-39dea6c2d9",
+   "titel": "Biercheque Kerst: digitale bierbon",
+   "prijs": 10,
+   "shop": "Biercheque",
+   "vak": "eten-drinken/bier-sterke-drank/speciaalbier",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
+   "id": "bierch-64e888b69d",
+   "titel": "Biercheque cadeaukaart",
+   "prijs": 10,
+   "shop": "Biercheque",
+   "vak": "eten-drinken/bier-sterke-drank/speciaalbier",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
+   "id": "bierch-f0efe1d316",
+   "titel": "Biercheque digitaal: bierbon in je mail",
+   "prijs": 10,
+   "shop": "Biercheque",
+   "vak": "eten-drinken/bier-sterke-drank/speciaalbier",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
    "id": "nedgam-aae4a4588e",
    "titel": "Tamagotchi Connection Dainty Bows",
    "prijs": 34.99,
    "shop": "Nedgame",
    "vak": "elektronica/gadgets/fun-retro-gadgets",
    "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "nedgam-2eb47751c8",
+   "titel": "Pokémon TCG League Battle Deck Team Rocket's Mewtwo ex",
+   "prijs": 49.99,
+   "shop": "Nedgame",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/boxen-collecties",
+   "gecontroleerd": "2026-12-02"
   },
   {
    "id": "nedgam-31caee8a5f",
@@ -1597,6 +1637,14 @@
    "gecontroleerd": "2026-11-13"
   },
   {
+   "id": "a-emp-9d8519487f",
+   "titel": "Star Wars kersttrui Stormtrooper",
+   "prijs": 69.99,
+   "shop": "EMP",
+   "vak": "mode-sieraden/kleding/kersttruien",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
    "id": "a-emp-dd262961e9",
    "titel": "Harry Potter adventskalender in een koffer",
    "prijs": 107.99,
@@ -1643,6 +1691,14 @@
    "shop": "Boekenwereld",
    "vak": "wonen/foto-persoonlijk/fotoboeken",
    "gecontroleerd": "2026-12-01"
+  },
+  {
+   "id": "joybuy-ccde07788e",
+   "titel": "Bodum Chambord French press (1 liter, zwart)",
+   "prijs": 25.92,
+   "shop": "Joybuy",
+   "vak": "koken-tafelen/koffie-thee-zetten/koffiemachines",
+   "gecontroleerd": "2026-12-02"
   },
   {
    "id": "joybuy-f0da97b96f",
@@ -2061,6 +2117,14 @@
    "gecontroleerd": "2026-11-12"
   },
   {
+   "id": "cl-pokemon-klok",
+   "titel": "Pokémon wandklok",
+   "prijs": 21.99,
+   "shop": "EMP",
+   "vak": "wonen/woondecoratie/klokken",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
    "id": "cl-beanboozled",
    "titel": "Jelly Belly BeanBoozled",
    "prijs": 10.99,
@@ -2363,6 +2427,14 @@
    "shop": "Boekenwereld.com",
    "vak": "hobby/papier-planners/agenda-s-planners",
    "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "cl-hp-notebook",
+   "titel": "Harry Potter notitieboek met pen",
+   "prijs": 12,
+   "shop": "Nedgame",
+   "vak": "hobby/papier-planners/notitieboeken",
+   "gecontroleerd": "2026-12-02"
   },
   {
    "id": "cl-mus-bujo",
@@ -2773,12 +2845,28 @@
    "gecontroleerd": "2026-11-26"
   },
   {
+   "id": "emp-72177e30d2",
+   "titel": "Toilettas van de Grinch",
+   "prijs": 14.99,
+   "shop": "EMP",
+   "vak": "mode-sieraden/tassen-portemonnees/toilettassen",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
    "id": "superz-43b3b29f52",
    "titel": "Funko Pop! Ahsoka bobblehead (Star Wars)",
    "prijs": 15,
    "shop": "Superzero",
    "vak": "speelgoed/speelfiguren-voertuigen/actiefiguren-superhelden",
    "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "emp-54a501b20f",
+   "titel": "Babyrompertje Het Molletje",
+   "prijs": 22.95,
+   "shop": "EMP",
+   "vak": "mode-sieraden/kleding/t-shirts-met-print",
+   "gecontroleerd": "2026-12-02"
   },
   {
    "id": "superz-9c02bd09a1",
@@ -3373,6 +3461,14 @@
    "gecontroleerd": "2026-11-30"
   },
   {
+   "id": "emp-0ed497eaf1",
+   "titel": "Pokémon-schoudertas Eevee",
+   "prijs": 32.99,
+   "shop": "EMP",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/tassen",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
    "id": "emp-09141a6ae0",
    "titel": "Loungefly Pokémon-schoudertas Morpeko",
    "prijs": 69.99,
@@ -3429,6 +3525,14 @@
    "gecontroleerd": "2026-11-19"
   },
   {
+   "id": "emp-f91eaf39b2",
+   "titel": "Pokémon-T-shirt Psyduck, oversized (gebroken wit)",
+   "prijs": 26.99,
+   "shop": "EMP",
+   "vak": "spellen-puzzels/pokemon-verzamelkaarten/kleding",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
    "id": "coolbl-382cda0ab8",
    "titel": "Razer Cobra gamingmuis Pikachu & Eevee Edition",
    "prijs": 77,
@@ -3443,6 +3547,22 @@
    "shop": "Boekenwereld.com",
    "vak": "spellen-puzzels/pokemon-verzamelkaarten/spellen-school",
    "gecontroleerd": "2026-11-21"
+  },
+  {
+   "id": "emp-0b566d350d",
+   "titel": "Hello Kitty-portemonnee",
+   "prijs": 12.99,
+   "shop": "EMP",
+   "vak": "speelgoed/hello-kitty/tassen",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
+   "id": "emp-9856d43bce",
+   "titel": "Kuromi-armbandje met kraaltjes",
+   "prijs": 7.99,
+   "shop": "EMP",
+   "vak": "speelgoed/hello-kitty/sieraden",
+   "gecontroleerd": "2026-12-02"
   },
   {
    "id": "emp-9f119d4a0f",
@@ -3525,6 +3645,14 @@
    "gecontroleerd": "2026-11-30"
   },
   {
+   "id": "emp-7a9b4faed4",
+   "titel": "3D-plaatje KPop Demon Hunters Derpy",
+   "prijs": 10.99,
+   "shop": "EMP",
+   "vak": "speelgoed/kpop-demon-hunters/kamer",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
    "id": "nedg-c2a83f6252",
    "titel": "One Piece-figuur Luffy Egghead (Banpresto)",
    "prijs": 25,
@@ -3571,6 +3699,22 @@
    "shop": "Toptuincentrum",
    "vak": "sport-outdoor/outdoor-avontuur/kampeerspullen",
    "gecontroleerd": "2026-11-25"
+  },
+  {
+   "id": "emp-4fac26ba34",
+   "titel": "Harry Potter Time Turner-sleutelhanger",
+   "prijs": 16.99,
+   "shop": "EMP",
+   "vak": "mode-sieraden/accessoires/sleutelhangers",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
+   "id": "emp-0664c58f38",
+   "titel": "Snoopy & Woodstock sleutelhanger",
+   "prijs": 19.99,
+   "shop": "EMP",
+   "vak": "mode-sieraden/accessoires/sleutelhangers",
+   "gecontroleerd": "2026-12-02"
   },
   {
    "id": "amz-b0hsm1d278",
@@ -4005,6 +4149,30 @@
    "gecontroleerd": "2026-11-28"
   },
   {
+   "id": "favosh-a8c9862bbe",
+   "titel": "Orus opvouwbare e-bike",
+   "prijs": 599,
+   "shop": "Favoshop",
+   "vak": "sport-outdoor/fietsen-steps/elektrische-fietsen",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
+   "id": "favosh-ec13cfc627",
+   "titel": "Fresh Grills Premium Buitenspizzaoven",
+   "prijs": 359.99,
+   "shop": "Favoshop",
+   "vak": "tuin-klussen/buiten-leven/bbq-buitenkoken",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
+   "id": "favosh-d198d21d42",
+   "titel": "Pizza Oven voor Buiten",
+   "prijs": 199.99,
+   "shop": "Favoshop",
+   "vak": "tuin-klussen/buiten-leven/bbq-buitenkoken",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
    "id": "boekw-508e34cd32",
    "titel": "Het voorleesboek voor de allerliefste opa",
    "prijs": 17.99,
@@ -4043,6 +4211,14 @@
    "shop": "Nedgame",
    "vak": "elektronica/gaming/controllers-accessoires",
    "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "mega-1ca84279be",
+   "titel": "Snugs fleecedeken met mouwen (beige)",
+   "prijs": 14.95,
+   "shop": "Megagadgets",
+   "vak": "wonen/woontextiel/plaids",
+   "gecontroleerd": "2026-12-02"
   },
   {
    "id": "ww-9dfda2d820",
@@ -4381,6 +4557,14 @@
    "gecontroleerd": "2026-11-30"
   },
   {
+   "id": "favosh-a929d2f6c4",
+   "titel": "Bamboe kaasplank met kaasmessen en leisteen",
+   "prijs": 41.99,
+   "shop": "Favoshop",
+   "vak": "koken-tafelen/tafelen-borrel/borrelplanken-serveren",
+   "gecontroleerd": "2026-12-02"
+  },
+  {
    "id": "ww-dffeaacb62",
    "titel": "Kaasset Alessi & Cheese, 3-delig",
    "prijs": 137,
@@ -4411,6 +4595,14 @@
    "shop": "bol",
    "vak": "hobby/papier-planners/notitieboeken",
    "gecontroleerd": "2026-11-29"
+  },
+  {
+   "id": "favosh-0680db3e0e",
+   "titel": "Villette Le Mouvement E-bike Automaat",
+   "prijs": 1499,
+   "shop": "Favoshop",
+   "vak": "sport-outdoor/fietsen-steps/elektrische-fietsen",
+   "gecontroleerd": "2026-12-02"
   },
   {
    "id": "slagh-16bff16500",
