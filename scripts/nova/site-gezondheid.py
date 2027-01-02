@@ -153,7 +153,7 @@ def site():
 VERWACHT = {  # taak: (naam voor mensen, hooguit zoveel uur sinds de laatste keer)
     'LeukeKeuze zoekindex': ('Ochtendrun 09:00 (prijzen, voorraad, feeds)', 26),
     'LeukeKeuze prijswacht': ('Prijswacht 12:30, 16:30, 20:30', 17),
-    'LeukeKeuze IndexNow': ('Bing en ChatGPT seintje 11:30, 14:30', 26),
+    'LeukeKeuze IndexNow': ('Bing en ChatGPT seintje 11:30, 14:30, 20:45', 26),
     'LeukeKeuze cijfers voor Nova': ('Cijfers voor Nova 09:50', 26),
     'LeukeKeuze Control Room': ('LeukeKeuze-overzicht 07:40', 26),
     'LeukeKeuze commissie': ('Commissie per winkel (maandag)', 200),
@@ -234,6 +234,13 @@ def laptop_bestanden():
     ix = [l for l in (lees(os.path.join(DOC, 'LeukeKeuze-Ochtendoverzicht', 'indexnow-log.txt'), '') or '').splitlines() if 'klaar' in l]
     if ix:
         zet('info', 'Bing en ChatGPT (IndexNow)', ix[-1][:160])
+    # 2-1-2027: de echte foutregel erbij (foutcode 1 alleen zei niets); alleen als er daarna geen goede beurt meer was
+    alle = [l for l in (lees(os.path.join(DOC, 'LeukeKeuze-Ochtendoverzicht', 'indexnow-log.txt'), '') or '').splitlines() if l.strip()]
+    if alle and re.search(r'FOUT|STOP', ' '.join(alle[-2:])):
+        fr = [l for l in alle[-2:] if re.search(r'FOUT|STOP', l)][-1]
+        geen_net = re.search(r'getaddrinfo|11001|unreachable|timed out', fr)
+        zet('let op', 'Bing en ChatGPT (IndexNow) fout', fr[:260],
+            ('De laptop had geen internet. ' if geen_net else '') + 'De pagina\'s blijven bewaard en gaan de volgende beurt vanzelf mee.')
     # schijf
     try:
         vrij = shutil.disk_usage('C:\\').free / 1e9

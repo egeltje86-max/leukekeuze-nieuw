@@ -2,7 +2,7 @@
 """
 Elke dag de nieuwe en veranderde pagina's van leukekeuze.nl naar Bing sturen (IndexNow).
 
-Draait op de laptop (Taakplanner 'LeukeKeuze IndexNow', 11:30 en 14:30, na de piloot).
+Draait op de laptop (Taakplanner 'LeukeKeuze IndexNow', 11:30, 14:30 en 20:45).
 De cloud mag niet bij api.indexnow.org; de laptop wel.
 
 Werkt zo:
@@ -13,9 +13,10 @@ Werkt zo:
   (zodat Bing ziet dat ze doorsturen of weg zijn);
 - de allereerste keer: alleen wat de laatste 7 dagen veranderde.
 Alleen eigen adressen van leukekeuze.nl, nooit partnerlinks. Alleen standaard-Python.
+Bij een storing (geen internet, 429, 5xx) probeert hij het nog drie keer: na 30 s, 2 en 5 minuten.
 Logboek: indexnow-log.txt. Proef zonder versturen: --droog.
 """
-import json, os, sys, datetime, urllib.request, urllib.error, re
+import json, os, sys, time, datetime, traceback, urllib.request, urllib.error, re
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 STAAT = os.path.join(HIER, 'indexnow-staat.json')
@@ -27,6 +28,17 @@ PER_KEER = 10000          # grens van IndexNow per verzoek
 MAX_TOTAAL = 30000        # veiligheidsslot per run
 UA = 'LeukeKeuze-indexnow/1.0'
 DROOG = '--droog' in sys.argv
+WACHT = [30, 120, 300]     # seconden tussen de pogingen bij een storing (samen 4 pogingen)
+
+
+def met_pogingen(doe, wat):
+    """Probeert opnieuw bij een tijdelijke storing (geen verbinding, 429, 5xx)."""
+    for n in range(len(WACHT) + 1):
+        ok, uit, reden, tijdelijk = doe()
+        if ok or not tijdelijk or n == len(WACHT):
+            return ok, uit, reden
+        log('poging %d mislukt (%s): %s; opnieuw over %d seconden' % (n + 1, wat, reden, WACHT[n]))
+        time.sleep(WACHT[n])
 
 
 def log(tekst):
@@ -74,10 +86,15 @@ def stuur(urls):
 
 
 def main():
-    try:
-        nu = haal_sitemap()
-    except Exception as e:
-        log('FOUT sitemap niet gelezen: %s' % e)
+    def lees():
+        try:
+            x = haal_sitemap()
+            return (len(x) >= 1000, x, '%d adressen' % len(x), True)
+        except Exception as e:
+            return (False, None, '%s: %s' % (type(e).__name__, e), True)
+    ok, nu, reden = met_pogingen(lees, 'sitemap lezen')
+    if nu is None:
+        log('FOUT sitemap niet gelezen: %s' % reden)
         return 1
     if len(nu) < 1000:
         log('STOP: sitemap heeft maar %d adressen (kapot?), niets verstuurd' % len(nu))
@@ -106,8 +123,9 @@ def main():
     if not te_sturen:
         log('niets nieuw of veranderd (%d adressen in de sitemap)' % len(nu))
         if not DROOG:
-            with open(STAAT, 'w', encoding='utf-8') as f:
+            with open(STAAT + '.nieuw', 'w', encoding='utf-8') as f:
                 json.dump({'bijgewerkt': datetime.datetime.now().isoformat(timespec='minutes'), 'urls': nu}, f)
+            os.replace(STAAT + '.nieuw', STAAT)
         return 0
     if len(te_sturen) > MAX_TOTAAL:
         log('STOP: %d adressen is meer dan het slot van %d, niets verstuurd' % (len(te_sturen), MAX_TOTAAL))
@@ -122,7 +140,10 @@ def main():
     gelukt = set()
     for i in range(0, len(te_sturen), PER_KEER):
         deel = te_sturen[i:i + PER_KEER]
-        code, tekst = stuur(deel)
+        def verstuur():
+            c, t = stuur(deel)
+            return (c in (200, 202), (c, t), 'antwoord %s %s' % (c, t), c in (0, 429) or c >= 500)
+        ok, (code, tekst), reden = met_pogingen(verstuur, 'versturen')
         if code in (200, 202):
             gelukt.update(deel)
             log('verstuurd: %d adressen, antwoord %d' % (len(deel), code))
@@ -142,11 +163,16 @@ def main():
         for u, m in nu.items():
             if u not in te_sturen:
                 nieuwe_staat[u] = m
-    with open(STAAT, 'w', encoding='utf-8') as f:
+    with open(STAAT + '.nieuw', 'w', encoding='utf-8') as f:
         json.dump({'bijgewerkt': datetime.datetime.now().isoformat(timespec='minutes'), 'urls': nieuwe_staat}, f)
+    os.replace(STAAT + '.nieuw', STAAT)
     log('klaar: %d van %d aangekomen (%d nieuw/veranderd, %d weg uit de sitemap)' % (len(gelukt), len(te_sturen), len(nieuw), len(weg)))
     return 0 if len(gelukt) == len(te_sturen) else 1
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception:
+        log('FOUT onverwacht: ' + traceback.format_exc().strip().replace('\n', ' | ')[-600:])
+        sys.exit(1)
